@@ -1,0 +1,163 @@
+package io.github.alessiosiriano.scontrini.data.receipt
+
+import android.content.Context
+import androidx.room.withTransaction
+import androidx.test.core.app.ApplicationProvider
+import io.github.alessiosiriano.scontrini.core.EuroAmount
+import io.github.alessiosiriano.scontrini.core.receipt.ParsedItem
+import io.github.alessiosiriano.scontrini.data.db.ReceiptEntity
+import io.github.alessiosiriano.scontrini.data.db.ReceiptPieceEntity
+import io.github.alessiosiriano.scontrini.data.db.ScontriniDatabase
+import io.github.alessiosiriano.scontrini.data.photo.PhotoStore
+import io.github.alessiosiriano.scontrini.domain.receipt.CategorySource
+import io.github.alessiosiriano.scontrini.domain.receipt.ItemEdit
+import io.github.alessiosiriano.scontrini.domain.receipt.LearnedCorrection
+import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptDetails
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.time.LocalDate
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+/** Corrections against a real database: what the user fixes is saved, remembered and never lost. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
+class RoomCorrectionRepositoryTest {
+    private val context: Context = ApplicationProvider.getApplicationContext()
+    private val fileName = "corrections-test.db"
+    private val database = ScontriniDatabase.builder(context, fileName) { it.key }.build()
+    private val receipts =
+        RoomReceiptRepository(
+            database.receiptDao(),
+            database.receiptPieceDao(),
+            database.categoryDao(),
+            PhotoStore(context, Dispatchers.IO),
+            Dispatchers.IO,
+        )
+    private val corrections =
+        RoomCorrectionRepository(
+            database.correctionDao(),
+            database.receiptPieceDao(),
+            database.categoryDao(),
+            Dispatchers.IO,
+            inTransaction = { block -> database.withTransaction { block() } },
+            nowEpochMs = { 1000 },
+        )
+
+    private val lidl = "LIDL ITALIA\nDESCRIZIONE\nLATTE 1,29\nMOZZ FDL 0,99\nTOTALE 2,28"
+
+    @After
+    fun tearDown() {
+        database.close()
+        context.deleteDatabase(fileName)
+    }
+
+    private suspend fun save(text: String): Long =
+        database.receiptDao().insert(ReceiptEntity(0, 0, null, "READ", text, null))
+
+    private suspend fun details(id: Long): ReceiptDetails = checkNotNull(receipts.observeReceipt(id).first()?.details)
+
+    private suspend fun categoryId(name: String): Long =
+        database
+            .categoryDao()
+            .observeCategories()
+            .first()
+            .first { it.name == name }
+            .id
+
+    @Test
+    fun `the first correction keeps the other items and stops following the text`() =
+        runBlocking {
+            val id = save(lidl)
+
+            val edit = ItemEdit(ParsedItem("LATTE", EuroAmount(139)), name = null, categoryId = null)
+            corrections.saveItem(id, 0, edit, learn = null)
+
+            val details = details(id)
+            assertTrue(details.itemsEdited)
+            assertEquals(listOf("LATTE", "MOZZ FDL"), details.lines.map { it.item.description })
+            assertEquals(listOf(EuroAmount(139), EuroAmount(99)), details.lines.map { it.item.price })
+        }
+
+    @Test
+    fun `the first correction of a long receipt keeps the items of every piece`() =
+        runBlocking {
+            val id = save("LIDL ITALIA\nDESCRIZIONE\nLATTE 1,29\nMOZZ FDL 0,99")
+            database.receiptPieceDao().insertPiece(
+                ReceiptPieceEntity(
+                    receiptId = id,
+                    position = 1,
+                    photoFileName = null,
+                    readingStatus = "READ",
+                    ocrText = "MOZZ FDL 0,99\nPANE 1,20\nTOTALE 3,48",
+                    failureReason = null,
+                ),
+            )
+            val pane = details(id).lines[2].item
+
+            corrections.saveItem(id, 2, ItemEdit(pane, name = "Pane", categoryId = null), learn = null)
+
+            val details = details(id)
+            assertEquals(listOf("LATTE", "MOZZ FDL", "PANE"), details.lines.map { it.item.description })
+            assertEquals("Pane", details.lines[2].name)
+        }
+
+    @Test
+    fun `a learned category applies to the same product on another receipt but not to own choices`() =
+        runBlocking {
+            val dairy = categoryId("dairy_eggs")
+            val other = categoryId("other")
+            val first = save(lidl)
+            val second = save("CONAD\nDESCRIZIONE\nMOZZ.FDL 1,05\nTOTALE 1,05")
+
+            val mozz = details(first).lines[1].item
+            corrections.saveItem(first, 1, ItemEdit(mozz, "Mozzarella", dairy), LearnedCorrection("Mozzarella", dairy))
+
+            val learned = details(second).lines.single()
+            assertEquals("Mozzarella", learned.name)
+            assertEquals(dairy, learned.category?.id)
+            assertEquals(CategorySource.LEARNED, learned.categorySource)
+
+            // A later correction elsewhere does not change a line the user set by hand.
+            val conad = details(second).lines.single().item
+            corrections.saveItem(second, 0, ItemEdit(conad, null, other), LearnedCorrection(null, other))
+            assertEquals(dairy, details(first).lines[1].category?.id)
+            assertEquals(CategorySource.OWN, details(first).lines[1].categorySource)
+        }
+
+    @Test
+    fun `items can be added and deleted`() =
+        runBlocking {
+            val id = save(lidl)
+
+            corrections.saveItem(id, null, ItemEdit(ParsedItem("PANE", EuroAmount(120)), null, null), null)
+            corrections.deleteItem(id, 0)
+
+            assertEquals(listOf("MOZZ FDL", "PANE"), details(id).lines.map { it.item.description })
+            corrections.deleteItem(id, 1)
+            assertEquals(listOf("MOZZ FDL"), details(id).lines.map { it.item.description })
+        }
+
+    @Test
+    fun `header and checked are saved`() =
+        runBlocking {
+            val id = save(lidl)
+
+            corrections.saveHeader(id, " Lidl Esempio ", LocalDate.of(2026, 11, 20), EuroAmount(300))
+            corrections.setChecked(id, true)
+
+            val details = details(id)
+            assertEquals("Lidl Esempio", details.content.store)
+            assertEquals(LocalDate.of(2026, 11, 20), details.content.date)
+            assertEquals(EuroAmount(300), details.content.total)
+            assertFalse(details.needsReview)
+            assertFalse(details.itemsEdited)
+        }
+}

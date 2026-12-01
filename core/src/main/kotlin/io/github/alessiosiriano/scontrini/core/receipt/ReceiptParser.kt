@@ -1,0 +1,166 @@
+package io.github.alessiosiriano.scontrini.core.receipt
+
+import io.github.alessiosiriano.scontrini.core.EuroAmount
+
+/**
+ * Reads store, date, total and purchased items from the OCR text of an Italian supermarket receipt
+ * ("documento commerciale"). Pure Kotlin and deterministic, so every real receipt in the test corpus pins its
+ * behaviour.
+ *
+ * The receipt is read in three parts: the header (store, address, VAT number) up to the column titles, the item
+ * lines, and the footer from the first total line on (totals, payment, date).
+ */
+object ReceiptParser {
+    fun parse(text: String): ParsedReceipt {
+        val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        val itemsStart = lines.indexOfFirst(LineKind::isItemsHeader).let { if (it < 0) 0 else it + 1 }
+        val footerStart =
+            (itemsStart until lines.size).firstOrNull { LineKind.isFooterStart(lines[it]) } ?: lines.size
+        val header = lines.subList(0, itemsStart)
+        val footer = lines.subList(footerStart, lines.size)
+        // The purchase date is printed in the footer or header; dates among the items are expiry dates.
+        val (date, time) = DateFinder.find(footer + header + lines.subList(itemsStart, footerStart)) ?: (null to null)
+        val section = ItemReader().read(lines.subList(itemsStart, footerStart))
+        return ParsedReceipt(
+            store = StoreFinder.find(header),
+            date = date,
+            time = time,
+            total = findTotal(footer),
+            items = section.items,
+            receiptDiscounts = section.receiptDiscounts + findVouchers(footer),
+            unreadableReceiptDiscounts = section.unreadableReceiptDiscounts,
+        )
+    }
+
+    /**
+     * The amount next to TOTALE. When OCR misreads it ("19,60" for 19,68), the amount paid outvotes it, but only
+     * when "Importo pagato" agrees with the subtotal or the electronic payment and the printed total matches none
+     * of them. Cash and voucher lines never vote: they can include change or cover only part of the total.
+     */
+    private fun findTotal(footer: List<String>): EuroAmount? {
+        val paid = footer.witness(LineKind::isAmountPaid)
+        val others = listOfNotNull(footer.witness(LineKind::isSubtotal), footer.witness(LineKind::isCardPayment))
+        // A TOTALE in the middle of a line (another receipt glued before it) is trusted only when a witness confirms
+        // it: it could be "RISPARMIO TOTALE" or the other receipt's total.
+        val printed =
+            footer.firstOrNull(LineKind::isTotal)?.let(PricedLine::of)?.price
+                ?: footer
+                    .filter(LineKind::containsTotal)
+                    .mapNotNull { PricedLine.of(it).price }
+                    .firstOrNull { it == paid || it in others }
+        val overridden = printed == null || (printed != paid && printed !in others)
+        return if (overridden && paid != null && paid in others) paid else printed
+    }
+
+    /**
+     * Vouchers printed after the subtotal and before the total ("BUONO SCONTO 10% ... 59,56 -5,96"): the amount
+     * with a minus sign on the line, the last one if the OCR glued several lines together.
+     */
+    private fun findVouchers(footer: List<String>): List<EuroAmount> {
+        // Up to the total, or else up to the payment: a "BUONI PASTO" used to pay is not a discount.
+        val ends: List<(String) -> Boolean> =
+            listOf(LineKind::isTotal, LineKind::containsTotal, LineKind::isAmountPaid, LineKind::isCardPayment)
+        val end = ends.map { kind -> footer.indexOfFirst(kind) }.firstOrNull { it >= 0 } ?: 0
+        return footer
+            .subList(0, end)
+            .filter(::isVoucher)
+            .mapNotNull { line ->
+                NEGATIVE_AMOUNT
+                    .findAll(line)
+                    .lastOrNull()
+                    ?.value
+                    ?.let(EuroAmount::parse)
+            }
+    }
+
+    private val NEGATIVE_AMOUNT = Regex("""-\s?\d{1,4}\s?[,.]\s?\d{2}(?!\d)""")
+
+    private fun List<String>.witness(kind: (String) -> Boolean): EuroAmount? =
+        firstOrNull(kind)?.let { PricedLine.of(it).price }
+}
+
+/** Classifies receipt lines by their keywords, tolerating OCR mistakes. */
+internal object LineKind {
+    private val VAT_LEGEND = Regex("""^[A-Z0-9]\s*[:=]\s*IVA\b""", RegexOption.IGNORE_CASE)
+
+    fun isItemsHeader(line: String): Boolean {
+        val words = OcrText.words(line)
+        return words.any { OcrText.looksLike(it, "DESCRIZIONE") } || words == listOf("EURO")
+    }
+
+    /** "TOTALE" or "TOTALE COMPLESSIVO", but not partial totals such as "TOTALE SCONTI" or "TOTALE IVA". */
+    fun isTotal(line: String): Boolean = totalAt(OcrText.words(line), 0)
+
+    /**
+     * TOTALE anywhere in a footer line. Needed when another receipt in the photo is glued to the start of the line
+     * ("Gi Italia S.r.l. ... TOTALE COMPLESSIVO 19,60"); only used after [isTotal] found nothing.
+     */
+    fun containsTotal(line: String): Boolean {
+        val words = OcrText.words(line)
+        return words.indices.any { totalAt(words, it) }
+    }
+
+    private fun totalAt(
+        words: List<String>,
+        index: Int,
+    ): Boolean {
+        val word = words.getOrNull(index) ?: return false
+        val qualifier = words.getOrNull(index + 1)
+        return OcrText.looksLike(word, "TOTALE") &&
+            PARTIAL_TOTALS.none { qualifier != null && OcrText.looksLike(qualifier, it) }
+    }
+
+    fun isSubtotal(line: String): Boolean =
+        OcrText.words(line).firstOrNull()?.let { first -> SUBTOTALS.any { OcrText.looksLike(first, it) } } == true
+
+    /** "Importo pagato". */
+    fun isAmountPaid(line: String): Boolean = containsPair(line, "IMPORTO", "PAGATO")
+
+    /** "Pagamento elettronico": usually the whole amount due (it only confirms "Importo pagato", never votes alone). */
+    fun isCardPayment(line: String): Boolean = containsPair(line, "PAGAMENTO", "ELETTRONICO")
+
+    fun isFooterStart(line: String): Boolean {
+        val first = OcrText.words(line).firstOrNull() ?: return false
+        return VAT_LEGEND.containsMatchIn(line) ||
+            FOOTER_KEYWORDS.any { OcrText.looksLike(first, it) } ||
+            first in PAYMENT_WORDS
+    }
+
+    /**
+     * Loyalty points, card numbers and item counts printed among the items. Matched exactly on the first word,
+     * because similar words are real products ("PUNTE DI ASPARAGI", "ARTICOLO REGALO").
+     */
+    fun isNoise(line: String): Boolean {
+        val words = OcrText.words(line)
+        val first = words.firstOrNull()
+        // "TOT. ALTRI SCONTI 4,20": a summary, printed without a minus, of discounts already shown under each item.
+        val discountSummary =
+            first in DISCOUNT_SUMMARY_FIRST_WORDS && words.any { it in DISCOUNT_WORDS } && !line.contains('-')
+        return first in NOISE_FIRST_WORDS || discountSummary
+    }
+
+    /** "SCONTO", "SCONTI" or "BUONO SCONTO", matched exactly: "CONTO" is not a discount. */
+    fun isDiscount(line: String): Boolean = OcrText.words(line).any { it in DISCOUNT_WORDS }
+
+    /** Long words that no product starts with: one OCR mistake is tolerated. */
+    private val FOOTER_KEYWORDS = listOf("TOTALE", "TOTAL", "SUBTOTALE", "SUBTOTAL", "IMPORTO", "PAGAMENTO")
+
+    /** Matched exactly: words one letter away are products ("PESTO" and "TESTO" for "RESTO"). */
+    private val PAYMENT_WORDS = setOf("CONTANTE", "CONTANTI", "RESTO", "BANCOMAT")
+    private val SUBTOTALS = listOf("SUBTOTALE", "SUBTOTAL")
+    private val PARTIAL_TOTALS = listOf("SCONTI", "SCONTO", "RISPARMIO", "RISPARMI", "IVA", "PUNTI")
+    private val NOISE_FIRST_WORDS = setOf("PUNTI", "TESSERA", "ARTICOLI")
+    private val DISCOUNT_SUMMARY_FIRST_WORDS = setOf("TOT", "TOTALE")
+    private val DISCOUNT_WORDS = setOf("SCONTO", "SCONTI")
+}
+
+/** Two consecutive words anywhere in the line, each allowed one OCR mistake. */
+private fun containsPair(
+    line: String,
+    first: String,
+    second: String,
+): Boolean =
+    OcrText.words(line).zipWithNext().any { (a, b) -> OcrText.looksLike(a, first) && OcrText.looksLike(b, second) }
+
+/** "BUONO SCONTO" or "BUONO": a voucher on the whole receipt. */
+private fun isVoucher(line: String): Boolean = OcrText.words(line).any { OcrText.looksLike(it, "BUONO") }

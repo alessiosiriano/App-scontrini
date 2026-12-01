@@ -1,0 +1,22 @@
+# Overrides on top of detekt's default configuration (buildUponDefaultConfig = true).
+config:
+  validation: true
+  warningsAsErrors: true
+
+naming:
+  FunctionNaming:
+    # Jetpack Compose functions are PascalCase by convention.
+    ignoreAnnotated: ['Composable']
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    excludes: ['**/test/**', '**/androidTest/**']
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']
+
+complexity:
+  LongParameterList:
+    # Stateless Compose screens receive their state and callbacks as parameters by design.
+    ignoreAnnotated: ['Composable']

@@ -1,0 +1,100 @@
+package io.github.alessiosiriano.scontrini.core.receipt
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class PieceMergerTest {
+    @Test
+    fun `one piece is kept as it is`() {
+        assertEquals(listOf("LIDL", "PANE 1,20"), PieceMerger.merge(listOf(listOf("LIDL", "", "PANE 1,20"))))
+    }
+
+    @Test
+    fun `rows repeated where two pieces meet are kept once`() {
+        val upper = listOf("LIDL", "PANE 1,20", "LATTE 1,29", "MELE 2,10")
+        val lower = listOf("LATTE 1,29", "MELE 2,10", "TOTALE 4,59")
+        assertEquals(listOf("LIDL", "PANE 1,20", "LATTE 1,29", "MELE 2,10", "TOTALE 4,59"), merge(upper, lower))
+    }
+
+    @Test
+    fun `small reading differences still count as the same row`() {
+        val upper = listOf("LIDL", "PASSATA POMODORO 0,89", "YOGURT GRECO 1,49")
+        val lower = listOf("PASSATA P0MODORO 0,89", "yogurt  greco 1,49", "TOTALE 2,38")
+        assertEquals(listOf("LIDL", "PASSATA POMODORO 0,89", "YOGURT GRECO 1,49", "TOTALE 2,38"), merge(upper, lower))
+    }
+
+    @Test
+    fun `a row cut at the edge of a photo is left out`() {
+        val upper = listOf("LIDL", "PANE 1,20", "LATTE 1,29", "MELE 2,10", "BANAN")
+        val lower = listOf("ATTE 1,29", "MELE 2,10", "BANANE 1,50", "TOTALE 6,09")
+        // Two rows match once the half rows are left out: "LATTE" in the upper piece, "BANAN" cut at its bottom.
+        assertEquals(
+            listOf("LIDL", "PANE 1,20", "LATTE 1,29", "MELE 2,10", "BANANE 1,50", "TOTALE 6,09"),
+            merge(upper, lower),
+        )
+    }
+
+    @Test
+    fun `pieces without common rows are put one after the other`() {
+        val upper = listOf("LIDL", "PANE 1,20")
+        val lower = listOf("MELE 2,10", "TOTALE 3,30")
+        assertEquals(listOf("LIDL", "PANE 1,20", "MELE 2,10", "TOTALE 3,30"), merge(upper, lower))
+    }
+
+    @Test
+    fun `a single common row next to a cut row is not taken for an overlap`() {
+        val upper = listOf("LIDL", "PANE 1,20", "SUBTOTALE 1,20", "xx")
+        val lower = listOf("SUBTOTALE 1,20", "MELE 2,10")
+        assertEquals(upper + lower, merge(upper, lower))
+    }
+
+    @Test
+    fun `three pieces are joined in order and empty ones are skipped`() {
+        val pieces =
+            listOf(
+                listOf("COOP", "PANE 1,20"),
+                emptyList(),
+                listOf("PANE 1,20", "LATTE 1,29"),
+                listOf("LATTE 1,29", "TOTALE 2,49"),
+            )
+        assertEquals(listOf("COOP", "PANE 1,20", "LATTE 1,29", "TOTALE 2,49"), PieceMerger.merge(pieces))
+    }
+
+    @Test
+    fun `prices find the seam when the bottom of a photo moved them to the wrong names`() {
+        val upper = listOf("COOP", "PANE 1,20", "LATTE 1,29", "UOVA", "MELE 2,99", "PERE 2,10")
+        val lower = listOf("ATTE 1,29", "UOVA 2,99", "MELE 2,10", "PERE 1,50", "TOTALE 9,08")
+        // The rows from "LATTE" down are taken from the lower photo, where each name has its price.
+        assertEquals(
+            listOf("COOP", "PANE 1,20", "ATTE 1,29", "UOVA 2,99", "MELE 2,10", "PERE 1,50", "TOTALE 9,08"),
+            merge(upper, lower),
+        )
+    }
+
+    @Test
+    fun `the total decides when a row seen in both photos was bought twice`() {
+        // Two passate bought, the photos do not overlap: joining on the common row would lose one.
+        val upper = listOf("COOP", "PANE 1,20", "PASSATA 0,85")
+        val lower = listOf("PASSATA 0,85", "TOTALE 2,90")
+        assertEquals(upper + lower, merge(upper, lower))
+    }
+
+    @Test
+    fun `without a total equal prices alone do not join two photos`() {
+        val upper = listOf("COOP", "PANE 1,20", "LATTE 0,85", "UOVA 0,85")
+        val lower = listOf("BURRO 0,85", "MIELE 0,85")
+        assertEquals(upper + lower, merge(upper, lower))
+    }
+
+    @Test
+    fun `a name above a price alone is kept once`() {
+        val upper = listOf("COOP", "PANE", "1,20", "LATTE", "0,85")
+        val lower = listOf("PANF", "1,20", "LATTF", "0,85", "TOTALE 2,05")
+        assertEquals(listOf("COOP", "PANF", "1,20", "LATTF", "0,85", "TOTALE 2,05"), merge(upper, lower))
+    }
+
+    private fun merge(
+        upper: List<String>,
+        lower: List<String>,
+    ) = PieceMerger.merge(listOf(upper, lower))
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        The app must work fully offline and no data may leave the phone: it requests no network permission.
+        The CI checks the final, merged APK (scripts/check-no-network-permission.sh) and fails if a library adds one.
+
+        Exception, evaluated explicitly (see DECISIONI.md, 2026-11-23 "ML Kit"): ML Kit's usage statistics
+        component (com.google.android.datatransport) declares these two permissions. They are removed here, so
+        Android blocks every network access of the app and nothing can be sent. Text recognition does not need
+        the network: its model is bundled in the APK. Any other library asking for a network permission still
+        fails the CI.
+    -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
+
+    <!-- In-app camera for receipt photos. Phones without a camera can still pick photos from the gallery. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- No cloud backup or device transfer: data leaves the phone only through the app's own export. -->
+    <application
+        android:name=".ScontriniApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppScontrini">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

@@ -1,0 +1,23 @@
+Lidl Italia S.r.l, a socio unico
+Esempio (XX) cdc 0000
+00000-Via degli Esempi 1
+P.IVA 00000000000
+DOCUMENTO COMMERCIALE
+di vendita o prestazione
+DESCRIZIONE IVA PREZZO(€)
+BISCOTTI FROLLINI 22%b3,58
+Cad 1, 79 Pz. 2
+FILONE INTEGRALE 4%e,49
+SPUGNE CUCINA 3PZ-1234567
+22% 1,99
+R CACCIAVITE SET RIC-7654321
+22% 9,99
+SUBTOTALE 17,05
+TOTALE COMPLESSIV0 17,05
+DI CUI IVAe 2,81
+Pagamento elettronico 17, 05
+Importo pagato 17,05
+05-10-2026 18:42
+DOCUMENTO N. 0001-0001
+Dettaglio forme di pagamento:
+Pagamento elettronico 17,05

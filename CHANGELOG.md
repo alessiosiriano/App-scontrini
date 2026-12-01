@@ -1,0 +1,226 @@
+# Changelog
+
+Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
+
+## v0.8.2 — 2026-12-01
+
+Non modifica il database.
+
+- **Scontrini lunghi, nuova giunzione** (scelta A di Alessio): dove due foto si sovrappongono l'app cerca le righe
+  in comune anche dalla sequenza dei prezzi, che la lettura sbaglia molto meno dei nomi. Tra le giunzioni possibili
+  sceglie quella che fa tornare la somma con il totale stampato. Le righe in comune si prendono dalla foto sotto,
+  dove nomi e prezzi non sono sfalsati dal bordo della foto. Vale anche per gli scontrini già salvati con "Rileggi".
+
+## v0.8.1 — 2026-11-30
+
+Non modifica il database. Correzioni raccolte dalle prove di Alessio sulla v0.8.0.
+
+- **Gestione scontrini** (richiesta di Alessio): nuovo pulsante nella schermata iniziale. Scegli più scontrini
+  insieme (anche "Seleziona tutti") e li elimini, oppure riduci subito le loro foto senza aspettare i mesi scelti.
+  Le correzioni imparate e le categorie restano.
+- **Categoria ricreata:** se elimini una categoria iniziale (per esempio "Pane, pasta e riso") e poi ne crei una con
+  lo stesso nome, il dizionario torna a usarla. Vale anche per chi l'ha già fatto: l'app lo sistema all'avvio, così
+  il pane non finisce più in "Frutta e verdura".
+- **Buono sconto dopo il subtotale:** un "BUONO SCONTO" stampato tra SUBTOTALE e TOTALE ora conta come sconto sullo
+  scontrino, anche se la riga è letta sporca.
+- **Righe di reparto:** righe come "MACELLERIA 15,93-" o "GASTRONOMIA - 1,39" (Pewex), che ripetono l'importo dei
+  prodotti sotto, non vengono più prese per prodotti o sconti.
+- **Foto di lato o storte:** prima di ricostruire le righe il testo viene raddrizzato, così una foto scattata di
+  lato non mette più tutti i nomi su una riga e tutti i prezzi su un'altra. Serve "Rileggi il testo dalla foto" sugli
+  scontrini già letti male.
+
+## v0.8.0 — 2026-11-29
+
+Non modifica il database.
+
+- **Prodotti già corretti riconosciuti anche se letti male** (scelta di Alessio del 2026-11-29): una tua correzione
+  vale anche quando lo scontrino nuovo legge il prodotto con qualche errore tipico del lettore: lettere confuse (E e
+  F, I e L, O e D…) o uno spazio in più o in meno. Una sola differenza vera è tollerata, così varianti come COTTO e
+  CRUDO restano prodotti diversi. Vince la correzione più simile, poi quella dello stesso negozio.
+- **Categoria imparata dalle parole**: se una parola (per esempio "LAVAZZA") è sempre finita nella stessa
+  categoria, un prodotto nuovo con quella parola riceve quella categoria. Le parole di prodotto del dizionario
+  ("BISCOTTI") vincono sempre; se è successo almeno due volte vince su una marca del dizionario, se una volta sola
+  serve solo dove il dizionario non sa cosa dire. Il nome del negozio e le parole usate in categorie diverse non
+  contano.
+
+## v0.7.1 — 2026-11-28
+
+Non modifica il database.
+
+- **Gestione correzioni** (scelta C1 di Alessio): nuovo pulsante nella schermata iniziale con l'elenco delle
+  correzioni che l'app ha imparato (scritta dello scontrino, nome, categoria, negozio), con una ricerca. Ognuna si
+  può modificare o dimenticare, e il cambio vale subito anche sugli scontrini già salvati. Come categoria si può
+  scegliere "Nessuna: decide l'app", per tornare alla scelta automatica.
+
+## v0.7.0 — 2026-11-28
+
+Non modifica il database.
+
+- **Prezzo nel tempo** (scelta B1 di Alessio): in Statistiche tocca un prodotto e vedi il suo prezzo in tutti gli
+  scontrini salvati, con data e negozio: ultimo, più basso, più alto e medio, un grafico con una barra per acquisto
+  e l'elenco degli acquisti. I prodotti a peso si confrontano al kg, gli altri al pezzo, già al netto degli sconti.
+  Un tocco su un acquisto apre lo scontrino.
+
+## v0.6.1 — 2026-11-27
+
+Non modifica il database.
+
+- **Elimina foto su uno scontrino lungo** (richiesta di Alessio): i pezzi spariscono e lo scontrino diventa come uno
+  di una foto sola, con lo stesso messaggio "La foto di questo scontrino è stata eliminata: resta il testo". Il testo
+  unito, le righe e il totale restano. Anche gli scontrini lunghi a cui hai già eliminato le foto con la v0.6.0 ora
+  si vedono così.
+
+## v0.6.0 — 2026-11-27
+
+**⚠ Modifica il database** (aggiunge un elenco dei pezzi di ogni scontrino). Prima della conversione l'app tiene da
+parte una copia del database com'era. Scontrini, correzioni e foto restano tutti: ogni scontrino salvato diventa uno
+scontrino di un solo pezzo.
+
+- **Scontrini lunghi in più foto** (scelte di Alessio): nella schermata dello scontrino c'è "Aggiungi un pezzo". Si
+  fotografa la parte che segue con la fotocamera dell'app o la si sceglie dalla galleria, anche giorni dopo. Ogni
+  pezzo viene letto da solo e i testi vengono uniti dall'alto in basso.
+- **Righe ripetute tolte da sole:** se due pezzi hanno in comune alcune righe dove si toccano, nel testo unito
+  compaiono una volta sola.
+- **Ordine dei pezzi:** quello in cui li aggiungi; con "Su" e "Giù" sposti un pezzo, con "Togli" lo togli (con la sua
+  foto) per rifarlo.
+- "Rileggi" rilegge tutti i pezzi; "Elimina foto" cancella le foto di tutti i pezzi e tiene il testo. Ogni pezzo si
+  apre a tutto schermo e si può ruotare e ritagliare.
+
+## v0.5.1 — 2026-11-26
+
+Non modifica il database.
+
+- **Lettura solo dentro la cornice** (scelta di Alessio): per le foto fatte con la fotocamera dell'app, il ritaglio
+  viene impostato da solo sulla cornice, con un piccolo margine. Il testo di quello che sta fuori (il tavolo, un altro
+  scontrino) non viene più letto. La foto resta intera: con "Ritaglia" puoi allargare o togliere il ritaglio.
+- Le foto scelte dalla galleria restano come prima, intere.
+
+## v0.5.0 — 2026-11-26
+
+Non modifica il database: non serve un backup prima di aggiornare.
+
+- **Statistiche** (M5, scelte di Alessio): nuovo pulsante "Statistiche" nella schermata iniziale. Mostra la spesa
+  totale del periodo, la spesa per mese, per categoria, per supermercato e i prodotti su cui spendi di più o che
+  compri più spesso.
+- **Periodo:** scelte rapide (questo mese, mese scorso, ultimi 3 mesi, quest'anno, ultimi 12 mesi, tutto), frecce per
+  andare indietro o avanti, e "Scegli date…" per un periodo qualsiasi da un giorno a un altro (richiesta di Alessio).
+- **Dettaglio:** toccando una barra vedi cosa c'è dentro (i prodotti di una categoria, gli scontrini di un negozio o
+  di un prodotto) e da lì apri lo scontrino. Toccando un mese vedi solo quel mese.
+- Gli scontrini "Da controllare" o senza testo letto contano, e un avviso in cima dice quanti sono nel periodo.
+
+## v0.4.2 — 2026-11-26
+
+Non modifica il database.
+
+- **Elimina scontrino** (richiesta di Alessio): in fondo alla schermata dello scontrino. L'app chiede conferma, poi
+  cancella lo scontrino, le sue righe e la sua foto.
+- **Foto nuove più leggere:** l'app salva una copia JPEG della foto con il lato lungo di al massimo 4000 pixel. Il
+  testo si legge come prima, ma ogni foto pesa circa la metà.
+- **Spazio delle foto** (richiesta di Alessio), in "Backup e ripristino": quanto occupano le foto e dopo quanti mesi
+  (3, 6 o 12; all'inizio 12) le foto degli scontrini in ordine si possono rimpicciolire. Il pulsante "Rimpicciolisci"
+  le riduce a circa 200 KB l'una, sempre leggibili. Gli scontrini "Da controllare" non vengono mai toccati. La
+  schermata iniziale avvisa quando ci sono foto da rimpicciolire e consiglia di fare prima un backup.
+
+## v0.4.1 — 2026-11-26
+
+**⚠ Modifica il database** (aggiunge solo due informazioni per ogni foto). Prima della conversione l'app tiene da
+parte una copia del database com'era. Scontrini, correzioni e foto restano tutti.
+
+- **La foto si apre a tutto schermo** (richiesta di Alessio): dalla schermata dello scontrino tocca la foto o "Apri
+  la foto". Con due dita la ingrandisci e ti sposti; due tocchi la riportano alla misura intera.
+- **Ruota:** gira la foto di 90 gradi.
+- **Ritaglia:** trascina gli angoli sulla parte da tenere. "Rileggi" legge solo quella parte, utile quando nella
+  foto ci sono il tavolo o un altro scontrino accanto. "Tutta la foto" toglie il ritaglio.
+- La foto originale non viene mai modificata (scelta di Alessio): rotazione e ritaglio si possono cambiare o togliere
+  quando vuoi.
+
+## v0.4.0 — 2026-11-26
+
+**⚠ Modifica il database.** Prima della conversione l'app tiene da parte una copia del database com'era
+(`files/database-copies/` nella memoria privata dell'app). Gli scontrini salvati restano tutti.
+
+- **Categorie:** ogni prodotto ha una categoria, tra le 15 scelte da Alessio. All'inizio la propone l'app con un
+  dizionario di parole tipiche (scritta "(proposta)"); i prodotti che non riconosce sono "Da assegnare".
+- **Categorie modificabili:** dalla schermata iniziale, "Categorie": aggiungi, rinomina, sposta su e giù, elimina.
+  Eliminando una categoria l'app chiede dove spostare i suoi prodotti.
+- **Correzioni:** tocca un prodotto per correggere nome, categoria, prezzo, sconto e pezzi, o per eliminarlo; puoi
+  aggiungere un prodotto mancante e correggere negozio, data e totale. Se la somma non torna ma hai controllato tu,
+  c'è il pulsante "Controllato".
+- **L'app impara:** nome e categoria corretti valgono anche per lo stesso prodotto sugli altri scontrini, anche
+  quelli già salvati e anche con un carattere letto diverso; la correzione fatta nello stesso negozio vince. Le righe
+  corrette a mano una per una restano come le hai lasciate.
+- **"Rileggi"** su uno scontrino corretto chiede conferma, perché toglie le correzioni di prezzi e righe di quello
+  scontrino; nomi e categorie imparati restano.
+- **Backup e ripristino:** dalla schermata iniziale, "Backup e ripristino". Il backup è un file che salvi dove
+  vuoi (con o senza foto). Il ripristino sostituisce tutti i dati con quelli del backup e riavvia l'app; i dati di
+  prima restano in una copia sul telefono.
+
+## v0.3.2 — 2026-11-25
+
+- Il totale si trova anche quando nella foto c'è un altro scontrino accanto e il testo dei due si mescola sulla
+  stessa riga (segnalato da Alessio): "TOTALE", "Importo pagato" e "Pagamento elettronico" sono cercati in tutta la
+  riga e non solo all'inizio.
+
+Nessuna modifica al database.
+
+## v0.3.1 — 2026-11-25
+
+- Corretta la lettura degli scontrini Conad segnalata da Alessio: il nome del prodotto stampato sotto la riga
+  "6 x 1,59 9,54" ora è riconosciuto, l'IVA scritta con i decimali ("4,00%") non finisce più nel nome e la riga
+  "TOT. ALTRI SCONTI" non toglie lo sconto una seconda volta.
+- Il prezzo pieno e lo sconto tra parentesi, come "(13,74 - sc. 4,20)", sono mostrati sul prodotto.
+- Se il totale è letto male ma l'importo pagato coincide con il subtotale o con il pagamento elettronico, l'app
+  usa l'importo pagato.
+
+Nessuna modifica al database.
+
+## v0.3.0 — 2026-11-24
+
+- Lo scontrino ora mostra negozio, data e ora d'acquisto, totale e l'elenco dei prodotti con quantità, prezzi e
+  sconti. Lo sconto stampato sotto un prodotto è attaccato a quel prodotto; i buoni valgono per tutto lo scontrino.
+- L'app controlla che la somma delle righe corrisponda al totale. Se non torna, o se manca il totale, lo
+  scontrino è segnato "Da controllare" anche nell'elenco; nella schermata dello scontrino c'è la differenza in
+  euro. Un prezzo letto male resta "prezzo non letto": l'app non inventa mai un numero.
+- Gli scontrini salvati con le versioni precedenti vengono riletti dal testo già salvato, senza fare niente.
+- Il testo letto resta disponibile con "Mostra il testo letto", insieme a "Condividi testo".
+
+Nessuna modifica al database.
+
+## v0.2.2 — 2026-11-24
+
+- Fotocamera più affidabile: su alcuni telefoni (per esempio Samsung) lo scatto falliva spesso con "errore 3",
+  perché la fotocamera si chiudeva per un attimo mentre si riorganizzava. Ora l'app riprova da sola un paio di
+  volte prima di mostrare l'errore.
+- Il pulsante Scatta si attiva solo quando la fotocamera è pronta, e non cambia più dimensione durante il
+  salvataggio, perché quel cambio di dimensione poteva far ripartire la fotocamera a metà scatto.
+
+Nessuna modifica al database.
+
+## v0.2.1 — 2026-11-24
+
+- Corretta la lettura del testo, che nella v0.2.0 non funzionava mai sul telefono: l'ottimizzazione dell'app
+  toglieva un pezzo necessario al motore di lettura.
+- Se la fotocamera non riesce a scattare, il messaggio mostra un codice di errore che aiuta a capire il motivo.
+- Se premi Scatta prima che la fotocamera sia pronta, l'app te lo dice invece di mostrare un errore.
+
+Nessuna modifica al database.
+
+## v0.2.0 — 2026-11-23
+
+- Si sceglie la foto di uno scontrino dalla galleria e l'app ne legge il testo, senza internet. Il testo
+  si può selezionare o condividere.
+- Si può fotografare lo scontrino dall'app, con una cornice che aiuta a inquadrarlo. Alla prima foto Android
+  chiede il permesso di usare la fotocamera.
+- Gli scontrini restano salvati sul telefono, con foto e testo, in un elenco nella schermata iniziale.
+  Ogni scontrino ha "Elimina foto" (il testo resta) e "Rileggi il testo dalla foto".
+- Unico permesso dell'app: la fotocamera. Ancora nessun accesso a internet.
+
+⚠ Crea il database dell'app (prima versione): non ci sono dati da perdere, nessun backup necessario.
+
+## v0.1.0 — 2026-11-23
+
+- Prima versione di prova: una schermata con nome e versione dell'app. Serve a verificare che l'installazione
+  e i futuri aggiornamenti funzionino.
+- L'app non ha accesso a internet e Android non copia i suoi dati sul cloud.
+
+Nessuna modifica al database (non c'è ancora un database).

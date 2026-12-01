@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A simple receipt: paper with a torn edge and printed lines. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,30 H70 V78 L66,74 L62,78 L58,74 L54,78 L50,74 L46,78 L42,74 L38,78 Z" />
+    <path
+        android:fillColor="@color/ic_launcher_background"
+        android:pathData="M43,37 H65 V40 H43 Z M43,44 H65 V47 H43 Z M43,51 H59 V54 H43 Z M43,61 H65 V65 H43 Z" />
+</vector>

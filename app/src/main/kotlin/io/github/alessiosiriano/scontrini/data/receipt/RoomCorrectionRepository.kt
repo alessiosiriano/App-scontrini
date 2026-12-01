@@ -1,0 +1,147 @@
+package io.github.alessiosiriano.scontrini.data.receipt
+
+import io.github.alessiosiriano.scontrini.core.EuroAmount
+import io.github.alessiosiriano.scontrini.core.category.ProductKey
+import io.github.alessiosiriano.scontrini.core.receipt.Quantity
+import io.github.alessiosiriano.scontrini.core.receipt.ReceiptParser
+import io.github.alessiosiriano.scontrini.data.db.CategoryDao
+import io.github.alessiosiriano.scontrini.data.db.CorrectionDao
+import io.github.alessiosiriano.scontrini.data.db.ProductRuleEntity
+import io.github.alessiosiriano.scontrini.data.db.ReceiptEntity
+import io.github.alessiosiriano.scontrini.data.db.ReceiptItemEntity
+import io.github.alessiosiriano.scontrini.data.db.ReceiptPieceDao
+import io.github.alessiosiriano.scontrini.domain.receipt.CorrectionRepository
+import io.github.alessiosiriano.scontrini.domain.receipt.ItemEdit
+import io.github.alessiosiriano.scontrini.domain.receipt.LearnedCorrection
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
+import java.time.LocalDate
+
+class RoomCorrectionRepository(
+    private val dao: CorrectionDao,
+    /** A long receipt's items come from the text of all its pieces, as shown on screen. */
+    private val pieceDao: ReceiptPieceDao,
+    private val categoryDao: CategoryDao,
+    private val ioDispatcher: CoroutineDispatcher,
+    /** Runs a block in one database transaction: a correction is saved completely or not at all. */
+    private val inTransaction: suspend (suspend () -> Unit) -> Unit,
+    private val nowEpochMs: () -> Long = System::currentTimeMillis,
+) : CorrectionRepository {
+    override suspend fun saveItem(
+        id: Long,
+        position: Int?,
+        edit: ItemEdit,
+        learn: LearnedCorrection?,
+    ) = withContext(ioDispatcher) {
+        inTransaction tx@{
+            val receipt = dao.receipt(id) ?: return@tx
+            val items = frozenItems(receipt)
+            val existing = position?.let { items.getOrNull(it) }
+            if (position != null && existing == null) return@tx
+            val row = edit.toEntity(id, existing?.id ?: 0, position ?: items.size)
+            if (existing == null) dao.insertItems(listOf(row)) else dao.updateItem(row)
+            if (learn != null) remember(receipt, edit.item.description, learn)
+        }
+    }
+
+    override suspend fun deleteItem(
+        id: Long,
+        position: Int,
+    ) = withContext(ioDispatcher) {
+        inTransaction tx@{
+            val receipt = dao.receipt(id) ?: return@tx
+            val items = frozenItems(receipt)
+            val removed = items.getOrNull(position) ?: return@tx
+            dao.deleteItem(removed.id)
+            // Keep positions contiguous, so that the screen's indexes always match the stored rows.
+            items.drop(position + 1).forEach { dao.updateItem(it.copy(position = it.position - 1)) }
+        }
+    }
+
+    override suspend fun saveHeader(
+        id: Long,
+        store: String?,
+        date: LocalDate?,
+        total: EuroAmount?,
+    ) = withContext(ioDispatcher) {
+        dao.updateHeader(id, store?.trim()?.ifEmpty { null }, date?.toString(), total?.cents)
+    }
+
+    override suspend fun resetItems(id: Long) =
+        withContext(ioDispatcher) {
+            inTransaction {
+                dao.deleteItems(id)
+                dao.markItemsFromText(id)
+            }
+        }
+
+    override suspend fun setChecked(
+        id: Long,
+        checked: Boolean,
+    ) = withContext(ioDispatcher) {
+        dao.updateChecked(id, checked)
+    }
+
+    /**
+     * The stored items of [receipt], first copying them from the text if it was never corrected. Must run inside
+     * a transaction. Positions are renumbered from 0.
+     */
+    private suspend fun frozenItems(receipt: ReceiptEntity): List<ReceiptItemEntity> {
+        if (!receipt.itemsEdited) {
+            val parsed = receipt.joinedText(pieceDao.getPieces(receipt.id))?.let(ReceiptParser::parse)
+            val rows =
+                parsed?.items.orEmpty().mapIndexed { index, item ->
+                    ItemEdit(item, name = null, categoryId = null).toEntity(receipt.id, 0, index)
+                }
+            dao.insertItems(rows)
+            val receiptDiscount = parsed?.receiptDiscounts.orEmpty().sumOf { it.cents }
+            dao.markItemsEdited(receipt.id, receiptDiscount)
+        }
+        return dao.items(receipt.id).mapIndexed { index, item -> item.copy(position = index) }
+    }
+
+    /** Creates or updates the correction for this product at this store; fields not in [learn] are kept. */
+    private suspend fun remember(
+        receipt: ReceiptEntity,
+        printedText: String,
+        learn: LearnedCorrection,
+    ) {
+        val key = ProductKey.of(printedText)
+        if (key.value.isEmpty()) return
+        val text = receipt.joinedText(pieceDao.getPieces(receipt.id))
+        val store = receipt.storeOverride ?: text?.let { ReceiptParser.parse(it).store }
+        val existing = categoryDao.findRule(key.value, store)
+        val rule =
+            ProductRuleEntity(
+                id = existing?.id ?: 0,
+                productKey = key.value,
+                store = store,
+                name = learn.name ?: existing?.name,
+                categoryId = learn.categoryId ?: existing?.categoryId,
+                updatedAtEpochMs = nowEpochMs(),
+            )
+        if (existing == null) categoryDao.insertRule(rule) else categoryDao.updateRule(rule)
+    }
+}
+
+internal fun ItemEdit.toEntity(
+    receiptId: Long,
+    itemId: Long,
+    position: Int,
+): ReceiptItemEntity {
+    val quantity = item.quantity
+    return ReceiptItemEntity(
+        id = itemId,
+        receiptId = receiptId,
+        position = position,
+        printedText = item.description,
+        name = name?.trim()?.ifEmpty { null },
+        priceCents = item.price?.cents,
+        discountCents = item.discounts.sumOf { it.cents },
+        pieceCount = (quantity as? Quantity.Pieces)?.count,
+        unitPriceCents = (quantity as? Quantity.Pieces)?.unitPrice?.cents,
+        weightGrams = (quantity as? Quantity.Weight)?.grams,
+        pricePerKgCents = (quantity as? Quantity.Weight)?.pricePerKg?.cents,
+        categoryId = categoryId,
+    )
+}

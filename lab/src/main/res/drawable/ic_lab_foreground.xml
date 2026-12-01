@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A laboratory flask: this is the test app, not the receipts app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M46,32h16v4h-2v14l14,24c1.5,2.6 -0.4,6 -3.4,6H37.4c-3,0 -4.9,-3.4 -3.4,-6l14,-24V36h-2z" />
+</vector>

@@ -1,0 +1,86 @@
+name: CI
+
+# Build, static analysis and tests on every change.
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, lint e test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Static analysis (ktlint, detekt)
+        run: ./gradlew ktlintCheck detekt
+
+      - name: Unit tests
+        run: ./gradlew test
+
+      - name: Android lint
+        run: ./gradlew lintDebug lintRelease
+
+      - name: Build APKs
+        run: ./gradlew assembleDebug assembleRelease
+
+      - name: Check that the database schema is committed
+        # Room writes every schema version to app/schemas: migrations are tested against these files, so a
+        # schema change must be committed together with the code that causes it.
+        run: |
+          if [ -n "$(git status --porcelain app/schemas)" ]; then
+            echo "::error::The database schema changed but app/schemas is not up to date. Commit these files:"
+            git status --porcelain app/schemas
+            git ls-files --others --modified --exclude-standard app/schemas | xargs -r cat
+            exit 1
+          fi
+
+      - name: Check that classes created by reflection survived optimization
+        run: scripts/check-reflection-constructors.sh app/build/outputs/apk/release/app-release-unsigned.apk
+
+      - name: Check that the category dictionary is in the APK
+        # Read by absolute path at run time (see DECISIONI.md): without it no category could be suggested.
+        run: unzip -l app/build/outputs/apk/release/app-release-unsigned.apk scontrini-category-dictionary.txt > /dev/null
+
+      - name: Check that the APK has no network permission
+        run: scripts/check-no-network-permission.sh app/build/outputs/apk/release/app-release-unsigned.apk
+
+      - name: Check that the test app (laboratorio) has no network permission
+        run: scripts/check-no-network-permission.sh lab/build/outputs/apk/release/lab-release-unsigned.apk
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports
+          path: '**/build/reports/'
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apk-debug
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7

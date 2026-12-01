@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="it">
+    <string name="app_name">Scontrini</string>
+    <string name="home_title">App scontrini</string>
+    <string name="home_version">Versione %1$s</string>
+    <string name="home_description">Fotografa uno scontrino o sceglilo dalla galleria: l\'app salva la foto sul telefono e ne legge il testo.</string>
+    <string name="home_offline">L\'app funziona senza internet: nessun dato esce dal telefono.</string>
+    <string name="home_take_photo">Fotografa scontrino</string>
+    <string name="home_pick_from_gallery">Scegli dalla galleria</string>
+    <string name="home_importing">Salvataggio della foto…</string>
+    <string name="home_import_failed">Non sono riuscito a salvare la foto. Riprova o scegline un\'altra.</string>
+    <string name="home_empty">Nessuno scontrino salvato.</string>
+    <string name="home_saved_receipts">Scontrini salvati</string>
+
+    <string name="receipt_title">Scontrino</string>
+    <string name="receipt_missing">Questo scontrino non esiste più.</string>
+    <string name="receipt_summary_pending">Testo da leggere</string>
+    <string name="receipt_summary_nothing_found">Nessun testo trovato</string>
+    <string name="receipt_summary_failed">Lettura non riuscita</string>
+    <string name="receipt_without_photo">Foto eliminata</string>
+    <string name="receipt_photo_description">Foto dello scontrino</string>
+    <string name="receipt_photo_deleted">La foto di questo scontrino è stata eliminata: resta il testo.</string>
+    <string name="receipt_reread">Rileggi il testo dalla foto</string>
+    <string name="receipt_delete_photo">Elimina foto</string>
+    <string name="receipt_delete">Elimina scontrino</string>
+    <string name="receipt_delete_title">Eliminare lo scontrino?</string>
+    <string name="receipt_delete_message">Lo scontrino, la sua foto e i suoi prodotti vengono cancellati e non si possono recuperare, se non da un backup. I nomi e le categorie che l\'app ha imparato dalle tue correzioni restano.</string>
+    <string name="receipt_delete_confirm">Elimina</string>
+    <string name="receipt_delete_photo_title">Eliminare la foto?</string>
+    <string name="receipt_delete_photo_message">La foto verrà cancellata dal telefono. Il testo letto resta salvato, ma non si potrà più rileggere.</string>
+    <string name="receipt_delete_photo_confirm">Elimina</string>
+    <string name="receipt_save_failed">Non sono riuscito a salvare sul telefono. Controlla lo spazio libero e riprova.</string>
+    <string name="receipt_reread_kept_previous">La nuova lettura non ha trovato testo: ho tenuto quello letto prima.</string>
+    <string name="receipt_open">Apri scontrino</string>
+    <string name="photo_unavailable">Foto non disponibile.</string>
+    <string name="loading">Caricamento…</string>
+
+    <string name="reading_in_progress">Sto leggendo lo scontrino…</string>
+    <string name="reading_done_hint">Ecco il testo letto, una riga per ogni riga stampata. Puoi selezionarlo o condividerlo.</string>
+    <string name="reading_share">Condividi testo</string>
+    <string name="reading_show_text">Mostra il testo letto</string>
+    <string name="reading_hide_text">Nascondi il testo letto</string>
+    <string name="reading_share_chooser">Condividi il testo dello scontrino</string>
+    <string name="reading_nothing_found">Non ho trovato testo nella foto. Prova con una foto più nitida, con lo scontrino ben illuminato e dritto.</string>
+    <string name="reading_error_image">Non riesco ad aprire la foto salvata. Puoi eliminarla e aggiungere di nuovo lo scontrino.</string>
+    <string name="reading_error_engine">La lettura del testo non è riuscita. Prova a rileggere il testo dalla foto.</string>
+
+    <string name="camera_title">Fotografa scontrino</string>
+    <string name="camera_hint">Inquadra tutto lo scontrino dentro la cornice, dritto e ben illuminato: l\'app legge solo quello che c\'è dentro.</string>
+    <string name="camera_shutter">Scatta</string>
+    <string name="camera_saving">Salvataggio della foto…</string>
+    <string name="camera_missing">Questo telefono non ha una fotocamera: aggiungi gli scontrini dalla galleria.</string>
+    <string name="camera_preview_description">Anteprima della fotocamera con la cornice per lo scontrino</string>
+    <string name="camera_shot_failed">La fotocamera non è riuscita a scattare (errore %1$s). Riprova.</string>
+    <string name="camera_not_ready">La fotocamera non è ancora pronta. Aspetta un attimo e riprova.</string>
+    <string name="camera_capture_failed">Non sono riuscito a salvare la foto. Riprova.</string>
+    <string name="camera_permission_needed">Per fotografare gli scontrini l\'app ha bisogno della fotocamera. Le foto restano solo sul telefono.</string>
+    <string name="camera_permission_ask">Consenti la fotocamera</string>
+    <string name="camera_permission_settings">Apri le impostazioni dell\'app</string>
+
+    <string name="amount_euro">%1$s\u00A0€</string>
+    <string name="home_summary_store_total">%1$s · %2$s</string>
+    <string name="details_store_unknown">Negozio non riconosciuto</string>
+    <string name="details_date_unknown">Data non trovata</string>
+    <string name="details_total">Totale %1$s</string>
+    <string name="details_total_unknown">Totale non trovato</string>
+    <plurals name="details_items_title">
+        <item quantity="one">%1$d prodotto</item>
+        <item quantity="many">%1$d prodotti</item>
+        <item quantity="other">%1$d prodotti</item>
+    </plurals>
+    <string name="check_ok_title">La somma torna</string>
+    <string name="check_ok_message">I prezzi delle righe sommati danno esattamente il totale.</string>
+    <string name="check_to_review_title">Da controllare</string>
+    <string name="check_missing_amount">Le righe sommano %1$s: rispetto al totale mancano %2$s.</string>
+    <string name="check_extra_amount">Le righe sommano %1$s: rispetto al totale ci sono %2$s in più.</string>
+    <string name="check_sum_matches_partially">Le righe lette sommano %1$s come il totale, ma alcuni importi non si leggono.</string>
+    <string name="check_total_missing">Non ho trovato il totale, quindi non posso controllare la somma. Le righe sommano %1$s.</string>
+    <string name="check_no_items">Non ho riconosciuto nessun prodotto in questo scontrino.</string>
+    <plurals name="check_unreadable_prices">
+        <item quantity="one">%1$d importo (prezzo o sconto) non si legge.</item>
+        <item quantity="many">%1$d importi (prezzi o sconti) non si leggono.</item>
+        <item quantity="other">%1$d importi (prezzi o sconti) non si leggono.</item>
+    </plurals>
+    <string name="item_category_unassigned">Da assegnare</string>
+    <string name="item_category_suggested">%1$s (proposta)</string>
+    <string name="item_printed_as">Sullo scontrino: %1$s</string>
+    <string name="check_checked_title">Controllato da te</string>
+    <string name="item_price_unknown">prezzo non letto</string>
+    <string name="item_full_price">Prezzo pieno %1$s</string>
+    <string name="item_discount">Sconto %1$s</string>
+    <string name="item_discount_unknown">Sconto non letto</string>
+    <string name="details_receipt_discount">Sconto sullo scontrino</string>
+    <string name="item_pieces">%1$d × %2$s</string>
+    <string name="item_weight">%1$s kg × %2$s/kg</string>
+
+    <string name="action_back">Indietro</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_save">Salva</string>
+    <string name="action_ok">OK</string>
+
+    <string name="photo_open">Apri la foto (ingrandisci, ruota, ritaglia)</string>
+    <string name="photo_title">Foto dello scontrino</string>
+    <string name="photo_turn">Ruota</string>
+    <string name="photo_crop">Ritaglia</string>
+    <string name="photo_crop_whole">Tutta la foto</string>
+    <string name="photo_crop_save">Salva ritaglio</string>
+    <string name="photo_zoom_hint">Con due dita ingrandisci e ti sposti; tocca due volte per tornare alla misura intera.</string>
+    <string name="photo_cropped_hint">Vedi solo la parte ritagliata. La foto intera resta salvata: con Ritaglia e poi Tutta la foto torni a vederla tutta.</string>
+    <string name="photo_crop_hint">Trascina gli angoli, o il riquadro intero, sulla parte da tenere. Per leggere solo questa parte, dopo il salvataggio torna allo scontrino e tocca Rileggi.</string>
+    <string name="photo_framed_hint">La foto è ruotata o ritagliata: Rileggi legge solo la parte che vedi.</string>
+
+    <string name="backup_open">Backup e ripristino</string>
+    <string name="backup_title">Backup e ripristino</string>
+    <string name="backup_intro">Il backup è un file con tutti i tuoi scontrini, le correzioni e le categorie. Lo salvi dove vuoi tu: tienine una copia fuori dal telefono, per esempio sul computer o su una chiavetta.</string>
+    <string name="backup_export_title">Fai un backup</string>
+    <string name="backup_include_photos">Includi le foto (il file diventa più grande)</string>
+    <string name="backup_export">Salva il backup su file</string>
+    <string name="backup_exported">Backup salvato.</string>
+    <string name="backup_export_failed">Non sono riuscito a salvare il backup. Controlla lo spazio libero e riprova.</string>
+    <string name="backup_restore_title">Ripristina da un backup</string>
+    <string name="backup_restore_intro">Sostituisce tutti i dati di adesso con quelli del backup. Prima di sostituirli l\'app ne tiene una copia sul telefono, fino al ripristino successivo. Se il backup non ha le foto, restano quelle già sul telefono.</string>
+    <string name="backup_restore">Scegli un file di backup</string>
+    <string name="backup_working">Un momento…</string>
+    <string name="backup_restore_invalid">Questo file non è un backup dell\'app, oppure è danneggiato. Nessun dato è stato cambiato.</string>
+    <string name="backup_restore_too_new">Questo backup è stato fatto con una versione più nuova dell\'app. Aggiorna l\'app e riprova. Nessun dato è stato cambiato.</string>
+    <string name="backup_restore_confirm_message">Backup del %1$s con %2$s e %3$s. Tutti i dati di adesso saranno sostituiti e l\'app si riavvierà.</string>
+    <string name="backup_restore_confirm">Ripristina e riavvia</string>
+    <string name="backup_date_unknown">data sconosciuta</string>
+
+    <string name="categories_title">Categorie</string>
+    <string name="categories_open">Categorie</string>
+    <string name="categories_hint">Le categorie servono per le statistiche. Puoi aggiungerle, rinominarle, spostarle o eliminarle.</string>
+    <string name="categories_add">Aggiungi categoria</string>
+    <string name="categories_rename">Rinomina</string>
+    <string name="categories_delete">Elimina</string>
+    <string name="categories_up">Su</string>
+    <string name="categories_down">Giù</string>
+    <string name="categories_delete_title">Eliminare \"%1$s\"?</string>
+    <string name="categories_delete_message">Scegli in quale categoria spostare i prodotti che ci sono dentro, compresi quelli che l\'app ci mette da sola.</string>
+
+    <string name="edit_item_title">Correggi prodotto</string>
+    <string name="edit_item_add_title">Aggiungi prodotto</string>
+    <string name="edit_item_hint">Tocca un prodotto per correggerlo.</string>
+    <string name="edit_item_name">Nome</string>
+    <string name="edit_item_category">Categoria: %1$s</string>
+    <string name="edit_item_price">Prezzo (€)</string>
+    <string name="edit_item_discount">Sconto (€)</string>
+    <string name="edit_item_pieces">Pezzi</string>
+    <string name="edit_item_learning_hint">Nome e categoria verranno usati anche per questo prodotto negli altri scontrini. Prezzo, sconto e pezzi valgono solo per questo scontrino.</string>
+    <string name="edit_item_delete">Elimina prodotto</string>
+    <string name="edit_amount_invalid">Scrivi un importo, per esempio 1,29</string>
+    <string name="edit_header_action">Correggi negozio, data o totale</string>
+    <string name="edit_header_title">Negozio, data e totale</string>
+    <string name="edit_header_store">Negozio</string>
+    <string name="edit_header_date">Data (gg/mm/aaaa)</string>
+    <string name="edit_header_total">Totale (€)</string>
+    <string name="edit_header_hint">Lascia un campo vuoto per usare quello letto dallo scontrino.</string>
+    <string name="check_checked_action">Segna come controllato</string>
+    <string name="check_uncheck_action">Togli controllato</string>
+    <string name="reread_corrected_title">Rileggere lo scontrino?</string>
+    <string name="reread_corrected_message">Hai corretto i prodotti di questo scontrino. Rileggendo il testo dalla foto, i prodotti tornano come li legge l\'app e le correzioni di prezzi e righe di questo scontrino si perdono. Nomi e categorie imparati restano.</string>
+    <string name="reread_corrected_confirm">Rileggi</string>
+
+    <!-- Starting categories (chosen by Alessio, 2026-11-26). Saved in the database when it is created: renaming
+         one here does not rename it on phones where the app is already installed. -->
+    <string name="category_fruit_vegetables">Frutta e verdura</string>
+    <string name="category_meat">Carne</string>
+    <string name="category_fish">Pesce</string>
+    <string name="category_cold_cuts">Affettati</string>
+    <string name="category_dairy_eggs">Latticini e uova</string>
+    <string name="category_bread_pasta_rice">Pane, pasta e riso</string>
+    <string name="category_pantry">Dispensa</string>
+    <string name="category_breakfast_sweets">Colazione e dolci</string>
+    <string name="category_frozen">Surgelati</string>
+    <string name="category_water_soft_drinks">Acqua e bibite</string>
+    <string name="category_alcohol">Vino, birra e alcolici</string>
+    <string name="category_household">Casa e pulizia</string>
+    <string name="category_personal_care">Igiene e cura persona</string>
+    <string name="category_pets">Animali</string>
+    <string name="category_other">Altro</string>
+    <plurals name="backup_receipts">
+        <item quantity="one">%1$d scontrino</item>
+        <item quantity="many">%1$d scontrini</item>
+        <item quantity="other">%1$d scontrini</item>
+    </plurals>
+    <plurals name="backup_photos">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="many">%1$d foto</item>
+        <item quantity="other">%1$d foto</item>
+    </plurals>
+    <string name="space_title">Spazio delle foto</string>
+    <string name="space_used">Le foto occupano %1$s.</string>
+    <string name="space_months_intro">Le foto degli scontrini in ordine (non \"Da controllare\") possono essere rimpicciolite dopo:</string>
+    <string name="space_nothing_to_reduce">Nessuna foto da rimpicciolire</string>
+    <string name="space_confirm_title">Rimpicciolire le foto vecchie?</string>
+    <string name="space_confirm_message">Le foto restano leggibili ma occupano molto meno spazio. Non si può tornare indietro: se vuoi conservare gli originali, fai prima un backup con le foto.</string>
+    <string name="space_confirm">Rimpicciolisci</string>
+    <string name="home_reduce_open">Vai a Backup e ripristino</string>
+    <plurals name="space_months">
+        <item quantity="one">%1$d mese</item>
+        <item quantity="many">%1$d mesi</item>
+        <item quantity="other">%1$d mesi</item>
+    </plurals>
+    <plurals name="space_reduce">
+        <item quantity="one">Rimpicciolisci %1$d foto vecchia</item>
+        <item quantity="many">Rimpicciolisci %1$d foto vecchie</item>
+        <item quantity="other">Rimpicciolisci %1$d foto vecchie</item>
+    </plurals>
+    <plurals name="space_reduced">
+        <item quantity="one">%1$d foto rimpicciolita.</item>
+        <item quantity="many">%1$d foto rimpicciolite.</item>
+        <item quantity="other">%1$d foto rimpicciolite.</item>
+    </plurals>
+    <plurals name="home_reduce_notice">
+        <item quantity="one">%1$d foto vecchia si può rimpicciolire per liberare spazio. Prima conviene fare un backup con le foto.</item>
+        <item quantity="many">%1$d foto vecchie si possono rimpicciolire per liberare spazio. Prima conviene fare un backup con le foto.</item>
+        <item quantity="other">%1$d foto vecchie si possono rimpicciolire per liberare spazio. Prima conviene fare un backup con le foto.</item>
+    </plurals>
+
+    <!-- Correction management (M6, scelta C1). -->
+    <string name="corrections_open">Gestione correzioni</string>
+    <string name="corrections_title">Gestione correzioni</string>
+    <string name="corrections_hint">Quando correggi il nome o la categoria di un prodotto, l\'app se lo ricorda e lo usa in tutti gli scontrini e in tutti i negozi, anche negli scontrini già salvati. Qui puoi cambiare o dimenticare ogni correzione. Lo scontrino in cui l\'hai fatta tiene quello che hai scritto.</string>
+    <string name="corrections_search">Cerca</string>
+    <string name="corrections_empty">Nessuna correzione per ora. Compaiono qui quando correggi il nome o la categoria di un prodotto.</string>
+    <string name="corrections_no_match">Nessuna correzione trovata.</string>
+    <string name="corrections_printed">Scritta sullo scontrino: %1$s</string>
+    <string name="corrections_category">Categoria: %1$s</string>
+    <string name="corrections_category_none">Categoria: decide l\'app</string>
+    <string name="corrections_store_unknown">non riconosciuto</string>
+    <plurals name="corrections_stores">
+        <item quantity="one">Negozio: %1$s</item>
+        <item quantity="many">Negozi: %1$s</item>
+        <item quantity="other">Negozi: %1$s</item>
+    </plurals>
+    <string name="corrections_edit_of">Modifica la correzione di %1$s</string>
+    <string name="corrections_forget_of">Dimentica la correzione di %1$s</string>
+    <string name="corrections_edit">Modifica</string>
+    <string name="corrections_forget">Dimentica</string>
+    <string name="corrections_edit_title">Modifica correzione</string>
+    <string name="corrections_edit_name_hint">Lascia vuoto per usare la scritta dello scontrino.</string>
+    <string name="corrections_category_none_option">Nessuna: decide l\'app</string>
+    <string name="corrections_forget_title">Dimenticare questa correzione?</string>
+    <string name="corrections_forget_message">\"%1$s\" tornerà a chiamarsi come sullo scontrino e la categoria la sceglierà di nuovo l\'app, in tutti i negozi e anche negli scontrini già salvati. Lo scontrino in cui hai fatto la correzione non cambia. Se hai corretto anche una scritta quasi uguale (una lettera diversa), quella correzione resta e continua a valere.</string>
+    <!-- Statistics (M5, choices of Alessio 2026-11-26). -->
+    <string name="stats_open">Statistiche</string>
+    <string name="stats_title">Statistiche</string>
+    <string name="stats_period_this_month">Questo mese</string>
+    <string name="stats_period_last_month">Mese scorso</string>
+    <string name="stats_period_three_months">Ultimi 3 mesi</string>
+    <string name="stats_period_this_year">Quest\'anno</string>
+    <string name="stats_period_twelve_months">Ultimi 12 mesi</string>
+    <string name="stats_period_all">Tutto</string>
+    <string name="stats_period_custom">Scegli date…</string>
+    <string name="stats_period_all_label">Tutti gli scontrini</string>
+    <string name="stats_period_range">%1$s – %2$s</string>
+    <string name="stats_previous">Periodo precedente</string>
+    <string name="stats_next">Periodo successivo</string>
+    <string name="stats_total">Spesa totale: %1$s</string>
+    <plurals name="stats_receipt_count">
+        <item quantity="one">%1$d scontrino</item>
+        <item quantity="many">%1$d scontrini</item>
+        <item quantity="other">%1$d scontrini</item>
+    </plurals>
+    <plurals name="stats_to_check">
+        <item quantity="one">%1$d scontrino di questo periodo è da controllare o senza testo letto: le cifre potrebbero non essere esatte.</item>
+        <item quantity="many">%1$d scontrini di questo periodo sono da controllare o senza testo letto: le cifre potrebbero non essere esatte.</item>
+        <item quantity="other">%1$d scontrini di questo periodo sono da controllare o senza testo letto: le cifre potrebbero non essere esatte.</item>
+    </plurals>
+    <string name="stats_to_check_open">Vedi quali</string>
+    <string name="stats_to_check_title">Da controllare</string>
+    <string name="stats_empty">Nessuno scontrino in questo periodo.</string>
+    <string name="stats_by_month">Per mese</string>
+    <string name="stats_by_month_hint">Tocca un mese per vedere solo quello.</string>
+    <string name="stats_by_category">Per categoria</string>
+    <string name="stats_by_store">Per supermercato</string>
+    <string name="stats_products">Prodotti</string>
+    <string name="stats_products_by_amount">Per spesa</string>
+    <string name="stats_products_by_count">Per volte</string>
+    <string name="stats_show_all">Mostra tutti</string>
+    <string name="stats_show_less">Mostra meno</string>
+    <string name="stats_receipt_discounts">Sconti sul totale degli scontrini (buoni, non legati a un prodotto): %1$s</string>
+    <string name="stats_store_unknown">Negozio non riconosciuto</string>
+    <string name="stats_month_amount">%1$d €</string>
+    <string name="stats_share">%1$d%%</string>
+    <string name="stats_bar_detail">%1$s · %2$s</string>
+    <string name="stats_bar_description">%1$s: %2$s</string>
+    <plurals name="stats_times">
+        <item quantity="one">%1$d volta</item>
+        <item quantity="many">%1$d volte</item>
+        <item quantity="other">%1$d volte</item>
+    </plurals>
+    <string name="stats_open_detail">Vedi dettaglio</string>
+    <string name="stats_select_month">Mostra solo questo mese</string>
+    <string name="stats_detail_products_hint">Prodotti di questa categoria nel periodo scelto.</string>
+    <string name="stats_detail_receipts_hint">Scontrini del periodo scelto. Toccane uno per aprirlo.</string>
+    <string name="stats_detail_empty">Niente in questo periodo.</string>
+    <string name="stats_amount_unknown">importo non letto</string>
+    <string name="stats_prices_heading">Prezzo nel tempo</string>
+    <string name="stats_prices_hint">In tutti gli scontrini salvati, non solo nel periodo scelto. Tocca un acquisto per aprire lo scontrino.</string>
+    <string name="stats_prices_per_piece">Prezzo di un pezzo, già scontato</string>
+    <string name="stats_prices_per_kg">Prezzo al kg, già scontato</string>
+    <string name="stats_price_per_kg">%1$s/kg</string>
+    <string name="stats_prices_latest">Ultimo</string>
+    <string name="stats_prices_lowest">Più basso</string>
+    <string name="stats_prices_highest">Più alto</string>
+    <string name="stats_prices_average">Medio</string>
+    <string name="stats_prices_where">%1$s, %2$s</string>
+    <string name="stats_prices_line">%1$s: %2$s</string>
+    <string name="stats_prices_purchases">Acquisti</string>
+    <string name="stats_prices_empty">Nessun prezzo leggibile per questo prodotto.</string>
+    <string name="stats_prices_weight">%1$s kg</string>
+    <string name="stats_prices_discounted">in sconto</string>
+    <string name="stats_prices_bar_description">%1$s, %2$s: %3$s</string>
+    <plurals name="stats_prices_pieces">
+        <item quantity="one">%1$d pezzo</item>
+        <item quantity="many">%1$d pezzi</item>
+        <item quantity="other">%1$d pezzi</item>
+    </plurals>
+    <plurals name="stats_prices_left_out">
+        <item quantity="one">%1$d acquisto non è nel confronto: prezzo o sconto non letto, oppure venduto a pezzi invece che a peso (o il contrario).</item>
+        <item quantity="many">%1$d acquisti non sono nel confronto: prezzo o sconto non letto, oppure venduti a pezzi invece che a peso (o il contrario).</item>
+        <item quantity="other">%1$d acquisti non sono nel confronto: prezzo o sconto non letto, oppure venduti a pezzi invece che a peso (o il contrario).</item>
+    </plurals>
+    <string name="stats_date_picker_confirm">Mostra</string>
+    <string name="stats_date_picker_title">Scegli il primo e l\'ultimo giorno</string>
+    <!-- Scontrini lunghi in più foto (v0.6.0) -->
+    <string name="piece_add">Aggiungi un pezzo</string>
+    <string name="piece_add_hint">Per uno scontrino lungo: fotografa la parte che segue, lasciando 2 o 3 righe in comune con la foto di sopra. Il testo viene unito e le righe ripetute tolte.</string>
+    <string name="piece_add_camera">Scatta foto</string>
+    <string name="piece_add_gallery">Scegli dalla galleria</string>
+    <string name="piece_not_saved">Non è stato possibile aggiungere la foto. Controlla lo spazio libero sul telefono.</string>
+    <string name="pieces_hint">Scontrino in %1$d pezzi, dall\'alto in basso. Se l\'ordine è sbagliato, sposta i pezzi con Su e Giù.</string>
+    <string name="piece_title">Pezzo %1$d di %2$d</string>
+    <string name="piece_photo_description">Foto del pezzo %1$d</string>
+    <string name="piece_items_edited_hint">Hai corretto le righe a mano: i pezzi aggiunti, spostati o tolti dopo non cambiano più le righe. Per rifarle dal testo di tutti i pezzi tocca "Rileggi il testo dalla foto".</string>
+    <string name="piece_up">Su</string>
+    <string name="piece_down">Giù</string>
+    <string name="piece_remove">Togli</string>
+    <string name="piece_remove_title">Togliere il pezzo %1$d?</string>
+    <string name="piece_remove_message">La foto di questo pezzo verrà cancellata dal telefono e il suo testo tolto dallo scontrino. Puoi poi aggiungerlo di nuovo.</string>
+    <string name="piece_remove_confirm">Togli</string>
+    <string name="piece_status_pending">Lettura in corso</string>
+    <string name="piece_status_read">Testo letto</string>
+    <string name="piece_status_nothing">Nessun testo trovato in questo pezzo</string>
+    <string name="piece_status_failed">Lettura non riuscita: prova Rileggi</string>
+    <string name="manage_open">Gestione scontrini</string>
+    <string name="manage_title">Gestione scontrini</string>
+    <string name="manage_hint">Tocca gli scontrini per sceglierli, poi eliminali o riduci subito le loro foto. Le correzioni imparate e le categorie restano.</string>
+    <string name="manage_failed">Non sono riuscito a finire: controlla lo spazio libero e riprova. Gli scontrini non ancora fatti restano scelti.</string>
+    <string name="manage_empty">Nessuno scontrino salvato.</string>
+    <string name="manage_select_all">Seleziona tutti</string>
+    <string name="manage_select_none">Deseleziona</string>
+    <string name="manage_delete">Elimina</string>
+    <string name="manage_reduce">Riduci foto</string>
+    <string name="manage_delete_message">Gli scontrini scelti, le loro foto e i loro prodotti vengono cancellati e non si possono recuperare, se non da un backup. I nomi e le categorie che l\'app ha imparato dalle tue correzioni restano.</string>
+    <string name="manage_reduce_message">Le foto degli scontrini scelti diventano copie più piccole, come succede da sole dopo i mesi scelti in Backup e ripristino. Testo, prodotti e importi non cambiano; la foto resta leggibile ma con meno dettagli, e non si può tornare alla foto intera.</string>
+    <plurals name="manage_selected">
+        <item quantity="one">%1$d scontrino scelto</item>
+        <item quantity="many">%1$d scontrini scelti</item>
+        <item quantity="other">%1$d scontrini scelti</item>
+    </plurals>
+    <plurals name="manage_delete_title">
+        <item quantity="one">Eliminare %1$d scontrino?</item>
+        <item quantity="many">Eliminare %1$d scontrini?</item>
+        <item quantity="other">Eliminare %1$d scontrini?</item>
+    </plurals>
+    <plurals name="manage_reduce_title">
+        <item quantity="one">Ridurre le foto di %1$d scontrino?</item>
+        <item quantity="many">Ridurre le foto di %1$d scontrini?</item>
+        <item quantity="other">Ridurre le foto di %1$d scontrini?</item>
+    </plurals>
+    <plurals name="manage_deleted">
+        <item quantity="one">%1$d scontrino eliminato.</item>
+        <item quantity="many">%1$d scontrini eliminati.</item>
+        <item quantity="other">%1$d scontrini eliminati.</item>
+    </plurals>
+    <plurals name="manage_reduced">
+        <item quantity="one">%1$d foto ridotta.</item>
+        <item quantity="many">%1$d foto ridotte.</item>
+        <item quantity="other">%1$d foto ridotte.</item>
+    </plurals>
+</resources>

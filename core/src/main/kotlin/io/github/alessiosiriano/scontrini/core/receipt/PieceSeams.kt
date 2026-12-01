@@ -1,0 +1,108 @@
+package io.github.alessiosiriano.scontrini.core.receipt
+
+import io.github.alessiosiriano.scontrini.core.EuroAmount
+
+/** Where two pieces are joined: rows left out at the end of the upper piece and at the start of the lower one. */
+internal data class Seam(
+    val upperDrop: Int,
+    val lowerDrop: Int,
+    /** Found from prices alone: trusted only when the total confirms it. */
+    val fromPrices: Boolean = false,
+)
+
+/**
+ * The possible seams between two pieces, the most likely first: the rows read alike in both, then the runs of
+ * equal prices (OCR reads prices much better than names, and still finds them when a name was moved to the wrong
+ * price at the edge of a photo), and last no overlap at all.
+ */
+internal object PieceSeams {
+    fun candidates(
+        upper: List<String>,
+        lower: List<String>,
+    ): List<Seam> = (listOfNotNull(sameRows(upper, lower)) + samePrices(upper, lower) + Seam(0, 0)).distinct()
+
+    /**
+     * The longest run of rows ending [upper] (maybe before its last, cut row) that also starts [lower] (maybe after
+     * its first, cut row). Leaving out a cut row needs at least two matching rows, so that one common row such as
+     * "SUBTOTALE" is not taken for an overlap.
+     */
+    private fun sameRows(
+        upper: List<String>,
+        lower: List<String>,
+    ): Seam? =
+        (minOf(MAX_OVERLAP_ROWS, upper.size, lower.size) downTo 1).firstNotNullOfOrNull { rows ->
+            CUTS
+                .filter { (cutUpper, cutLower) -> cutUpper + cutLower == 0 || rows >= MIN_ROWS_WITH_CUT }
+                .filter { (cutUpper, cutLower) -> rows + cutUpper <= upper.size && rows + cutLower <= lower.size }
+                .firstOrNull { (cutUpper, cutLower) ->
+                    val end = upper.size - cutUpper
+                    (0 until rows).all { i -> sameRow(upper[end - rows + i], lower[cutLower + i]) }
+                }?.let { (cutUpper, cutLower) -> Seam(upperDrop = cutUpper, lowerDrop = cutLower + rows) }
+        }
+
+    /**
+     * Runs of at least two prices ending [upper] (maybe before a cut last price) that also start [lower] (maybe
+     * after a cut first price), the longest first. A long run may have one price read differently. The rows of the
+     * run are taken from the lower piece, where they are further from the bottom edge, which bends the most.
+     */
+    private fun samePrices(
+        upper: List<String>,
+        lower: List<String>,
+    ): List<Seam> {
+        val up = prices(upper)
+        val low = prices(lower)
+        val runs =
+            (minOf(MAX_OVERLAP_ROWS, up.size, low.size) downTo MIN_PRICES).flatMap { rows ->
+                CUTS
+                    .filter { (cutUpper, cutLower) -> rows + cutUpper <= up.size && rows + cutLower <= low.size }
+                    .filter { (cutUpper, cutLower) ->
+                        val start = up.size - cutUpper - rows
+                        val misread = (0 until rows).count { up[start + it].second != low[cutLower + it].second }
+                        misread == 0 || (misread == 1 && rows >= MIN_PRICES_WITH_MISREAD)
+                    }.map { (cutUpper, cutLower) -> up.size - cutUpper - rows to cutLower }
+            }
+        return runs
+            .map { (upperStart, lowerStart) ->
+                // Rows before the first price of the upper piece (the header) always stay.
+                val keep = if (upperStart > 0) up[upperStart - 1].first + 1 else firstRowOf(upper, up.first().first)
+                Seam(upper.size - keep, firstRowOf(lower, low[lowerStart].first), fromPrices = true)
+            }.distinct()
+            .take(MAX_PRICE_SEAMS)
+    }
+
+    /** The row of a price, or the row before when the price stands alone below its name. */
+    private fun firstRowOf(
+        lines: List<String>,
+        priceRow: Int,
+    ): Int {
+        val alone = lines[priceRow].none { it.isLetter() }
+        return if (alone && priceRow > 0 && PricedLine.of(lines[priceRow - 1]).price == null) priceRow - 1 else priceRow
+    }
+
+    /** The rows with a readable price, with that price. */
+    private fun prices(lines: List<String>): List<Pair<Int, EuroAmount>> =
+        lines.mapIndexedNotNull { row, line -> PricedLine.of(line).price?.let { row to it } }
+
+    /** The same printed row read twice: equal ignoring case and spaces, or one OCR mistake apart if long enough. */
+    private fun sameRow(
+        a: String,
+        b: String,
+    ): Boolean {
+        val x = a.compact()
+        val y = b.compact()
+        val closeEnough = minOf(x.length, y.length) >= FUZZY_MIN_LENGTH && OcrText.editDistanceAtMostOne(x, y)
+        return x.isNotEmpty() && (x == y || closeEnough)
+    }
+
+    private fun String.compact(): String = filterNot { it.isWhitespace() }.uppercase()
+
+    /** Rows left out at the edges, tried in this order: none first. */
+    private val CUTS = listOf(0 to 0, 1 to 0, 0 to 1, 1 to 1)
+
+    private const val MAX_OVERLAP_ROWS = 20
+    private const val MIN_ROWS_WITH_CUT = 2
+    private const val FUZZY_MIN_LENGTH = 6
+    private const val MIN_PRICES = 2
+    private const val MIN_PRICES_WITH_MISREAD = 4
+    private const val MAX_PRICE_SEAMS = 3
+}

@@ -1,0 +1,49 @@
+name: Laboratorio (APK di prova)
+
+# Builds the separate test app "Scontrini laboratorio" (M6, prova D2) and publishes it as a pre-release.
+# Started by hand from main. It is signed with a temporary debug key: to update it, uninstall it first.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lab:
+    name: APK di prova
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The build never sees a write token: only the publish step gets it, through GH_TOKEN.
+          persist-credentials: false
+
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: true
+
+      - name: Lint, test and build
+        run: ./gradlew :lab:ktlintCheck :lab:detekt :lab:test :lab:lintDebug :lab:assembleDebug
+
+      - name: Check that the APK has no network permission
+        run: scripts/check-no-network-permission.sh lab/build/outputs/apk/debug/lab-debug.apk
+
+      - name: Publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="lab-${GITHUB_RUN_NUMBER}"
+          cp lab/build/outputs/apk/debug/lab-debug.apk "scontrini-laboratorio-${GITHUB_RUN_NUMBER}.apk"
+          gh release create "${tag}" "scontrini-laboratorio-${GITHUB_RUN_NUMBER}.apk" \
+            --target "${GITHUB_SHA}" --prerelease \
+            --title "Laboratorio ${GITHUB_RUN_NUMBER} (APK di prova del modello linguistico)" \
+            --notes "App di prova separata: non tocca l'app Scontrini né i dati. Vedi le istruzioni nel thread del progetto."
