@@ -567,3 +567,13 @@ quelle tecniche del coordinatore.
   "Genera chiave di firma" è tolto dal pubblico: in un repository pubblico i suoi artifact li scarica chiunque.
   L'impronta in `signing/certificate-sha256.txt` resta il controllo che impedisce una Release con un'altra chiave.
 - **App di prova (laboratorio):** compilata dal pubblico contiene solo le righe inventate.
+
+## 2026-12-07 — Scontrini lunghi: righe in comune da tutte e due le foto *(tecnica)*
+
+- Con la v0.8.2 due scontrini Pewex di Alessio non tornavano: le righe in comune venivano sempre dalla foto sotto,
+  ma lì era l'inizio della foto sotto a essere sfalsato (nomi e prezzi spostati, righe di reparto fuse). Ora ogni
+  sequenza di prezzi uguali dà due giunzioni, con le righe in comune prese dalla foto sotto o da quella sopra, e il
+  totale sceglie come prima.
+- Un prezzo seguito da un punto o da due lettere sparse si legge, solo quando la riga altrimenti non ha prezzo.
+- I testi veri sono nell'archivio privato (`privato/corpus-reale`), con i loro test; nel pubblico solo esempi
+  inventati.

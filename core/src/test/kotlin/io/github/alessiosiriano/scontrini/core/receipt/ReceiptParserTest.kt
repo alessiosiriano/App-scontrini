@@ -355,4 +355,11 @@ class ReceiptParserTest {
             )
         cases.forEach { assertNull(ReceiptParser.parse(it).total, it) }
     }
+
+    @Test
+    fun `specks read after a price are left out`() {
+        val receipt = ReceiptParser.parse("MELE 4,00% 2,10.\nPERE 4,00% 1,50 RD\nTOTALE 3,60")
+
+        assertEquals(listOf(euro("2,10"), euro("1,50")), receipt.items.map { it.price })
+    }
 }

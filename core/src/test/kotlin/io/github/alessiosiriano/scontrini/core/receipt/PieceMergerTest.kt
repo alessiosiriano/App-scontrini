@@ -93,6 +93,16 @@ class PieceMergerTest {
         assertEquals(listOf("COOP", "PANF", "1,20", "LATTF", "0,85", "TOTALE 2,05"), merge(upper, lower))
     }
 
+    @Test
+    fun `the overlap is taken from the upper photo when the top of the lower one is garbled`() {
+        val upper = listOf("COOP", "PANE 1,20", "LATTE 1,29", "UOVA 2,99", "MELE 2,10.")
+        val lower = listOf("PANE LATTE 1,29", "2,99", "UOVA MELE 2,10 RD", "PERE 1,50", "TOTALE 9,08")
+        assertEquals(
+            listOf("COOP", "PANE 1,20", "LATTE 1,29", "UOVA 2,99", "MELE 2,10.", "PERE 1,50", "TOTALE 9,08"),
+            merge(upper, lower),
+        )
+    }
+
     private fun merge(
         upper: List<String>,
         lower: List<String>,

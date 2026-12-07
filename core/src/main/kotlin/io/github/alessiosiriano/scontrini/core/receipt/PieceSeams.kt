@@ -42,8 +42,9 @@ internal object PieceSeams {
 
     /**
      * Runs of at least two prices ending [upper] (maybe before a cut last price) that also start [lower] (maybe
-     * after a cut first price), the longest first. A long run may have one price read differently. The rows of the
-     * run are taken from the lower piece, where they are further from the bottom edge, which bends the most.
+     * after a cut first price), the longest first. A long run may have one price read differently. Each run gives two
+     * seams: the rows of the run taken from the lower piece, then from the upper one. The edge of either photo may
+     * be the one that bent and moved prices to the wrong names; the total decides which.
      */
     private fun samePrices(
         upper: List<String>,
@@ -59,16 +60,43 @@ internal object PieceSeams {
                         val start = up.size - cutUpper - rows
                         val misread = (0 until rows).count { up[start + it].second != low[cutLower + it].second }
                         misread == 0 || (misread == 1 && rows >= MIN_PRICES_WITH_MISREAD)
-                    }.map { (cutUpper, cutLower) -> up.size - cutUpper - rows to cutLower }
+                    }.map { (cutUpper, cutLower) -> PriceRun(up.size - cutUpper - rows, cutLower, rows) }
             }
         return runs
-            .map { (upperStart, lowerStart) ->
-                // Rows before the first price of the upper piece (the header) always stay.
-                val keep = if (upperStart > 0) up[upperStart - 1].first + 1 else firstRowOf(upper, up.first().first)
-                Seam(upper.size - keep, firstRowOf(lower, low[lowerStart].first), fromPrices = true)
-            }.distinct()
-            .take(MAX_PRICE_SEAMS)
+            .take(MAX_PRICE_RUNS)
+            .flatMap { run -> listOf(lowerRows(upper, lower, up, low, run), upperRows(upper, up, low, run)) }
+            .distinct()
     }
+
+    /** The run's rows from the lower piece. Rows before the first price of the upper piece (the header) stay. */
+    private fun lowerRows(
+        upper: List<String>,
+        lower: List<String>,
+        up: List<Pair<Int, EuroAmount>>,
+        low: List<Pair<Int, EuroAmount>>,
+        run: PriceRun,
+    ): Seam {
+        val keep = if (run.upperStart > 0) up[run.upperStart - 1].first + 1 else firstRowOf(upper, up.first().first)
+        return Seam(upper.size - keep, firstRowOf(lower, low[run.lowerStart].first), fromPrices = true)
+    }
+
+    /** The run's rows from the upper piece: the lower one starts after the run's last price. */
+    private fun upperRows(
+        upper: List<String>,
+        up: List<Pair<Int, EuroAmount>>,
+        low: List<Pair<Int, EuroAmount>>,
+        run: PriceRun,
+    ): Seam {
+        val upperEnd = up[run.upperStart + run.rows - 1].first + 1
+        val lowerEnd = low[run.lowerStart + run.rows - 1].first + 1
+        return Seam(upper.size - upperEnd, lowerEnd, fromPrices = true)
+    }
+
+    private data class PriceRun(
+        val upperStart: Int,
+        val lowerStart: Int,
+        val rows: Int,
+    )
 
     /** The row of a price, or the row before when the price stands alone below its name. */
     private fun firstRowOf(
@@ -104,5 +132,5 @@ internal object PieceSeams {
     private const val FUZZY_MIN_LENGTH = 6
     private const val MIN_PRICES = 2
     private const val MIN_PRICES_WITH_MISREAD = 4
-    private const val MAX_PRICE_SEAMS = 3
+    private const val MAX_PRICE_RUNS = 3
 }

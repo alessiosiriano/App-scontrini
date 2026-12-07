@@ -2,6 +2,16 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## Prossima versione (non ancora pubblicata)
+
+Non modifica il database.
+
+- **Scontrini lunghi, giunzione da tutte e due le foto** (prove di Alessio sulla v0.8.2): le righe in comune tra
+  due foto si provano prese sia dalla foto sopra sia da quella sotto, e il totale sceglie. Prima venivano sempre da
+  quella sotto, ma a volte è l'inizio della foto sotto a essere sfalsato. Lo scontrino Pewex da 53,60 € e quello del
+  7 dicembre da 67,06 € ora tornano.
+- **Prezzi con macchie:** un prezzo seguito da un punto ("4,99.") o da due lettere sparse ("6,49 RD") viene letto.
+
 ## v0.8.2 — 2026-12-01
 
 Non modifica il database.
