@@ -355,4 +355,11 @@ class ReceiptParserTest {
             )
         cases.forEach { assertNull(ReceiptParser.parse(it).total, it) }
     }
+
+    @Test
+    fun `a dot read after a price is left out, a size is not a price`() {
+        val receipt = ReceiptParser.parse("MELE 4,00% 2,10.\nVINO ROSSO 0,75 LT\n4,99\nTOTALE 7,09")
+
+        assertEquals(listOf(euro("2,10"), euro("4,99")), receipt.items.map { it.price })
+    }
 }

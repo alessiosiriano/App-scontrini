@@ -62,15 +62,24 @@ object PieceMerger {
      * try reads the whole receipt again.
      */
     private fun combinations(choices: List<List<Seam>>): Sequence<List<Seam>> =
-        choices
-            .fold(listOf(emptyList<Int>())) { partial, options ->
-                partial.flatMap { c ->
-                    options.indices.map { c + it }
-                }
-            }.sortedBy { it.sum() }
-            .take(MAX_JOINS)
+        (0..choices.sumOf { it.size - 1 })
             .asSequence()
+            .flatMap { depth -> picks(choices.map { it.size }, depth) }
+            .take(MAX_JOINS)
             .map { picks -> picks.mapIndexed { seam, pick -> choices[seam][pick] } }
+
+    /** Every way to pick one index below each size, with indices adding up to [depth]; built lazily. */
+    private fun picks(
+        sizes: List<Int>,
+        depth: Int,
+    ): Sequence<List<Int>> =
+        if (sizes.isEmpty()) {
+            if (depth == 0) sequenceOf(emptyList()) else emptySequence()
+        } else {
+            (0..minOf(depth, sizes.first() - 1)).asSequence().flatMap { pick ->
+                picks(sizes.drop(1), depth - pick).map { listOf(pick) + it }
+            }
+        }
 
     private const val MAX_JOINS = 64
 }

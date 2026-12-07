@@ -14,12 +14,16 @@ internal data class PricedLine(
         /** A single VAT letter printed after the price on some receipts ("2,18 B"); OCR may read B as 8. */
         private val TRAILING_VAT_LETTER = Regex("""\s+[A-Z0-9]$""")
 
+        /** A dot read after a price with a decimal comma ("4,99."); not "12.30." or "S.R.L.". */
+        private val TRAILING_DOT = Regex("""(?<=\d,\d\d)\.$""")
+
         /** A VAT rate printed before the price ("22%", "4,00%", "4%e", "92%" for a misread 22%). */
         private val TRAILING_VAT_RATE = Regex("""\s*\d{1,2}(?:[,.]\d{1,2})?\s?%\s?[a-zA-Z]?$""")
 
         fun of(rawLine: String): PricedLine {
             val line = rawLine.trim()
             return parse(line) ?: parse(line.replace(TRAILING_VAT_LETTER, ""))
+                ?: parse(line.replace(TRAILING_DOT, ""))
                 ?: PricedLine(cleanDescription(line), hasPrice = false, price = null)
         }
 
