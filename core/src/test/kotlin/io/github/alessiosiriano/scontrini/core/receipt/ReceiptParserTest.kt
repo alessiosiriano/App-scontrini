@@ -357,9 +357,9 @@ class ReceiptParserTest {
     }
 
     @Test
-    fun `specks read after a price are left out`() {
-        val receipt = ReceiptParser.parse("MELE 4,00% 2,10.\nPERE 4,00% 1,50 RD\nTOTALE 3,60")
+    fun `a dot read after a price is left out, a size is not a price`() {
+        val receipt = ReceiptParser.parse("MELE 4,00% 2,10.\nVINO ROSSO 0,75 LT\n4,99\nTOTALE 7,09")
 
-        assertEquals(listOf(euro("2,10"), euro("1,50")), receipt.items.map { it.price })
+        assertEquals(listOf(euro("2,10"), euro("4,99")), receipt.items.map { it.price })
     }
 }

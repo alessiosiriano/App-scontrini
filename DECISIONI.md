@@ -574,6 +574,7 @@ quelle tecniche del coordinatore.
   ma lì era l'inizio della foto sotto a essere sfalsato (nomi e prezzi spostati, righe di reparto fuse). Ora ogni
   sequenza di prezzi uguali dà due giunzioni, con le righe in comune prese dalla foto sotto o da quella sopra, e il
   totale sceglie come prima.
-- Un prezzo seguito da un punto o da due lettere sparse si legge, solo quando la riga altrimenti non ha prezzo.
+- Un prezzo seguito da un punto ("4,99.") si legge. Due lettere sparse dopo un prezzo ("6,49 RD") contano solo per
+  trovare la giunzione, non per leggere lo scontrino: "0,75 LT" è una misura, non un prezzo.
 - I testi veri sono nell'archivio privato (`privato/corpus-reale`), con i loro test; nel pubblico solo esempi
   inventati.

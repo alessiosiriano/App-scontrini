@@ -109,7 +109,13 @@ internal object PieceSeams {
 
     /** The rows with a readable price, with that price. */
     private fun prices(lines: List<String>): List<Pair<Int, EuroAmount>> =
-        lines.mapIndexedNotNull { row, line -> PricedLine.of(line).price?.let { row to it } }
+        lines.mapIndexedNotNull { row, line ->
+            // Only to find the seam: two stray letters after a price at a photo's edge ("6,49 RD"). The receipt
+            // itself is never read this way, where "0,75 LT" is a size, not a price.
+            (PricedLine.of(line).price ?: PricedLine.of(line.replace(EDGE_SPECKS, "")).price)?.let { row to it }
+        }
+
+    private val EDGE_SPECKS = Regex("""(?<=\d)\s+[A-Z]{2}$""")
 
     /** The same printed row read twice: equal ignoring case and spaces, or one OCR mistake apart if long enough. */
     private fun sameRow(
