@@ -59,4 +59,12 @@ class WeighedRowsTest {
         assertEquals(2, receipt.items.size)
         assertEquals("Lidl", receipt.store)
     }
+
+    @Test
+    fun `a named line among the scale rows is a product, and TOTALE is a total`() {
+        val receipt = ReceiptParser.parse("1,200 1,00 1,20\n0,450 2,50 1,13\nSHOPPER 0,10\nTOTALE 2,43")
+
+        assertEquals(listOf(euro("1,20"), euro("1,13"), euro("0,10")), receipt.items.map { it.price })
+        assertEquals(SumCheck.Matches, receipt.sumCheck)
+    }
 }

@@ -594,4 +594,5 @@ quelle tecniche del coordinatore.
 - `WeighedRows` legge lo scontrino così solo se almeno due righe hanno importo uguale a peso per prezzo al kg (al
   centesimo) o pezzi per prezzo, e non c'è la riga DESCRIZIONE: gli scontrini normali non cambiano.
 - Questi nomi non hanno una chiave prodotto: una correzione su una riga resta su quella riga e non viene imparata
-  per le altre righe a peso.
+  per le altre righe a peso. Righe con un nome tra le righe a peso ("SHOPPER 0,10") restano prodotti; il totale
+  viene da "Tot" o "TOTALE".

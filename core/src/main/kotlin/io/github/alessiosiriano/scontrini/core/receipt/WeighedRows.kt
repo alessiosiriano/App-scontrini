@@ -29,23 +29,37 @@ internal object WeighedRows {
     /** True for the names this reader gives: they say nothing about the product, so nothing is learned from them. */
     fun isRowName(text: String): Boolean = NAME.matches(text.trim())
 
-    /** The receipt, when [lines] are mostly scale rows; null otherwise. */
+    /** The receipt, when [lines] have scale rows; null otherwise. */
     fun read(lines: List<String>): ParsedReceipt? {
-        val rows = lines.mapNotNull(::row)
-        if (rows.size < MIN_ROWS || lines.any(LineKind::isItemsHeader)) return null
+        if (lines.count { row(it) != null } < MIN_ROWS || lines.any(LineKind::isItemsHeader)) return null
+        val totalAt = lines.indexOfLast(::isTot).takeIf { it >= 0 } ?: lines.size
+        val first = lines.indexOfFirst { row(it) != null }
+        // Named lines among the rows ("SHOPPER 0,10") are products too.
+        val items = lines.subList(first, totalAt).mapNotNull { row(it) ?: named(it) }
         val (date, time) = DateFinder.find(lines) ?: (null to null)
         return ParsedReceipt(
             store = StoreFinder.find(lines),
             date = date,
             time = time,
-            total = lines.lastOrNull(::isTot)?.let { PricedLine.of(joined(it)).price },
-            items = rows,
+            total = lines.getOrNull(totalAt)?.let { PricedLine.of(joined(it)).price },
+            items = items,
         )
+    }
+
+    private fun named(line: String): ParsedItem? {
+        val priced = PricedLine.of(line)
+        val price = priced.price?.takeIf { priced.description.any(Char::isLetter) && !LineKind.isNoise(line) }
+        return price?.let { ParsedItem(priced.description, it) }
     }
 
     private fun joined(line: String): String = line.replace(SPLIT_NUMBER, ",")
 
-    private fun isTot(line: String): Boolean = "TOT" in OcrText.words(line) && PricedLine.of(joined(line)).price != null
+    /** "Tot 15,59" or "TOTALE 15,59", not a summary such as "TOT. ALTRI SCONTI 4,20". */
+    private fun isTot(line: String): Boolean {
+        val words = OcrText.words(line)
+        val total = "TOT" in words || LineKind.isTotal(line)
+        return total && !LineKind.isDiscount(line) && PricedLine.of(joined(line)).price != null
+    }
 
     private fun row(line: String): ParsedItem? {
         val parts = joined(line.trim()).split(Regex("""\s+"""))
