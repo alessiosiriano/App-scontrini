@@ -1,6 +1,7 @@
 package io.github.alessiosiriano.scontrini.core.category
 
 import io.github.alessiosiriano.scontrini.core.receipt.OcrText
+import io.github.alessiosiriano.scontrini.core.receipt.WeighedRows
 import java.text.Normalizer
 
 /**
@@ -26,6 +27,8 @@ value class ProductKey private constructor(
         private const val FUZZY_MIN_LENGTH = 6
 
         fun of(description: String): ProductKey {
+            // A scale row named by its weight ("1,130 kg × 1,00 €/kg") is no product: nothing to learn from it.
+            if (WeighedRows.isRowName(description)) return ProductKey("")
             // "CAFFÈ" and "CAFFE'" are both "CAFFE": accents become plain letters before splitting into words.
             val plain = Normalizer.normalize(description, Normalizer.Form.NFD).replace(COMBINING_MARKS, "")
             return ProductKey(OcrText.words(plain).joinToString(" "))

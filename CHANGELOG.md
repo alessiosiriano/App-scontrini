@@ -2,6 +2,15 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## Prossima versione (non ancora pubblicata)
+
+Non modifica il database.
+
+- **Scontrini a peso senza nomi** (frutteria, scelta di Alessio): le righe "peso, prezzo al kg, importo" diventano
+  prodotti chiamati "1,130 kg × 1,00 €/kg" (o "1 × 1,50 €" per i pezzi), in Frutta e verdura; il totale viene da
+  "Tot". Si possono rinominare; il nome dato a una riga non si applica alle altre.
+- **Date con uno spazio** ("30. 11.2026") lette.
+
 ## v0.8.4 — 2026-12-08
 
 Non modifica il database.

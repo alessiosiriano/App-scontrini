@@ -13,6 +13,10 @@ import io.github.alessiosiriano.scontrini.core.EuroAmount
 object ReceiptParser {
     fun parse(text: String): ParsedReceipt {
         val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        return WeighedRows.read(lines) ?: parseItemized(lines)
+    }
+
+    private fun parseItemized(lines: List<String>): ParsedReceipt {
         val itemsStart = lines.indexOfFirst(LineKind::isItemsHeader).let { if (it < 0) 0 else it + 1 }
         val footerStart =
             (itemsStart until lines.size).firstOrNull { LineKind.isFooterStart(lines[it]) } ?: lines.size
