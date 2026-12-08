@@ -9,8 +9,8 @@ import io.github.alessiosiriano.scontrini.core.EuroAmount
  *
  * Told apart from a discount by what they lack and what they have: no VAT rate and no discount word, like a real
  * item line has, and a dash next to the amount. With the dash after the amount ("15,93-") that is enough; with the
- * dash only before it ("GASTRONOMIA - 1,39"), the item right below must cost the same amount (its price may be
- * printed on the line after its name).
+ * dash only before it ("GASTRONOMIA - 1,39"), the items right below must add up to that amount: one item, or a few
+ * ("GASTRONOMIA- 6,69" over 3,70 and 2,99).
  */
 internal object DepartmentLine {
     private const val AMOUNT = """\d{1,4}\s?[,.]\s?\d{2}"""
@@ -24,25 +24,37 @@ internal object DepartmentLine {
     /** [lines] without the department lines. */
     fun drop(lines: List<String>): List<String> =
         lines.filterIndexed { index, line ->
-            // The item below may have its price on the line after its name ("R ORTOPRONTO 4,00%" then "1,49").
-            val below = lines.drop(index + 1).take(LOOK_AHEAD).firstNotNullOfOrNull { PricedLine.of(it).price }
+            // The items below, with their discounts; a price may be on the line after its name ("1,49").
+            val below = lines.drop(index + 1).take(LOOK_AHEAD).mapNotNull { PricedLine.of(it).price }
             !isDepartment(line, below)
         }
 
-    private const val LOOK_AHEAD = 2
+    /** Words of lines that take money off, even without a VAT rate: never a department. */
+    private val NOT_DEPARTMENTS = setOf("BUONO", "BUONI", "RESO", "VUOTO", "PATTO", "PROMO", "CAUZIONE", "COUPON")
+
+    /** Enough rows for a few items, each with a discount below. */
+    private const val LOOK_AHEAD = 8
 
     private fun isDepartment(
         line: String,
-        below: EuroAmount?,
+        below: List<EuroAmount>,
     ): Boolean {
-        val candidate = '%' !in line && !LineKind.isDiscount(line)
+        val candidate =
+            '%' !in line && !LineKind.isDiscount(line) && OcrText.words(line).none { it in NOT_DEPARTMENTS }
         val amount =
             DASH_BEFORE
                 .matchEntire(line)
                 ?.groupValues
                 ?.get(2)
                 ?.let(EuroAmount::parse)
-        val nextPrice = below?.takeIf { it.cents > 0 }
-        return candidate && (DASH_AFTER.matches(line) || (amount != null && amount == nextPrice))
+        return candidate && (DASH_AFTER.matches(line) || (amount != null && addsUpTo(amount, below)))
     }
+
+    /** True when the first amounts of [below], starting with a positive price, add up to [amount]. */
+    private fun addsUpTo(
+        amount: EuroAmount,
+        below: List<EuroAmount>,
+    ): Boolean =
+        below.firstOrNull()?.let { it.cents > 0 } == true &&
+            below.runningFold(EuroAmount.ZERO, EuroAmount::plus).drop(1).any { it == amount }
 }
