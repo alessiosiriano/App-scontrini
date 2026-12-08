@@ -586,3 +586,13 @@ quelle tecniche del coordinatore.
   Prima doveva coincidere con il solo prodotto sotto. Righe con BUONO, RESO, VUOTO, PATTO, PROMO, CAUZIONE o
   COUPON non sono mai reparti (sconti stampati senza aliquota).
 - Pewex aggiunto ai negozi riconosciuti.
+
+## 2026-12-08 — Scontrini a peso senza nomi *(scelta di Alessio e tecnica)*
+
+- Scontrino di una frutteria con sole righe "kg, €/kg, €" e "Tot": Alessio ha scelto righe chiamate
+  "1,130 kg × 1,00 €/kg" in Frutta e verdura (scartate: nome generico numerato, una riga sola).
+- `WeighedRows` legge lo scontrino così solo se almeno due righe hanno importo uguale a peso per prezzo al kg (al
+  centesimo) o pezzi per prezzo, e non c'è la riga DESCRIZIONE: gli scontrini normali non cambiano.
+- Questi nomi non hanno una chiave prodotto: una correzione su una riga resta su quella riga e non viene imparata
+  per le altre righe a peso. Righe con un nome tra le righe a peso ("SHOPPER 0,10") restano prodotti; il totale
+  viene da "Tot" o "TOTALE".

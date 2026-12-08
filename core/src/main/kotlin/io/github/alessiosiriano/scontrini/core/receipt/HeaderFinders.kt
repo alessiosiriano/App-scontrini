@@ -57,7 +57,7 @@ internal object StoreFinder {
 /** Finds the purchase date and time, printed as "02-11-2026 13:18" or "30/05/14 13-27". */
 internal object DateFinder {
     private val DATE =
-        Regex("""(?<!\d)(\d{2})[/.-](\d{2})[/.-](\d{4}|\d{2})(?!\d)(?:\D{0,6}?(\d{2})[:.-](\d{2})(?!\d))?""")
+        Regex("""(?<!\d)(\d{2})[/.-]\s?(\d{2})[/.-]\s?(\d{4}|\d{2})(?!\d)(?:\D{0,6}?(\d{2})[:.-](\d{2})(?!\d))?""")
 
     private const val CENTURY = 2000
     private const val FIRST_TIME_GROUP = 4

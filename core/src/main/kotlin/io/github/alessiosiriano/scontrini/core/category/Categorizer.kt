@@ -1,5 +1,7 @@
 package io.github.alessiosiriano.scontrini.core.category
 
+import io.github.alessiosiriano.scontrini.core.receipt.WeighedRows
+
 /**
  * Decides name and category of a product line: the user's own corrections first, then what the words of the line
  * taught on other products, then the built-in dictionary.
@@ -24,6 +26,10 @@ class Categorizer(
         store: String?,
     ): Classification {
         val key = ProductKey.of(description)
+        // Scale rows of a greengrocer (scelta di Alessio): fruit and vegetables, never a learned correction.
+        if (WeighedRows.isRowName(description)) {
+            return Classification(key, null, CategoryChoice.Suggested(DefaultCategory.FRUIT_VEGETABLES))
+        }
         return synchronized(cache) { cache.getOrPut(key to store?.lowercase()) { classifyKey(key, store) } }
     }
 
