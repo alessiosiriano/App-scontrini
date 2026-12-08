@@ -29,6 +29,9 @@ internal object DepartmentLine {
             !isDepartment(line, below)
         }
 
+    /** Words of lines that take money off, even without a VAT rate: never a department. */
+    private val NOT_DEPARTMENTS = setOf("BUONO", "BUONI", "RESO", "VUOTO", "PATTO", "PROMO", "CAUZIONE", "COUPON")
+
     /** Enough rows for a few items, each with a discount below. */
     private const val LOOK_AHEAD = 8
 
@@ -36,7 +39,8 @@ internal object DepartmentLine {
         line: String,
         below: List<EuroAmount>,
     ): Boolean {
-        val candidate = '%' !in line && !LineKind.isDiscount(line)
+        val candidate =
+            '%' !in line && !LineKind.isDiscount(line) && OcrText.words(line).none { it in NOT_DEPARTMENTS }
         val amount =
             DASH_BEFORE
                 .matchEntire(line)

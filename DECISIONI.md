@@ -583,5 +583,6 @@ quelle tecniche del coordinatore.
 
 - Una riga di reparto con il trattino solo prima dell'importo ("GASTRONOMIA- 6,69") si riconosce quando gli importi
   delle righe sotto (al massimo otto, sconti compresi), presi dall'inizio, arrivano esattamente a quell'importo.
-  Prima doveva coincidere con il solo prodotto sotto.
+  Prima doveva coincidere con il solo prodotto sotto. Righe con BUONO, RESO, VUOTO, PATTO, PROMO, CAUZIONE o
+  COUPON non sono mai reparti (sconti stampati senza aliquota).
 - Pewex aggiunto ai negozi riconosciuti.

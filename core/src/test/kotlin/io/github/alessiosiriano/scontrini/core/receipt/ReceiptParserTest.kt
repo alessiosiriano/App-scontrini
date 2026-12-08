@@ -372,6 +372,16 @@ class ReceiptParserTest {
     }
 
     @Test
+    fun `a discount without VAT rate is not taken for a department line`() {
+        val receipt =
+            ReceiptParser.parse(
+                "CARNE 10,00% 12,00\nPATTO CONVENIENZA - 2,00\nPANE 0,99\nLATTE 1,01\nTOTALE 12,00",
+            )
+
+        assertEquals(SumCheck.Matches, receipt.sumCheck)
+    }
+
+    @Test
     fun `Pewex is a known store`() {
         assertEquals("Pewex", ReceiptParser.parse("PEWEX SUPERMERCATI\nDESCRIZIONE IVA Prezzo\nPANE 1,20").store)
     }
