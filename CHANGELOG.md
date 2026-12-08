@@ -2,6 +2,14 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## Prossima versione (non ancora pubblicata)
+
+Non modifica il database.
+
+- **Negozio Pewex riconosciuto.**
+- **Righe di reparto per più prodotti** (prove di Alessio): "GASTRONOMIA- 6,69" sopra due prodotti da 3,70 e 2,99
+  non è più contata come sconto. Lo scontrino Pewex del 3 dicembre con tre buoni punti premio ora torna.
+
 ## v0.8.3 — 2026-12-07
 
 Non modifica il database.

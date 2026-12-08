@@ -38,6 +38,7 @@ internal object StoreFinder {
             "Todis",
             "Basko",
             "Iperal",
+            "Pewex",
         )
 
     /** Only the first header lines name the store; later ones are addresses and VAT numbers. */

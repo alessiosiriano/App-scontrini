@@ -578,3 +578,10 @@ quelle tecniche del coordinatore.
   trovare la giunzione, non per leggere lo scontrino: "0,75 LT" è una misura, non un prezzo.
 - I testi veri sono nell'archivio privato (`privato/corpus-reale`), con i loro test; nel pubblico solo esempi
   inventati.
+
+## 2026-12-08 — Righe di reparto per più prodotti, Pewex tra i negozi *(tecnica)*
+
+- Una riga di reparto con il trattino solo prima dell'importo ("GASTRONOMIA- 6,69") si riconosce quando gli importi
+  delle righe sotto (al massimo otto, sconti compresi), presi dall'inizio, arrivano esattamente a quell'importo.
+  Prima doveva coincidere con il solo prodotto sotto.
+- Pewex aggiunto ai negozi riconosciuti.

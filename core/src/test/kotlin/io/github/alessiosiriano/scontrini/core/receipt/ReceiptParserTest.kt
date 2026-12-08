@@ -362,4 +362,17 @@ class ReceiptParserTest {
 
         assertEquals(listOf(euro("2,10"), euro("4,99")), receipt.items.map { it.price })
     }
+
+    @Test
+    fun `a department line for a few items below is not a discount`() {
+        val receipt = ReceiptParser.parse("GASTRONOMIA- 5,00\nPROSCIUTTO 10,00% 3,00\nSALAME 10,00% 2,00\nTOTALE 5,00")
+
+        assertEquals(listOf(euro("3,00"), euro("2,00")), receipt.items.map { it.price })
+        assertEquals(emptyList(), receipt.receiptDiscounts)
+    }
+
+    @Test
+    fun `Pewex is a known store`() {
+        assertEquals("Pewex", ReceiptParser.parse("PEWEX SUPERMERCATI\nDESCRIZIONE IVA Prezzo\nPANE 1,20").store)
+    }
 }
