@@ -2,7 +2,7 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
-## Prossima versione (non ancora pubblicata)
+## v0.8.5 — 2026-12-08
 
 Non modifica il database.
 

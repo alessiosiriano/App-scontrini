@@ -82,6 +82,7 @@ Stato aggiornato al 2026-11-28.
 - [x] v0.8.2: scontrini lunghi, giunzione tra le foto trovata anche dai prezzi e decisa dal totale (scelta A).
 - [x] v0.8.3: scontrini lunghi, righe in comune prese dalla foto sopra o da quella sotto, decide il totale.
 - [x] v0.8.4: righe di reparto su più prodotti, Pewex riconosciuto.
+- [x] v0.8.5: scontrini a peso senza nomi (frutteria), date con uno spazio.
 - [ ] Laboratorio 2: il modello sceglie tra i prodotti simili già salvati invece di scrivere il nome da zero
 
 ## Prossimi passi (scelte di Alessio del 2026-11-26)
