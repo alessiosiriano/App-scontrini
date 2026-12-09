@@ -395,4 +395,15 @@ class ReceiptParserTest {
 
         assertEquals(euro("5,00"), receipt.total)
     }
+
+    @Test
+    fun `a subtotal before a discount glued to the total row does not replace the total`() {
+        val receipt =
+            ReceiptParser.parse(
+                "PANE 4,00% 25,40\nSUBTOTALE 25,40\nSCONTO FEDELTA -3,00\n" +
+                    "TOTALE COMPLESSIVO 25,40 22,40\nCONTANTI 30,00",
+            )
+
+        assertEquals(euro("22,40"), receipt.total)
+    }
 }

@@ -44,7 +44,8 @@ internal object PieceSeams {
                     .filter { (cutUpper, cutLower) -> rows + cutUpper <= upper.size && rows + cutLower <= lower.size }
                     .filter { (cutUpper, cutLower) ->
                         val end = upper.size - cutUpper
-                        (0 until rows).all { i -> sameRow(upper[end - rows + i], lower[cutLower + i]) }
+                        (0 until rows).all { i -> sameRow(upper[end - rows + i], lower[cutLower + i]) } &&
+                            !extends(upper, lower, end, cutLower, rows)
                     }.map { (cutUpper, cutLower) -> Seam(cutUpper, cutLower + rows, fromPrices = true) }
             }.distinct()
             .take(MAX_PRICE_RUNS)
@@ -147,7 +148,7 @@ internal object PieceSeams {
     private val EDGE_SPECKS = Regex("""(?<=\d)\s+[A-Z]{2}$""")
 
     /** The same printed row read twice: equal ignoring case and spaces, or one OCR mistake apart if long enough. */
-    private fun sameRow(
+    fun sameRow(
         a: String,
         b: String,
     ): Boolean {
@@ -177,4 +178,20 @@ internal object PieceSeams {
     private const val MIN_PRICES = 2
     private const val MIN_PRICES_WITH_MISREAD = 4
     private const val MAX_PRICE_RUNS = 3
+}
+
+/**
+ * Whether the match of [rows] rows ending at [end] in [upper] and starting at [start] in [lower] goes on towards
+ * the edges: then it is only part of a longer overlap, the same join as a shorter cut, not spoiled rows.
+ */
+private fun extends(
+    upper: List<String>,
+    lower: List<String>,
+    end: Int,
+    start: Int,
+    rows: Int,
+): Boolean {
+    val down = end < upper.size && start + rows < lower.size && PieceSeams.sameRow(upper[end], lower[start + rows])
+    val up = start > 0 && end - rows > 0 && PieceSeams.sameRow(upper[end - rows - 1], lower[start - 1])
+    return down || up
 }

@@ -48,12 +48,18 @@ object ReceiptParser {
         val paid = footer.witness(LineKind::isAmountPaid)
         val others = listOfNotNull(footer.witness(LineKind::isSubtotal), footer.witness(LineKind::isCardPayment))
         val totalRow = footer.indexOfFirst(LineKind::isTotal)
-        val lastSubtotal =
-            (before + footer.take(maxOf(totalRow, 0))).lastOrNull(LineKind::isSubtotal)?.let { PricedLine.of(it).price }
+        // Only a SUBTOTALE right above the total: with a discount in between, it is not the amount to pay.
+        val subtotalAbove =
+            (before + footer.take(maxOf(totalRow, 0)))
+                .lastOrNull()
+                ?.takeIf(LineKind::isSubtotal)
+                ?.let { PricedLine.of(it).price }
         // A TOTALE in the middle of a line (another receipt glued before it) is trusted only when a witness confirms
         // it: it could be "RISPARMIO TOTALE" or the other receipt's total.
         val printed =
-            footer.getOrNull(totalRow)?.let { totalOf(it, listOfNotNull(lastSubtotal, paid) + others) }
+            footer.getOrNull(totalRow)?.let {
+                totalOf(it, listOfNotNull(paid, footer.witness(LineKind::isCardPayment), subtotalAbove))
+            }
                 ?: footer
                     .filter(LineKind::containsTotal)
                     .mapNotNull { PricedLine.of(it).price }
@@ -87,14 +93,15 @@ object ReceiptParser {
 
     /**
      * The amount on the TOTALE line. On a tilted photo the next row's amount can end up on it too ("TOTALE
-     * COMPLESSIVO 12,18 1,38", with the VAT below): then the one agreeing with the last subtotal or a payment wins.
+     * COMPLESSIVO 12,18 1,38", with the VAT below): then the one agreeing with a witness wins, the amount paid first,
+     * then the card payment, then the subtotal just above.
      */
     private fun totalOf(
         line: String,
         witnesses: List<EuroAmount>,
     ): EuroAmount? {
         val amounts = AMOUNT.findAll(line).mapNotNull { EuroAmount.parse(it.value) }.toList()
-        val agreed = amounts.takeIf { it.size > 1 }?.firstOrNull { it in witnesses }
+        val agreed = witnesses.takeIf { amounts.size > 1 }?.firstOrNull { it in amounts }
         return agreed ?: PricedLine.of(line).price
     }
 
