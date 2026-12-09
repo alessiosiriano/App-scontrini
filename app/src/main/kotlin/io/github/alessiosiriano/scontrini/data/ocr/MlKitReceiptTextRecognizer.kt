@@ -59,6 +59,7 @@ class MlKitReceiptTextRecognizer(
      * for photos kept by the app: their names are generated, so they are safe as file names. A failure only loses
      * the details, never the reading.
      */
+    @Suppress("TooGenericExceptionCaught") // Nothing here may turn a good reading into a failed one.
     private fun keepDetails(
         imageUri: String,
         fragments: List<TiltedFragment>,
@@ -68,7 +69,9 @@ class MlKitReceiptTextRecognizer(
         try {
             folder.mkdirs()
             File(folder, name).writeText(ReadingDetails.write(fragments))
-        } catch (_: IOException) {
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
             // Not needed to use the app.
         }
     }

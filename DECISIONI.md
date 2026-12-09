@@ -627,5 +627,6 @@ quelle tecniche del coordinatore.
   griglia sbagliava su un certo scontrino. Alessio ha approvato di salvare questi dettagli.
 - A ogni lettura l'app salva, accanto alla foto, le righe trovate dal lettore con i quattro angoli
   (`ReadingDetails`, file in `reading_details/` con il nome della foto); il backup li aggiunge sempre in `letture/`,
-  anche senza foto. Al ripristino vengono ignorati. Si cancellano con la foto. Nessuna modifica al database.
+  anche senza foto, solo quelli delle foto ancora presenti (gli altri vengono cancellati). Al ripristino vengono
+  ignorati. Si cancellano con la foto. Le coordinate sono quelle della foto ritagliata e girata che viene letta. Nessuna modifica al database.
 - Invece di un pulsante nascosto separato: il backup senza foto, che Alessio già manda, basta.
