@@ -596,3 +596,16 @@ quelle tecniche del coordinatore.
 - Questi nomi non hanno una chiave prodotto: una correzione su una riga resta su quella riga e non viene imparata
   per le altre righe a peso. Righe con un nome tra le righe a peso ("SHOPPER 0,10") restano prodotti; il totale
   viene da "Tot" o "TOTALE".
+
+## 2026-12-09 — Griglia di lettura per scontrini piegati e foto storte *(idea di Alessio e tecnica)*
+
+- Sugli scontrini arrotolati la parte curva fa scivolare i prezzi di una riga (il prezzo a destra sta più in basso
+  dell'inizio del suo nome di più di una riga); le scritte stampate di traverso sul bordo di un altro scontrino
+  nella foto incollano due righe in una.
+- Alessio ha proposto una "griglia di lettura invisibile" basata sulle scritte. `TiltedFragment.upright` ora:
+  scarta le righe lette a più di 30° dalla direzione dello scontrino; porta ogni frammento all'altezza dell'inizio
+  della sua riga seguendo la riga lunga (il nome) che prolungata passa più vicina e quelle accanto con la stessa
+  inclinazione (non quelle oltre una piega); senza righe lunghe vicine vale l'inclinazione di tutto lo scontrino. Non un solo
+  angolo per tutta la foto; usa l'altezza vera del testo, non quella del riquadro inclinato.
+- Scartato un "migliora immagine" (contrasto, nitidezza): il lettore di testo lo fa già; il problema è dove
+  finiscono le righe, non leggere le lettere.
