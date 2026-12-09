@@ -5,6 +5,7 @@
 # (https://world.openfoodfacts.org), made available under the Open Database License (ODbL) 1.0:
 # https://opendatacommons.org/licenses/odbl/1-0/ . This table is a derived database under the same license.
 ABBRACCI	breakfast_sweets	8	9
+ABRICOT	breakfast_sweets	2	6
 ABRICOTS	breakfast_sweets	4	6
 ABRUZZO	alcohol	51	76
 ACACIA	breakfast_sweets	260	260
@@ -21,20 +22,24 @@ ACQUA	water_soft_drinks	737	783
 ACQUI	alcohol	8	8
 ACTIMEL	dairy_eggs	25	26
 ACTION	breakfast_sweets	9	10
+ACTIVE	dairy_eggs	10	30
 ACTIVIA	dairy_eggs	36	36
 ACTIVITY	breakfast_sweets	7	7
 ADULT	pets	12	12
 ADULTI	pets	6	7
 ADULTO	pets	4	7
 AEQUILIBRIUM	dairy_eggs	4	8
+AFFETTATA	cold_cuts	2	5
 AFFETTATE	pantry	5	5
 AFFETTATI	cold_cuts	12	14
+AFFETTATO	cold_cuts	10	34
 AFFIMICATO	fish	5	5
 AFFOGATO	frozen	43	48
 AFFUMICATA	dairy_eggs	164	239
 AFFUMICATE	dairy_eggs	13	13
 AFFUMICATI	dairy_eggs	5	6
 AFFUMICATO	fish	221	251
+AFTER	breakfast_sweets	2	5
 AGAR	fish	13	13
 AGARICUS	fruit_vegetables	5	5
 AGAVE	water_soft_drinks	43	44
@@ -61,6 +66,7 @@ ALBESI	bread_pasta_rice	5	5
 ALBICOCCA	breakfast_sweets	275	363
 ALBICOCCHE	breakfast_sweets	126	192
 ALBUME	dairy_eggs	45	48
+ALCE	pantry	2	5
 ALCHERMES	alcohol	5	5
 ALCOL	alcohol	4	8
 ALCOOL	alcohol	7	8
@@ -80,13 +86,17 @@ ALIMENTICIA	bread_pasta_rice	6	6
 ALIMENTO	pets	9	17
 ALIMENTUM	dairy_eggs	5	7
 ALLEGRA	water_soft_drinks	4	6
+ALLEGRO	fruit_vegetables	3	7
 ALLEVAMENTO	dairy_eggs	27	27
 ALLEVATE	dairy_eggs	17	17
 ALMO	pets	5	5
+ALMOND	dairy_eggs	23	60
 ALMONDS	pantry	4	6
 ALOE	water_soft_drinks	70	96
+ALPEN	dairy_eggs	3	8
 ALPENMILCH	breakfast_sweets	8	10
 ALPENYOGURT	dairy_eggs	7	7
+ALPI	dairy_eggs	6	16
 ALPINE	breakfast_sweets	6	8
 ALPINO	dairy_eggs	5	8
 ALPIYO	dairy_eggs	20	23
@@ -96,11 +106,13 @@ ALTAMURA	pantry	14	28
 ALTO	cold_cuts	48	65
 ALTRA	breakfast_sweets	9	9
 AMABILE	alcohol	5	8
+AMALFI	breakfast_sweets	2	5
 AMANDE	dairy_eggs	8	16
 AMANDES	breakfast_sweets	14	24
 AMANDO	frozen	11	11
 AMARA	water_soft_drinks	6	9
 AMARANTO	breakfast_sweets	13	25
+AMARENA	frozen	37	86
 AMARENE	breakfast_sweets	20	25
 AMARETTI	breakfast_sweets	109	111
 AMARETTO	breakfast_sweets	15	26
@@ -111,24 +123,30 @@ AMBRA	bread_pasta_rice	5	9
 AMBROSOLI	breakfast_sweets	5	5
 AMERICA	breakfast_sweets	4	5
 AMERICAN	bread_pasta_rice	49	61
+AMERICANO	bread_pasta_rice	2	5
 AMICA	breakfast_sweets	15	17
 AMICI	pets	9	14
 AMICO	pets	7	9
 AMIDO	bread_pasta_rice	14	15
 AMOR	breakfast_sweets	11	21
+AMORE	breakfast_sweets	11	27
 ANACARDI	pantry	59	85
 ANACARDIO	pantry	5	7
 ANALCOLICA	water_soft_drinks	36	51
 ANALCOLICO	water_soft_drinks	10	11
 ANANAS	water_soft_drinks	113	199
+ANATRA	pantry	5	11
 ANCH	breakfast_sweets	6	6
 ANCHOIS	fish	5	5
 ANCIENNE	pantry	4	5
 ANCORA	breakfast_sweets	23	24
 ANDREA	bread_pasta_rice	7	10
 ANDRIA	dairy_eggs	13	14
+ANELLI	frozen	18	42
 ANELLINI	breakfast_sweets	15	27
+ANGELI	dairy_eggs	3	7
 ANGELICA	breakfast_sweets	4	6
+ANGELO	bread_pasta_rice	7	15
 ANGEREICHERT	dairy_eggs	4	5
 ANGUS	cold_cuts	10	20
 ANICE	breakfast_sweets	16	28
@@ -137,10 +155,14 @@ ANISE	alcohol	4	5
 ANNA	water_soft_drinks	12	15
 ANOLINI	bread_pasta_rice	8	8
 ANTI	personal_care	6	7
+ANTICA	breakfast_sweets	16	34
+ANTICHE	dairy_eggs	2	6
 ANTICHI	bread_pasta_rice	5	10
 ANTICO	pantry	8	16
 ANTIFORFORA	personal_care	6	6
+ANTIPASTO	pantry	11	33
 APERITIF	alcohol	6	9
+APERITIVO	water_soft_drinks	9	28
 APERTO	fish	3	5
 APFEL	water_soft_drinks	7	12
 APFELSAFT	water_soft_drinks	6	6
@@ -164,6 +186,7 @@ ARANCIO	breakfast_sweets	40	42
 ARBOREA	dairy_eggs	5	5
 ARBORIO	bread_pasta_rice	97	97
 ARCHETTO	bread_pasta_rice	5	5
+ARCOBALENO	breakfast_sweets	2	5
 ARGENTINI	frozen	9	15
 ARGENTINO	frozen	5	9
 ARIA	frozen	4	7
@@ -172,10 +195,13 @@ ARINGA	fish	4	5
 ARINGHE	fish	10	11
 ARISTA	meat	10	19
 ARMANDO	bread_pasta_rice	7	7
+ARMONIA	breakfast_sweets	7	19
 ARNEIS	alcohol	12	12
 AROMA	breakfast_sweets	12	19
+AROMATICO	bread_pasta_rice	10	21
 AROMATISE	breakfast_sweets	16	17
 AROMATISEE	alcohol	8	16
+AROMATIZZATA	pantry	4	9
 AROMATIZZATE	breakfast_sweets	10	11
 AROMATIZZATI	pantry	7	8
 AROMATIZZATO	breakfast_sweets	15	20
@@ -188,13 +214,17 @@ ARROSTITI	pantry	6	6
 ARROSTO	cold_cuts	160	200
 ARROTOLATA	cold_cuts	18	18
 ARROZ	dairy_eggs	6	9
+ARTE	bread_pasta_rice	8	18
 ARTICLE	pets	5	5
+ARTIGIANALE	breakfast_sweets	90	196
 ARTIGIANALI	bread_pasta_rice	37	73
 ASCOLANA	frozen	10	15
 ASIAGO	dairy_eggs	172	181
 ASOLANE	bread_pasta_rice	7	7
 ASOLO	alcohol	11	12
+ASPARAGI	fruit_vegetables	32	83
 ASPARAGO	fruit_vegetables	5	6
+ASPERGES	bread_pasta_rice	3	7
 ASSORTED	breakfast_sweets	8	8
 ASSORTIMENT	breakfast_sweets	35	42
 ASSORTITA	breakfast_sweets	8	9
@@ -203,13 +233,16 @@ ASSORTITI	breakfast_sweets	56	69
 ASTI	alcohol	43	43
 ASTICE	frozen	4	6
 ATUN	pantry	9	14
+AUCHAN	dairy_eggs	3	7
 AUGURI	breakfast_sweets	9	9
 AURICCHIO	dairy_eggs	6	6
 AUTENTICO	dairy_eggs	3	5
 AUTHENTIC	dairy_eggs	9	14
+AUTORE	pantry	3	7
 AVEC	breakfast_sweets	49	76
 AVELLINESI	bread_pasta_rice	5	5
 AVELLINO	alcohol	6	7
+AVENA	breakfast_sweets	241	495
 AVOCADO	fruit_vegetables	75	93
 AVOINE	breakfast_sweets	14	24
 AVOLA	alcohol	27	29
@@ -217,17 +250,24 @@ AZIMO	bread_pasta_rice	3	5
 AZUKI	pantry	10	10
 AZZIMO	bread_pasta_rice	41	42
 AZZURRA	personal_care	5	5
+AZZURRO	breakfast_sweets	2	6
 BABA	breakfast_sweets	19	19
+BABY	fruit_vegetables	14	56
+BACCALA	frozen	11	27
 BACCHE	pantry	34	39
 BACI	breakfast_sweets	139	142
 BACIO	frozen	15	18
+BACON	cold_cuts	12	26
 BAGNO	personal_care	20	20
 BAGNODOCCIA	personal_care	20	20
 BAGUETTE	bread_pasta_rice	41	45
 BAGUETTES	bread_pasta_rice	6	9
 BAILEYS	breakfast_sweets	4	5
 BAIOCCHI	breakfast_sweets	14	16
+BAKE	bread_pasta_rice	4	9
+BAKED	breakfast_sweets	5	12
 BAKING	pantry	5	6
+BALANCE	breakfast_sweets	4	10
 BALDO	bread_pasta_rice	18	18
 BALEA	personal_care	5	5
 BALLS	breakfast_sweets	20	20
@@ -240,6 +280,7 @@ BALSAMICO	pantry	189	190
 BALSAMIQUE	pantry	14	14
 BALSAMO	personal_care	21	21
 BAMBINI	breakfast_sweets	5	7
+BANANA	dairy_eggs	45	117
 BANANE	fruit_vegetables	181	197
 BARAGGIA	bread_pasta_rice	5	5
 BARATTOLINO	frozen	34	35
@@ -254,6 +295,7 @@ BARCHETTE	breakfast_sweets	6	10
 BARDOLINO	alcohol	23	23
 BARILLA	bread_pasta_rice	11	14
 BARISTA	dairy_eggs	29	37
+BARLEY	alcohol	2	5
 BAROLO	alcohol	18	23
 BARRE	breakfast_sweets	24	25
 BARRES	breakfast_sweets	29	32
@@ -261,12 +303,15 @@ BARRETTA	breakfast_sweets	180	184
 BARRETTE	breakfast_sweets	145	154
 BARRITAS	breakfast_sweets	6	6
 BARS	breakfast_sweets	10	10
+BASE	dairy_eggs	62	234
 BASED	dairy_eggs	4	8
+BASI	bread_pasta_rice	4	9
 BASIL	pantry	6	8
 BASILIC	pantry	3	5
 BASILICO	pantry	151	171
 BASMATI	bread_pasta_rice	158	159
 BASSO	breakfast_sweets	19	27
+BASTONCINI	fish	53	170
 BATONNETS	frozen	8	14
 BATTUTA	meat	14	19
 BAULETTO	bread_pasta_rice	99	102
@@ -274,27 +319,37 @@ BAULI	breakfast_sweets	8	9
 BAVARESE	dairy_eggs	21	26
 BAVETTE	bread_pasta_rice	11	11
 BBMIX	pantry	5	6
+BEAN	pantry	4	9
 BEANS	pantry	26	34
 BEAUTY	breakfast_sweets	4	6
 BEBIDA	dairy_eggs	12	19
 BECK	alcohol	5	5
+BEEF	meat	10	25
 BEER	alcohol	27	48
 BEEREN	breakfast_sweets	3	6
 BELGIAN	breakfast_sweets	7	8
+BELLA	pantry	15	54
+BELLE	bread_pasta_rice	6	15
+BENE	dairy_eggs	6	15
 BENEDETTO	water_soft_drinks	35	43
 BENESI	dairy_eggs	5	5
+BENESSERE	breakfast_sweets	14	46
 BENEVENTANO	alcohol	6	6
 BERE	dairy_eggs	80	87
 BERGAMASCA	bread_pasta_rice	6	9
 BERGAMOTTO	water_soft_drinks	12	21
 BERNA	dairy_eggs	8	8
 BERRIES	breakfast_sweets	6	11
+BERRY	breakfast_sweets	2	5
 BESCIAMELLA	pantry	78	90
 BEST	alcohol	6	12
 BEURRE	breakfast_sweets	39	51
 BEVANDA	dairy_eggs	310	492
 BEVI	water_soft_drinks	4	7
+BIANCA	dairy_eggs	63	166
+BIANCHE	dairy_eggs	10	33
 BIANCHI	pantry	29	41
+BIANCO	dairy_eggs	260	674
 BIBITA	water_soft_drinks	14	14
 BICOLORE	breakfast_sweets	14	17
 BIERE	alcohol	46	51
@@ -303,6 +358,13 @@ BIFENSIS	pets	9	9
 BIFIDUS	dairy_eggs	52	52
 BIGNE	breakfast_sweets	5	6
 BIGOLI	bread_pasta_rice	15	15
+BIGUSTO	breakfast_sweets	7	15
+BIMBO	bread_pasta_rice	3	8
+BIOLOGICA	breakfast_sweets	79	175
+BIOLOGICHE	fruit_vegetables	34	81
+BIOLOGICI	pantry	21	57
+BIOLOGICO	breakfast_sweets	95	264
+BIOLOGIQUE	bread_pasta_rice	3	12
 BIONDA	alcohol	16	30
 BIRAGHI	dairy_eggs	6	6
 BIRBE	meat	8	8
@@ -315,15 +377,19 @@ BISCOTTATE	breakfast_sweets	333	357
 BISCOTTES	breakfast_sweets	8	9
 BISCOTTI	breakfast_sweets	890	979
 BISCOTTINI	breakfast_sweets	14	17
+BISCOTTINO	breakfast_sweets	3	8
 BISCOTTO	breakfast_sweets	148	235
 BISCOTTONE	frozen	5	9
 BISCOTTONI	breakfast_sweets	12	13
 BISCUIT	breakfast_sweets	47	52
 BISCUITS	breakfast_sweets	268	290
 BISKOTTO	breakfast_sweets	6	6
+BISTECCA	fish	2	8
 BISTECCHINE	fish	4	6
 BITES	breakfast_sweets	13	13
 BITTER	water_soft_drinks	14	23
+BLACK	breakfast_sweets	19	49
+BLANC	breakfast_sweets	12	47
 BLANCHE	alcohol	15	15
 BLANCO	breakfast_sweets	5	9
 BLANCS	alcohol	4	6
@@ -333,9 +399,12 @@ BLEU	meat	64	71
 BLOCCO	breakfast_sweets	3	6
 BLOND	bread_pasta_rice	8	12
 BLONDE	alcohol	15	15
+BLUE	water_soft_drinks	12	28
 BLUEBERRIES	fruit_vegetables	3	5
+BLUEBERRY	breakfast_sweets	5	15
 BLUES	water_soft_drinks	7	7
 BLUTENHONIG	breakfast_sweets	109	109
+BOCCONCINI	dairy_eggs	56	158
 BOCCONCINO	dairy_eggs	14	19
 BOCCONI	pets	5	6
 BOCK	alcohol	4	5
@@ -348,15 +417,19 @@ BOITE	breakfast_sweets	20	22
 BOLLA	alcohol	6	6
 BOLOGNA	cold_cuts	71	87
 BOLOGNAISE	meat	4	5
+BOLOGNESE	meat	30	68
 BOLOGNESI	bread_pasta_rice	10	11
+BOMBA	pantry	3	9
 BONARDA	alcohol	36	36
 BONBON	breakfast_sweets	6	11
 BONBONS	breakfast_sweets	67	70
 BONCROCK	breakfast_sweets	7	7
+BONDUELLE	fruit_vegetables	3	7
 BONELLE	breakfast_sweets	13	13
 BONJOUR	breakfast_sweets	6	6
 BONNE	breakfast_sweets	8	8
 BONROLL	meat	8	8
+BONTA	dairy_eggs	29	85
 BOOM	water_soft_drinks	3	6
 BOOST	water_soft_drinks	5	6
 BORBONE	breakfast_sweets	9	10
@@ -401,21 +474,25 @@ BREAKFAST	breakfast_sweets	37	44
 BREEZE	personal_care	4	5
 BRESAOLA	cold_cuts	433	513
 BRETAGNE	alcohol	8	8
+BREW	dairy_eggs	2	6
 BREZEL	breakfast_sweets	3	5
 BRIE	dairy_eggs	22	23
 BRIO	breakfast_sweets	5	7
 BRIOCHE	breakfast_sweets	33	44
 BRIOCHES	breakfast_sweets	8	10
 BRISEE	bread_pasta_rice	12	13
+BROCCOLI	frozen	28	61
 BROCOLIS	frozen	6	6
 BRODO	pantry	103	107
 BRONTEDOLCI	breakfast_sweets	5	5
 BRONZO	bread_pasta_rice	25	25
 BROOKLYN	breakfast_sweets	3	5
+BROWN	bread_pasta_rice	9	19
 BROWNIE	breakfast_sweets	25	28
 BROWNIES	breakfast_sweets	10	15
 BRUNELLO	alcohol	19	19
 BRUNO	pantry	4	6
+BRUSCHETTA	pantry	21	44
 BRUSCHETTE	bread_pasta_rice	30	37
 BRUSCHETTINE	breakfast_sweets	7	12
 BRUT	alcohol	21	22
@@ -436,11 +513,17 @@ BUITONI	frozen	4	6
 BULGUR	bread_pasta_rice	39	44
 BULL	water_soft_drinks	8	8
 BUNS	bread_pasta_rice	5	6
+BUON	breakfast_sweets	20	65
+BUONA	meat	5	22
 BUONDI	breakfast_sweets	7	7
+BUONE	breakfast_sweets	7	21
 BUONGIORNO	breakfast_sweets	11	13
+BUONI	breakfast_sweets	27	55
 BUONICOSI	breakfast_sweets	5	5
+BUONO	breakfast_sweets	5	16
 BURANEI	breakfast_sweets	5	5
 BURANO	breakfast_sweets	7	7
+BURGER	frozen	59	242
 BURGERS	frozen	3	5
 BURRATA	dairy_eggs	233	254
 BURRATINA	dairy_eggs	44	44
@@ -457,6 +540,7 @@ CACAHUETES	breakfast_sweets	25	32
 CACAO	breakfast_sweets	582	692
 CACCIATORE	cold_cuts	8	8
 CACCIUCCO	frozen	4	5
+CACIO	bread_pasta_rice	27	60
 CACIOCAVALLO	dairy_eggs	18	19
 CACIORICOTTA	dairy_eggs	5	5
 CACIOTTA	dairy_eggs	54	54
@@ -467,6 +551,7 @@ CAJOU	breakfast_sweets	4	7
 CAKE	breakfast_sweets	174	180
 CAKES	bread_pasta_rice	10	16
 CALABRESE	pantry	17	25
+CALABRIA	cold_cuts	12	27
 CALAMARATA	bread_pasta_rice	39	40
 CALAMARI	frozen	11	17
 CALCIO	dairy_eggs	5	6
@@ -483,6 +568,7 @@ CAMERINO	bread_pasta_rice	8	8
 CAMOMILLA	breakfast_sweets	68	74
 CAMPAGNOLA	pantry	6	10
 CAMPAGNOLE	frozen	3	5
+CAMPAGNOLI	fruit_vegetables	2	7
 CAMPAGNOLO	cold_cuts	7	9
 CAMPANA	breakfast_sweets	5	10
 CAMPI	alcohol	4	6
@@ -541,8 +627,11 @@ CARAMELLO	breakfast_sweets	54	85
 CARASAU	bread_pasta_rice	102	103
 CARB	breakfast_sweets	4	8
 CARBO	breakfast_sweets	3	6
+CARBONARA	bread_pasta_rice	8	21
 CARBONE	breakfast_sweets	9	11
+CARCIOFI	pantry	78	165
 CARCIOFINI	pantry	37	52
+CARCIOFO	fruit_vegetables	9	21
 CARCIOGOLOSO	fruit_vegetables	6	6
 CARDO	breakfast_sweets	7	8
 CARE	personal_care	17	20
@@ -551,24 +640,33 @@ CARIGNANO	alcohol	5	5
 CARLO	breakfast_sweets	6	8
 CARNAROLI	bread_pasta_rice	192	192
 CARNE	bread_pasta_rice	154	291
+CARNI	pantry	4	12
 CARNIA	water_soft_drinks	4	5
 CARNINI	dairy_eggs	5	5
+CAROTA	water_soft_drinks	13	28
 CAROTE	fruit_vegetables	145	176
 CAROTINE	pantry	5	10
+CAROTTES	frozen	2	5
+CARPACCIO	fish	25	55
 CARRE	bread_pasta_rice	41	44
 CARREFOUR	breakfast_sweets	29	57
 CARSO	dairy_eggs	5	5
 CARTA	fruit_vegetables	4	8
 CARTE	frozen	6	6
+CASA	breakfast_sweets	14	33
+CASALE	frozen	4	10
 CASALINGA	breakfast_sweets	6	7
 CASARECCE	bread_pasta_rice	42	47
 CASARECCI	bread_pasta_rice	16	19
 CASARECCIA	bread_pasta_rice	8	9
 CASARECCIO	bread_pasta_rice	4	5
 CASATELLA	dairy_eggs	10	10
+CASCINA	bread_pasta_rice	2	5
 CASERA	dairy_eggs	5	5
 CASERECCE	bread_pasta_rice	36	42
 CASERECCI	bread_pasta_rice	31	56
+CASERECCIA	bread_pasta_rice	6	14
+CASERECCIO	bread_pasta_rice	3	7
 CASHEW	pantry	5	9
 CASHEWS	pantry	4	7
 CASOLARE	pantry	8	9
@@ -576,6 +674,7 @@ CASONCELLI	bread_pasta_rice	24	25
 CASONSEI	bread_pasta_rice	11	11
 CASSATA	frozen	18	18
 CASSIS	breakfast_sweets	3	5
+CASTAGNA	dairy_eggs	3	8
 CASTAGNE	pantry	43	61
 CASTAGNO	breakfast_sweets	115	115
 CASTAGNOLE	breakfast_sweets	6	7
@@ -593,6 +692,7 @@ CAVATAPPI	bread_pasta_rice	9	9
 CAVATELLI	bread_pasta_rice	18	18
 CAVENDISH	fruit_vegetables	8	8
 CAVEOSI	breakfast_sweets	6	6
+CAVOLFIORE	pantry	4	12
 CAVOLFIORI	frozen	3	5
 CAVOLI	fruit_vegetables	4	6
 CAVOLINI	fruit_vegetables	10	11
@@ -604,6 +704,7 @@ CEDRO	breakfast_sweets	3	5
 CELLENTANI	bread_pasta_rice	7	7
 CENTRALE	dairy_eggs	44	44
 CENTRIFUGA	dairy_eggs	12	15
+CEPES	bread_pasta_rice	3	8
 CERASUOLO	alcohol	13	13
 CERATI	bread_pasta_rice	5	5
 CEREAL	breakfast_sweets	60	69
@@ -615,9 +716,11 @@ CEREALIERES	breakfast_sweets	9	12
 CEREALS	breakfast_sweets	26	30
 CERIGNOLA	pantry	5	7
 CERISE	breakfast_sweets	4	5
+CERISES	breakfast_sweets	2	5
 CERNIA	frozen	6	10
 CERTOSA	dairy_eggs	7	7
 CERVEZA	alcohol	11	12
+CERVO	meat	3	7
 CESAR	pets	6	6
 CESTINI	breakfast_sweets	5	6
 CETRIOLI	pantry	16	18
@@ -626,13 +729,17 @@ CHAI	breakfast_sweets	4	5
 CHAMALLOWS	breakfast_sweets	6	6
 CHAMPAGNE	alcohol	21	22
 CHAMPIGNON	fruit_vegetables	44	69
+CHAMPIGNONS	pantry	20	44
 CHARDONNAY	alcohol	40	41
 CHAT	breakfast_sweets	3	5
 CHEDDAR	dairy_eggs	36	38
 CHEERIOS	breakfast_sweets	4	5
 CHEESE	dairy_eggs	46	75
 CHEESECAKE	breakfast_sweets	39	48
+CHEF	dairy_eggs	11	25
+CHEJOY	fruit_vegetables	1	5
 CHELE	fish	11	19
+CHERRY	breakfast_sweets	14	31
 CHEVRE	dairy_eggs	7	8
 CHEW	pets	6	8
 CHEWING	breakfast_sweets	24	24
@@ -648,6 +755,9 @@ CHIAVENNASCA	cold_cuts	6	6
 CHICCHE	bread_pasta_rice	48	58
 CHICCHI	bread_pasta_rice	11	21
 CHICCO	bread_pasta_rice	13	20
+CHICKEN	meat	24	60
+CHICKPEAS	pantry	3	7
+CHIERI	bread_pasta_rice	2	5
 CHILI	pantry	16	27
 CHILLI	pantry	5	7
 CHINO	water_soft_drinks	7	8
@@ -675,6 +785,7 @@ CHUPA	breakfast_sweets	4	5
 CHUPS	breakfast_sweets	4	5
 CIABATTA	bread_pasta_rice	12	13
 CIABATTINA	bread_pasta_rice	4	5
+CIABATTINE	bread_pasta_rice	2	5
 CIALDA	breakfast_sweets	7	9
 CIALDE	breakfast_sweets	55	55
 CIAMBELLA	breakfast_sweets	69	71
@@ -685,6 +796,7 @@ CIAMBELLONE	breakfast_sweets	19	19
 CIAO	breakfast_sweets	14	15
 CIAUSCOLO	cold_cuts	6	6
 CIBO	pets	32	32
+CICCIOLI	meat	4	9
 CICCOLATO	breakfast_sweets	6	6
 CICERCHIA	pantry	7	9
 CICORIA	water_soft_drinks	28	43
@@ -696,8 +808,11 @@ CILIEGIE	breakfast_sweets	71	88
 CILIEGINE	dairy_eggs	42	42
 CILIEGINO	fruit_vegetables	29	37
 CILIEGIO	breakfast_sweets	11	11
+CIME	bread_pasta_rice	12	30
 CIMETTE	frozen	4	6
+CINGHIALE	cold_cuts	9	23
 CINNAMON	breakfast_sweets	10	13
+CINQUE	frozen	13	27
 CINTA	cold_cuts	6	9
 CIOBAR	breakfast_sweets	10	12
 CIOC	frozen	6	11
@@ -711,6 +826,7 @@ CIOCO	breakfast_sweets	16	18
 CIOK	breakfast_sweets	26	32
 CIOKO	breakfast_sweets	25	30
 CIOPONA	bread_pasta_rice	6	6
+CIPOLLA	bread_pasta_rice	35	99
 CIPOLLE	pantry	51	60
 CIPOLLINA	pantry	4	5
 CIPOLLINE	pantry	27	30
@@ -721,16 +837,24 @@ CITRON	breakfast_sweets	13	24
 CITTERIO	cold_cuts	13	14
 CIUFFO	bread_pasta_rice	7	8
 CLASICO	breakfast_sweets	3	5
+CLASSIC	breakfast_sweets	49	103
 CLASSICA	breakfast_sweets	128	208
 CLASSICHE	breakfast_sweets	86	114
+CLASSICI	breakfast_sweets	87	175
 CLASSICO	breakfast_sweets	325	491
 CLASSIQUE	breakfast_sweets	3	5
 CLEMENTINA	water_soft_drinks	5	5
+CLEMENTINE	fruit_vegetables	14	29
 COATED	breakfast_sweets	4	5
 COCA	water_soft_drinks	61	63
+COCCO	pantry	106	262
 COCCOLATO	breakfast_sweets	4	5
 COCCOLE	breakfast_sweets	6	9
+COCKTAIL	pantry	21	47
+COCO	breakfast_sweets	26	55
 COCOA	breakfast_sweets	33	36
+COCONUT	dairy_eggs	33	82
+CODE	frozen	12	28
 COEUR	breakfast_sweets	14	15
 COFFEE	breakfast_sweets	46	55
 COLA	water_soft_drinks	134	160
@@ -739,6 +863,7 @@ COLAZIONE	breakfast_sweets	15	20
 COLD	breakfast_sweets	3	6
 COLFIORITO	pantry	3	6
 COLGATE	personal_care	6	6
+COLLAGENE	water_soft_drinks	3	7
 COLLE	dairy_eggs	3	5
 COLLECTION	breakfast_sweets	18	19
 COLLI	alcohol	27	31
@@ -752,6 +877,7 @@ COLOMBINA	breakfast_sweets	34	34
 COLONNATA	cold_cuts	7	7
 COLTIVATI	fruit_vegetables	21	23
 COLUSSI	breakfast_sweets	5	6
+COME	breakfast_sweets	4	10
 COMETE	breakfast_sweets	6	6
 COMME	water_soft_drinks	5	5
 COMPANINO	pets	156	156
@@ -767,6 +893,9 @@ COMPLEX	personal_care	8	8
 COMPOSTA	breakfast_sweets	191	191
 COMPOTE	breakfast_sweets	5	7
 COMTE	dairy_eggs	4	5
+CONAD	dairy_eggs	12	39
+CONCENTRATO	pantry	15	33
+CONCENTRE	pantry	4	10
 CONCHIGLIE	bread_pasta_rice	23	23
 CONCHIGLIETTE	bread_pasta_rice	23	26
 CONCHIGLIONI	bread_pasta_rice	18	18
@@ -787,11 +916,20 @@ CONI	frozen	55	67
 CONIGLIO	meat	9	16
 CONO	frozen	71	73
 CONSERVE	breakfast_sweets	7	8
+CONSILIA	dairy_eggs	3	7
+CONTADINA	pantry	14	32
+CONTADINO	bread_pasta_rice	6	23
+CONTE	dairy_eggs	2	6
+CONTORNI	pantry	3	7
 CONTORNO	frozen	38	48
+CONTRO	breakfast_sweets	2	5
+COOKED	cold_cuts	4	10
 COOKIE	breakfast_sweets	59	75
 COOKIES	breakfast_sweets	116	128
 COOKING	dairy_eggs	3	5
 COOL	personal_care	4	8
+COOP	dairy_eggs	17	42
+COPPA	cold_cuts	54	118
 COPPATA	cold_cuts	10	10
 COPPETTE	frozen	9	9
 COPPIETTE	cold_cuts	5	5
@@ -807,19 +945,24 @@ CORNETTINI	breakfast_sweets	5	6
 CORNETTO	breakfast_sweets	56	99
 CORNFLAKES	breakfast_sweets	24	24
 CORNY	breakfast_sweets	8	8
+CORONA	pantry	3	8
 CORPO	personal_care	14	15
 CORPOSO	breakfast_sweets	5	6
 CORTA	bread_pasta_rice	8	8
 CORTADO	breakfast_sweets	13	14
+CORTE	bread_pasta_rice	3	12
 CORTECCE	bread_pasta_rice	5	5
 CORTI	bread_pasta_rice	15	16
+COSCIA	meat	3	7
 COSI	breakfast_sweets	6	9
+COSTA	pantry	4	13
 COSTINE	meat	8	9
 COTECHINO	cold_cuts	51	54
 COTOLETTA	meat	44	57
 COTOLETTE	meat	88	119
 COTTA	dairy_eggs	49	80
 COTTAGE	dairy_eggs	8	10
+COTTE	fish	6	19
 COTTI	pantry	23	30
 COTTO	cold_cuts	492	518
 COUNTRY	breakfast_sweets	4	6
@@ -829,22 +972,27 @@ COUSCOUS	bread_pasta_rice	36	38
 COZZE	fish	26	49
 CRACKER	breakfast_sweets	118	139
 CRACKERS	breakfast_sweets	182	229
+CRAI	pantry	2	10
 CRAKERS	breakfast_sweets	7	9
 CRANBERRY	breakfast_sweets	12	24
 CRAQUANTES	breakfast_sweets	5	5
 CRAUTI	pantry	20	25
 CRAZY	breakfast_sweets	4	5
 CREA	frozen	3	5
+CREAM	frozen	54	135
 CREAMER	dairy_eggs	5	6
 CREAMY	breakfast_sweets	12	24
 CREAZIONI	breakfast_sweets	8	9
 CREM	breakfast_sweets	4	7
 CREMA	breakfast_sweets	886	1449
+CREME	breakfast_sweets	42	109
 CREMERIA	frozen	18	18
 CREMINI	breakfast_sweets	32	32
 CREMINO	breakfast_sweets	54	60
 CREMONA	breakfast_sweets	6	8
+CREMOSA	frozen	11	27
 CREMOSE	breakfast_sweets	6	7
+CREMOSI	dairy_eggs	13	29
 CREMOSO	dairy_eggs	235	277
 CREMOVO	alcohol	5	5
 CREPES	frozen	12	23
@@ -862,6 +1010,7 @@ CRISPIES	breakfast_sweets	8	9
 CRISPO	breakfast_sweets	7	7
 CRISPS	breakfast_sweets	8	9
 CRISPY	breakfast_sweets	26	38
+CRISTALLI	breakfast_sweets	3	8
 CROCCANTE	breakfast_sweets	206	248
 CROCCANTELLE	breakfast_sweets	22	25
 CROCCANTI	breakfast_sweets	57	100
@@ -880,10 +1029,12 @@ CROK	breakfast_sweets	29	29
 CROQUER	breakfast_sweets	6	6
 CROQUETTES	pets	6	10
 CROSTA	bread_pasta_rice	4	5
+CROSTACEI	frozen	2	5
 CROSTATA	breakfast_sweets	352	363
 CROSTATINA	breakfast_sweets	119	120
 CROSTATINE	breakfast_sweets	130	130
 CROSTINI	bread_pasta_rice	89	112
+CROSTINO	pantry	6	14
 CROSTOLI	breakfast_sweets	10	11
 CROUSTILLANT	breakfast_sweets	16	19
 CROUSTILLANTES	breakfast_sweets	7	7
@@ -902,6 +1053,7 @@ CUADRO	breakfast_sweets	7	7
 CUBE	breakfast_sweets	4	8
 CUBELLO	frozen	5	5
 CUBES	frozen	3	6
+CUBETTI	cold_cuts	64	142
 CUBI	breakfast_sweets	5	6
 CUCINA	dairy_eggs	135	145
 CUISINE	frozen	4	8
@@ -915,7 +1067,10 @@ CUNEESI	breakfast_sweets	17	17
 CUOCERE	fruit_vegetables	4	5
 CUOCO	breakfast_sweets	4	5
 CUOR	breakfast_sweets	78	126
+CUORE	breakfast_sweets	56	116
+CUORI	frozen	30	79
 CUORICINI	breakfast_sweets	9	16
+CURCUMA	pantry	39	85
 CURRY	pantry	54	60
 CUSCINETTI	breakfast_sweets	10	12
 CUSTOZA	alcohol	12	12
@@ -944,24 +1099,33 @@ DAYGUM	breakfast_sweets	11	11
 DEAL	breakfast_sweets	6	6
 DECAFFEINATO	breakfast_sweets	45	45
 DECISO	breakfast_sweets	5	5
+DECO	breakfast_sweets	7	22
 DECORTICATA	bread_pasta_rice	3	6
 DECORTICATE	pantry	5	7
 DECORTICATI	pantry	7	8
 DECORTICATO	bread_pasta_rice	21	27
 DECORTIQUEES	pantry	4	5
 DEDICATO	bread_pasta_rice	4	5
+DEEP	breakfast_sweets	3	8
 DEGLET	fruit_vegetables	22	26
 DEGUSTATION	breakfast_sweets	5	6
 DELI	dairy_eggs	7	11
 DELICATA	pantry	13	19
+DELICATE	dairy_eggs	3	8
+DELICATO	pantry	11	31
 DELICE	breakfast_sweets	7	10
 DELICIOUS	fruit_vegetables	8	15
 DELICIUS	fish	5	7
 DELIDOR	breakfast_sweets	5	5
 DELIGHT	breakfast_sweets	4	5
+DELIZIA	dairy_eggs	8	31
+DELIZIE	breakfast_sweets	17	41
 DELIZIOSE	breakfast_sweets	5	6
+DELL	pantry	27	98
 DELTA	bread_pasta_rice	6	9
+DELUXE	breakfast_sweets	3	10
 DEMERARA	pantry	5	5
+DEMI	dairy_eggs	3	7
 DENOCCIOLATE	pantry	41	42
 DENOCCIOLATI	fruit_vegetables	3	5
 DENTAL	pets	13	13
@@ -973,6 +1137,7 @@ DEODORANTE	personal_care	18	18
 DEPURATIVA	breakfast_sweets	14	15
 DERBY	water_soft_drinks	8	8
 DERMAZERO	personal_care	8	8
+DESPAR	dairy_eggs	8	17
 DESSERT	dairy_eggs	73	142
 DETEINATO	breakfast_sweets	25	33
 DETERGENTE	personal_care	28	32
@@ -1003,24 +1168,30 @@ DITALONI	bread_pasta_rice	9	9
 DIXI	breakfast_sweets	5	5
 DOCCIA	personal_care	17	17
 DOEMI	breakfast_sweets	8	8
+DOLCE	breakfast_sweets	123	417
 DOLCESENZA	breakfast_sweets	7	7
 DOLCETTI	breakfast_sweets	12	12
 DOLCETTO	alcohol	41	47
 DOLCEVITA	water_soft_drinks	4	7
 DOLCEZZE	breakfast_sweets	8	8
+DOLCI	breakfast_sweets	37	78
 DOLCIANDO	breakfast_sweets	6	8
 DOLCIARIO	breakfast_sweets	5	6
 DOLCIFICANTE	pantry	21	23
 DOLOMIA	water_soft_drinks	9	9
+DOLOMITI	dairy_eggs	7	19
 DOMACICA	breakfast_sweets	5	5
 DOMENICA	meat	5	8
 DOMORI	breakfast_sweets	5	5
+DONNA	dairy_eggs	2	7
 DONUT	breakfast_sweets	38	38
 DONUTS	breakfast_sweets	24	24
 DOPO	dairy_eggs	9	15
 DOPPIA	breakfast_sweets	8	10
+DOPPIO	breakfast_sweets	17	43
 DORATA	pantry	8	12
 DORATE	breakfast_sweets	11	14
+DORATI	bread_pasta_rice	8	17
 DORE	breakfast_sweets	9	11
 DORIA	breakfast_sweets	4	5
 DORIANO	breakfast_sweets	7	8
@@ -1034,8 +1205,11 @@ DOVE	personal_care	9	9
 DRAGEES	breakfast_sweets	8	8
 DRENANTE	breakfast_sweets	7	9
 DRESSING	pantry	23	24
+DRIED	pantry	15	37
 DRINK	dairy_eggs	130	187
 DROPS	breakfast_sweets	4	6
+DUCA	breakfast_sweets	3	7
+DUETTO	bread_pasta_rice	7	17
 DULCE	breakfast_sweets	5	10
 DULCIS	breakfast_sweets	8	8
 DURA	dairy_eggs	10	12
@@ -1052,6 +1226,7 @@ ECUADOR	breakfast_sweets	9	9
 EDAM	dairy_eggs	7	7
 EDAMAME	pantry	14	22
 EDAMER	dairy_eggs	31	31
+EDITION	water_soft_drinks	4	9
 EDULCORANTE	pantry	5	5
 EFFERVESCENTE	water_soft_drinks	7	7
 EGGS	dairy_eggs	7	8
@@ -1060,6 +1235,7 @@ ELAH	pantry	5	6
 ELDORADA	breakfast_sweets	16	16
 ELICHE	bread_pasta_rice	15	16
 ELICOIDALI	bread_pasta_rice	32	32
+ELITE	frozen	5	11
 ELLEDI	breakfast_sweets	15	20
 EMILIA	breakfast_sweets	12	24
 EMILIANE	bread_pasta_rice	10	10
@@ -1077,25 +1253,32 @@ ENGLISH	breakfast_sweets	19	21
 ENJOY	breakfast_sweets	6	8
 ENROBEES	breakfast_sweets	8	10
 ENTIER	dairy_eggs	6	11
+ENTIERES	pantry	5	12
 EPEAUTRE	bread_pasta_rice	7	13
 EPICES	breakfast_sweets	9	13
 EPINARDS	frozen	8	10
+EQUILIBRIO	dairy_eggs	16	38
 EQUINA	cold_cuts	6	7
 EQUINO	meat	18	20
 ERABLE	water_soft_drinks	5	5
 ERBA	pantry	6	11
 ERBAZZONE	breakfast_sweets	4	8
+ERBE	breakfast_sweets	23	58
 ERBETTA	bread_pasta_rice	6	10
+ERBETTE	bread_pasta_rice	4	15
 ERBORINATO	dairy_eggs	6	6
 ERDBEER	breakfast_sweets	6	9
 ERITRITOLO	pantry	8	8
 ERMES	bread_pasta_rice	5	5
+ESOTICO	fruit_vegetables	3	8
 ESPELTA	bread_pasta_rice	4	6
 ESPRESSO	breakfast_sweets	166	172
 ESSE	breakfast_sweets	7	7
+ESSELUNGA	dairy_eggs	20	57
 ESSENZA	bread_pasta_rice	7	8
 ESSENZIALE	breakfast_sweets	3	6
 ESSENZIALI	breakfast_sweets	7	8
+ESSERE	breakfast_sweets	10	21
 ESSI	breakfast_sweets	6	6
 ESSICATI	fruit_vegetables	4	5
 ESSICCATA	pantry	9	11
@@ -1112,26 +1295,33 @@ EUCALIPTO	breakfast_sweets	63	63
 EUCALIPTUS	breakfast_sweets	5	5
 EXCELLENCE	breakfast_sweets	13	21
 EXCLUSIVE	cold_cuts	3	5
+EXOTIC	fruit_vegetables	5	14
 EXPECIAL	pets	6	6
 EXPERT	pets	25	29
 EXTRA	breakfast_sweets	1047	1999
 EXTRAFONDENTE	breakfast_sweets	6	6
 EXTRAVERGINE	pantry	703	706
+EXTREME	breakfast_sweets	5	11
 EXTRUDED	breakfast_sweets	13	14
 FABBRI	breakfast_sweets	3	5
 FAGE	dairy_eggs	14	14
 FAGIOLI	pantry	372	397
+FAGIOLINI	pantry	35	75
 FAGIOLO	pantry	8	9
 FAGOLOSI	bread_pasta_rice	17	17
 FAGOTTINI	breakfast_sweets	20	29
 FAGOTTINO	breakfast_sweets	8	9
 FAJITA	pantry	5	5
 FALANGHINA	alcohol	21	21
+FAMIGLIA	frozen	4	11
 FAMIGLIOLA	pantry	4	5
 FAMILY	bread_pasta_rice	4	5
 FANCY	breakfast_sweets	3	5
 FANTA	water_soft_drinks	24	24
 FANTAISIE	breakfast_sweets	6	7
+FANTASIA	bread_pasta_rice	12	49
+FANTASIE	breakfast_sweets	7	15
+FANTASY	frozen	3	9
 FARAONA	breakfast_sweets	6	7
 FARCI	breakfast_sweets	8	9
 FARCITA	breakfast_sweets	20	23
@@ -1142,6 +1332,7 @@ FARCITURA	breakfast_sweets	37	38
 FARFALLE	bread_pasta_rice	110	113
 FARFALLINE	bread_pasta_rice	29	29
 FARINA	pantry	840	1180
+FARINATA	bread_pasta_rice	4	9
 FARINE	pantry	30	43
 FARRO	bread_pasta_rice	285	549
 FASSONA	cold_cuts	4	8
@@ -1149,6 +1340,9 @@ FASSONE	cold_cuts	7	11
 FATTE	breakfast_sweets	6	7
 FATTI	bread_pasta_rice	13	18
 FATTINCASA	breakfast_sweets	13	13
+FATTO	dairy_eggs	2	8
+FATTORIA	dairy_eggs	8	17
+FAVE	breakfast_sweets	25	59
 FECOLA	pantry	5	5
 FEEL	dairy_eggs	6	10
 FEGATO	cold_cuts	4	6
@@ -1192,8 +1386,11 @@ FILATA	dairy_eggs	6	6
 FILATO	breakfast_sweets	4	6
 FILEJA	bread_pasta_rice	9	9
 FILET	fish	9	16
+FILETES	fish	3	7
+FILETS	fish	17	37
 FILETTI	fish	634	1127
 FILETTO	fish	170	260
+FILIERA	cold_cuts	2	10
 FILINI	bread_pasta_rice	16	16
 FILLED	breakfast_sweets	11	13
 FILO	bread_pasta_rice	8	11
@@ -1203,6 +1400,7 @@ FILONE	bread_pasta_rice	48	55
 FILTRATA	alcohol	12	12
 FILTRATO	pantry	5	5
 FINDUS	frozen	5	7
+FINE	fruit_vegetables	15	52
 FINETTE	dairy_eggs	6	6
 FINGERS	breakfast_sweets	4	6
 FINI	pantry	53	87
@@ -1210,10 +1408,13 @@ FINISSIMA	fruit_vegetables	9	13
 FINISSIMI	frozen	40	69
 FINISSIMO	breakfast_sweets	36	38
 FINO	pantry	7	13
+FINOCCHIETTO	pantry	7	16
 FINOCCHIO	breakfast_sweets	31	53
 FINOCCHIONA	cold_cuts	16	16
+FIOCCHETTI	breakfast_sweets	3	8
 FIOCCHI	breakfast_sweets	264	326
 FIOCCO	cold_cuts	7	14
+FIOR	dairy_eggs	156	324
 FIORDIFRUTTA	breakfast_sweets	21	22
 FIORDILATTE	dairy_eggs	49	81
 FIORE	dairy_eggs	23	41
@@ -1221,46 +1422,59 @@ FIORENTINA	frozen	5	5
 FIORENTINE	breakfast_sweets	12	12
 FIORENTINI	breakfast_sweets	6	8
 FIORETTO	pantry	4	8
+FIORFIORE	bread_pasta_rice	2	5
 FIORI	breakfast_sweets	60	106
 FIRME	breakfast_sweets	5	5
+FISH	fish	24	50
 FISHBURGER	fish	21	29
 FITLINE	dairy_eggs	9	9
 FITNESS	breakfast_sweets	34	39
 FLAKES	breakfast_sweets	234	242
 FLASH	water_soft_drinks	3	5
 FLAVORED	breakfast_sweets	5	10
+FLAVOUR	breakfast_sweets	9	19
+FLAVOURED	breakfast_sweets	4	11
 FLOCONS	breakfast_sweets	8	8
 FLORA	bread_pasta_rice	7	12
 FLORENTINE	breakfast_sweets	10	10
 FLOUR	pantry	9	12
+FOCACCE	bread_pasta_rice	3	7
 FOCACCIA	bread_pasta_rice	105	141
 FOCACCINA	bread_pasta_rice	13	14
 FOCACCINE	bread_pasta_rice	8	15
+FOGLIA	dairy_eggs	11	31
 FOGLIE	pantry	51	71
 FONDENTE	breakfast_sweets	590	597
 FONDENTENERO	breakfast_sweets	5	5
 FONDENTI	breakfast_sweets	7	7
+FONDI	fruit_vegetables	2	5
 FONTAL	dairy_eggs	30	30
 FONTE	water_soft_drinks	22	28
 FONTINA	dairy_eggs	8	11
 FONZIES	breakfast_sweets	6	6
 FOOD	pets	13	21
 FORMA	breakfast_sweets	4	8
+FORMAGGI	bread_pasta_rice	24	67
 FORMAGGINI	dairy_eggs	32	32
 FORMAGGINO	dairy_eggs	13	13
 FORMAGGIO	dairy_eggs	911	963
 FORMATO	dairy_eggs	6	8
 FORNAIO	bread_pasta_rice	5	6
+FORNO	breakfast_sweets	39	86
+FORTE	pantry	11	34
 FOUR	breakfast_sweets	3	6
 FOURRAGE	breakfast_sweets	7	9
 FOURRE	breakfast_sweets	11	12
 FOURRES	breakfast_sweets	16	18
+FRAGOLA	dairy_eggs	83	214
 FRAGOLE	breakfast_sweets	98	136
+FRAGOLINE	breakfast_sweets	6	13
 FRAGOLINO	alcohol	7	11
 FRAGRANTI	breakfast_sweets	6	9
 FRAGRANTINI	breakfast_sweets	11	13
 FRAICHE	dairy_eggs	3	5
 FRAICHES	bread_pasta_rice	11	11
+FRAIS	dairy_eggs	2	6
 FRAISE	breakfast_sweets	11	13
 FRAISES	breakfast_sweets	4	7
 FRAMBOISE	breakfast_sweets	4	6
@@ -1273,12 +1487,16 @@ FRANCIACORTA	alcohol	11	11
 FRANKFURTER	cold_cuts	6	6
 FRANTOIO	pantry	16	16
 FRANTUMATO	pantry	6	6
+FRATELLI	dairy_eggs	2	5
 FREDDA	breakfast_sweets	11	12
 FREDDE	breakfast_sweets	5	6
 FREDDO	breakfast_sweets	33	38
+FREE	breakfast_sweets	19	53
 FREELY	breakfast_sweets	8	8
 FREGOLA	bread_pasta_rice	23	26
 FREGULA	bread_pasta_rice	12	12
+FRENCH	breakfast_sweets	3	7
+FRESCA	bread_pasta_rice	167	359
 FRESCHE	dairy_eggs	410	456
 FRESCHI	bread_pasta_rice	74	109
 FRESCHISSIME	bread_pasta_rice	4	7
@@ -1286,9 +1504,11 @@ FRESCO	dairy_eggs	468	546
 FRESE	bread_pasta_rice	15	18
 FRESELLE	bread_pasta_rice	24	33
 FRESELLINE	bread_pasta_rice	4	6
+FRESH	breakfast_sweets	29	73
 FRESINE	bread_pasta_rice	5	5
 FRIABILE	breakfast_sweets	27	27
 FRIABILI	bread_pasta_rice	21	38
+FRIARIELLI	frozen	12	26
 FRICO	breakfast_sweets	7	10
 FRIENDS	breakfast_sweets	9	13
 FRIES	frozen	5	7
@@ -1329,6 +1549,7 @@ FRUITTELLA	breakfast_sweets	5	5
 FRUITY	breakfast_sweets	6	9
 FRULLA	fruit_vegetables	6	10
 FRULLATA	water_soft_drinks	7	11
+FRULLATO	water_soft_drinks	22	47
 FRUMENTO	bread_pasta_rice	13	26
 FRUT	breakfast_sweets	6	6
 FRUTOS	breakfast_sweets	5	6
@@ -1338,11 +1559,15 @@ FRUTTI	breakfast_sweets	194	341
 FRUTTIAMO	frozen	16	16
 FRUTTINE	fruit_vegetables	16	17
 FRUTTISSIMA	fruit_vegetables	5	7
+FRUTTO	breakfast_sweets	7	15
 FRUTTOSIO	pantry	8	9
 FRUYO	dairy_eggs	17	17
 FUJI	fruit_vegetables	6	6
 FULL	dairy_eggs	16	22
+FUME	dairy_eggs	5	17
 FUMEE	fish	3	5
+FUNGHETTI	pantry	5	15
+FUNGHI	fruit_vegetables	273	550
 FUNGO	fruit_vegetables	9	9
 FUNNY	frozen	3	6
 FUOCO	meat	8	9
@@ -1368,6 +1593,7 @@ GALLINE	dairy_eggs	10	10
 GALLO	bread_pasta_rice	17	18
 GALLURA	alcohol	4	7
 GALUP	breakfast_sweets	14	14
+GAMBERETTI	fish	13	29
 GAMBERI	frozen	52	85
 GAMBERO	fish	10	19
 GAMBERONI	frozen	4	7
@@ -1375,6 +1601,7 @@ GAMBETTO	cold_cuts	7	7
 GAMBO	pantry	4	5
 GARDA	alcohol	6	12
 GARGANELLI	bread_pasta_rice	24	30
+GARGANO	fruit_vegetables	2	5
 GARNIER	personal_care	5	5
 GAROFALO	bread_pasta_rice	6	7
 GAROFANO	pantry	7	7
@@ -1393,22 +1620,29 @@ GEFULLTE	breakfast_sweets	5	5
 GELATAIO	frozen	6	6
 GELATERIA	frozen	7	8
 GELATI	frozen	36	36
+GELATINA	meat	8	18
 GELATINE	breakfast_sweets	7	7
 GELATINI	frozen	5	5
 GELATO	frozen	1045	1089
 GELEE	breakfast_sweets	10	10
 GELEES	breakfast_sweets	25	25
 GELIFIEES	breakfast_sweets	21	21
+GEMMA	dairy_eggs	4	11
 GEMME	breakfast_sweets	9	12
 GENOISES	breakfast_sweets	9	9
 GENOVESE	pantry	385	412
+GENTILE	fruit_vegetables	1	5
 GERMOGLI	fruit_vegetables	6	11
 GESSETTI	breakfast_sweets	6	6
 GEWURZTRAMINER	alcohol	5	5
 GHIACCIOLI	frozen	59	60
 GHIACCIOLO	frozen	16	16
+GHIOTTA	dairy_eggs	4	9
 GHIOTTO	frozen	4	6
+GIALLA	bread_pasta_rice	18	45
+GIALLE	pantry	3	9
 GIALLI	pantry	10	18
+GIALLO	fruit_vegetables	6	22
 GIAMPAOLI	breakfast_sweets	6	6
 GIANDUIA	breakfast_sweets	84	94
 GIANDUIOTTI	breakfast_sweets	59	59
@@ -1417,6 +1651,7 @@ GIANDUJA	breakfast_sweets	16	18
 GIAPPONESE	breakfast_sweets	4	8
 GIARDINIERA	pantry	31	35
 GIFFONI	pantry	23	23
+GIGANTE	breakfast_sweets	4	18
 GIGANTI	pantry	32	48
 GIGLI	bread_pasta_rice	12	12
 GIGLIO	dairy_eggs	4	8
@@ -1425,9 +1660,12 @@ GIMOKA	breakfast_sweets	9	9
 GINGER	water_soft_drinks	44	63
 GINGERBREAD	breakfast_sweets	6	6
 GINSENG	breakfast_sweets	92	98
+GIOIA	dairy_eggs	6	14
 GIOIOSI	breakfast_sweets	6	6
 GIORDANO	alcohol	7	7
 GIORNI	dairy_eggs	19	22
+GIORNO	breakfast_sweets	2	7
+GIOVANNI	pantry	3	10
 GIRASOLE	pantry	53	67
 GIRASOLI	bread_pasta_rice	58	64
 GIRELLA	breakfast_sweets	4	5
@@ -1440,16 +1678,19 @@ GLASSA	pantry	62	84
 GLASSATE	breakfast_sweets	10	10
 GLASSATI	breakfast_sweets	6	6
 GLASSATO	breakfast_sweets	15	15
+GLUTEN	bread_pasta_rice	24	54
 GLUTINE	bread_pasta_rice	121	233
 GNOCCHETTI	bread_pasta_rice	83	88
 GNOCCHI	bread_pasta_rice	502	517
 GNOCCO	bread_pasta_rice	9	17
 GOCCE	breakfast_sweets	295	306
+GOCCIA	dairy_eggs	6	19
 GOCCIE	breakfast_sweets	12	12
 GOCCIOLE	breakfast_sweets	11	13
 GOES	breakfast_sweets	7	7
 GOJI	pantry	41	44
 GOLD	breakfast_sweets	28	43
+GOLDEN	fruit_vegetables	20	46
 GOLEADOR	breakfast_sweets	11	11
 GOLIA	breakfast_sweets	34	34
 GOLOSA	breakfast_sweets	9	13
@@ -1464,23 +1705,31 @@ GOMMOSE	breakfast_sweets	49	49
 GOOD	breakfast_sweets	18	31
 GORGONZOLA	dairy_eggs	197	219
 GOUDA	dairy_eggs	31	31
+GOURMET	bread_pasta_rice	21	78
 GOUT	breakfast_sweets	27	28
 GRAGNANO	bread_pasta_rice	66	68
 GRAIN	bread_pasta_rice	25	42
+GRAINES	breakfast_sweets	8	28
 GRAINS	breakfast_sweets	11	13
 GRAMIGNA	bread_pasta_rice	21	23
+GRAN	breakfast_sweets	155	424
 GRANA	dairy_eggs	1273	1276
 GRANAROLO	dairy_eggs	28	31
 GRANCEREALE	breakfast_sweets	4	5
 GRANCHIO	fish	8	12
 GRANCOTTO	cold_cuts	8	8
+GRAND	breakfast_sweets	4	14
 GRANDE	breakfast_sweets	14	25
+GRANDI	dairy_eggs	28	63
 GRANDISSIME	dairy_eggs	5	5
+GRANELLA	breakfast_sweets	28	59
 GRANELLI	breakfast_sweets	21	24
 GRANFARCIOTTI	bread_pasta_rice	5	5
 GRANFETTA	breakfast_sweets	6	9
+GRANI	bread_pasta_rice	22	52
 GRANITA	frozen	27	27
 GRANMIX	dairy_eggs	5	8
+GRANO	bread_pasta_rice	285	590
 GRANOLA	breakfast_sweets	123	129
 GRANORO	bread_pasta_rice	6	6
 GRANOTURCO	pantry	6	9
@@ -1501,18 +1750,24 @@ GRATTATO	bread_pasta_rice	12	12
 GRATTINI	bread_pasta_rice	7	7
 GRATTONI	bread_pasta_rice	6	6
 GRATTUGGIATO	dairy_eggs	12	17
+GRATTUGIATO	dairy_eggs	54	109
 GRECA	dairy_eggs	17	25
 GRECO	dairy_eggs	333	335
 GREEK	dairy_eggs	36	46
+GREEN	breakfast_sweets	29	59
 GRESSIN	bread_pasta_rice	8	9
 GRESSINS	bread_pasta_rice	27	28
 GREY	breakfast_sweets	9	11
 GREZZO	pantry	53	60
 GRIGIO	alcohol	26	28
+GRIGLIA	fruit_vegetables	6	13
 GRIGLIATA	breakfast_sweets	9	15
+GRIGLIATE	breakfast_sweets	19	46
 GRIGLIATI	pantry	23	44
 GRIGLIATO	frozen	9	18
 GRIGNOLINO	alcohol	6	6
+GRILL	pantry	5	13
+GRILLED	meat	1	5
 GRILLEES	breakfast_sweets	17	23
 GRILLO	alcohol	6	10
 GRISBI	breakfast_sweets	40	40
@@ -1536,7 +1791,11 @@ GULLON	breakfast_sweets	7	8
 GUMMY	breakfast_sweets	11	12
 GUSCIO	pantry	52	73
 GUSTA	breakfast_sweets	7	12
+GUSTI	breakfast_sweets	7	23
+GUSTO	breakfast_sweets	247	573
 GUSTOSE	breakfast_sweets	3	6
+GUSTOSI	breakfast_sweets	5	13
+GUSTOSO	pantry	2	6
 GUTTIAU	bread_pasta_rice	34	52
 GUTTURNIO	alcohol	10	10
 GYOZA	bread_pasta_rice	12	13
@@ -1568,12 +1827,14 @@ HERBS	breakfast_sweets	3	6
 HERO	breakfast_sweets	12	13
 HEUMILCH	dairy_eggs	9	9
 HIGH	dairy_eggs	68	128
+HIMBEER	pantry	2	5
 HIPRO	dairy_eggs	19	20
 HONEY	breakfast_sweets	54	63
 HONIG	breakfast_sweets	10	11
 HONORE	frozen	3	5
 HOPLA	dairy_eggs	7	7
 HOUMOUS	pantry	7	7
+HOUR	breakfast_sweets	2	5
 HUGO	alcohol	9	12
 HUILE	pantry	75	87
 HUMMUS	pantry	115	115
@@ -1582,13 +1843,16 @@ IBERICO	cold_cuts	4	5
 ICEBERG	fruit_vegetables	28	28
 ICED	breakfast_sweets	16	20
 ICHNUSA	alcohol	6	6
+IDEA	dairy_eggs	2	8
 IDEALE	bread_pasta_rice	4	7
+IDEE	fish	3	10
 IDRATANTE	personal_care	12	12
 ILARIA	water_soft_drinks	7	11
 ILLY	breakfast_sweets	6	6
 IMPANATE	dairy_eggs	5	7
 IMPASTO	bread_pasta_rice	3	5
 IMPERIALE	bread_pasta_rice	5	10
+INDIA	alcohol	3	7
 INDIAN	water_soft_drinks	4	5
 INDOPACIFICHE	frozen	5	7
 INDOPACIFICI	frozen	18	19
@@ -1597,8 +1861,11 @@ INFUSI	breakfast_sweets	20	20
 INFUSION	breakfast_sweets	37	39
 INFUSIONI	breakfast_sweets	5	5
 INFUSO	breakfast_sweets	162	172
+INGLESE	breakfast_sweets	2	6
+INGWER	pantry	2	5
 INSAL	fruit_vegetables	6	6
 INSALATA	fruit_vegetables	135	232
+INSALATE	pantry	13	30
 INSALATINA	fruit_vegetables	10	19
 INSALATISSIME	pantry	5	8
 INSAPORITORE	pantry	13	15
@@ -1609,6 +1876,7 @@ INTEGRALE	bread_pasta_rice	373	551
 INTEGRALI	bread_pasta_rice	341	655
 INTENSE	breakfast_sweets	7	8
 INTENSO	breakfast_sweets	30	32
+INTERE	pantry	2	6
 INTERI	pantry	14	23
 INTERO	dairy_eggs	791	811
 INTIMO	personal_care	21	21
@@ -1619,6 +1887,7 @@ INVOLTINI	meat	5	5
 IODATO	pantry	14	14
 IPER	dairy_eggs	4	8
 IPERESPRESSO	breakfast_sweets	8	8
+IRISH	breakfast_sweets	2	6
 IRPINIA	alcohol	4	5
 ISLANDESE	fish	6	6
 ISOFRESH	water_soft_drinks	5	5
@@ -1626,8 +1895,14 @@ ISOLA	alcohol	5	8
 ISSU	water_soft_drinks	12	15
 ISTANTANEA	bread_pasta_rice	28	34
 ISTANTANEO	breakfast_sweets	6	6
+ITALIA	breakfast_sweets	19	51
 ITALIAMO	bread_pasta_rice	6	8
+ITALIAN	breakfast_sweets	12	27
+ITALIANA	water_soft_drinks	10	36
+ITALIANE	pantry	11	24
+ITALIANI	pantry	16	39
 ITALIANO	breakfast_sweets	155	239
+ITALIEN	dairy_eggs	2	5
 JACK	alcohol	8	9
 JALAPENO	pantry	3	6
 JAMBON	cold_cuts	32	39
@@ -1651,11 +1926,13 @@ KALAMON	pantry	5	5
 KAMUT	bread_pasta_rice	66	84
 KAONUTS	breakfast_sweets	9	9
 KARKADE	breakfast_sweets	5	5
+KARMA	breakfast_sweets	3	7
 KEBAB	meat	14	18
 KEFIR	dairy_eggs	248	266
 KELLOGG	breakfast_sweets	15	15
 KENTA	fruit_vegetables	5	5
 KETCHUP	pantry	213	224
+KETO	breakfast_sweets	3	7
 KETTLE	breakfast_sweets	5	5
 KHORASAN	bread_pasta_rice	5	6
 KIDNEY	pantry	14	14
@@ -1663,6 +1940,7 @@ KIDS	breakfast_sweets	8	15
 KIMBO	breakfast_sweets	12	12
 KIMCHI	pantry	4	6
 KINDER	breakfast_sweets	63	69
+KING	frozen	6	17
 KITEKAT	pets	9	9
 KITKAT	breakfast_sweets	16	18
 KITTEN	pets	7	7
@@ -1671,6 +1949,7 @@ KNACKEBROT	bread_pasta_rice	5	5
 KNUSPER	breakfast_sweets	11	12
 KNUSPERMUSLI	breakfast_sweets	5	5
 KOENIGSBIER	alcohol	6	6
+KOKOS	dairy_eggs	3	9
 KOKOSOL	pantry	5	5
 KOMBU	fish	6	6
 KOMBUCHA	breakfast_sweets	42	42
@@ -1693,6 +1972,7 @@ LAIT	breakfast_sweets	45	84
 LAKEROL	breakfast_sweets	5	5
 LAMBRUSCO	alcohol	83	84
 LAMPASCIONI	pantry	5	5
+LAMPONE	breakfast_sweets	28	66
 LAMPONI	breakfast_sweets	33	51
 LAND	dairy_eggs	6	8
 LANGHE	alcohol	6	8
@@ -1721,36 +2001,48 @@ LECHE	breakfast_sweets	11	18
 LECOCK	cold_cuts	5	5
 LEERDAMMER	dairy_eggs	10	10
 LEFRESCHEBISCOTTATE	breakfast_sweets	5	6
+LEGGERA	dairy_eggs	4	18
 LEGGERE	fruit_vegetables	3	6
 LEGGEREZZA	frozen	8	11
 LEGGERI	breakfast_sweets	9	10
 LEGGERMENTE	water_soft_drinks	10	18
+LEGGERO	pantry	13	30
 LEGGIADRI	breakfast_sweets	8	8
 LEGU	breakfast_sweets	6	6
 LEGUMES	frozen	41	64
 LEGUMI	pantry	58	105
 LEIBNIZ	breakfast_sweets	9	9
 LEINSAMEN	pantry	4	7
+LEMON	water_soft_drinks	35	78
 LENTICCHIA	pantry	51	51
 LENTICCHIE	pantry	341	402
 LENTIL	bread_pasta_rice	3	6
+LENTILLES	bread_pasta_rice	6	14
 LENTILS	pantry	8	10
 LESSATE	pantry	12	12
 LESSATI	pantry	27	29
 LEVISSIMA	water_soft_drinks	8	8
 LIBRO	other	7	7
+LIDL	breakfast_sweets	4	9
 LIETE	breakfast_sweets	5	5
 LIEVE	dairy_eggs	4	7
 LIEVITI	breakfast_sweets	6	7
+LIEVITO	pantry	9	21
+LIFE	breakfast_sweets	5	16
+LIGHT	dairy_eggs	66	147
 LIGURE	pantry	28	40
 LIGURIA	bread_pasta_rice	4	6
+LIME	water_soft_drinks	12	30
+LIMON	fruit_vegetables	1	5
 LIMONADE	water_soft_drinks	5	5
 LIMONATA	water_soft_drinks	34	35
 LIMONCELLO	alcohol	45	69
 LIMONCINO	alcohol	11	12
+LIMONE	breakfast_sweets	218	558
 LIMONI	breakfast_sweets	21	40
 LINDOR	breakfast_sweets	39	39
 LINDT	breakfast_sweets	33	33
+LINEA	dairy_eggs	11	30
 LINGUE	bread_pasta_rice	22	39
 LINGUETTE	breakfast_sweets	6	6
 LINGUINE	bread_pasta_rice	142	146
@@ -1780,6 +2072,7 @@ LONG	bread_pasta_rice	33	41
 LONZA	meat	17	19
 LOOPS	breakfast_sweets	5	5
 LORIANA	bread_pasta_rice	5	5
+LOVE	frozen	7	26
 LUCANICA	cold_cuts	6	6
 LUCIA	dairy_eggs	7	8
 LUCIANA	bread_pasta_rice	4	7
@@ -1790,6 +2083,7 @@ LUMACHINE	bread_pasta_rice	14	14
 LUMACONI	bread_pasta_rice	16	16
 LUNA	breakfast_sweets	8	14
 LUNE	breakfast_sweets	5	8
+LUNETTE	bread_pasta_rice	4	10
 LUNGA	dairy_eggs	25	30
 LUNGHE	bread_pasta_rice	8	14
 LUNGHI	bread_pasta_rice	11	13
@@ -1812,11 +2106,13 @@ MACCHIATO	breakfast_sweets	14	16
 MACEDONIA	fruit_vegetables	16	28
 MACINATA	pantry	27	35
 MACINATI	pantry	5	5
+MACINATO	pantry	30	87
 MACINE	breakfast_sweets	6	6
 MADAGASCAR	breakfast_sweets	7	10
 MADELEINE	breakfast_sweets	11	11
 MADELEINES	breakfast_sweets	16	16
 MADELEINETTES	breakfast_sweets	8	8
+MADRE	frozen	5	12
 MAESTRO	breakfast_sweets	6	9
 MAFALDA	bread_pasta_rice	6	6
 MAFALDINE	bread_pasta_rice	7	7
@@ -1841,15 +2137,20 @@ MALTAGLIATI	bread_pasta_rice	21	21
 MALTO	breakfast_sweets	9	12
 MALVA	breakfast_sweets	5	5
 MALVASIA	alcohol	19	19
+MAMMA	bread_pasta_rice	5	12
 MANCINI	bread_pasta_rice	7	8
 MANDARINI	breakfast_sweets	23	28
+MANDARINO	breakfast_sweets	20	44
 MANDEL	breakfast_sweets	5	6
 MANDELDRINK	dairy_eggs	6	6
 MANDELN	pantry	5	6
+MANDORLA	dairy_eggs	92	186
 MANDORLATI	breakfast_sweets	5	5
 MANDORLATO	breakfast_sweets	23	31
 MANDORLE	pantry	308	519
 MANDURIA	alcohol	18	18
+MANGO	breakfast_sweets	26	117
+MANGUE	frozen	3	7
 MANI	personal_care	19	20
 MANICHE	bread_pasta_rice	62	64
 MANITOBA	pantry	33	34
@@ -1858,6 +2159,7 @@ MANTEQUILLA	breakfast_sweets	10	11
 MANTOVANA	breakfast_sweets	3	5
 MANUKA	breakfast_sweets	29	30
 MANZANA	water_soft_drinks	4	5
+MANZO	meat	13	47
 MAPLE	water_soft_drinks	7	8
 MAQUEREAUX	pantry	3	5
 MARCA	pantry	3	6
@@ -1871,9 +2173,13 @@ MARGARINA	pantry	25	26
 MARGHERITA	bread_pasta_rice	211	312
 MARGHERITE	breakfast_sweets	14	21
 MARGHERITINE	breakfast_sweets	10	10
+MARI	fish	4	9
+MARIA	frozen	2	5
 MARIE	breakfast_sweets	12	13
+MARINARA	fish	6	16
 MARINATA	pantry	3	6
 MARINATE	fish	3	6
+MARINATI	fruit_vegetables	2	5
 MARINO	pantry	64	65
 MARITATI	bread_pasta_rice	6	6
 MARITOZZI	dairy_eggs	3	5
@@ -1900,11 +2206,14 @@ MASCHERINE	breakfast_sweets	5	5
 MASSA	breakfast_sweets	5	6
 MASSIMO	breakfast_sweets	7	8
 MASTIQUER	pets	5	5
+MASTRO	dairy_eggs	2	7
 MATCHA	breakfast_sweets	27	31
 MATE	breakfast_sweets	5	10
 MATELICA	alcohol	5	5
 MATESE	dairy_eggs	5	5
+MATT	dairy_eggs	3	7
 MATTINO	breakfast_sweets	27	31
+MAXI	bread_pasta_rice	47	145
 MAXIBON	frozen	13	14
 MAXIBURGER	meat	7	7
 MAYAN	breakfast_sweets	5	5
@@ -1912,25 +2221,38 @@ MAYO	pantry	21	21
 MAYONNAISE	pantry	26	26
 MAZZANCOLLA	fish	8	8
 MAZZANCOLLE	frozen	12	24
+MEAT	meat	2	7
 MEDAGLIONI	bread_pasta_rice	13	23
 MEDI	pantry	27	29
 MEDIA	pantry	3	5
 MEDIE	dairy_eggs	28	36
 MEDIO	bread_pasta_rice	5	9
+MEDITERRANEA	bread_pasta_rice	7	24
+MEDITERRANEE	bread_pasta_rice	2	6
+MEDITERRANEI	bread_pasta_rice	4	9
+MEDITERRANEO	pantry	17	41
+MEDIUM	pantry	4	15
 MEDJOOL	pantry	5	7
 MEDJOUL	fruit_vegetables	23	29
+MEGA	bread_pasta_rice	3	7
 MEGABURGER	bread_pasta_rice	5	5
+MELA	water_soft_drinks	133	393
 MELAGRANA	water_soft_drinks	25	39
 MELAMANGIO	fruit_vegetables	4	6
+MELANGE	frozen	36	93
+MELANZANE	pantry	36	75
 MELATA	breakfast_sweets	22	22
 MELATONINA	breakfast_sweets	9	9
+MELE	fruit_vegetables	87	205
 MELEGATTI	breakfast_sweets	6	6
 MELIGA	breakfast_sweets	37	37
 MELIGHE	breakfast_sweets	4	5
 MELINDA	fruit_vegetables	10	12
 MELISSA	breakfast_sweets	7	11
 MELOCOTON	water_soft_drinks	4	6
+MELOGRANO	water_soft_drinks	21	50
 MELON	water_soft_drinks	3	5
+MELONE	bread_pasta_rice	3	10
 MENTA	water_soft_drinks	92	182
 MENTHE	breakfast_sweets	19	23
 MENTOS	breakfast_sweets	11	11
@@ -1951,21 +2273,26 @@ MERMELADA	breakfast_sweets	5	5
 MESI	dairy_eggs	3	5
 MESSICANA	pantry	11	14
 METODO	breakfast_sweets	9	11
+MEXICAN	bread_pasta_rice	2	7
 MEZCLA	pantry	4	6
 MEZZANI	bread_pasta_rice	14	14
 MEZZANO	dairy_eggs	11	11
 MEZZE	bread_pasta_rice	157	161
 MEZZELUNE	bread_pasta_rice	52	57
 MEZZI	bread_pasta_rice	87	89
+MEZZO	fish	2	6
 MIBA	pets	6	6
 MICELLARE	personal_care	7	8
 MICHELE	bread_pasta_rice	4	5
+MICRO	fruit_vegetables	1	5
 MICROFILTRATO	dairy_eggs	44	44
 MICROWAVE	breakfast_sweets	13	13
 MIEL	breakfast_sweets	29	34
 MIELBIO	breakfast_sweets	5	5
 MIELE	breakfast_sweets	1837	1857
+MIGLIO	bread_pasta_rice	23	49
 MIGLIOR	pets	35	35
+MIGNON	bread_pasta_rice	26	64
 MILA	dairy_eggs	13	13
 MILANESE	breakfast_sweets	17	32
 MILANO	cold_cuts	87	132
@@ -1984,20 +2311,29 @@ MINERAL	water_soft_drinks	5	6
 MINERALE	water_soft_drinks	347	347
 MINESTRA	pantry	15	17
 MINESTRONE	pantry	75	146
+MINI	breakfast_sweets	296	633
+MINIBURGER	meat	2	5
 MINIS	breakfast_sweets	7	10
 MINT	breakfast_sweets	13	15
 MINTS	breakfast_sweets	6	6
 MIRTILLI	breakfast_sweets	92	169
+MIRTILLO	water_soft_drinks	97	200
 MIRTO	alcohol	11	18
 MISCELA	breakfast_sweets	26	47
 MISO	pantry	11	12
+MISS	alcohol	3	7
 MISTA	fruit_vegetables	55	99
+MISTE	frozen	4	13
+MISTER	fish	2	11
+MISTI	fruit_vegetables	17	36
 MISTICANZA	fruit_vegetables	27	27
+MISTO	pantry	61	202
 MISURA	breakfast_sweets	26	27
 MIXED	breakfast_sweets	10	18
 MOCACCINO	dairy_eggs	3	5
 MOCHA	breakfast_sweets	4	6
 MOCHI	breakfast_sweets	24	41
+MODENA	cold_cuts	14	31
 MODICA	breakfast_sweets	173	173
 MOELLEUX	breakfast_sweets	8	11
 MOJITO	alcohol	4	6
@@ -2009,15 +2345,18 @@ MOLINO	pantry	7	12
 MOLISANO	pantry	6	6
 MOLLY	breakfast_sweets	4	5
 MOMENTI	breakfast_sweets	8	8
+MONDO	pantry	3	11
 MONGE	pets	13	13
 MONOPORZIONI	breakfast_sweets	7	8
 MONORIGINE	breakfast_sweets	9	10
 MONSTER	water_soft_drinks	36	38
+MONT	dairy_eggs	4	9
 MONTAGNA	dairy_eggs	31	53
 MONTALCINO	alcohol	18	18
 MONTANARA	pantry	5	7
 MONTARE	dairy_eggs	23	23
 MONTASIO	dairy_eggs	32	32
+MONTE	dairy_eggs	11	31
 MONTECATINI	breakfast_sweets	5	5
 MONTEFALCO	alcohol	13	13
 MONTEGRAPPA	bread_pasta_rice	4	5
@@ -2032,9 +2371,11 @@ MORBIDELLE	breakfast_sweets	5	5
 MORBIDI	breakfast_sweets	62	71
 MORBIDISSIMO	bread_pasta_rice	4	5
 MORBIDO	breakfast_sweets	76	118
+MORCEAUX	pantry	3	8
 MORE	breakfast_sweets	24	29
 MORELLINO	alcohol	8	8
 MORETTI	alcohol	23	29
+MORI	bread_pasta_rice	2	6
 MORINGA	breakfast_sweets	5	5
 MORO	pantry	3	5
 MORTADELLA	cold_cuts	209	220
@@ -2045,6 +2386,8 @@ MOSTACCIOLI	breakfast_sweets	20	21
 MOSTARDA	pantry	17	33
 MOTTA	breakfast_sweets	8	13
 MOULU	breakfast_sweets	13	13
+MOUNTAIN	dairy_eggs	2	7
+MOUSSE	fruit_vegetables	40	115
 MOUTARDE	pantry	12	13
 MOZARELLA	dairy_eggs	10	10
 MOZZA	dairy_eggs	4	5
@@ -2064,6 +2407,7 @@ MULTI	breakfast_sweets	22	38
 MULTICEREALE	breakfast_sweets	10	16
 MULTICEREALI	bread_pasta_rice	53	76
 MULTIFRUITS	water_soft_drinks	22	23
+MULTIFRUTTA	breakfast_sweets	2	5
 MULTIFRUTTI	dairy_eggs	9	14
 MULTIGRAIN	breakfast_sweets	19	25
 MULTIGRANO	breakfast_sweets	7	7
@@ -2079,8 +2423,10 @@ NACHO	breakfast_sweets	4	5
 NACHOS	breakfast_sweets	8	9
 NAMASTE	breakfast_sweets	5	5
 NANO	bread_pasta_rice	15	16
+NAPOLETANA	breakfast_sweets	8	18
 NAPOLETANI	bread_pasta_rice	13	14
 NAPOLETANO	breakfast_sweets	4	8
+NAPOLI	cold_cuts	22	57
 NAPOLITANER	breakfast_sweets	9	9
 NAPPAGE	breakfast_sweets	6	6
 NAPPES	breakfast_sweets	12	12
@@ -2090,17 +2436,27 @@ NASTRO	alcohol	10	10
 NATALE	breakfast_sweets	25	28
 NATIVES	pantry	6	6
 NATU	breakfast_sweets	11	13
+NATUR	dairy_eggs	5	13
+NATURA	breakfast_sweets	38	81
+NATURAL	pets	23	73
+NATURALE	fish	152	418
+NATURALI	breakfast_sweets	9	28
 NATURALIX	breakfast_sweets	9	9
 NATURALLY	pets	10	15
+NATURE	breakfast_sweets	21	55
+NATUREL	pantry	2	9
 NATURELLE	dairy_eggs	14	19
+NAZIONALE	cold_cuts	7	16
 NDUJA	meat	30	56
 NEBBIOLO	alcohol	13	13
 NECTAR	water_soft_drinks	36	36
 NEGRO	breakfast_sweets	14	16
 NEGROAMARO	alcohol	24	24
 NEGRONI	cold_cuts	4	5
+NERA	breakfast_sweets	5	19
 NERE	pantry	102	108
 NERI	pantry	21	37
+NERO	breakfast_sweets	109	316
 NERONE	bread_pasta_rice	13	15
 NESCAFE	breakfast_sweets	25	25
 NESPRESSO	breakfast_sweets	7	8
@@ -2112,12 +2468,17 @@ NEUTRO	personal_care	12	13
 NEVE	breakfast_sweets	5	7
 NEXT	pets	5	5
 NIDI	bread_pasta_rice	11	11
+NIGHT	breakfast_sweets	4	9
 NIVEA	personal_care	12	12
+NOBILE	alcohol	6	13
+NOBILI	bread_pasta_rice	2	5
 NOCCIOLA	breakfast_sweets	182	334
 NOCCIOLATA	breakfast_sweets	45	47
 NOCCIOLATO	breakfast_sweets	66	73
 NOCCIOLE	breakfast_sweets	173	293
+NOCCIOLINE	dairy_eggs	3	9
 NOCCIOLINO	breakfast_sweets	15	17
+NOCCIOLO	pantry	3	8
 NOCE	pantry	19	26
 NOCI	pantry	255	293
 NODINI	dairy_eggs	24	27
@@ -2126,6 +2487,8 @@ NOIR	breakfast_sweets	92	100
 NOISETTE	breakfast_sweets	10	17
 NOISETTES	breakfast_sweets	11	15
 NOIX	pantry	18	33
+NONNA	breakfast_sweets	22	49
+NONNO	dairy_eggs	11	27
 NOODLE	bread_pasta_rice	11	11
 NOODLES	bread_pasta_rice	62	63
 NORCIA	cold_cuts	10	13
@@ -2135,6 +2498,8 @@ NORDICO	fish	3	5
 NORI	fish	6	6
 NORMA	pantry	9	12
 NORVEGESE	fish	250	251
+NOSTRA	breakfast_sweets	4	11
+NOSTRANA	cold_cuts	5	12
 NOSTRANO	cold_cuts	22	29
 NOSTRE	pantry	8	10
 NOSTRI	pantry	6	6
@@ -2160,6 +2525,7 @@ NUSS	breakfast_sweets	11	14
 NUSSA	breakfast_sweets	5	5
 NUTELLA	breakfast_sweets	39	42
 NUTKAO	breakfast_sweets	8	8
+NUTRI	breakfast_sweets	3	8
 NUTRIENTE	personal_care	5	5
 NUTRITIONAL	pantry	4	7
 NUTS	breakfast_sweets	39	49
@@ -2197,10 +2563,15 @@ ORANSODA	water_soft_drinks	5	5
 ORATA	frozen	24	46
 ORECCHIETTE	bread_pasta_rice	271	278
 OREO	breakfast_sweets	26	29
+ORGANIC	dairy_eggs	94	210
 ORIENTALE	fruit_vegetables	5	8
+ORIENTE	personal_care	3	7
 ORIGANO	pantry	54	55
+ORIGINAL	breakfast_sweets	60	136
+ORIGINALE	breakfast_sweets	15	40
 ORIGINALI	breakfast_sweets	12	24
 ORIGINARIO	bread_pasta_rice	57	57
+ORIGINE	cold_cuts	7	15
 ORLANDO	pets	5	5
 OROGEL	frozen	8	8
 ORSETTI	breakfast_sweets	7	7
@@ -2212,6 +2583,7 @@ ORTOLINA	fruit_vegetables	11	12
 ORTORISO	pantry	6	6
 ORTRUGO	alcohol	7	7
 ORZATA	water_soft_drinks	4	6
+ORZO	water_soft_drinks	84	243
 ORZORO	water_soft_drinks	4	7
 OSELLA	dairy_eggs	9	9
 OSVEGO	breakfast_sweets	11	11
@@ -2225,9 +2597,11 @@ OVOLINE	dairy_eggs	7	7
 PACCHERI	bread_pasta_rice	126	126
 PACHINO	fruit_vegetables	7	7
 PACIFICO	fish	19	30
+PACK	pets	2	6
 PADANA	dairy_eggs	9	9
 PADANO	dairy_eggs	1088	1088
 PAELLA	frozen	17	28
+PAESANA	cold_cuts	3	8
 PAGLIA	bread_pasta_rice	21	21
 PAGNOTTA	bread_pasta_rice	31	31
 PAIN	bread_pasta_rice	27	48
@@ -2243,6 +2617,7 @@ PANACHE	alcohol	5	5
 PANATE	frozen	9	13
 PANATI	meat	9	12
 PANCACAO	breakfast_sweets	5	5
+PANCAKE	bread_pasta_rice	7	17
 PANCAKES	pantry	10	18
 PANCARRE	bread_pasta_rice	17	17
 PANCETTA	cold_cuts	257	264
@@ -2273,9 +2648,13 @@ PANTENE	personal_care	7	7
 PANZEROTTI	bread_pasta_rice	24	40
 PANZEROTTINI	frozen	21	23
 PAPAYA	pantry	15	25
+PAPPA	breakfast_sweets	6	16
 PAPPARDELLE	bread_pasta_rice	79	82
+PAPRICA	pantry	2	5
 PAPRIKA	breakfast_sweets	25	49
 PAQUITA	breakfast_sweets	16	16
+PARA	dairy_eggs	3	7
+PARADISO	breakfast_sweets	7	16
 PARBOILED	bread_pasta_rice	56	56
 PARFUM	frozen	4	7
 PARIS	pantry	4	7
@@ -2297,6 +2676,7 @@ PASSATELLI	bread_pasta_rice	15	16
 PASSATO	pantry	50	59
 PASSERINA	alcohol	12	12
 PASSION	breakfast_sweets	20	34
+PASSIONE	breakfast_sweets	4	15
 PASSIONI	breakfast_sweets	5	5
 PASSITO	alcohol	7	7
 PASTA	bread_pasta_rice	1373	1600
@@ -2323,12 +2703,14 @@ PATATAS	frozen	6	10
 PATATE	bread_pasta_rice	307	491
 PATATINA	breakfast_sweets	32	32
 PATATINE	breakfast_sweets	222	247
+PATE	pantry	30	151
 PATES	bread_pasta_rice	122	126
 PATHOS	dairy_eggs	10	11
 PATISSERIE	breakfast_sweets	4	6
 PAUSA	fruit_vegetables	9	10
 PAVESI	breakfast_sweets	9	9
 PAVESINI	breakfast_sweets	7	7
+PEACH	breakfast_sweets	7	17
 PEANUT	pantry	105	151
 PEANUTS	breakfast_sweets	9	14
 PEAR	breakfast_sweets	3	6
@@ -2365,23 +2747,28 @@ PEPPER	pantry	6	10
 PEPPERMINT	breakfast_sweets	7	9
 PEPSI	water_soft_drinks	19	20
 PERA	water_soft_drinks	92	143
+PERCORSI	fruit_vegetables	2	8
 PERE	breakfast_sweets	67	87
 PERFECT	breakfast_sweets	6	9
 PERFETTO	breakfast_sweets	5	5
 PERLA	breakfast_sweets	6	12
 PERLATO	bread_pasta_rice	82	87
+PERLE	dairy_eggs	8	17
 PERLINE	bread_pasta_rice	5	9
 PERNIGOTTI	breakfast_sweets	14	15
 PERO	pantry	5	5
 PERONI	alcohol	17	18
 PERUGINA	breakfast_sweets	21	21
+PESCA	breakfast_sweets	101	236
 PESCATO	pantry	3	5
 PESCATORA	frozen	4	5
 PESCATORE	frozen	4	5
+PESCE	fish	45	101
 PESCHE	breakfast_sweets	79	89
 PESTI	pantry	9	10
 PESTO	pantry	1105	1151
 PETALES	breakfast_sweets	6	6
+PETALI	breakfast_sweets	11	25
 PETFRIENDS	pets	5	5
 PETILLANTE	water_soft_drinks	5	5
 PETIT	breakfast_sweets	70	83
@@ -2402,27 +2789,40 @@ PIADA	bread_pasta_rice	67	69
 PIADATINA	breakfast_sweets	6	6
 PIADINA	bread_pasta_rice	394	397
 PIADINE	bread_pasta_rice	42	43
+PIANA	breakfast_sweets	3	7
 PIASTRA	bread_pasta_rice	17	18
+PIATTI	household	4	10
+PIATTO	fruit_vegetables	3	10
 PIAVE	dairy_eggs	25	27
 PICCADILLY	fruit_vegetables	17	17
+PICCANTE	dairy_eggs	44	125
 PICCANTI	pantry	12	20
+PICCOLE	pantry	7	17
+PICCOLI	bread_pasta_rice	6	16
 PICCOLO	breakfast_sweets	4	8
 PICI	bread_pasta_rice	35	35
 PICK	breakfast_sweets	6	6
 PICNIC	breakfast_sweets	3	5
+PIEMONTE	pantry	17	42
+PIEMONTESE	dairy_eggs	16	33
 PIEMONTESI	bread_pasta_rice	22	25
+PIETRA	pantry	2	7
+PIETRO	breakfast_sweets	2	6
 PIGNOLETTO	alcohol	12	12
 PILLOWS	breakfast_sweets	5	6
 PILS	alcohol	9	9
+PINA	fruit_vegetables	2	6
 PINEAPPLE	water_soft_drinks	3	6
 PINGUI	breakfast_sweets	7	7
 PINGUINO	frozen	6	6
+PINK	fruit_vegetables	11	30
 PINNA	fish	9	11
 PINNE	pantry	25	37
 PINO	breakfast_sweets	6	10
 PINOLI	pantry	117	119
 PINOT	alcohol	64	65
 PINSA	bread_pasta_rice	88	106
+PINZA	breakfast_sweets	2	5
 PIPE	bread_pasta_rice	31	32
 PISELLI	pantry	192	282
 PISELLINI	frozen	12	16
@@ -2436,18 +2836,24 @@ PISTAZIEN	breakfast_sweets	3	6
 PITA	bread_pasta_rice	5	6
 PIUMA	bread_pasta_rice	4	6
 PIZZA	bread_pasta_rice	559	921
+PIZZAIOLA	bread_pasta_rice	6	14
 PIZZE	bread_pasta_rice	19	35
 PIZZETTA	bread_pasta_rice	10	11
+PIZZETTE	bread_pasta_rice	9	24
 PIZZOCCHERI	bread_pasta_rice	52	54
 PIZZUTELLO	fruit_vegetables	6	7
+PLAIN	bread_pasta_rice	3	7
 PLAISIR	breakfast_sweets	16	19
 PLANT	dairy_eggs	5	8
 PLANTES	breakfast_sweets	9	10
+PLASMON	bread_pasta_rice	4	9
+PLAT	meat	2	5
 PLATESSA	frozen	23	40
 PLAY	dairy_eggs	4	8
 PLIN	bread_pasta_rice	39	39
 PLUM	breakfast_sweets	139	139
 PLUMCAKE	breakfast_sweets	167	171
+PLUS	dairy_eggs	20	57
 POCKET	breakfast_sweets	19	20
 PODERE	dairy_eggs	6	6
 POELEE	frozen	20	20
@@ -2457,18 +2863,24 @@ POGGIO	breakfast_sweets	4	7
 POIATTI	bread_pasta_rice	21	21
 POIS	pantry	11	18
 POIVRONS	pantry	3	6
+POKE	bread_pasta_rice	2	5
 POKER	breakfast_sweets	21	26
 POLARETTI	frozen	21	23
 POLENTA	bread_pasta_rice	196	239
 POLLO	meat	364	630
 POLPA	water_soft_drinks	196	388
 POLPADORO	fruit_vegetables	4	5
+POLPETTE	meat	18	39
 POLPETTINE	meat	14	21
 POLPETTONE	meat	8	14
 POLPO	fish	25	35
 POLVERE	pantry	34	59
+POMEGRANATE	breakfast_sweets	2	5
+POMME	breakfast_sweets	31	67
+POMMES	breakfast_sweets	20	47
 POMODORI	fruit_vegetables	282	503
 POMODORINI	fruit_vegetables	44	75
+POMODORINO	pantry	11	23
 POMODORO	pantry	454	713
 POMPELMO	water_soft_drinks	43	44
 POPCORN	breakfast_sweets	41	45
@@ -2476,6 +2888,7 @@ POPS	breakfast_sweets	26	34
 PORC	meat	3	5
 PORCHETTA	cold_cuts	28	33
 PORCINI	fruit_vegetables	81	124
+PORK	cold_cuts	6	14
 PORRIDGE	breakfast_sweets	31	33
 PORTA	household	3	5
 PORTIONS	frozen	6	8
@@ -2485,8 +2898,11 @@ PORZIONI	dairy_eggs	3	5
 POTAGE	pantry	4	5
 POTATO	breakfast_sweets	17	26
 POTATOES	breakfast_sweets	4	8
+POUDRE	breakfast_sweets	9	19
 POULET	meat	14	20
+POUR	breakfast_sweets	23	49
 POWDER	breakfast_sweets	6	12
+POWER	breakfast_sweets	9	27
 POWERADE	water_soft_drinks	5	5
 PRAGA	cold_cuts	11	12
 PRALINATE	breakfast_sweets	19	21
@@ -2502,16 +2918,24 @@ PRECOTTE	bread_pasta_rice	4	5
 PRECOTTO	cold_cuts	10	11
 PRECUITE	bread_pasta_rice	7	7
 PREMIERE	pets	6	8
+PREMIUM	alcohol	20	79
+PREPARATION	breakfast_sweets	38	84
+PREPARATO	pantry	85	194
 PREPARAZIONE	breakfast_sweets	21	35
 PRESSATO	dairy_eggs	7	7
+PRESTIGE	breakfast_sweets	2	6
 PREZIOSI	breakfast_sweets	10	11
 PREZZEMOLO	frozen	12	21
 PRIMA	breakfast_sweets	20	30
+PRIMAVERA	breakfast_sweets	8	31
 PRIME	water_soft_drinks	6	9
+PRIMI	bread_pasta_rice	4	10
 PRIMITIVO	alcohol	47	49
+PRIMIZIA	fruit_vegetables	2	5
 PRIMO	dairy_eggs	35	53
 PRIMOSALE	dairy_eggs	36	36
 PRIMOSALINO	dairy_eggs	12	12
+PRINCIPE	bread_pasta_rice	2	6
 PRINGLES	breakfast_sweets	25	25
 PRIVOLAT	breakfast_sweets	9	9
 PROBIOS	breakfast_sweets	4	7
@@ -2539,25 +2963,34 @@ PROTECTION	personal_care	5	5
 PROTEICA	breakfast_sweets	44	65
 PROTEICHE	breakfast_sweets	6	12
 PROTEICI	breakfast_sweets	10	15
+PROTEICO	dairy_eggs	20	70
 PROTEIN	breakfast_sweets	222	373
+PROTEINE	breakfast_sweets	9	23
 PROTEX	breakfast_sweets	5	5
 PROTEZIONE	personal_care	4	6
 PROVOLA	dairy_eggs	99	102
 PROVOLETTA	dairy_eggs	5	5
 PROVOLONE	dairy_eggs	129	130
+PRUGNA	fruit_vegetables	6	18
 PRUGNE	pantry	68	99
 PRUNEAUX	pantry	5	5
 PUCCIA	bread_pasta_rice	7	8
 PUDDING	breakfast_sweets	11	18
 PUFF	breakfast_sweets	8	8
 PUFFED	breakfast_sweets	5	7
+PUGLIA	alcohol	19	50
 PUGLIESE	dairy_eggs	16	30
 PUGLIESI	bread_pasta_rice	65	95
+PULLED	meat	8	18
 PULPE	fruit_vegetables	11	19
+PUMPKIN	pantry	2	6
 PUNTA	cold_cuts	48	62
 PUNTE	fruit_vegetables	5	9
 PUNTINE	bread_pasta_rice	4	6
+PURA	pantry	9	25
+PURE	breakfast_sweets	19	51
 PUREA	breakfast_sweets	25	50
+PUREE	pantry	21	47
 PURINA	pets	20	20
 PURISSIMA	breakfast_sweets	5	5
 PURITY	personal_care	5	5
@@ -2571,35 +3004,47 @@ QUADROTTI	bread_pasta_rice	7	14
 QUADROTTO	breakfast_sweets	5	7
 QUADRUCCI	bread_pasta_rice	34	36
 QUAGLIA	dairy_eggs	6	6
+QUALITA	breakfast_sweets	18	38
 QUALITY	bread_pasta_rice	32	38
 QUARANTA	breakfast_sweets	5	5
 QUARK	dairy_eggs	5	5
 QUARTIROLO	dairy_eggs	20	20
+QUATTRO	bread_pasta_rice	4	10
 QUESO	dairy_eggs	27	29
 QUEUES	fish	7	7
 QUINOA	bread_pasta_rice	141	209
+QUOT	pantry	14	48
 RABARBARO	breakfast_sweets	7	10
 RACLETTE	dairy_eggs	5	5
+RADICCHIO	pantry	21	61
 RADLER	alcohol	12	13
 RAFFAELLO	breakfast_sweets	3	5
 RAFRAICHISSANTE	water_soft_drinks	42	58
+RAGU	pantry	75	157
 RAGUSA	dairy_eggs	4	5
+RAINBOW	breakfast_sweets	3	8
 RAISIN	water_soft_drinks	5	7
 RAISINS	breakfast_sweets	3	6
 RAMEN	bread_pasta_rice	9	11
 RAMO	fruit_vegetables	3	5
 RANA	bread_pasta_rice	9	11
+RAPA	frozen	7	15
+RAPE	pantry	8	21
 RASPBERRY	breakfast_sweets	8	15
 RAVIOLI	bread_pasta_rice	407	419
 RAVIOLINI	bread_pasta_rice	22	23
 RAVIOLO	bread_pasta_rice	8	9
 RAVIOLONI	bread_pasta_rice	20	23
 RAZZA	meat	9	12
+READY	breakfast_sweets	5	11
+REAL	bread_pasta_rice	6	15
+REALE	bread_pasta_rice	6	17
 REDORO	pantry	6	6
 REFRESCANTE	water_soft_drinks	5	5
 REGGIA	bread_pasta_rice	5	5
 REGGIANO	dairy_eggs	594	605
 REGIANO	dairy_eggs	17	17
+REGINA	frozen	9	19
 REGINELLE	bread_pasta_rice	7	9
 REGINETTE	bread_pasta_rice	6	6
 REGLISSE	breakfast_sweets	6	6
@@ -2612,13 +3057,19 @@ RIBE	bread_pasta_rice	101	102
 RIBES	breakfast_sweets	8	11
 RIBOLLA	alcohol	21	21
 RIBS	meat	9	11
+RICCA	breakfast_sweets	7	18
+RICCI	breakfast_sweets	2	6
 RICCIA	fruit_vegetables	5	8
 RICCIARELLI	breakfast_sweets	31	31
 RICCIO	fish	3	5
 RICCIOLI	bread_pasta_rice	10	17
 RICCIOLINE	breakfast_sweets	5	5
+RICCO	dairy_eggs	2	8
 RICCOTTA	dairy_eggs	6	7
+RICE	breakfast_sweets	72	145
+RICETTA	breakfast_sweets	14	32
 RICETTE	pantry	4	6
+RICH	pantry	2	6
 RICOLA	breakfast_sweets	7	7
 RICOPERTA	breakfast_sweets	8	8
 RICOPERTE	breakfast_sweets	35	38
@@ -2645,6 +3096,7 @@ RIPASSO	alcohol	21	21
 RIPIENA	breakfast_sweets	4	7
 RIPIENE	breakfast_sweets	37	49
 RIPIENI	breakfast_sweets	63	126
+RIPIENO	breakfast_sweets	16	36
 RISATINE	bread_pasta_rice	5	5
 RISCOSSA	bread_pasta_rice	19	19
 RISERVA	alcohol	11	21
@@ -2667,17 +3119,21 @@ ROBERTS	personal_care	6	6
 ROBIOLA	dairy_eggs	112	114
 ROBIOLINA	dairy_eggs	10	10
 ROBIOLINO	dairy_eggs	19	19
+ROCCA	alcohol	2	7
 ROCHER	breakfast_sweets	5	8
 ROCK	breakfast_sweets	4	5
 ROCKET	breakfast_sweets	7	8
 RODODENDRO	breakfast_sweets	6	6
 ROERO	alcohol	9	9
 ROLL	breakfast_sweets	40	53
+ROLLE	meat	2	7
 ROLLED	breakfast_sweets	7	8
 ROLLINI	breakfast_sweets	3	5
 ROLLS	breakfast_sweets	10	18
 ROMA	bread_pasta_rice	55	62
+ROMAGNA	dairy_eggs	22	48
 ROMAGNOLA	bread_pasta_rice	98	101
+ROMANA	bread_pasta_rice	17	53
 ROMANO	dairy_eggs	83	83
 ROND	bread_pasta_rice	3	5
 RONDELLE	fruit_vegetables	12	16
@@ -2685,15 +3141,21 @@ ROOIBOS	breakfast_sweets	9	10
 ROSA	pantry	49	97
 ROSATO	alcohol	38	39
 ROSE	alcohol	44	61
+ROSETTE	frozen	9	19
+ROSMARINO	breakfast_sweets	31	73
+ROSSA	water_soft_drinks	37	86
 ROSSANA	breakfast_sweets	3	5
 ROSSE	pantry	91	120
 ROSSI	pantry	34	56
+ROSSO	alcohol	170	359
 ROTELLA	breakfast_sweets	4	5
 ROTELLE	breakfast_sweets	9	11
 ROTOLO	meat	5	7
 ROTONDA	bread_pasta_rice	4	6
+ROUGE	alcohol	6	13
 ROUGES	pantry	3	5
 ROVAGNATI	cold_cuts	7	7
+ROYAL	pets	8	20
 ROYALE	frozen	4	5
 RUBATA	bread_pasta_rice	44	46
 RUBICONE	alcohol	18	18
@@ -2701,17 +3163,22 @@ RUCOLA	fruit_vegetables	54	68
 RUOTE	bread_pasta_rice	7	9
 RUSKS	breakfast_sweets	8	8
 RUSSA	pantry	5	8
+RUSTICA	pantry	23	65
+RUSTICHE	bread_pasta_rice	15	32
 RUSTICHELLE	breakfast_sweets	5	6
 RUSTICI	bread_pasta_rice	34	54
 RUSTICO	bread_pasta_rice	34	56
 SABLE	breakfast_sweets	5	5
 SABLES	breakfast_sweets	32	34
+SABOR	breakfast_sweets	6	14
 SABRINELLA	water_soft_drinks	5	5
 SACHER	breakfast_sweets	12	14
 SAER	alcohol	12	12
+SAFARI	dairy_eggs	2	5
 SAGRANTINO	alcohol	7	7
 SAGUARO	water_soft_drinks	6	6
 SAILA	breakfast_sweets	7	7
+SAINT	breakfast_sweets	4	11
 SAIWA	breakfast_sweets	8	8
 SALADA	cold_cuts	7	11
 SALADAS	breakfast_sweets	6	6
@@ -2721,8 +3188,10 @@ SALAMELLE	meat	5	6
 SALAMETTO	cold_cuts	5	6
 SALAMI	cold_cuts	25	26
 SALAMINI	cold_cuts	20	24
+SALAMINO	bread_pasta_rice	8	19
 SALAMOIA	pantry	16	24
 SALATA	dairy_eggs	22	32
+SALATE	breakfast_sweets	16	37
 SALATI	breakfast_sweets	52	69
 SALATINI	breakfast_sweets	6	8
 SALATO	breakfast_sweets	28	41
@@ -2741,6 +3210,7 @@ SALSA	pantry	581	630
 SALSICCE	meat	23	33
 SALSICCIA	cold_cuts	104	165
 SALT	breakfast_sweets	9	17
+SALTED	breakfast_sweets	13	27
 SALTELLI	bread_pasta_rice	6	9
 SALTIMBOCCA	bread_pasta_rice	13	13
 SALTY	breakfast_sweets	7	8
@@ -2761,18 +3231,26 @@ SANGRIA	alcohol	14	14
 SANGUE	alcohol	6	6
 SANNIO	alcohol	8	8
 SANPELLEGRINO	water_soft_drinks	9	9
+SANS	water_soft_drinks	21	50
 SANSA	pantry	15	15
 SANT	water_soft_drinks	15	28
+SANTA	dairy_eggs	16	35
 SANTAL	water_soft_drinks	8	9
 SANTHE	water_soft_drinks	8	9
 SANTO	alcohol	11	17
 SAOR	water_soft_drinks	3	5
 SAPONE	personal_care	54	54
 SAPONETTA	personal_care	10	10
+SAPORE	frozen	7	18
+SAPORI	bread_pasta_rice	14	51
+SAPORITA	bread_pasta_rice	3	8
+SAPORITO	meat	2	5
 SARACENI	breakfast_sweets	5	7
 SARACENO	breakfast_sweets	17	32
+SARCHIO	bread_pasta_rice	2	5
 SARDA	bread_pasta_rice	20	23
 SARDE	pantry	4	5
+SARDEGNA	alcohol	31	71
 SARDI	bread_pasta_rice	30	35
 SARDINA	fish	4	5
 SARDINE	pantry	47	63
@@ -2786,6 +3264,7 @@ SAUVIGNON	alcohol	42	43
 SAVEUR	breakfast_sweets	62	94
 SAVOIARDI	breakfast_sweets	41	42
 SBRISOLONA	breakfast_sweets	10	10
+SCAGLIE	dairy_eggs	6	17
 SCALDASOLE	dairy_eggs	7	7
 SCALDATELLI	breakfast_sweets	12	15
 SCALOGNO	pantry	9	10
@@ -2793,11 +3272,14 @@ SCALOPPINE	frozen	3	6
 SCAMORZA	dairy_eggs	214	216
 SCAMORZINA	dairy_eggs	8	8
 SCAMORZINE	dairy_eggs	14	16
+SCAMPI	fish	3	8
 SCANSANO	alcohol	6	6
 SCAROLA	pantry	9	15
 SCATOLA	pantry	17	30
 SCELTO	meat	6	8
+SCHAR	breakfast_sweets	4	9
 SCHERZETTO	breakfast_sweets	5	5
+SCHIACCIATA	bread_pasta_rice	3	9
 SCHIACCIATELLE	breakfast_sweets	5	7
 SCHIACCIATINA	breakfast_sweets	21	26
 SCHIACCIATINE	breakfast_sweets	26	28
@@ -2831,9 +3313,12 @@ SECHEES	fruit_vegetables	7	10
 SEDANI	bread_pasta_rice	47	47
 SEDANINI	bread_pasta_rice	29	31
 SEDANO	pantry	5	6
+SEEDS	bread_pasta_rice	4	11
 SEGALE	bread_pasta_rice	66	83
 SEITAN	bread_pasta_rice	93	93
 SELECTION	breakfast_sweets	21	33
+SELEX	dairy_eggs	6	17
+SELEZIONE	breakfast_sweets	16	35
 SELVAGGIO	fish	43	48
 SEME	bread_pasta_rice	9	12
 SEMI	pantry	546	904
@@ -2847,6 +3332,7 @@ SEMOULE	bread_pasta_rice	19	25
 SEMPLICE	pantry	6	8
 SEMPLICI	breakfast_sweets	11	18
 SEMPLICISSIMI	breakfast_sweets	24	24
+SEMPRE	breakfast_sweets	2	5
 SENAPE	pantry	102	103
 SENATORE	bread_pasta_rice	22	26
 SENF	pantry	10	10
@@ -2859,9 +3345,12 @@ SEPPIE	frozen	13	15
 SERRANO	cold_cuts	19	27
 SERVELADE	cold_cuts	23	25
 SESAM	bread_pasta_rice	5	9
+SESAME	bread_pasta_rice	14	30
 SESAMO	bread_pasta_rice	103	158
 SETACCIATA	breakfast_sweets	14	14
 SFILACCI	meat	10	12
+SFIZIOSA	fruit_vegetables	3	7
+SFIZIOSE	alcohol	2	5
 SFIZIOSI	pantry	5	8
 SFIZIOSO	frozen	4	5
 SFIZZY	breakfast_sweets	6	7
@@ -2892,10 +3381,16 @@ SHOWER	personal_care	7	7
 SHOYU	pantry	7	7
 SIBERIANI	pantry	6	6
 SIBILLA	bread_pasta_rice	4	6
+SICILIA	breakfast_sweets	16	65
+SICILIANA	pantry	25	52
+SICILIANE	breakfast_sweets	3	10
+SICILIANI	bread_pasta_rice	11	26
 SICILIANO	pantry	14	25
 SIENA	breakfast_sweets	28	29
 SIERO	personal_care	5	5
 SIGARETTE	other	4	5
+SIGMA	pantry	4	15
+SIGNOR	bread_pasta_rice	2	5
 SILA	fruit_vegetables	6	8
 SILANO	dairy_eggs	15	16
 SILVRETTA	dairy_eggs	6	6
@@ -2903,6 +3398,7 @@ SIMMENTHAL	pantry	11	18
 SIMPL	pets	20	20
 SIRACUSA	fruit_vegetables	9	10
 SIROP	water_soft_drinks	9	9
+SISA	breakfast_sweets	2	5
 SKIM	dairy_eggs	22	22
 SKIMMED	dairy_eggs	53	59
 SKIN	personal_care	6	9
@@ -2910,6 +3406,7 @@ SKINNY	bread_pasta_rice	3	6
 SKIPPER	water_soft_drinks	23	23
 SKYR	dairy_eggs	76	76
 SLICE	pantry	3	6
+SLICED	breakfast_sweets	3	8
 SLICES	dairy_eggs	3	6
 SLIM	breakfast_sweets	9	10
 SLINZEGA	cold_cuts	5	5
@@ -2923,6 +3420,7 @@ SMOKEY	breakfast_sweets	3	5
 SMOOTH	pantry	5	8
 SMOOTHIE	water_soft_drinks	9	17
 SNACK	breakfast_sweets	254	355
+SNACKS	breakfast_sweets	6	13
 SNAK	breakfast_sweets	5	9
 SNELLENTE	breakfast_sweets	7	7
 SNELLO	cold_cuts	11	11
@@ -2938,16 +3436,21 @@ SOFFIATA	breakfast_sweets	17	19
 SOFFIATO	breakfast_sweets	101	105
 SOFFICE	breakfast_sweets	17	34
 SOFFICETTE	cold_cuts	5	5
+SOFFICI	breakfast_sweets	3	7
 SOFFICINI	frozen	16	17
 SOFFIO	dairy_eggs	6	8
 SOFFRITTO	frozen	7	8
+SOFT	breakfast_sweets	20	48
 SOFTICROC	frozen	9	9
 SOGNI	breakfast_sweets	8	9
 SOGNO	breakfast_sweets	5	7
 SOIA	dairy_eggs	169	309
+SOJA	dairy_eggs	16	36
 SOJASUN	dairy_eggs	11	11
 SOLARE	personal_care	22	22
+SOLE	breakfast_sweets	11	38
 SOLLIEVO	breakfast_sweets	7	7
+SOLO	breakfast_sweets	12	36
 SOLUBILE	water_soft_drinks	53	104
 SOLUBLE	breakfast_sweets	9	9
 SOPPRESSATA	cold_cuts	5	6
@@ -2961,6 +3464,7 @@ SORGO	bread_pasta_rice	14	24
 SORI	bread_pasta_rice	4	5
 SORPRESA	breakfast_sweets	7	7
 SORPRESE	bread_pasta_rice	3	5
+SORRENTINA	bread_pasta_rice	4	9
 SORRENTO	alcohol	7	13
 SORRISI	breakfast_sweets	10	10
 SOSPIRI	breakfast_sweets	9	9
@@ -3013,19 +3517,27 @@ SPENCER	pantry	5	7
 SPERLARI	breakfast_sweets	4	5
 SPEZIE	pantry	7	11
 SPEZZATI	pantry	7	9
+SPEZZATINO	meat	3	7
 SPIANATA	cold_cuts	21	29
+SPICCHI	pantry	11	46
+SPICCHIO	cold_cuts	3	10
 SPICE	pantry	3	5
+SPICY	pantry	10	21
+SPIEDINI	fish	4	14
 SPILINGA	cold_cuts	11	20
 SPINACH	frozen	4	8
+SPINACI	frozen	76	181
 SPINACINE	meat	12	12
 SPINAT	bread_pasta_rice	4	5
 SPIRALI	bread_pasta_rice	5	6
 SPIRULINA	bread_pasta_rice	5	6
 SPONGE	breakfast_sweets	4	5
 SPORT	breakfast_sweets	14	24
+SPRAY	dairy_eggs	27	61
 SPREAD	breakfast_sweets	12	16
 SPREMUTA	water_soft_drinks	78	78
 SPREMUTE	water_soft_drinks	7	7
+SPRINT	breakfast_sweets	4	10
 SPRITE	water_soft_drinks	9	9
 SPRITZ	alcohol	9	14
 SPUMA	water_soft_drinks	15	18
@@ -3043,6 +3555,7 @@ STAGIONE	pantry	3	6
 STAGIONI	pantry	4	7
 STAR	breakfast_sweets	7	13
 STARS	breakfast_sweets	4	5
+STEAK	meat	2	8
 STEAM	pantry	3	6
 STECCHI	frozen	31	31
 STECCO	frozen	64	65
@@ -3054,6 +3567,7 @@ STELLINE	bread_pasta_rice	54	62
 STERILISED	pets	6	6
 STERILIZED	pets	6	6
 STEVIA	pantry	17	19
+STICK	breakfast_sweets	27	79
 STICKS	breakfast_sweets	28	49
 STILE	breakfast_sweets	5	7
 STINCO	cold_cuts	14	25
@@ -3065,8 +3579,10 @@ STRASCINATI	bread_pasta_rice	5	5
 STRAWBERRIES	breakfast_sweets	4	5
 STRAWBERRY	breakfast_sweets	20	38
 STRINGOZZI	bread_pasta_rice	5	5
+STRIPS	pets	2	5
 STRISCE	bread_pasta_rice	5	7
 STROLGHINO	cold_cuts	17	18
+STRONG	alcohol	4	11
 STROZZAPRETI	bread_pasta_rice	45	48
 STRUDEL	breakfast_sweets	30	39
 STRUDELINI	breakfast_sweets	7	7
@@ -3074,6 +3590,7 @@ STRUTTO	pantry	18	22
 STUDENT	breakfast_sweets	7	11
 STUFFED	bread_pasta_rice	3	5
 STUZZICHINI	breakfast_sweets	5	7
+STYLE	bread_pasta_rice	12	37
 STYLESSE	breakfast_sweets	12	12
 SUBLIME	breakfast_sweets	11	11
 SUBRIK	breakfast_sweets	5	5
@@ -3091,6 +3608,7 @@ SULTANINA	pantry	50	57
 SUMMER	water_soft_drinks	5	6
 SUNFLOWER	pantry	5	7
 SUNGOLD	fruit_vegetables	7	7
+SUPER	breakfast_sweets	25	71
 SUPERFINO	bread_pasta_rice	7	7
 SUPERIEUR	breakfast_sweets	13	13
 SUPERIOR	bread_pasta_rice	34	41
@@ -3098,6 +3616,7 @@ SUPERIORE	alcohol	26	29
 SUPERPREMIUM	pets	6	6
 SUPPLI	frozen	9	9
 SUPREM	pets	14	14
+SUPREMA	bread_pasta_rice	6	13
 SUPREME	breakfast_sweets	4	8
 SURGELATA	frozen	18	18
 SURGELATE	frozen	13	16
@@ -3119,11 +3638,14 @@ TABLETTES	breakfast_sweets	7	7
 TACCHINO	cold_cuts	214	295
 TAGGIASCA	pantry	8	8
 TAGGIASCHE	pantry	62	62
+TAGLIA	household	2	5
 TAGLIATA	meat	29	34
 TAGLIATE	fruit_vegetables	3	6
 TAGLIATELLE	bread_pasta_rice	189	203
 TAGLIATELLES	bread_pasta_rice	8	8
+TAGLIATI	pantry	16	38
 TAGLIERINI	bread_pasta_rice	13	13
+TAGLIO	cold_cuts	5	11
 TAGLIOLINE	bread_pasta_rice	5	5
 TAGLIOLINI	bread_pasta_rice	47	50
 TAGLIONI	bread_pasta_rice	6	6
@@ -3154,10 +3676,12 @@ TARTINER	breakfast_sweets	23	26
 TARTINES	breakfast_sweets	5	9
 TARTUFATA	pantry	13	14
 TARTUFI	breakfast_sweets	24	29
+TARTUFO	breakfast_sweets	67	205
 TARTUFONE	breakfast_sweets	4	7
 TASTE	fruit_vegetables	6	12
 TASTY	pets	4	8
 TAVERNELLO	alcohol	9	9
+TAVOLA	fruit_vegetables	13	27
 TAVOLETTA	breakfast_sweets	47	47
 TAZZA	breakfast_sweets	9	11
 TEDDI	dairy_eggs	5	5
@@ -3165,6 +3689,7 @@ TEFF	pantry	7	11
 TEGOLE	breakfast_sweets	10	10
 TELLA	breakfast_sweets	14	14
 TEMPEH	pantry	30	30
+TEMPO	dairy_eggs	2	6
 TEMPTATION	breakfast_sweets	8	8
 TENDRE	breakfast_sweets	6	6
 TENDRES	breakfast_sweets	4	7
@@ -3174,7 +3699,11 @@ TENTACOLI	fish	3	5
 TENTAZIONI	breakfast_sweets	6	7
 TEQUILA	alcohol	5	5
 TERIYAKI	pantry	14	16
+TERRA	dairy_eggs	13	32
+TERRE	alcohol	24	58
 TERRINE	pets	13	15
+TESORI	breakfast_sweets	4	10
+TEXAS	bread_pasta_rice	2	6
 THAI	bread_pasta_rice	14	23
 THAIBONNET	bread_pasta_rice	5	5
 THINS	breakfast_sweets	5	8
@@ -3189,6 +3718,7 @@ TIGULLIO	pantry	8	9
 TILSIT	dairy_eggs	4	5
 TIME	breakfast_sweets	5	9
 TIMILIA	bread_pasta_rice	8	9
+TIMO	pantry	7	15
 TINA	breakfast_sweets	9	9
 TIPO	pantry	77	148
 TIRA	breakfast_sweets	9	10
@@ -3201,6 +3731,7 @@ TISANE	breakfast_sweets	25	26
 TOAST	bread_pasta_rice	23	34
 TOASTED	breakfast_sweets	11	21
 TOASTS	bread_pasta_rice	6	7
+TOCCHETTI	bread_pasta_rice	9	20
 TOCKET	bread_pasta_rice	6	6
 TOFFEE	breakfast_sweets	15	16
 TOFU	pantry	92	93
@@ -3221,6 +3752,7 @@ TONIC	water_soft_drinks	21	29
 TONICA	water_soft_drinks	32	32
 TONNARELLI	bread_pasta_rice	14	17
 TONNATA	pantry	14	15
+TONNETTO	pets	6	14
 TONNO	pantry	932	1722
 TONNOTTO	fish	5	5
 TOPPING	pantry	11	15
@@ -3245,16 +3777,22 @@ TORTINA	breakfast_sweets	46	48
 TORTINE	breakfast_sweets	16	16
 TORTINI	breakfast_sweets	7	12
 TORTINO	breakfast_sweets	29	38
+TOSCANA	pantry	35	78
 TOSCANE	pantry	3	6
 TOSCANI	breakfast_sweets	38	45
+TOSCANO	cold_cuts	23	66
+TOSTATA	bread_pasta_rice	6	15
 TOSTATE	pantry	84	107
+TOSTATI	breakfast_sweets	60	122
 TOSTATO	breakfast_sweets	28	54
 TOTAL	dairy_eggs	18	23
 TOTANI	frozen	5	5
 TOTANO	frozen	9	14
 TOURNESOL	pantry	6	7
+TRADITIONAL	breakfast_sweets	5	14
 TRADIZIONALE	breakfast_sweets	79	137
 TRADIZIONALI	bread_pasta_rice	29	42
+TRADIZIONE	bread_pasta_rice	8	24
 TRAFILATA	bread_pasta_rice	17	17
 TRAFILATE	bread_pasta_rice	6	6
 TRAFILATI	bread_pasta_rice	19	19
@@ -3262,18 +3800,25 @@ TRAINER	pets	6	6
 TRAMEZZINI	bread_pasta_rice	25	39
 TRAMEZZINO	bread_pasta_rice	37	54
 TRANCE	frozen	6	6
+TRANCETTI	pantry	11	23
+TRANCHES	dairy_eggs	5	14
+TRANCI	pantry	22	53
 TRANCINI	breakfast_sweets	5	6
 TRANCINO	breakfast_sweets	10	10
+TRANCIO	pantry	27	94
 TRANCY	breakfast_sweets	8	8
 TRAPANESE	pantry	15	15
+TREBBIA	dairy_eggs	2	5
 TREBBIANO	alcohol	22	22
 TRECCE	bread_pasta_rice	9	14
 TRECCIA	dairy_eggs	34	39
 TRECCINE	breakfast_sweets	35	57
 TREE	personal_care	4	6
 TRENETTE	bread_pasta_rice	8	8
+TRENTINA	pantry	5	14
 TRENTINGRANA	dairy_eggs	8	8
 TRENTINO	dairy_eggs	20	34
+TRES	breakfast_sweets	2	6
 TREVENEZIE	alcohol	5	5
 TREVIGIANA	dairy_eggs	6	6
 TREVISO	alcohol	8	9
@@ -3285,8 +3830,11 @@ TRIFOLATI	fruit_vegetables	28	41
 TRIGO	bread_pasta_rice	6	7
 TRIGUSTO	frozen	5	6
 TRINITARIO	breakfast_sweets	7	7
+TRIO	bread_pasta_rice	9	19
+TRIPLE	breakfast_sweets	8	18
 TRIPLO	frozen	10	17
 TRIPPA	pantry	6	8
+TRIS	frozen	12	54
 TRITA	meat	8	8
 TRITATO	frozen	9	15
 TROCCOLI	bread_pasta_rice	20	20
@@ -3294,12 +3842,16 @@ TROFIE	bread_pasta_rice	82	83
 TROFIETTE	bread_pasta_rice	10	10
 TRONCHETTI	breakfast_sweets	5	6
 TRONCHETTO	breakfast_sweets	7	11
+TROPICAL	water_soft_drinks	13	31
+TROPICALE	water_soft_drinks	15	31
 TROPICALI	fish	4	8
 TROPICANA	water_soft_drinks	4	5
 TROTA	fish	24	33
 TROTTOLE	bread_pasta_rice	6	6
 TRUBLEND	dairy_eggs	7	7
+TRUFFE	dairy_eggs	4	13
 TRUFFES	breakfast_sweets	8	10
+TRUFFLE	pantry	4	9
 TRUVIA	pantry	5	5
 TUBETTI	bread_pasta_rice	14	15
 TUBETTINI	bread_pasta_rice	7	7
@@ -3309,6 +3861,7 @@ TUNISIA	fruit_vegetables	10	14
 TUORLO	dairy_eggs	9	11
 TUTTA	breakfast_sweets	8	9
 TUTTI	breakfast_sweets	8	13
+TUTTO	pantry	5	13
 TWICE	breakfast_sweets	9	9
 TWININGS	breakfast_sweets	4	5
 TWIST	breakfast_sweets	3	5
@@ -3321,6 +3874,7 @@ ULTRA	personal_care	13	24
 UMBRIA	pantry	5	7
 UMIDO	pets	3	6
 UNGHERESE	cold_cuts	51	51
+UNSALTED	dairy_eggs	2	5
 UOVA	dairy_eggs	1074	1138
 UOVO	breakfast_sweets	359	670
 UVETTA	breakfast_sweets	33	54
@@ -3329,12 +3883,20 @@ VACUUM	pantry	4	6
 VALDOBBIADENE	alcohol	30	31
 VALE	breakfast_sweets	3	6
 VALERIANA	fruit_vegetables	13	24
+VALFRUTTA	pantry	3	8
+VALLE	dairy_eggs	6	15
 VALLELATA	dairy_eggs	6	6
+VALLI	dairy_eggs	2	5
 VALPADANA	dairy_eggs	45	46
 VALPOLICELLA	alcohol	48	49
 VALSOIA	dairy_eggs	4	7
 VALSUGANA	bread_pasta_rice	5	6
 VALTELLINA	cold_cuts	113	178
+VALTELLINESE	bread_pasta_rice	2	5
+VANIGLIA	dairy_eggs	83	218
+VANILLA	dairy_eggs	14	39
+VANILLE	frozen	14	29
+VAPORE	pantry	11	26
 VARESE	dairy_eggs	7	8
 VARIEGATA	breakfast_sweets	9	9
 VARIEGATI	frozen	6	6
@@ -3342,14 +3904,22 @@ VARIEGATO	frozen	44	55
 VARIETA	fruit_vegetables	14	21
 VARZI	cold_cuts	6	6
 VASCHETTA	frozen	4	7
+VASSOIO	fruit_vegetables	3	7
 VECCHIO	dairy_eggs	7	13
 VEGAN	breakfast_sweets	29	56
+VEGANA	breakfast_sweets	6	16
+VEGANE	dairy_eggs	3	12
 VEGANI	breakfast_sweets	8	9
+VEGANO	dairy_eggs	8	22
+VEGE	pantry	2	5
 VEGETABLE	pantry	7	14
 VEGETABLES	frozen	5	9
+VEGETAL	dairy_eggs	2	7
+VEGETALE	dairy_eggs	74	182
 VEGETALI	frozen	11	20
 VEGETARIANA	bread_pasta_rice	5	7
 VEGETARIANO	frozen	4	5
+VEGGIE	breakfast_sweets	5	26
 VEGGY	breakfast_sweets	11	12
 VELETTE	bread_pasta_rice	7	7
 VELI	dairy_eggs	5	9
@@ -3359,8 +3929,10 @@ VELLUTATO	dairy_eggs	8	10
 VELO	pantry	47	47
 VELOCE	pantry	5	7
 VELOUTE	pantry	8	9
+VELVET	breakfast_sweets	2	6
 VENCHI	breakfast_sweets	7	7
 VENERE	bread_pasta_rice	31	34
+VENETA	breakfast_sweets	4	15
 VENETO	alcohol	26	36
 VENEZIA	breakfast_sweets	4	5
 VENEZIANA	breakfast_sweets	4	7
@@ -3377,6 +3949,7 @@ VERACE	frozen	6	10
 VERDE	breakfast_sweets	110	204
 VERDI	pantry	196	225
 VERDICCHIO	alcohol	30	30
+VERDURA	breakfast_sweets	4	10
 VERDURE	pantry	141	275
 VERDURI	frozen	7	7
 VERDUZZO	alcohol	10	10
@@ -3387,6 +3960,7 @@ VERMENTINO	alcohol	35	35
 VERMICELLI	bread_pasta_rice	27	27
 VERMOUTH	alcohol	4	5
 VERNACCIA	alcohol	17	19
+VERO	pantry	3	9
 VERONA	breakfast_sweets	18	20
 VERT	breakfast_sweets	18	18
 VERTES	pantry	6	8
@@ -3394,6 +3968,7 @@ VERTS	pantry	5	10
 VERZA	fruit_vegetables	3	6
 VESUVIO	bread_pasta_rice	5	5
 VIALONE	bread_pasta_rice	47	47
+VIANDE	bread_pasta_rice	5	14
 VICENTINI	breakfast_sweets	9	9
 VIENNETTA	frozen	5	5
 VIGNOLA	cold_cuts	4	7
@@ -3406,24 +3981,34 @@ VINAIGRETTE	pantry	5	5
 VINEGAR	pantry	8	9
 VINO	alcohol	869	958
 VINTAGE	breakfast_sweets	7	9
+VIOLA	pantry	3	8
 VIOLETTE	breakfast_sweets	5	5
 VIPITENO	dairy_eggs	12	12
 VIRGIN	pantry	31	32
 VIRGINIA	breakfast_sweets	9	9
 VIRGOLE	breakfast_sweets	6	6
+VIRTU	frozen	8	18
 VIRTUS	pets	6	6
 VISCIOLE	breakfast_sweets	12	12
 VISO	personal_care	20	20
+VITA	breakfast_sweets	8	29
+VITAL	breakfast_sweets	5	11
 VITALIS	breakfast_sweets	15	15
+VITALITA	bread_pasta_rice	2	6
 VITALITY	breakfast_sweets	5	8
 VITALIVE	pets	120	120
 VITAMIN	water_soft_drinks	3	5
+VITAMINA	breakfast_sweets	3	10
 VITASNELLA	dairy_eggs	11	14
+VITELLO	meat	18	40
 VITTORIA	alcohol	5	7
+VIVA	pantry	7	22
 VIVACE	breakfast_sweets	4	8
+VIVI	dairy_eggs	11	26
 VIVIDENT	breakfast_sweets	13	14
 VIVISI	breakfast_sweets	5	8
 VODKA	alcohol	37	37
+VOGLIA	breakfast_sweets	6	16
 VOLLKORN	breakfast_sweets	7	12
 VOLLMILCH	dairy_eggs	6	9
 VOLLMILCHSCHOKOLADE	breakfast_sweets	6	6
@@ -3444,8 +4029,10 @@ WALDHONIG	breakfast_sweets	6	6
 WALO	breakfast_sweets	7	7
 WASABI	pantry	6	9
 WATER	water_soft_drinks	22	24
+WATERMELON	breakfast_sweets	2	5
 WEIN	alcohol	5	6
 WEISSBIER	alcohol	8	8
+WEISSE	pantry	3	7
 WEISSWURST	cold_cuts	4	6
 WELL	breakfast_sweets	4	5
 WELLNESS	breakfast_sweets	11	15
@@ -3454,6 +4041,7 @@ WHEY	dairy_eggs	6	10
 WHISKAS	pets	10	10
 WHISKEY	alcohol	5	6
 WHISKY	alcohol	6	10
+WHITE	breakfast_sweets	31	73
 WHOLE	dairy_eggs	144	189
 WHOLEGRAIN	breakfast_sweets	6	9
 WHOLEMEAL	bread_pasta_rice	4	8
@@ -3477,6 +4065,7 @@ YAKISOBA	bread_pasta_rice	7	7
 YAKULT	dairy_eggs	6	7
 YAOURT	dairy_eggs	10	12
 YEAST	pantry	4	5
+YELLOW	breakfast_sweets	4	11
 YELLOWFIN	fish	3	6
 YOEGGS	breakfast_sweets	13	16
 YOGA	water_soft_drinks	10	12
@@ -3496,6 +4085,7 @@ ZANZIBAR	breakfast_sweets	6	6
 ZARTBITTER	breakfast_sweets	5	5
 ZEFIRO	pantry	5	5
 ZENZERO	breakfast_sweets	100	168
+ZERO	water_soft_drinks	132	281
 ZEROGRANO	breakfast_sweets	10	10
 ZEROLE	breakfast_sweets	7	7
 ZIBELLO	cold_cuts	7	7
@@ -3509,6 +4099,7 @@ ZUCCHERATO	breakfast_sweets	9	10
 ZUCCHERI	breakfast_sweets	42	71
 ZUCCHERINI	breakfast_sweets	5	6
 ZUCCHERO	pantry	287	351
+ZUCCHINE	frozen	25	67
 ZUEGG	water_soft_drinks	5	9
 ZUMO	water_soft_drinks	7	7
 ZUPPA	pantry	221	317
@@ -3558,11 +4149,14 @@ ZYMIL	dairy_eggs	20	20
 ~ALBA TRAMEZZINI	breakfast_sweets	59	60
 ~ALBATROS	frozen	12	21
 ~ALBEA	bread_pasta_rice	16	16
+~ALBERT HEIJN	dairy_eggs	2	5
 ~ALBERTENGO	breakfast_sweets	34	34
 ~ALBERTI	pantry	12	14
 ~ALBERTO POIATTI	bread_pasta_rice	62	66
 ~ALBIERO	dairy_eggs	8	8
 ~ALCASS	frozen	15	15
+~ALCE NERO	breakfast_sweets	56	172
+~ALDI	breakfast_sweets	51	189
 ~ALESTO	pantry	48	62
 ~ALEX THEORY	bread_pasta_rice	21	21
 ~ALFANO	pantry	10	12
@@ -3579,9 +4173,11 @@ ZYMIL	dairy_eggs	20	20
 ~ALMA	fruit_vegetables	14	17
 ~ALMARE	pantry	7	11
 ~ALMARE SEAFOOD	pantry	7	13
+~ALMAVERDE	pantry	4	9
 ~ALMAVERDE BIO	fruit_vegetables	43	85
 ~ALNATURA	breakfast_sweets	3	5
 ~ALPE PRAGAS	breakfast_sweets	4	7
+~ALPENSPITZ	dairy_eggs	6	14
 ~ALPENZU	breakfast_sweets	16	23
 ~ALPHAZER	breakfast_sweets	3	5
 ~ALPICORN	breakfast_sweets	5	5
@@ -3605,14 +4201,20 @@ ZYMIL	dairy_eggs	20	20
 ~AMBROSINI	meat	52	52
 ~AMBROSOLI	breakfast_sweets	10	10
 ~AMEDEI	breakfast_sweets	20	20
+~AMERICAN	bread_pasta_rice	2	6
 ~AMICA CHIPS	breakfast_sweets	66	69
 ~AMICA NATURA	frozen	10	11
 ~AMIO	pantry	12	14
+~AMO ESSERE	dairy_eggs	28	96
+~AMO ESSERE BIO	bread_pasta_rice	8	21
+~AMO ESSERE ECCELLENTE	pantry	5	19
+~AMO ESSERE VEG	dairy_eggs	10	25
 ~AMONATURA	pantry	7	9
 ~AMORETERRA	bread_pasta_rice	12	18
 ~ANFOSSO	pantry	12	13
 ~ANGELO PARODI	pantry	69	70
 ~ANGELO PORETTI	alcohol	24	24
+~ANIMA ITALIANA	breakfast_sweets	16	34
 ~ANNA	pantry	7	7
 ~ANNA P	breakfast_sweets	9	12
 ~ANNATURA	fruit_vegetables	5	7
@@ -3629,6 +4231,7 @@ ZYMIL	dairy_eggs	20	20
 ~ANTICHI PODERI JERZU	alcohol	9	9
 ~ANTICHI PODERI TOSCANI	bread_pasta_rice	21	21
 ~ANTICHI SAPORI DELLE MARCHE	bread_pasta_rice	13	13
+~ANTICO CASALE	pantry	13	31
 ~ANTICO CASTELLO	breakfast_sweets	37	37
 ~ANTICO FORNO LUCANO	breakfast_sweets	12	12
 ~ANTICO FRANTOIO	pantry	5	5
@@ -3652,6 +4255,9 @@ ZYMIL	dairy_eggs	20	20
 ~ARBI	frozen	28	29
 ~ARBOREA	dairy_eggs	202	202
 ~ARC EN CIEL	breakfast_sweets	12	20
+~ARCO	water_soft_drinks	5	11
+~ARCONATURA	bread_pasta_rice	3	7
+~ARD DISCOUNT	breakfast_sweets	111	353
 ~ARDEA	pantry	8	8
 ~ARGISOLE	dairy_eggs	8	8
 ~ARLA	dairy_eggs	5	5
@@ -3680,7 +4286,10 @@ ZYMIL	dairy_eggs	20	20
 ~ASSAI	breakfast_sweets	6	6
 ~ASTORIA	alcohol	42	42
 ~ASTRO	fish	10	10
+~ATHENA	fish	10	23
 ~ATTIMI DI BUONO	breakfast_sweets	24	24
+~AUCHAN	breakfast_sweets	28	78
+~AUCHAN BIO	bread_pasta_rice	3	8
 ~AULUS	pantry	5	5
 ~AURICCHIO	dairy_eggs	43	43
 ~AURIGA	pantry	23	24
@@ -3712,15 +4321,18 @@ ZYMIL	dairy_eggs	20	20
 ~BARBIERI	breakfast_sweets	3	6
 ~BARESA	pantry	20	24
 ~BARGILLI	breakfast_sweets	7	7
+~BARILLA	bread_pasta_rice	164	336
 ~BARILLA G E R FRATELLI SPA	bread_pasta_rice	5	10
 ~BARONI	breakfast_sweets	25	25
 ~BARTOLINI	bread_pasta_rice	18	35
+~BASKO	cold_cuts	3	8
 ~BASSI	dairy_eggs	8	8
 ~BASSO	pantry	16	16
 ~BASTIAN	pantry	6	6
 ~BATTAGLIO	fruit_vegetables	5	6
 ~BATTISTERO	breakfast_sweets	14	14
 ~BAUER	pantry	7	7
+~BAULE VOLANTE	breakfast_sweets	60	137
 ~BAULI	breakfast_sweets	322	331
 ~BAVARIA	alcohol	6	9
 ~BAYERNLAND	dairy_eggs	24	24
@@ -3743,6 +4355,9 @@ ZYMIL	dairy_eggs	20	20
 ~BENE SI	dairy_eggs	16	22
 ~BENE SI COOP	breakfast_sweets	5	8
 ~BENEDUCE	dairy_eggs	12	12
+~BENESI	dairy_eggs	10	22
+~BENNATI	bread_pasta_rice	20	48
+~BENNET	breakfast_sweets	173	667
 ~BENVOLIO	pantry	17	19
 ~BEPPINO OCCELLI	dairy_eggs	5	5
 ~BERETTA	cold_cuts	113	130
@@ -3768,15 +4383,19 @@ ZYMIL	dairy_eggs	20	20
 ~BIANCOFORNO	breakfast_sweets	91	95
 ~BIANCOVISO	dairy_eggs	12	12
 ~BIFFI	pantry	107	114
+~BILLA	bread_pasta_rice	2	5
 ~BINDI	breakfast_sweets	27	28
 ~BIO CANSIGLIO	dairy_eggs	6	6
 ~BIO COMPANY	breakfast_sweets	4	7
 ~BIO GRANORO	bread_pasta_rice	20	20
 ~BIO GUSTIAMO	pantry	5	10
 ~BIO IMKEREI FUCHSSTEINER	breakfast_sweets	11	11
+~BIO NATURA	breakfast_sweets	6	17
 ~BIO ORGANIC	bread_pasta_rice	4	7
 ~BIO ORGANICA ITALIA	pantry	10	11
 ~BIO ORTO	pantry	5	6
+~BIO RICCHI	bread_pasta_rice	3	12
+~BIO TE	dairy_eggs	3	8
 ~BIO VOM BERG	dairy_eggs	6	6
 ~BIOALLEVA	meat	15	17
 ~BIOBONTA	pantry	22	22
@@ -3816,8 +4435,10 @@ ZYMIL	dairy_eggs	20	20
 ~BONCHEF	frozen	9	9
 ~BONDI	bread_pasta_rice	22	24
 ~BONDIS	pantry	4	7
+~BONDUELLE	fruit_vegetables	31	77
 ~BONDUELLE RESTAURATION	frozen	5	9
 ~BONELLE	breakfast_sweets	15	15
+~BONGIOVANNI	pantry	7	18
 ~BONI	dairy_eggs	11	11
 ~BONIFANTI	breakfast_sweets	12	12
 ~BONIZZI	dairy_eggs	8	9
@@ -3865,6 +4486,7 @@ ZYMIL	dairy_eggs	20	20
 ~BREZZO	breakfast_sweets	138	161
 ~BRICCO DELLE ROSE	breakfast_sweets	5	5
 ~BRIMI	dairy_eggs	57	57
+~BRIO	breakfast_sweets	5	11
 ~BRIOCHE PASQUIER	breakfast_sweets	5	6
 ~BRISTOT	breakfast_sweets	22	22
 ~BRIZIO	cold_cuts	9	9
@@ -3874,13 +4496,17 @@ ZYMIL	dairy_eggs	20	20
 ~BRUNORI	bread_pasta_rice	38	42
 ~BRUSA	breakfast_sweets	9	14
 ~BUD POWER	pantry	3	5
+~BUDGET	pantry	4	9
+~BUITONI	bread_pasta_rice	35	77
 ~BULK	pantry	3	6
 ~BUON GUSTO TRENTINO	bread_pasta_rice	6	6
 ~BUON ORA	breakfast_sweets	9	9
 ~BUON PIEMONTESI	bread_pasta_rice	17	17
 ~BUONA COMPAGNIA GOURMET	bread_pasta_rice	16	28
 ~BUONA DI LATTE	dairy_eggs	6	6
+~BUONA SPESA	dairy_eggs	7	19
 ~BUONGIORNO FRESCHEZZA	fruit_vegetables	9	9
+~BUONGIORNO NATURA	breakfast_sweets	29	69
 ~BUONI DI NATURA	pantry	10	15
 ~BUONI SAPORI	dairy_eggs	9	9
 ~BUONIDEA	pantry	7	10
@@ -3896,9 +4522,11 @@ ZYMIL	dairy_eggs	20	20
 ~CA DEL BOSCO	fruit_vegetables	9	11
 ~CA DEL GRANBOSCO	breakfast_sweets	13	13
 ~CA DELL ORTO	pantry	18	33
+~CABER	bread_pasta_rice	5	12
 ~CABRIONI	breakfast_sweets	21	21
 ~CACAO	breakfast_sweets	16	16
 ~CADIS	alcohol	33	33
+~CADORO	dairy_eggs	4	9
 ~CAFACCIOLI	bread_pasta_rice	5	9
 ~CAFFAREL	breakfast_sweets	48	50
 ~CAFFE CARRACCI	breakfast_sweets	5	5
@@ -3914,12 +4542,14 @@ ZYMIL	dairy_eggs	20	20
 ~CALVE	pantry	63	65
 ~CALVISIUS	fish	13	13
 ~CALVO	pantry	45	65
+~CAMEO	breakfast_sweets	67	153
 ~CAMOSCIO D ORO	dairy_eggs	9	9
 ~CAMPAGNOLA	dairy_eggs	5	8
 ~CAMPANINI	bread_pasta_rice	18	18
 ~CAMPI REALI	frozen	31	31
 ~CAMPIELLO	breakfast_sweets	24	24
 ~CAMPINA	dairy_eggs	5	5
+~CAMPISI	pantry	19	41
 ~CAMPO	pantry	4	5
 ~CAMPO D ORO	pantry	7	10
 ~CAMPO DEI FIORI	dairy_eggs	21	22
@@ -3957,12 +4587,19 @@ ZYMIL	dairy_eggs	20	20
 ~CAROZZI	dairy_eggs	23	23
 ~CARPANO	dairy_eggs	4	7
 ~CARRARO	breakfast_sweets	5	6
+~CARREFOUR	breakfast_sweets	1076	2631
+~CARREFOUR BIO	breakfast_sweets	124	319
+~CARREFOUR CLASSIC	breakfast_sweets	22	59
+~CARREFOUR DISCOUNT	breakfast_sweets	13	38
+~CARREFOUR EXTRA	breakfast_sweets	11	41
 ~CARREFOUR FRANCE	breakfast_sweets	112	221
 ~CARREFOUR KIDS	breakfast_sweets	12	13
+~CARREFOUR ORIGINAL	breakfast_sweets	3	7
 ~CARREFOUR SELECTION	breakfast_sweets	18	21
 ~CARREFOUR SENSATION	breakfast_sweets	13	22
 ~CARTE D OR	frozen	24	28
 ~CARTE NOIRE	breakfast_sweets	4	5
+~CASA ALI	breakfast_sweets	6	17
 ~CASA BONELLI	cold_cuts	4	5
 ~CASA BURATTI	bread_pasta_rice	27	27
 ~CASA DEI CAPPELLETTI	bread_pasta_rice	10	10
@@ -4051,6 +4688,7 @@ ZYMIL	dairy_eggs	20	20
 ~CHACAO	breakfast_sweets	7	7
 ~CHEF	dairy_eggs	16	21
 ~CHEF A CASA	breakfast_sweets	12	15
+~CHEF SELECT	bread_pasta_rice	19	40
 ~CHERCHI	bread_pasta_rice	9	9
 ~CHIANTI SALUMI	cold_cuts	20	20
 ~CHIARELLA	water_soft_drinks	5	5
@@ -4071,17 +4709,23 @@ ZYMIL	dairy_eggs	20	20
 ~CIOCCOLATO GOURMET	breakfast_sweets	5	5
 ~CIOKARRUA	breakfast_sweets	32	32
 ~CIPRESSI IN CHIANTI	cold_cuts	9	9
+~CIPRIANI	bread_pasta_rice	3	7
 ~CIPSTER	breakfast_sweets	6	6
 ~CIRESA	dairy_eggs	10	10
 ~CIRIGLIANA	dairy_eggs	9	9
 ~CIRILLO	dairy_eggs	5	5
 ~CIRIO	pantry	59	66
+~CIRO AMODIO	dairy_eggs	21	44
 ~CIS COMPAGNIA ITALIANA SALI	pantry	31	31
 ~CISSVA	dairy_eggs	11	11
 ~CITRES	pantry	68	73
 ~CITTERIO	cold_cuts	113	117
+~CLASSIC	bread_pasta_rice	5	17
 ~CLECA	pantry	14	17
 ~CLEMENTE	pantry	41	41
+~CLUB PREMIUM	bread_pasta_rice	2	6
+~CMI CARREFOUR MARCHANDISES INTERNATIONALES	water_soft_drinks	5	13
+~COAL	breakfast_sweets	25	98
 ~COATI	cold_cuts	28	28
 ~COCA COLA	water_soft_drinks	68	69
 ~COCA COLA SERVICES SA NV	water_soft_drinks	5	5
@@ -4112,6 +4756,7 @@ ZYMIL	dairy_eggs	20	20
 ~COMPAGNIA DEI MARI	fish	12	12
 ~COMPAGNIA SPECIALITA ALIMENTARI LIGURI	pantry	10	10
 ~COMUNI	dairy_eggs	18	18
+~CONAD	breakfast_sweets	358	1737
 ~CONAD PIACERSI	dairy_eggs	5	8
 ~CONAD YOGURT	dairy_eggs	6	6
 ~CONDI	pantry	6	7
@@ -4119,6 +4764,7 @@ ZYMIL	dairy_eggs	20	20
 ~CONFISERIE FIRENZE	breakfast_sweets	5	6
 ~CONSERVE ITALIA	water_soft_drinks	123	240
 ~CONSERVIERA ADRIATICA	fish	30	36
+~CONSILIA	breakfast_sweets	171	666
 ~CONSORCIO	fish	8	11
 ~CONSORZIO CHICLERO	breakfast_sweets	8	8
 ~CONSORZIO ORI	pantry	3	6
@@ -4126,6 +4772,9 @@ ZYMIL	dairy_eggs	20	20
 ~CONTADINELLA	bread_pasta_rice	5	5
 ~CONTIRISO	bread_pasta_rice	6	6
 ~CONTORNO	pantry	6	7
+~COOP	breakfast_sweets	406	1965
+~COOP FIORFIORE	dairy_eggs	2	5
+~COOP VIVI VERDE	bread_pasta_rice	3	9
 ~COOP YOGURT	dairy_eggs	7	7
 ~COOPERATIVA ALLEVATORI OVINI	dairy_eggs	8	8
 ~COOPERATIVA LATTERIA VIPITENO	dairy_eggs	61	69
@@ -4141,6 +4790,7 @@ ZYMIL	dairy_eggs	20	20
 ~CORSINI	breakfast_sweets	13	13
 ~CORTE BUONA	cold_cuts	4	5
 ~CORTESE	water_soft_drinks	26	26
+~CORTILIA	dairy_eggs	39	117
 ~COSI COM E	fruit_vegetables	17	26
 ~COSSU	bread_pasta_rice	10	10
 ~COSTA D ORO	pantry	28	28
@@ -4149,6 +4799,7 @@ ZYMIL	dairy_eggs	20	20
 ~COTTINTAVOLA	fruit_vegetables	30	35
 ~COVIM	breakfast_sweets	5	5
 ~CRADEL	breakfast_sweets	49	49
+~CRAI	breakfast_sweets	159	610
 ~CRASTAN	breakfast_sweets	37	51
 ~CREA	breakfast_sweets	5	5
 ~CREAMAMORE	frozen	7	7
@@ -4177,12 +4828,14 @@ ZYMIL	dairy_eggs	20	20
 ~CUOR DI FORNO	breakfast_sweets	27	27
 ~CUOR DI MALGA	dairy_eggs	37	38
 ~CUOR DI MIELE	breakfast_sweets	12	12
+~CUOR DI SCELTA	pantry	4	11
 ~CUOR DI TERRA	breakfast_sweets	5	10
 ~CUORE	pantry	3	6
 ~CUORE DELL ISOLA	bread_pasta_rice	16	28
 ~CUORE DI FRUTTA	fruit_vegetables	4	7
 ~CUORE MEDITERRANEO	bread_pasta_rice	12	20
 ~CUORE VEG	dairy_eggs	4	5
+~CUOREDI	bread_pasta_rice	4	12
 ~CUORENERO	breakfast_sweets	13	13
 ~CUPIDO	breakfast_sweets	11	11
 ~CUPIELLO	breakfast_sweets	20	20
@@ -4206,6 +4859,7 @@ ZYMIL	dairy_eggs	20	20
 ~DALLA TORRE	dairy_eggs	19	19
 ~DALLARI	bread_pasta_rice	9	10
 ~DALLI CARILLO	dairy_eggs	14	14
+~DAMIANO	breakfast_sweets	14	29
 ~DAMMANN FRERES	breakfast_sweets	7	8
 ~DANACOL	dairy_eggs	6	6
 ~DANETTE	dairy_eggs	7	7
@@ -4225,12 +4879,14 @@ ZYMIL	dairy_eggs	20	20
 ~DE NIGRIS	pantry	20	20
 ~DE RICA	pantry	17	30
 ~DECI OVA	bread_pasta_rice	6	6
+~DECO	breakfast_sweets	210	789
 ~DEFENDI	dairy_eggs	6	6
 ~DEL CAMPO	meat	14	17
 ~DEL CASTELLO	bread_pasta_rice	10	10
 ~DEL COLLE	pantry	31	54
 ~DEL CONTE	breakfast_sweets	12	12
 ~DEL GIUDICE	dairy_eggs	42	42
+~DEL MONTE	fruit_vegetables	9	23
 ~DEL SOLE	bread_pasta_rice	7	7
 ~DEL ZOPPO	cold_cuts	40	43
 ~DELACRE	breakfast_sweets	9	9
@@ -4238,7 +4894,9 @@ ZYMIL	dairy_eggs	20	20
 ~DELGRANO	bread_pasta_rice	12	17
 ~DELICATESSE	cold_cuts	16	16
 ~DELICIA	breakfast_sweets	7	7
+~DELICIOUS	fish	2	5
 ~DELICIUS	fish	58	70
+~DELIDOR	pantry	5	11
 ~DELIGUSTI	fish	26	27
 ~DELIKAT	breakfast_sweets	13	15
 ~DELIZIA	dairy_eggs	4	5
@@ -4253,6 +4911,8 @@ ZYMIL	dairy_eggs	20	20
 ~DELL ISOLA	dairy_eggs	7	7
 ~DELSER	breakfast_sweets	41	42
 ~DELTA	dairy_eggs	15	15
+~DELUXE	breakfast_sweets	36	116
+~DELUXE LIDL	bread_pasta_rice	3	7
 ~DELVERDE	bread_pasta_rice	23	25
 ~DELY DAY	breakfast_sweets	6	7
 ~DEMETER	bread_pasta_rice	22	24
@@ -4261,6 +4921,8 @@ ZYMIL	dairy_eggs	20	20
 ~DERBY	water_soft_drinks	41	57
 ~DESANTIS	pantry	26	27
 ~DESIRA	dairy_eggs	21	21
+~DESPAR	breakfast_sweets	303	1105
+~DESPAR PREMIUM	water_soft_drinks	3	13
 ~DESPAR VITAL	breakfast_sweets	3	5
 ~DESTEFANO	bread_pasta_rice	10	10
 ~DEVELEY	pantry	50	51
@@ -4277,6 +4939,7 @@ ZYMIL	dairy_eggs	20	20
 ~DIANO	dairy_eggs	10	10
 ~DIANO CASEARIA	dairy_eggs	34	34
 ~DIBENEDETTO	bread_pasta_rice	17	18
+~DICO	dairy_eggs	67	314
 ~DICRODO	dairy_eggs	7	7
 ~DIETOR	pantry	7	7
 ~DIETORELLE	breakfast_sweets	14	14
@@ -4284,10 +4947,12 @@ ZYMIL	dairy_eggs	20	20
 ~DILECCE	pantry	18	18
 ~DILMOOR	alcohol	72	102
 ~DIME	fruit_vegetables	7	7
+~DIMMIDISI	pantry	20	47
 ~DINO CORSINI	breakfast_sweets	42	42
 ~DIPPIU	pantry	11	11
 ~DISARONNO	alcohol	10	10
 ~DISTILLERIA MARZADRO	alcohol	13	13
+~DIVELLA	breakfast_sweets	36	77
 ~DMBIO	breakfast_sweets	28	48
 ~DOEMI	breakfast_sweets	50	50
 ~DOLCE BONTA	bread_pasta_rice	31	37
@@ -4332,8 +4997,10 @@ ZYMIL	dairy_eggs	20	20
 ~DORIA	breakfast_sweets	62	76
 ~DORITOS	breakfast_sweets	5	6
 ~DOUCE VALLEE	breakfast_sweets	4	8
+~DR OETKER	breakfast_sweets	57	131
 ~DRAGO	bread_pasta_rice	35	43
 ~DROGHERIA ALIMENTARI	pantry	165	166
+~DUC DE COEUR	dairy_eggs	6	14
 ~DUCA DEGLI ABRUZZI	breakfast_sweets	5	5
 ~DUCA MOSCATI	breakfast_sweets	6	6
 ~DUCALE	meat	4	7
@@ -4349,9 +5016,11 @@ ZYMIL	dairy_eggs	20	20
 ~EATALY	breakfast_sweets	3	6
 ~ECCELLENZE DEL GUSTO	pantry	4	5
 ~ECONOCE	pantry	7	9
+~ECOR	bread_pasta_rice	86	235
 ~EDEKA	cold_cuts	4	7
 ~EFFEPI	frozen	20	20
 ~EHRMANN	dairy_eggs	10	11
+~EISMANN	bread_pasta_rice	9	22
 ~EKORIGIN	bread_pasta_rice	11	11
 ~EL TEQUITO	pantry	4	8
 ~ELAH	pantry	22	38
@@ -4371,10 +5040,12 @@ ZYMIL	dairy_eggs	20	20
 ~ENVIA	dairy_eggs	5	5
 ~EPIU	dairy_eggs	29	29
 ~EPPINGER	breakfast_sweets	13	13
+~EQUILIBRA	breakfast_sweets	8	17
 ~ERBALIS	breakfast_sweets	14	14
 ~ERBAMEA	breakfast_sweets	75	75
 ~ERCOLI	bread_pasta_rice	7	7
 ~ERIDANIA	pantry	48	56
+~ERIDANOUS	pantry	6	19
 ~ERIKA	frozen	15	15
 ~ERMES FONTANA	cold_cuts	15	15
 ~ESCA	frozen	41	42
@@ -4382,11 +5053,16 @@ ZYMIL	dairy_eggs	20	20
 ~ESPRESSO ITALIA	breakfast_sweets	5	5
 ~ESPRIT DE FETE	breakfast_sweets	15	17
 ~ESSEGEL	frozen	10	10
+~ESSELUNGA	breakfast_sweets	302	1340
+~ESSELUNGA BIO	pantry	5	17
+~ESSELUNGA EQUILIBRIO	bread_pasta_rice	5	15
+~ESSELUNGA TOP	bread_pasta_rice	7	18
 ~ESSELUNGA YOGURT	dairy_eggs	5	5
 ~ESTATHE	breakfast_sweets	8	13
 ~ESTRA FRUTTA	water_soft_drinks	6	6
 ~ETHNOS	pantry	5	7
 ~ETNA	bread_pasta_rice	13	13
+~ETNATOST	breakfast_sweets	9	20
 ~EURIAL	dairy_eggs	8	8
 ~EURO COMPANY	pantry	20	27
 ~EUROCEREALI	pantry	11	14
@@ -4395,6 +5071,7 @@ ZYMIL	dairy_eggs	20	20
 ~EUROFRESH	dairy_eggs	21	41
 ~EUROMAR	fish	7	7
 ~EUROPIZZA	breakfast_sweets	12	13
+~EUROSPIN	breakfast_sweets	586	2002
 ~EUROVERDE	pantry	55	61
 ~EUROVO	dairy_eggs	51	54
 ~EVERTON	breakfast_sweets	18	22
@@ -4402,9 +5079,11 @@ ZYMIL	dairy_eggs	20	20
 ~EXQUISA	dairy_eggs	26	29
 ~EXTRA	breakfast_sweets	3	6
 ~F B F	breakfast_sweets	123	124
+~F LLI ARENA	pantry	30	102
 ~F LLI CELLINO	bread_pasta_rice	67	68
 ~F LLI CHIAVERINI C	breakfast_sweets	13	14
 ~F LLI FEOLA CARLOFORTE	pantry	12	13
+~F LLI REBECCHI	pantry	8	20
 ~F LLI RUSSO	alcohol	6	6
 ~FABBRI	water_soft_drinks	28	46
 ~FABIANELLI	bread_pasta_rice	50	50
@@ -4424,11 +5103,13 @@ ZYMIL	dairy_eggs	20	20
 ~FARABELLA	bread_pasta_rice	47	54
 ~FARCHIONI	pantry	44	49
 ~FARINELLA	bread_pasta_rice	10	18
+~FARMA CO	frozen	6	14
 ~FARMO	bread_pasta_rice	33	35
 ~FARSER	breakfast_sweets	21	21
 ~FAST FRESCO	pantry	16	16
 ~FATANO	pantry	10	13
 ~FATINA	pantry	73	98
+~FATTI BUONI	breakfast_sweets	10	24
 ~FATTIN PASTA	bread_pasta_rice	6	6
 ~FATTORA	bread_pasta_rice	6	7
 ~FATTORIA BUON AMORE	breakfast_sweets	4	5
@@ -4441,6 +5122,7 @@ ZYMIL	dairy_eggs	20	20
 ~FATTORIA S ROCCO	dairy_eggs	10	10
 ~FATTORIA SCALDASOLE	dairy_eggs	4	5
 ~FATTORIA SICILSOLE	breakfast_sweets	5	5
+~FATTORIA SILA	pantry	7	15
 ~FATTORIE CREMONA	dairy_eggs	7	7
 ~FATTORIE DEGLI ALBURNI	dairy_eggs	14	14
 ~FATTORIE DONNA GIULIA	dairy_eggs	33	33
@@ -4477,17 +5159,24 @@ ZYMIL	dairy_eggs	20	20
 ~FIN CARRE	breakfast_sweets	6	6
 ~FINDUS	frozen	173	199
 ~FINEST BAKERY	breakfast_sweets	15	16
+~FINI	bread_pasta_rice	45	92
 ~FIOR DI FORNO	breakfast_sweets	7	8
+~FIOR DI LOTO	breakfast_sweets	61	159
 ~FIOR DI MASO	dairy_eggs	54	55
 ~FIOR DI NATURA	dairy_eggs	10	20
 ~FIOR DI PASTA	bread_pasta_rice	13	15
 ~FIOR DI SCELTA	cold_cuts	12	20
+~FIOR FIORE	dairy_eggs	2	6
+~FIOR FIORE COOP	dairy_eggs	3	10
 ~FIORANI	meat	30	35
 ~FIORAVANTI	frozen	6	6
 ~FIORDIMONTE	bread_pasta_rice	19	19
 ~FIORDIPRIMI	frozen	16	16
 ~FIORE	bread_pasta_rice	9	16
 ~FIORE DI PUGLIA	bread_pasta_rice	42	50
+~FIORENTINI	breakfast_sweets	64	141
+~FIORFIORE	pantry	14	61
+~FIORFIORE COOP	dairy_eggs	7	32
 ~FIORILE	bread_pasta_rice	4	5
 ~FIORITAL	fish	42	45
 ~FIORUCCI	cold_cuts	16	20
@@ -4506,6 +5195,7 @@ ZYMIL	dairy_eggs	20	20
 ~FONTANETO	bread_pasta_rice	5	6
 ~FONTE ILARIA	water_soft_drinks	32	33
 ~FONTI DI CRODO	water_soft_drinks	7	7
+~FOOD FOR ALL	breakfast_sweets	15	35
 ~FOODLAB	fish	78	79
 ~FOODNESS	breakfast_sweets	47	53
 ~FOODSPRING	breakfast_sweets	14	25
@@ -4556,6 +5246,7 @@ ZYMIL	dairy_eggs	20	20
 ~FRESCOLAT	dairy_eggs	55	60
 ~FRESCOMIX	water_soft_drinks	8	8
 ~FRESCOPIADA	bread_pasta_rice	10	10
+~FRESHONA	pantry	16	37
 ~FRIGO FORNO	frozen	6	6
 ~FROLSI	breakfast_sweets	15	15
 ~FRONERI	frozen	19	19
@@ -4588,6 +5279,7 @@ ZYMIL	dairy_eggs	20	20
 ~FUZETEA	breakfast_sweets	9	9
 ~GADESCHI	breakfast_sweets	11	11
 ~GAGLIANO MARCATI	alcohol	10	11
+~GAIA	frozen	2	7
 ~GALAK	breakfast_sweets	10	10
 ~GALBANI	dairy_eggs	114	129
 ~GALBANI SANTA LUCIA	dairy_eggs	5	5
@@ -4611,6 +5303,7 @@ ZYMIL	dairy_eggs	20	20
 ~GASTONE	bread_pasta_rice	14	15
 ~GASTONE LAGO	breakfast_sweets	128	128
 ~GASTREGHINI	bread_pasta_rice	4	5
+~GASTRONAUTA	breakfast_sweets	7	20
 ~GASTRONOMIA DI MARE	fish	6	7
 ~GASTRONOMIA PACI	pantry	8	8
 ~GASTRONOMIA TOSCANA	pantry	6	6
@@ -4680,8 +5373,12 @@ ZYMIL	dairy_eggs	20	20
 ~GIUSTO	breakfast_sweets	78	86
 ~GLI AIRONI	bread_pasta_rice	13	13
 ~GLI ARTIGIANALI SENZA GLUTINE	breakfast_sweets	4	5
+~GLI SPESOTTI	bread_pasta_rice	3	10
+~GLI SPESOTTI COOP	pantry	4	10
+~GLISPESOTTI	dairy_eggs	2	8
 ~GLORIOSO	meat	17	18
 ~GNOCCO CHEF	bread_pasta_rice	6	6
+~GO TAN	dairy_eggs	2	5
 ~GOCCIA DI CARNIA	water_soft_drinks	6	6
 ~GOLDEN BRIDGE	breakfast_sweets	7	7
 ~GOLDEN SUN	bread_pasta_rice	5	5
@@ -4691,7 +5388,9 @@ ZYMIL	dairy_eggs	20	20
 ~GOLOSITA DEI TRULLI	bread_pasta_rice	30	30
 ~GOLOSITA SANNITE	dairy_eggs	11	16
 ~GONNELLI	pantry	8	8
+~GOOD CHOICE	water_soft_drinks	2	5
 ~GORIZIANA CAFFE	breakfast_sweets	5	5
+~GOURMET	breakfast_sweets	2	6
 ~GOURMET FINEST CUISINE	breakfast_sweets	7	12
 ~GR A M M	bread_pasta_rice	85	87
 ~GRAMM	breakfast_sweets	17	20
@@ -4731,6 +5430,7 @@ ZYMIL	dairy_eggs	20	20
 ~GRISSINIFICIO DERBY	breakfast_sweets	4	6
 ~GROM	breakfast_sweets	3	6
 ~GRONDONA	breakfast_sweets	18	18
+~GROUPE CARREFOUR	water_soft_drinks	8	22
 ~GRUPPO ALIMENTARE AMBROSINI	bread_pasta_rice	7	7
 ~GRUPPO ALIMENTARE TOSCANO	breakfast_sweets	7	7
 ~GRUPPO FINI	bread_pasta_rice	27	27
@@ -4744,16 +5444,24 @@ ZYMIL	dairy_eggs	20	20
 ~GUSTATO	pantry	13	16
 ~GUSTIBUS	pantry	35	39
 ~GUSTO E FANTASIA	frozen	6	6
+~GUSTO ETNA	breakfast_sweets	12	25
 ~GUSTO GREEN	pantry	4	5
 ~GUSTO PRONTO	bread_pasta_rice	6	7
 ~GUSTO RICCO	meat	5	5
+~GUSTOMANNO	pantry	20	42
+~GUSTOS	cold_cuts	2	5
+~GYMBEAM	bread_pasta_rice	2	7
 ~HAAGEN DAZS	frozen	6	6
+~HACENDADO	bread_pasta_rice	2	5
 ~HALF	water_soft_drinks	6	6
 ~HALTA	pantry	22	24
 ~HAPPY BELLY	pantry	5	10
 ~HAPPY FARM	breakfast_sweets	32	32
+~HAPPY HARVEST	breakfast_sweets	18	42
 ~HARIBO	breakfast_sweets	64	66
+~HATHERWOOD	pantry	2	5
 ~HAUSBRANDT	breakfast_sweets	12	12
+~HAWAIKI	dairy_eggs	3	9
 ~HEAVEN	dairy_eggs	6	6
 ~HEINEKEN	alcohol	61	67
 ~HEINZ	pantry	41	42
@@ -4761,6 +5469,7 @@ ZYMIL	dairy_eggs	20	20
 ~HENGSTENBERG	pantry	6	6
 ~HERO	breakfast_sweets	36	40
 ~HERO LIGHT	breakfast_sweets	5	5
+~HIPP	bread_pasta_rice	4	11
 ~HOFER	breakfast_sweets	3	6
 ~HOFLING	alcohol	12	12
 ~HOP FRUIT	fruit_vegetables	16	20
@@ -4771,6 +5480,7 @@ ZYMIL	dairy_eggs	20	20
 ~I BUONACCIONI	bread_pasta_rice	5	9
 ~I CAMPAGNOLI	pantry	8	10
 ~I CAMPI DEL SOLE	bread_pasta_rice	7	8
+~I COLORI DEL SAPORE	pantry	4	9
 ~I CONDIPRESTO	frozen	9	9
 ~I CUOCHI DI NINFA	frozen	5	5
 ~I FORMAGGI NOBILI	dairy_eggs	5	5
@@ -4785,6 +5495,7 @@ ZYMIL	dairy_eggs	20	20
 ~I REGIONALI	bread_pasta_rice	5	5
 ~I SICILIANI	pantry	3	5
 ~I SURGELATI DEL VELIERO	fish	4	6
+~I TESORI	breakfast_sweets	5	11
 ~I TESORI DEL FORNO	breakfast_sweets	29	34
 ~I TESORI DELLA TERRA	dairy_eggs	16	16
 ~I TESORI DI CANUSIUM	bread_pasta_rice	13	16
@@ -4801,6 +5512,7 @@ ZYMIL	dairy_eggs	20	20
 ~IDEARISO	bread_pasta_rice	6	6
 ~IGNALAT	dairy_eggs	12	12
 ~IGOR	dairy_eggs	18	18
+~IKEA	breakfast_sweets	15	36
 ~IL BAGGIOLO	water_soft_drinks	10	17
 ~IL BONGUSTAIO	pantry	6	6
 ~IL BORGO	bread_pasta_rice	3	6
@@ -4816,12 +5528,16 @@ ZYMIL	dairy_eggs	20	20
 ~IL FORNO DEL CASALE	breakfast_sweets	7	9
 ~IL GERMOGLIO DEI SAPORI	breakfast_sweets	6	6
 ~IL GHIOTTONE	bread_pasta_rice	4	5
+~IL GIARDINO DEI SAPORI	water_soft_drinks	3	7
+~IL GIGANTE	dairy_eggs	50	193
 ~IL GRANAIO	bread_pasta_rice	8	8
 ~IL GRANDE ORTO	pantry	25	25
 ~IL GRANO D ORO	bread_pasta_rice	6	10
 ~IL GRISSINIFICIO	bread_pasta_rice	9	9
 ~IL GUSCIO DELLE SQUISITEZZE	breakfast_sweets	6	9
+~IL GUSTO	pantry	2	5
 ~IL GUSTO A CASA MIA	frozen	6	6
+~IL GUSTO CONTADINO	dairy_eggs	9	26
 ~IL GUSTO DELLA PUGLIA	fruit_vegetables	3	5
 ~IL MEDITERRANEO A TAVOLA	frozen	35	35
 ~IL MOLINO CHIAVAZZA	pantry	34	42
@@ -4846,8 +5562,13 @@ ZYMIL	dairy_eggs	20	20
 ~IL TAGLIERE DEL RE	cold_cuts	6	6
 ~IL TAGLIERE DELLE TRADIZIONI	cold_cuts	5	6
 ~IL VECCHIO FORNO	breakfast_sweets	6	7
+~IL VIAGGIATOR GOLOSO	breakfast_sweets	186	508
+~IL VIAGGIATORE GOLOSO	dairy_eggs	2	5
 ~ILLY	breakfast_sweets	52	54
 ~IMPERDIBILE	water_soft_drinks	7	7
+~IN S	breakfast_sweets	59	175
+~IN S MERCATO	breakfast_sweets	8	17
+~IN S MERCATO BIO	fruit_vegetables	3	16
 ~INALPI	dairy_eggs	42	42
 ~INCAP	breakfast_sweets	57	57
 ~INDIANINO	frozen	29	29
@@ -4856,28 +5577,35 @@ ZYMIL	dairy_eggs	20	20
 ~INGLESE	breakfast_sweets	39	50
 ~INNOCENT	water_soft_drinks	13	13
 ~INPA	pantry	4	5
+~INTERDIS	breakfast_sweets	4	9
 ~INTERNATIONAL FOOD	dairy_eggs	16	16
 ~INVERNIZZI	bread_pasta_rice	33	41
 ~IO VEG	pantry	7	13
+~IPER	dairy_eggs	136	508
+~IPERAL	cold_cuts	48	181
 ~IPOSEA	pantry	102	105
 ~IRIS	bread_pasta_rice	6	9
 ~ISEY	dairy_eggs	7	7
 ~ISNARDI	pantry	21	21
 ~ISOLA BIO	dairy_eggs	32	47
+~ISOLA DEI MORI	dairy_eggs	2	6
 ~ISOLA DEL PIACERE	breakfast_sweets	4	8
 ~ISPIRAZIONE ITALIANA NESPRESSO NESTLE	breakfast_sweets	4	8
 ~ITALAT	dairy_eggs	8	9
 ~ITALGELATO	frozen	5	5
 ~ITALIA ZUCCHERI	pantry	20	20
+~ITALIAMO	bread_pasta_rice	45	159
 ~ITALIAN COFFEE	breakfast_sweets	85	86
 ~ITALKALI	pantry	35	35
 ~ITALPEPE	pantry	21	23
 ~ITALPIZZA	frozen	33	52
+~ITALY D	breakfast_sweets	63	248
 ~ITTICA GESIA	fish	16	16
 ~ITTITALIA	frozen	15	15
 ~J D GROSS	breakfast_sweets	10	10
 ~JACK DANIEL S	alcohol	8	10
 ~JAUS	bread_pasta_rice	12	12
+~JEDEN TAG	breakfast_sweets	5	16
 ~JOGURT ALPINO	dairy_eggs	5	5
 ~JOLIES	breakfast_sweets	6	9
 ~JOLLY COLOMBANI	water_soft_drinks	10	11
@@ -4887,24 +5615,29 @@ ZYMIL	dairy_eggs	20	20
 ~JULIUS MEINL	breakfast_sweets	6	6
 ~JUPITER	cold_cuts	5	5
 ~JUST VEG	dairy_eggs	4	6
+~K CLASSIC	pantry	2	5
 ~KAISERADLER	breakfast_sweets	6	8
 ~KALIBRA	breakfast_sweets	4	5
 ~KALOS	dairy_eggs	11	15
 ~KANIA	pantry	25	28
 ~KARMA	breakfast_sweets	6	12
+~KAUFLAND	pantry	3	9
 ~KELINEA	breakfast_sweets	4	5
 ~KELLOGG EUROPE TRADING LTD	breakfast_sweets	12	12
 ~KELLOGG S	breakfast_sweets	126	128
 ~KELLOGS	breakfast_sweets	5	5
+~KI GROUP	breakfast_sweets	7	22
 ~KIKKOMAN	pantry	9	10
 ~KIMBO	breakfast_sweets	74	75
 ~KINDER	breakfast_sweets	76	82
+~KIOENE	pantry	7	15
 ~KIONAS	dairy_eggs	15	15
 ~KITKAT	breakfast_sweets	10	11
 ~KLIZIA	dairy_eggs	6	6
 ~KNORR	pantry	55	66
 ~KOLIOS	dairy_eggs	6	6
 ~KOLLN	breakfast_sweets	13	13
+~KORO	breakfast_sweets	21	47
 ~KOROME	bread_pasta_rice	20	20
 ~KOTANYI	pantry	5	5
 ~KRAFT	pantry	13	21
@@ -4937,11 +5670,13 @@ ZYMIL	dairy_eggs	20	20
 ~LA BUONA PASTICCERIA	breakfast_sweets	6	6
 ~LA BUONA TERRA	bread_pasta_rice	19	21
 ~LA CASA DEL COLLE	pantry	16	16
+~LA CERIGNOLA DI UNA VOLTA	fruit_vegetables	2	5
 ~LA CESTA	bread_pasta_rice	5	10
 ~LA CIUMACHELLA	pantry	6	6
 ~LA CIURMA	frozen	15	15
 ~LA COLLINA DEI FIORI	pantry	7	8
 ~LA DECIMA	dairy_eggs	9	9
+~LA DISPENSA	bread_pasta_rice	3	7
 ~LA DOLCE VOGLIA	bread_pasta_rice	16	16
 ~LA DORIA	water_soft_drinks	50	99
 ~LA DROGHERIA	pantry	170	171
@@ -4950,10 +5685,12 @@ ZYMIL	dairy_eggs	20	20
 ~LA FATTORIA	cold_cuts	13	16
 ~LA FATTORIA DEL GENNARGENTU	dairy_eggs	12	20
 ~LA FATTORIA DEL TAVOLERE	bread_pasta_rice	7	7
+~LA FATTORIA DELLE COSE BUONE	dairy_eggs	10	29
 ~LA FATTORIA VEGLIESE	dairy_eggs	5	5
 ~LA FELINESE	cold_cuts	34	34
 ~LA FENICE	bread_pasta_rice	10	12
 ~LA FIAMMANTE	pantry	24	25
+~LA FINESTRA SUL CIELO	breakfast_sweets	36	118
 ~LA FOCACCINA BO	bread_pasta_rice	11	11
 ~LA FOJEDA	bread_pasta_rice	5	5
 ~LA FRUMENTERIA	bread_pasta_rice	14	15
@@ -4962,6 +5699,7 @@ ZYMIL	dairy_eggs	20	20
 ~LA GIRAFFA	fruit_vegetables	3	5
 ~LA GRANDE RUOTA	bread_pasta_rice	14	17
 ~LA LANTERNA	bread_pasta_rice	30	30
+~LA LINEA VERDE	pantry	17	36
 ~LA LUCANA	bread_pasta_rice	7	7
 ~LA LUISA	breakfast_sweets	40	40
 ~LA MADIA	pantry	5	6
@@ -4985,9 +5723,11 @@ ZYMIL	dairy_eggs	20	20
 ~LA PIEVE	alcohol	7	7
 ~LA PIZZA	bread_pasta_rice	43	46
 ~LA REGINELLA	bread_pasta_rice	7	7
+~LA REINESE	fruit_vegetables	3	11
 ~LA RISERVA DEL RE	dairy_eggs	6	6
 ~LA ROMAGNA	bread_pasta_rice	8	8
 ~LA ROMANELLA	pantry	7	12
+~LA ROSA DEI GUSTI	breakfast_sweets	7	20
 ~LA RUFFANO	pantry	11	13
 ~LA SCELEIRA	bread_pasta_rice	10	18
 ~LA SFOGLIA	breakfast_sweets	23	42
@@ -5046,6 +5786,7 @@ ZYMIL	dairy_eggs	20	20
 ~LE ASOLANE	bread_pasta_rice	23	23
 ~LE BIO BONTA DI VARESE LIGURE	dairy_eggs	22	22
 ~LE BON	breakfast_sweets	19	19
+~LE BONTA DEL CASALE	fruit_vegetables	5	13
 ~LE BONTA DI SAN TRIFONE	breakfast_sweets	35	39
 ~LE BUONE NOVELLE	breakfast_sweets	13	13
 ~LE BUONE TERRE	meat	9	9
@@ -5054,6 +5795,7 @@ ZYMIL	dairy_eggs	20	20
 ~LE CONSERVE DAUNE	pantry	31	32
 ~LE CONSERVE DEL TRENTINO	breakfast_sweets	5	5
 ~LE CONSERVE DELLA NONNA	pantry	28	47
+~LE CONSERVE DI NONNA TINA	pantry	3	7
 ~LE CONSERVE TOSCANE	fruit_vegetables	8	11
 ~LE CONTADINE	bread_pasta_rice	7	7
 ~LE DELIZIE ALTAMURANE	bread_pasta_rice	9	12
@@ -5084,6 +5826,7 @@ ZYMIL	dairy_eggs	20	20
 ~LE STAGIONI D ITALIA	bread_pasta_rice	38	59
 ~LE VENEZIANE	bread_pasta_rice	44	47
 ~LE VIE DEI MULINI	bread_pasta_rice	7	7
+~LEADER PRICE	breakfast_sweets	19	69
 ~LEERDAMMER	dairy_eggs	22	23
 ~LEFFE	alcohol	9	10
 ~LEGU	breakfast_sweets	13	24
@@ -5098,10 +5841,13 @@ ZYMIL	dairy_eggs	20	20
 ~LES ANIS DE FLAVIGNY	breakfast_sweets	71	74
 ~LESTER HOUSE	breakfast_sweets	6	6
 ~LETE	water_soft_drinks	6	6
+~LETTERE DALL ITALIA	pantry	5	13
 ~LEVANTE	pantry	31	32
 ~LEVISSIMA	water_soft_drinks	14	14
 ~LI MA FOOD	bread_pasta_rice	16	16
 ~LIBERA	dairy_eggs	6	7
+~LIBERA TERRA	pantry	17	49
+~LIDL	breakfast_sweets	270	1089
 ~LIFE	pantry	102	119
 ~LIGHT VEG	breakfast_sweets	9	9
 ~LIGUORI	bread_pasta_rice	50	50
@@ -5140,6 +5886,7 @@ ZYMIL	dairy_eggs	20	20
 ~LUIGI TOMADINI	bread_pasta_rice	4	5
 ~LUIGI VIDA	meat	3	5
 ~LUNA DI MIELE	breakfast_sweets	17	20
+~LUNICA	water_soft_drinks	18	40
 ~LUPARA	dairy_eggs	9	9
 ~LURISIA	water_soft_drinks	10	10
 ~LURPAK	dairy_eggs	8	8
@@ -5170,6 +5917,7 @@ ZYMIL	dairy_eggs	20	20
 ~MAINA	breakfast_sweets	227	228
 ~MAINARDI	pantry	40	52
 ~MAJANI	breakfast_sweets	86	86
+~MALETTI	bread_pasta_rice	2	6
 ~MALGA PARADISO	dairy_eggs	32	32
 ~MALTAGLIATI	bread_pasta_rice	45	45
 ~MAMBELLI	dairy_eggs	12	12
@@ -5243,27 +5991,34 @@ ZYMIL	dairy_eggs	20	20
 ~MATESE	dairy_eggs	38	49
 ~MATIE	breakfast_sweets	7	7
 ~MATILDE VICENZI	breakfast_sweets	80	81
+~MATT	bread_pasta_rice	15	37
 ~MAURI	dairy_eggs	12	12
 ~MAUTNER MARKHOF	pantry	4	5
 ~MAVERY	breakfast_sweets	9	9
 ~MAX SIEBENFORCHER	cold_cuts	5	5
+~MAXI DI	pantry	12	44
+~MAXIDI	breakfast_sweets	185	753
 ~MAZZI	bread_pasta_rice	10	10
 ~MCCAIN	frozen	10	10
+~MCENNEDY	breakfast_sweets	4	10
 ~MCGARLET	fruit_vegetables	43	44
 ~MCVITIE S	breakfast_sweets	7	7
 ~MEDIGEL	frozen	15	15
 ~MEDITERRANEA BIOVEG	pantry	8	10
 ~MEDITERRANEO	bread_pasta_rice	3	5
 ~MEDUSA	fish	4	7
+~MEGAMARK	dairy_eggs	15	45
 ~MEGGLE	dairy_eggs	8	10
 ~MEGIC PIZZA	bread_pasta_rice	12	15
 ~MELANDRI	pantry	23	36
 ~MELANDRI GAUDENZIO	pantry	24	34
 ~MELASI	fruit_vegetables	7	9
 ~MELAUSO	breakfast_sweets	34	34
+~MELCHIORI	alcohol	5	11
 ~MELEGATTI	breakfast_sweets	155	158
 ~MELINDA	fruit_vegetables	87	103
 ~MELIORA	bread_pasta_rice	12	14
+~MELLIN	breakfast_sweets	6	22
 ~MENABREA	alcohol	14	14
 ~MENGAZZOLI	pantry	7	7
 ~MENISSEZ	bread_pasta_rice	5	5
@@ -5283,6 +6038,8 @@ ZYMIL	dairy_eggs	20	20
 ~MESTEMACHER	bread_pasta_rice	3	5
 ~METAPONTINA	dairy_eggs	5	6
 ~METELLIANA	pantry	4	5
+~METRO	pantry	20	64
+~METRO CHEF	pantry	7	18
 ~MEVGAL	dairy_eggs	21	22
 ~MI PIACE	breakfast_sweets	5	6
 ~MIA PASTICCERIA	breakfast_sweets	11	11
@@ -5296,6 +6053,9 @@ ZYMIL	dairy_eggs	20	20
 ~MIDI CASALINI	breakfast_sweets	8	8
 ~MIELE	pantry	5	7
 ~MIELIZIA	breakfast_sweets	67	67
+~MIGLIARESE	breakfast_sweets	4	9
+~MIGROS	dairy_eggs	2	9
+~MIGROSS	breakfast_sweets	73	249
 ~MILA	dairy_eggs	180	184
 ~MILANOVEG	breakfast_sweets	8	8
 ~MILBONA	dairy_eggs	182	202
@@ -5325,6 +6085,7 @@ ZYMIL	dairy_eggs	20	20
 ~MOLECOLA	water_soft_drinks	13	14
 ~MOLINARI	breakfast_sweets	13	20
 ~MOLINI DEL PONTE	bread_pasta_rice	12	12
+~MOLINO AGOSTINI	bread_pasta_rice	4	9
 ~MOLINO BERTOLO	pantry	12	13
 ~MOLINO BIANCHI	pantry	5	5
 ~MOLINO BORDIGNON	pantry	5	5
@@ -5361,6 +6122,7 @@ ZYMIL	dairy_eggs	20	20
 ~MONDELEZ INTERNATIONAL	dairy_eggs	3	5
 ~MONDELEZ ITALIA	dairy_eggs	3	5
 ~MONDELEZ SCHWEIZ GMBH	breakfast_sweets	4	5
+~MONDO NATURA	breakfast_sweets	61	208
 ~MONINI	pantry	16	16
 ~MONNA GIOVANNELLA	bread_pasta_rice	14	14
 ~MONSTER	water_soft_drinks	30	30
@@ -5382,6 +6144,7 @@ ZYMIL	dairy_eggs	20	20
 ~MORELLI	bread_pasta_rice	12	12
 ~MORETTI	alcohol	5	7
 ~MORGAN S	frozen	6	6
+~MORO	bread_pasta_rice	13	34
 ~MOSER	cold_cuts	8	8
 ~MOSER ROTH	breakfast_sweets	10	10
 ~MOTTA	breakfast_sweets	70	122
@@ -5405,6 +6168,7 @@ ZYMIL	dairy_eggs	20	20
 ~MUTTI	pantry	71	86
 ~MUZZI	breakfast_sweets	38	38
 ~MUZZI TOMMASO	breakfast_sweets	12	12
+~MY BIO	dairy_eggs	3	8
 ~MYPROTEIN	breakfast_sweets	11	17
 ~NADARIA	alcohol	7	7
 ~NAPOLINA	pantry	4	6
@@ -5412,12 +6176,17 @@ ZYMIL	dairy_eggs	20	20
 ~NASTRECCE	breakfast_sweets	7	7
 ~NASTRO AZZURRO	alcohol	11	11
 ~NATALE VERGA	alcohol	6	6
+~NATOO	bread_pasta_rice	7	20
+~NATTURA	breakfast_sweets	27	59
 ~NATU	breakfast_sweets	4	5
+~NATUR AKTIV	breakfast_sweets	8	21
 ~NATURA BUONA	water_soft_drinks	6	6
 ~NATURA FELICE	dairy_eggs	4	7
+~NATURA IN FESTA	bread_pasta_rice	3	7
 ~NATURA NUOVA	fruit_vegetables	44	67
 ~NATURA VERA	frozen	11	11
 ~NATURAMA	fruit_vegetables	5	6
+~NATURASI	bread_pasta_rice	80	223
 ~NATURE VALLEY	breakfast_sweets	6	6
 ~NATURELLA	dairy_eggs	15	15
 ~NATURELLE	dairy_eggs	4	5
@@ -5448,9 +6217,11 @@ ZYMIL	dairy_eggs	20	20
 ~NOBERASCO	pantry	71	99
 ~NOCCHIERO	fish	5	9
 ~NOCCIOLCONO	breakfast_sweets	12	12
+~NOI VOI	pantry	39	111
 ~NONINO	alcohol	8	8
 ~NONNA ANITA	pantry	10	12
 ~NONNA ELDE	pantry	5	5
+~NONNA ISA	dairy_eggs	10	22
 ~NONNA MARIA	bread_pasta_rice	11	13
 ~NONNA MIA	bread_pasta_rice	18	20
 ~NONNA RINA	bread_pasta_rice	5	5
@@ -5476,17 +6247,22 @@ ZYMIL	dairy_eggs	20	20
 ~NUTREND	breakfast_sweets	15	15
 ~NUTRI FREE	breakfast_sweets	58	87
 ~NUTRIBIO	bread_pasta_rice	5	5
+~NUTRIFREE	bread_pasta_rice	6	14
 ~NUTRIMY	dairy_eggs	7	12
 ~NUTRITION	breakfast_sweets	33	33
+~NUTRITION SANTE	bread_pasta_rice	2	5
 ~OASI DEL TORTELLINO	bread_pasta_rice	27	27
 ~OBERHOLLER	breakfast_sweets	6	6
 ~OCEAN	pantry	4	7
 ~OCEAN SEA	fish	9	18
 ~OCSA FOOD	bread_pasta_rice	14	22
 ~OGGI PESCE	frozen	74	74
+~OGNI GIORNO	dairy_eggs	20	47
+~OHI VITA	dairy_eggs	3	7
 ~OK BIO	bread_pasta_rice	10	13
 ~OK BRIO	breakfast_sweets	8	13
 ~OK SIGMA	breakfast_sweets	3	6
+~OLD EL PASO	bread_pasta_rice	2	5
 ~OLEARIA CLEMENTE	pantry	35	35
 ~OLEARIA DEL GARDA	pantry	16	16
 ~OLEIFICIO DI MONIGA	pantry	23	23
@@ -5501,6 +6277,7 @@ ZYMIL	dairy_eggs	20	20
 ~OLIVETA	pantry	5	5
 ~OLIVIERO	breakfast_sweets	68	68
 ~OLTRE MARE	frozen	14	14
+~OLUF LORENTZEN AS	pantry	7	19
 ~OLYMPUS	dairy_eggs	13	14
 ~ONDINA	fish	8	16
 ~OP LATIUM	pantry	6	6
@@ -5514,6 +6291,7 @@ ZYMIL	dairy_eggs	20	20
 ~ORE LIETE	breakfast_sweets	17	17
 ~OREO	breakfast_sweets	23	25
 ~ORIGGI E COLOMBO	cold_cuts	12	12
+~ORLANDO	breakfast_sweets	2	5
 ~ORLANDO GRONDONA	breakfast_sweets	15	15
 ~ORO SAIWA	breakfast_sweets	8	8
 ~OROGEL	frozen	203	210
@@ -5542,10 +6320,12 @@ ZYMIL	dairy_eggs	20	20
 ~PALUANI	breakfast_sweets	56	56
 ~PALUMBO	breakfast_sweets	9	13
 ~PALVE	bread_pasta_rice	7	7
+~PAM PANORAMA	breakfast_sweets	235	779
 ~PAN DI STELLE	breakfast_sweets	7	9
 ~PAN DI VICO	bread_pasta_rice	16	16
 ~PANAPESCA	frozen	55	56
 ~PANARELLO	breakfast_sweets	30	30
+~PANDA	bread_pasta_rice	2	5
 ~PANDITTAINO	bread_pasta_rice	38	40
 ~PANEALBA	bread_pasta_rice	52	68
 ~PANEANGELI	pantry	11	20
@@ -5574,6 +6354,7 @@ ZYMIL	dairy_eggs	20	20
 ~PASANIE	bread_pasta_rice	5	5
 ~PASCIA	frozen	26	33
 ~PASCOL	meat	7	7
+~PASCOLI DEL FATTORE	bread_pasta_rice	4	10
 ~PASCOLI ITALIANI	dairy_eggs	62	62
 ~PASINI	bread_pasta_rice	21	21
 ~PASQUA	alcohol	10	10
@@ -5646,20 +6427,27 @@ ZYMIL	dairy_eggs	20	20
 ~PAVLAKIS	dairy_eggs	19	31
 ~PAVONE	pantry	4	7
 ~PEDAVENA	alcohol	6	6
+~PEDON	bread_pasta_rice	33	67
 ~PEDRAZZOLI	cold_cuts	31	32
 ~PEKARNA BRUMAT	bread_pasta_rice	7	7
 ~PELLEGRINO	breakfast_sweets	11	15
+~PELLICANO	pantry	2	5
 ~PELLINI	breakfast_sweets	5	5
 ~PELLITO	breakfast_sweets	4	5
 ~PELUSO	breakfast_sweets	33	33
 ~PEMA	bread_pasta_rice	8	8
+~PENNY	breakfast_sweets	233	883
+~PENNY MARKET	pantry	4	16
+~PENSA BIO	breakfast_sweets	14	31
 ~PEPSI	water_soft_drinks	17	18
 ~PEPSICO	breakfast_sweets	3	5
 ~PER TE	bread_pasta_rice	12	24
+~PERCORSI DI GUSTO	breakfast_sweets	29	95
 ~PERFECT BIO	breakfast_sweets	15	15
 ~PERFETTI	breakfast_sweets	15	15
 ~PERFETTI VAN MELLE	breakfast_sweets	97	97
 ~PERLA	dairy_eggs	6	7
+~PERLE DI GULLI	dairy_eggs	3	7
 ~PERLE ITALIANE	breakfast_sweets	5	5
 ~PERLENBACHER	alcohol	6	6
 ~PERNIGOTTI	breakfast_sweets	97	98
@@ -5687,12 +6475,15 @@ ZYMIL	dairy_eggs	20	20
 ~PIACERI DA MORDERE	breakfast_sweets	6	6
 ~PIACERI MEDITERRANEI	breakfast_sweets	47	61
 ~PIACERSI	dairy_eggs	6	12
+~PIACERSI CONAD	dairy_eggs	17	45
 ~PIADINA CILIEGIA	bread_pasta_rice	10	10
 ~PIANA MIELE	breakfast_sweets	5	5
+~PIATTI FRESCHI ITALIA	pantry	2	5
 ~PICARD	frozen	10	14
 ~PICCARDO SAVORE	pantry	34	34
 ~PICCHIOTTI	bread_pasta_rice	10	10
 ~PICCININI	bread_pasta_rice	30	30
+~PICCOLO	breakfast_sweets	14	54
 ~PIEMME	breakfast_sweets	3	6
 ~PIESSE	pantry	7	7
 ~PIETRO CORICELLI	pantry	63	67
@@ -5718,6 +6509,7 @@ ZYMIL	dairy_eggs	20	20
 ~PIZZOLI	frozen	40	59
 ~PLANET FARMS	fruit_vegetables	3	5
 ~PLANETA	alcohol	3	5
+~PLASMON	breakfast_sweets	21	55
 ~PLATTNER	breakfast_sweets	27	29
 ~PLIN	bread_pasta_rice	7	7
 ~PLOSE	water_soft_drinks	42	47
@@ -5760,6 +6552,7 @@ ZYMIL	dairy_eggs	20	20
 ~PREMIER	bread_pasta_rice	5	5
 ~PRESIDENT	dairy_eggs	8	8
 ~PRETI	breakfast_sweets	29	29
+~PRIMA	pantry	2	5
 ~PRIMA COLTA	pantry	7	8
 ~PRIMA VOGLIA	pantry	9	11
 ~PRIMADONNA	pantry	9	9
@@ -5769,18 +6562,22 @@ ZYMIL	dairy_eggs	20	20
 ~PRIME PAPPE	breakfast_sweets	3	5
 ~PRIMELUCI	bread_pasta_rice	20	20
 ~PRIMETTA	fruit_vegetables	5	6
+~PRIMIA	breakfast_sweets	181	831
 ~PRIMOLI	pantry	9	9
 ~PRIMOLJO	pantry	16	17
 ~PRINCIPE	cold_cuts	20	39
 ~PRINGLES	breakfast_sweets	32	32
+~PRIX	breakfast_sweets	72	212
 ~PROACTION	breakfast_sweets	4	5
 ~PROBIOS	breakfast_sweets	114	226
 ~PRODOTTI DA FORNO MADESANI	breakfast_sweets	17	17
+~PRODUITS BLANCS	breakfast_sweets	12	33
 ~PRODUTTORI DI MANDURIA	alcohol	11	11
 ~PROPOLIT	breakfast_sweets	5	5
 ~PROSCIUTTIFICIO SAN MICHELE	cold_cuts	35	36
 ~PROSUS	meat	9	9
 ~PROVAMEL	dairy_eggs	5	5
+~PROZIS	pantry	15	46
 ~PUERTO DORADO	pantry	4	6
 ~PUERTOSOL	water_soft_drinks	23	42
 ~PUGLIA FOOD	pantry	7	14
@@ -5807,11 +6604,13 @@ ZYMIL	dairy_eggs	20	20
 ~RAGO	fruit_vegetables	14	14
 ~RAGUSA LATTE	dairy_eggs	13	13
 ~RANA	bread_pasta_rice	99	122
+~RAPUNZEL	pantry	14	29
 ~RASPANTI	bread_pasta_rice	8	8
 ~RASPINI	cold_cuts	41	41
 ~RAUCH	water_soft_drinks	21	23
 ~RAVAZZI GUMMY	breakfast_sweets	28	28
 ~RAVIOLIFICIO LOMBARDINI	bread_pasta_rice	5	5
+~RE DI SAPORI	frozen	3	7
 ~RE NEL REGNO DEI SAPORI	cold_cuts	6	6
 ~RE NEL REGNO DELLE DELIZIE	breakfast_sweets	6	7
 ~RE POMODORO	bread_pasta_rice	6	6
@@ -5828,9 +6627,11 @@ ZYMIL	dairy_eggs	20	20
 ~REGGIANA GOURMET	bread_pasta_rice	33	34
 ~REGINA DI FIORI	breakfast_sweets	22	22
 ~REGINELLA D ABRUZZO	dairy_eggs	12	12
+~REGIONE CHE VAI	dairy_eggs	5	11
 ~REGUSTO	pantry	8	8
 ~RENZINI	cold_cuts	23	28
 ~REVOLUTION	bread_pasta_rice	8	14
+~REWE	frozen	2	6
 ~RIBECCA GIUSEPPE	fish	6	6
 ~RIBEIRA	fish	9	12
 ~RICCIONE PIADINA	bread_pasta_rice	22	22
@@ -5882,6 +6683,7 @@ ZYMIL	dairy_eggs	20	20
 ~ROSA DELL ANGELO	cold_cuts	70	70
 ~ROSHEN	breakfast_sweets	5	5
 ~ROSSANA	breakfast_sweets	5	5
+~ROSSETTO	pantry	27	73
 ~ROSSI GOLOSI	pantry	5	5
 ~ROSSO DI SICILIA	pantry	4	6
 ~ROSSO GARGANO	fruit_vegetables	13	18
@@ -5893,6 +6695,7 @@ ZYMIL	dairy_eggs	20	20
 ~RUSSO	bread_pasta_rice	58	61
 ~RUSTICHELLA D ABRUZZO	bread_pasta_rice	7	9
 ~S A TOS	pantry	30	32
+~S BUDGET	breakfast_sweets	17	63
 ~S GINESE	dairy_eggs	7	7
 ~S MARCO	pantry	8	13
 ~S MARTINO	pantry	9	11
@@ -5909,6 +6712,7 @@ ZYMIL	dairy_eggs	20	20
 ~SAGUARO	water_soft_drinks	20	21
 ~SAIKEBON	bread_pasta_rice	11	14
 ~SAILA	breakfast_sweets	9	9
+~SAINSBURY S	bread_pasta_rice	2	6
 ~SAIWA	breakfast_sweets	26	26
 ~SAL SEAFOOD	fish	27	27
 ~SALA CEREALI	pantry	10	17
@@ -5932,6 +6736,7 @@ ZYMIL	dairy_eggs	20	20
 ~SALUMIFICIO VOLPI	cold_cuts	44	45
 ~SALVADORI	pantry	47	48
 ~SALVAGNO	pantry	6	7
+~SALVIA	bread_pasta_rice	14	41
 ~SALVIANI	pantry	44	46
 ~SALZBURGMILCH	dairy_eggs	7	7
 ~SAMA	breakfast_sweets	31	46
@@ -5952,6 +6757,7 @@ ZYMIL	dairy_eggs	20	20
 ~SANT ANNA	water_soft_drinks	43	48
 ~SANT ORSOLA	breakfast_sweets	12	16
 ~SANTA LUCIA	dairy_eggs	18	19
+~SANTA MARIA	bread_pasta_rice	3	11
 ~SANTA ROSA	breakfast_sweets	17	20
 ~SANTAGATA	pantry	6	7
 ~SANTAL	water_soft_drinks	111	121
@@ -5959,8 +6765,10 @@ ZYMIL	dairy_eggs	20	20
 ~SANTE	breakfast_sweets	5	5
 ~SANTILARIO	alcohol	5	5
 ~SANTORO	pantry	5	7
+~SAPER DI SAPORI	bread_pasta_rice	8	29
 ~SAPOR DI CASCINA	dairy_eggs	9	13
 ~SAPORE DI BOSCO	pantry	5	5
+~SAPORE DI SOLE	bread_pasta_rice	23	69
 ~SAPORI	breakfast_sweets	43	48
 ~SAPORI ANTICHI	bread_pasta_rice	6	7
 ~SAPORI ARTIGIANALI	breakfast_sweets	28	31
@@ -5972,7 +6780,11 @@ ZYMIL	dairy_eggs	20	20
 ~SAPORI DI MONTAGNA	breakfast_sweets	17	24
 ~SAPORI DI NORCIA	pantry	10	10
 ~SAPORI DI UNA VOLTA	bread_pasta_rice	6	6
+~SAPORI DINTORNI	bread_pasta_rice	21	93
+~SAPORI DINTORNI CONAD	cold_cuts	3	12
+~SAPORI E DINTORNI	dairy_eggs	3	7
 ~SAPORI GENUINI	cold_cuts	13	14
+~SAPORI IDEE CONAD	bread_pasta_rice	5	13
 ~SAPORI PIACERI	breakfast_sweets	34	62
 ~SAPOROSA DI PUGLIA	dairy_eggs	12	12
 ~SARA	pantry	5	6
@@ -5989,7 +6801,9 @@ ZYMIL	dairy_eggs	20	20
 ~SCANDIA	fish	8	10
 ~SCARABOCCHI DI PUGLIA	breakfast_sweets	8	8
 ~SCARLINO	cold_cuts	17	23
+~SCELTA ORO	fruit_vegetables	2	5
 ~SCELTO DA NOI	breakfast_sweets	6	12
+~SCHAR	bread_pasta_rice	33	78
 ~SCHOGETTEN	breakfast_sweets	6	6
 ~SCHOLA SARMENTI	alcohol	5	6
 ~SCHREDER	bread_pasta_rice	7	7
@@ -6004,13 +6818,18 @@ ZYMIL	dairy_eggs	20	20
 ~SELECT	pantry	10	16
 ~SELECTION	breakfast_sweets	3	5
 ~SELECTION CARREFOUR	breakfast_sweets	5	5
+~SELEX	breakfast_sweets	224	1017
+~SELEZIONE GOURMET	dairy_eggs	3	8
 ~SELEZIONE NATURA	pantry	10	18
+~SELEZIONE PER TE	dairy_eggs	8	21
+~SELEZIONE PIU	breakfast_sweets	20	78
 ~SELEZIONE RISTORANTE	bread_pasta_rice	5	5
 ~SEMENZATO	bread_pasta_rice	6	6
 ~SEMINIAMO	bread_pasta_rice	7	7
 ~SEMPLICI E BUONI	breakfast_sweets	4	6
 ~SENDERO	cold_cuts	3	5
 ~SENFTER	meat	23	39
+~SENSATION	dairy_eggs	2	6
 ~SENSI	alcohol	18	18
 ~SENZA PECCATO	breakfast_sweets	16	19
 ~SEPINIA	water_soft_drinks	6	6
@@ -6031,20 +6850,25 @@ ZYMIL	dairy_eggs	20	20
 ~SIETE	breakfast_sweets	4	5
 ~SIGEL	frozen	111	111
 ~SIGGI S	dairy_eggs	7	7
+~SIGMA	breakfast_sweets	97	341
 ~SILAC	dairy_eggs	31	31
 ~SILAGUM	breakfast_sweets	27	27
 ~SILVIA	pantry	11	14
 ~SIMENS	pantry	9	12
 ~SIMMENTHAL	pantry	25	39
 ~SIMONINI	cold_cuts	35	35
+~SIMPL	breakfast_sweets	36	98
+~SIMPLY	fish	2	9
 ~SINISI	pantry	27	30
 ~SIR WINSTON TEA	breakfast_sweets	32	32
+~SISA	breakfast_sweets	37	117
 ~SISTO COSIMO	bread_pasta_rice	8	8
 ~SIVIERO MARIA	frozen	36	36
 ~SKIPPER	water_soft_drinks	45	46
 ~SLITTI	breakfast_sweets	19	19
 ~SLOPYMINTS	breakfast_sweets	6	6
 ~SMALL GIANTS	breakfast_sweets	3	5
+~SMART	dairy_eggs	52	122
 ~SMERALDA	fish	7	8
 ~SMERALDINA	water_soft_drinks	7	7
 ~SMILE CRUNCH	pantry	6	9
@@ -6064,6 +6888,7 @@ ZYMIL	dairy_eggs	20	20
 ~SOGNID ORO	breakfast_sweets	18	18
 ~SOGNO VEG	dairy_eggs	11	13
 ~SOJASUN	dairy_eggs	23	26
+~SOL MAR	dairy_eggs	3	15
 ~SOLAC	dairy_eggs	8	8
 ~SOLE	dairy_eggs	17	20
 ~SOLE DI PUGLIA	bread_pasta_rice	6	7
@@ -6073,13 +6898,20 @@ ZYMIL	dairy_eggs	20	20
 ~SOLMIELATO	breakfast_sweets	14	14
 ~SOLO COSE BUONE	breakfast_sweets	21	27
 ~SOLO ITALIA	frozen	8	13
+~SOLOSANO	pantry	7	15
 ~SONDEY	breakfast_sweets	40	48
 ~SONNENTOR	pantry	12	20
+~SONNY	pantry	2	5
 ~SORBISSIMO	frozen	8	8
 ~SORI	dairy_eggs	11	11
 ~SORINI	breakfast_sweets	65	65
+~SORRENTINO	cold_cuts	3	9
+~SORSY	dairy_eggs	2	5
 ~SOTTILETTE	dairy_eggs	10	10
+~SOTTOLESTELLE	breakfast_sweets	67	153
 ~SOVERINI	bread_pasta_rice	20	20
+~SPADONI	meat	1	5
+~SPAR	breakfast_sweets	265	890
 ~SPAR NATUR PUR	pantry	4	8
 ~SPAR PREMIUM	breakfast_sweets	4	6
 ~SPAREA	water_soft_drinks	7	7
@@ -6088,6 +6920,7 @@ ZYMIL	dairy_eggs	20	20
 ~SPECIALITA PUGLIESI	bread_pasta_rice	6	6
 ~SPEGA	dairy_eggs	8	8
 ~SPERLARI	breakfast_sweets	73	80
+~SPESA LEGGERA	pantry	10	26
 ~SPEZIANDO	pantry	16	17
 ~SPEZIE ERBE	pantry	24	24
 ~SPIEDI	meat	12	12
@@ -6123,6 +6956,7 @@ ZYMIL	dairy_eggs	20	20
 ~SURGITAL	frozen	39	39
 ~SURMONT	frozen	29	30
 ~SUSHI DAILY	breakfast_sweets	3	5
+~SUZI WAN	bread_pasta_rice	5	13
 ~SWEET VALLEY	pantry	3	5
 ~TABACHETTI	meat	10	10
 ~TAMBURRO	dairy_eggs	24	24
@@ -6157,16 +6991,21 @@ ZYMIL	dairy_eggs	20	20
 ~TERRANTICA	breakfast_sweets	20	26
 ~TERRAVECCHIA	pantry	6	8
 ~TERRE CORTESI MONCARO	alcohol	14	14
+~TERRE D ITALIA	breakfast_sweets	42	156
 ~TERRE DEI TRULLI	breakfast_sweets	3	5
 ~TERRE DI ALTAMURA	pantry	6	6
 ~TERRE DI GARFAGNANA	breakfast_sweets	7	11
 ~TERRE DI PUGLIA	bread_pasta_rice	74	85
+~TERRE DITALIA	bread_pasta_rice	2	6
 ~TERRE DUCALI	cold_cuts	13	14
+~TERRE E GUSTI	bread_pasta_rice	6	16
 ~TERRE E TRADIZIONI	bread_pasta_rice	12	19
 ~TERRE FORTI	alcohol	6	6
 ~TERRE NERE	breakfast_sweets	6	6
 ~TERRE NOSTRE	pantry	5	5
+~TERRE SAPIENTI	dairy_eggs	5	19
 ~TERRE VENETE	bread_pasta_rice	8	8
+~TESCO	dairy_eggs	2	7
 ~TESORI D APULIA	bread_pasta_rice	12	19
 ~TESORI DELL ARCA	breakfast_sweets	19	31
 ~TESORI DI LANGA	breakfast_sweets	22	24
@@ -6176,6 +7015,7 @@ ZYMIL	dairy_eggs	20	20
 ~TIC TAC	breakfast_sweets	14	14
 ~TICLI S	pantry	10	11
 ~TIGER	breakfast_sweets	5	5
+~TIGROS	pantry	29	111
 ~TIGULLIO	pantry	13	15
 ~TIME OUT SNACK	breakfast_sweets	24	24
 ~TIPICA	fruit_vegetables	7	10
@@ -6183,6 +7023,7 @@ ZYMIL	dairy_eggs	20	20
 ~TITTI PARTY	breakfast_sweets	4	5
 ~TOBIAS	cold_cuts	5	5
 ~TOBLERONE	breakfast_sweets	4	5
+~TODIS	breakfast_sweets	189	640
 ~TOMARCHIO	water_soft_drinks	24	46
 ~TOMASONI	dairy_eggs	17	17
 ~TONAZZO	meat	5	6
@@ -6205,6 +7046,7 @@ ZYMIL	dairy_eggs	20	20
 ~TRE JANAS	breakfast_sweets	9	9
 ~TRE MARIE	breakfast_sweets	108	113
 ~TRE MULINI	bread_pasta_rice	189	268
+~TRE MULINI EUROSPIN	bread_pasta_rice	4	10
 ~TRE STELLE	dairy_eggs	14	14
 ~TRE VALLI	dairy_eggs	13	16
 ~TRENTIN	dairy_eggs	59	59
@@ -6227,16 +7069,22 @@ ZYMIL	dairy_eggs	20	20
 ~TUSCUS	pantry	9	9
 ~TUTTO BONTA	bread_pasta_rice	11	12
 ~TUTTO LATTE	dairy_eggs	7	7
+~TUTTOCALABRIA	pantry	2	5
 ~TWININGS	breakfast_sweets	40	42
 ~UBENA	pantry	14	14
 ~ULCIGRAI	breakfast_sweets	6	6
 ~UN ATTIMO IN FORMA	breakfast_sweets	8	8
 ~UNA GARLANDA	bread_pasta_rice	6	6
 ~UNA TIRA L ALTRA	breakfast_sweets	16	16
+~UNES	breakfast_sweets	346	1125
+~UNES MAXI	breakfast_sweets	2	5
+~UNICOMM	pantry	11	33
 ~UNIFRUTTI	water_soft_drinks	12	15
+~UNILEVER	frozen	25	52
 ~UNIONGRISS	bread_pasta_rice	7	11
 ~UOVA LAGO	dairy_eggs	6	6
 ~UOVO DEL CASENTINO	dairy_eggs	7	7
+~VAL OR	breakfast_sweets	5	15
 ~VAL TENERA	meat	4	5
 ~VALBONA	pantry	25	29
 ~VALBONTA	dairy_eggs	29	29
@@ -6246,8 +7094,10 @@ ZYMIL	dairy_eggs	20	20
 ~VALDIGRANO	bread_pasta_rice	5	5
 ~VALDO	alcohol	18	18
 ~VALDOGLIO	alcohol	37	38
+~VALE	breakfast_sweets	68	225
 ~VALENTINI	bread_pasta_rice	23	23
 ~VALENTINO	breakfast_sweets	10	10
+~VALFRUTTA	pantry	52	105
 ~VALGARDENA	dairy_eggs	26	26
 ~VALGRI	pantry	25	25
 ~VALLEDORO	breakfast_sweets	28	53
@@ -6256,6 +7106,7 @@ ZYMIL	dairy_eggs	20	20
 ~VALLERICCA	pantry	10	16
 ~VALLOLMO	bread_pasta_rice	22	23
 ~VALMORA	water_soft_drinks	10	10
+~VALSOIA	dairy_eggs	48	100
 ~VALSUGANA SAPORI	bread_pasta_rice	13	13
 ~VALTARO	pantry	3	6
 ~VALTELLINA	dairy_eggs	4	6
@@ -6269,7 +7120,9 @@ ZYMIL	dairy_eggs	20	20
 ~VARVELLO	pantry	7	8
 ~VECCHIA MAREMMA	pantry	5	6
 ~VECCHIO PASTIFICIO DI GRAGNANO	bread_pasta_rice	11	11
+~VEGAMO	pantry	2	5
 ~VEGANZ	breakfast_sweets	4	5
+~VEGE	pantry	40	142
 ~VELENOSI	alcohol	7	7
 ~VEMONDO	dairy_eggs	38	76
 ~VENCHI	breakfast_sweets	100	100
@@ -6286,9 +7139,14 @@ ZYMIL	dairy_eggs	20	20
 ~VERONESI	cold_cuts	41	79
 ~VERONI	cold_cuts	30	31
 ~VERRIGNI	bread_pasta_rice	33	33
+~VERSO NATURA	breakfast_sweets	26	107
+~VERSO NATURA CONAD	breakfast_sweets	8	24
 ~VERYS	dairy_eggs	14	18
 ~VESTRI	breakfast_sweets	6	6
 ~VESUVIUS	breakfast_sweets	5	5
+~VIA VERDE	bread_pasta_rice	6	15
+~VIA VERDE BIO	pantry	8	28
+~VIAGGIATOR GOLOSO	pantry	11	31
 ~VIALETTO	breakfast_sweets	27	27
 ~VIAMIA	dairy_eggs	5	5
 ~VIANDER	pantry	10	11
@@ -6313,40 +7171,56 @@ ZYMIL	dairy_eggs	20	20
 ~VISMARA	cold_cuts	24	24
 ~VISOTTO	cold_cuts	4	5
 ~VITA D OR	pantry	5	5
+~VITA WELL	breakfast_sweets	13	28
 ~VITABELLA	breakfast_sweets	7	7
+~VITAL	breakfast_sweets	11	28
 ~VITAL NATURE	bread_pasta_rice	15	26
 ~VITALE	pantry	6	6
 ~VITALIBRE	breakfast_sweets	16	29
 ~VITARIZ	dairy_eggs	8	8
+~VITASIA	bread_pasta_rice	10	27
+~VITASNELLA	dairy_eggs	14	29
 ~VITAVIGOR	bread_pasta_rice	16	16
+~VITAWELL	dairy_eggs	3	8
 ~VIVA	dairy_eggs	8	10
 ~VIVA IL PANINO	bread_pasta_rice	5	5
 ~VIVA LA MAMMA	bread_pasta_rice	4	8
 ~VIVALDI	dairy_eggs	5	5
 ~VIVATERRA	pantry	7	7
+~VIVI BENE	bread_pasta_rice	4	11
 ~VIVI BENE SELEX	dairy_eggs	4	8
 ~VIVI G	water_soft_drinks	5	5
+~VIVI VERDE	pantry	47	176
+~VIVI VERDE BIO	breakfast_sweets	4	9
 ~VIVI VERDE COOP	bread_pasta_rice	5	10
 ~VIVI WELLNESS	breakfast_sweets	5	7
+~VIVIBIO	breakfast_sweets	33	88
 ~VIVICOSI	dairy_eggs	6	6
 ~VIVIDENT	breakfast_sweets	14	14
 ~VIVIFREE	bread_pasta_rice	4	8
 ~VIVILAND	water_soft_drinks	6	6
+~VIVISI	dairy_eggs	4	9
+~VIVIVERDE	dairy_eggs	4	17
+~VIVO MEGLIO	bread_pasta_rice	11	33
 ~VIVOO	breakfast_sweets	8	8
+~VOELKEL	breakfast_sweets	5	13
 ~VOGLIA DI GUSTO	frozen	11	11
 ~VOGRIG	breakfast_sweets	19	19
 ~VOIELLO	bread_pasta_rice	40	40
 ~VOLTAN	bread_pasta_rice	37	37
 ~VOLUTTA	frozen	22	22
 ~W K KELLOGG	breakfast_sweets	5	5
+~WAITROSE	breakfast_sweets	3	8
 ~WALCOR	breakfast_sweets	91	91
 ~WALKERS	breakfast_sweets	7	7
 ~WASA	bread_pasta_rice	9	14
 ~WATT	breakfast_sweets	29	30
 ~WEETABIX	breakfast_sweets	5	5
+~WELLESS	breakfast_sweets	12	26
 ~WELLNESS	breakfast_sweets	4	6
 ~WESTMINSTER	breakfast_sweets	7	7
 ~WIENER BEZIRKSIMKEREI	breakfast_sweets	101	104
+~WITA	dairy_eggs	11	29
 ~WITOR S	breakfast_sweets	64	64
 ~WOLF	cold_cuts	3	5
 ~WORKFISH	fish	9	9
