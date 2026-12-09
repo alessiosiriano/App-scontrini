@@ -19,6 +19,7 @@ class ProductWordTableTest {
                 "SALATINI\tbreakfast_sweets\t60\t61",
                 "RARO\tdairy_eggs\t2\t2",
                 "~LAVAZZA\tbreakfast_sweets\t80\t81",
+                "~LENTI\tcold_cuts\t25\t25",
                 "~VALLE VERDE\tpantry\t9\t10",
                 "~COOP\tpantry\t100\t900",
             ),
@@ -42,9 +43,10 @@ class ProductWordTableTest {
     }
 
     @Test
-    fun `an ambiguous word leaves the decision to the next word`() {
-        assertEquals(DefaultCategory.FISH, categoryOf("FILETTI DI SGOMBRO"))
-        assertNull(categoryOf("FILETTI QWERTY"))
+    fun `the first known word decides, even when it is ambiguous`() {
+        // "FILETTI" is fish and meat: "SGOMBRO" after it only describes it, as "PROS" in "TORT.INI-PROS/CRUDO".
+        assertNull(categoryOf("FILETTI DI SGOMBRO"))
+        assertEquals(DefaultCategory.FISH, categoryOf("QWERTY SGOMBRO"))
     }
 
     @Test
@@ -58,10 +60,11 @@ class ProductWordTableTest {
     }
 
     @Test
-    fun `brands count only when no word decides, also brands of several words`() {
+    fun `a clear brand decides first, also a brand of several words`() {
         assertEquals(DefaultCategory.BREAKFAST_SWEETS, categoryOf("ALTU.LAVAZZA 250G"))
         assertEquals(DefaultCategory.PANTRY, categoryOf("QWERTY VALLE VERDE"))
-        assertEquals(DefaultCategory.FISH, categoryOf("SALMONE LAVAZZA"))
+        // "LENTI" would otherwise be read as the beginning of "LENTICCHIE".
+        assertEquals(DefaultCategory.COLD_CUTS, categoryOf("R LENTI GRAN FESA TACCH"))
     }
 
     @Test

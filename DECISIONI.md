@@ -650,11 +650,17 @@ quelle tecniche del coordinatore.
   almeno 5 prodotti e una categoria con almeno metà dei prodotti. Le categorie di casa e pulizia vengono anche da Open
   Food Facts, che ne contiene molte con etichette in francese (regole `[nonfood]` con `*`). Gira solo su GitHub Actions (workflow
   "Tabella prodotti", a mano o quando cambia lo strumento) e committa tabella e rapporto: il telefono non scarica nulla.
-- Nell'app (`ProductWordTable`) la tabella è l'ultima ipotesi: prima correzioni, dizionario, abitudini. Decide la
-  prima parola del nome che indica una categoria con almeno 5 prodotti e il 75% dei prodotti d'accordo; una parola
-  dello scontrino che non è nella tabella vale come abbreviazione delle parole che iniziano così ("LENT" →
-  LENTICCHIE...), sommando i loro prodotti. Le marche valgono solo se nessuna parola decide. Il risultato è una
-  proposta come quelle del dizionario. Nessuna modifica al database.
+- Nell'app (`ProductWordTable`) la tabella è l'ultima ipotesi: prima correzioni, dizionario, abitudini. Decide prima
+  una marca che ha almeno il 75% dei prodotti in una categoria (sugli scontrini spesso viene prima del prodotto, e
+  "LENTI" sembrerebbe l'inizio di LENTICCHIE); poi la prima parola che la tabella conosce (almeno 5 prodotti): se
+  i suoi prodotti sono per il 75% in una categoria decide, altrimenti non si propone niente, perché le parole dopo
+  descrivono il prodotto ("TORT.INI-PROS/CRUDO" non è un affettato). Una parola dello scontrino che non è nella
+  tabella vale come abbreviazione delle parole che iniziano così ("LENT" → LENTICCHIE...), sommando i loro
+  prodotti. Il risultato è una proposta come quelle del dizionario. Nessuna modifica al database.
+- Misura sugli scontrini veri dell'archivio privato (247 righe): righe "Da assegnare" da 73 a 41, nessuna
+  delle nuove proposte sbagliata (14 prodotti diversi). Scartata la regola "la prima parola che decide, saltando
+  quelle ambigue" (73 → 35, ma LENTI e TORT.INI-PROS/CRUDO sbagliati): meglio "Da assegnare" che una categoria
+  sbagliata.
 - Licenza ODbL: la tabella è un database derivato, distribuito con la stessa licenza (intestazione del file e
   README); la fonte è citata nella schermata Categorie.
 - Il modello linguistico locale resta per dopo, eventualmente usando anche questi dati per le abbreviazioni.
