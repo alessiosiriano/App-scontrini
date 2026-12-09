@@ -9,7 +9,7 @@ Non modifica il database.
 - **Meno prodotti "Da assegnare"**: per i prodotti mai corretti l'app propone la categoria anche usando parole e marche
   di circa 130.000 prodotti venduti in Italia, presi dai database aperti Open Food Facts, Open Beauty Facts, Open Pet
   Food Facts e Open Products Facts. Capisce anche molte abbreviazioni ("LENT." per lenticchie). Sui tuoi scontrini di
-  prova le righe da assegnare scendono da 73 a 41. I dati sono dentro l'app (circa 200 KB): niente viene scaricato.
+  prova le righe da assegnare scendono da 73 a 44, senza proposte sbagliate. I dati sono dentro l'app (circa 200 KB): niente viene scaricato.
   Le tue correzioni restano sempre più importanti delle proposte.
 
 ## v0.8.8 — 2026-12-09

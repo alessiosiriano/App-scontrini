@@ -658,10 +658,10 @@ quelle tecniche del coordinatore.
   descrivono il prodotto ("TORT.INI-PROS/CRUDO" non è un affettato). Una parola dello scontrino che non è nella
   tabella vale come abbreviazione delle parole che iniziano così ("LENT" → LENTICCHIE...), sommando i loro
   prodotti. Il risultato è una proposta come quelle del dizionario. Nessuna modifica al database.
-- Misura sugli scontrini veri dell'archivio privato (247 righe): righe "Da assegnare" da 73 a 41, nessuna
-  delle nuove proposte sbagliata (14 prodotti diversi). Scartata la regola "la prima parola che decide, saltando
-  quelle ambigue" (73 → 35, ma LENTI e TORT.INI-PROS/CRUDO sbagliati): meglio "Da assegnare" che una categoria
-  sbagliata.
+- Misura sugli scontrini veri dell'archivio privato (247 righe): righe "Da assegnare" da 73 (v0.8.8) a 44, nessuna
+  delle nuove proposte sbagliata. Scartata la regola "la prima parola che decide, saltando quelle ambigue" (73 → 35,
+  ma LENTI e TORT.INI-PROS/CRUDO sbagliati) e le marche senza controllo sulla parola ("SPAZZ. DENTI" in Dispensa,
+  trovato dalla revisione): meglio "Da assegnare" che una categoria sbagliata.
 - Licenza ODbL: la tabella è un database derivato, distribuito con la stessa licenza (intestazione del file e
   README); la fonte è citata nella schermata Categorie.
 - Il modello linguistico locale resta per dopo, eventualmente usando anche questi dati per le abbreviazioni.
