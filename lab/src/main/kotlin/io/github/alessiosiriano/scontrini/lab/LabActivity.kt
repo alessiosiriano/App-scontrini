@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -32,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -60,8 +62,12 @@ private fun LabScreen(viewModel: LabViewModel) {
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             uri?.let(viewModel::importModel)
         }
+    val pickBackup =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            uri?.let(viewModel::loadBackup)
+        }
     var single by rememberSaveable { mutableStateOf("") }
-    val busy = state.running || state.copiedBytes != null
+    val busy = state.running || state.copiedBytes != null || state.readingBackup
     LazyColumn(
         modifier = Modifier.fillMaxSize().safeDrawingPadding(),
         contentPadding = PaddingValues(16.dp),
@@ -81,9 +87,11 @@ private fun LabScreen(viewModel: LabViewModel) {
                 busy = busy,
                 onPick = { pickModel.launch(arrayOf("*/*")) },
                 onDelete = viewModel::deleteModel,
+                onGpu = viewModel::setGpu,
             )
         }
-        if (state.modelName != null) {
+        item { BackupCard(state = state, busy = busy, onPick = { pickBackup.launch(arrayOf("*/*")) }) }
+        if (state.modelName != null && state.sortedLines != null) {
             item {
                 RunSection(
                     state = state,
@@ -97,7 +105,7 @@ private fun LabScreen(viewModel: LabViewModel) {
         state.error?.let { error ->
             item { Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
         }
-        if (state.results.isNotEmpty() || state.linesTotal > 0) {
+        if (state.results.isNotEmpty() || state.running) {
             item { SummaryCard(state) }
         }
         items(state.results) { ResultRow(it) }
@@ -113,13 +121,14 @@ private fun RunSection(
     viewModel: LabViewModel,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(enabled = !busy, onClick = { viewModel.runCorpus(onlyDoubtful = true) }) {
-                Text(stringResource(R.string.lab_run_doubtful))
-            }
-            OutlinedButton(enabled = !busy, onClick = { viewModel.runCorpus(onlyDoubtful = false) }) {
-                Text(stringResource(R.string.lab_run_all))
-            }
+        Button(enabled = !busy && (state.sortedLines ?: 0) > 0, onClick = { viewModel.run(RunKind.SORTED) }) {
+            Text(stringResource(R.string.lab_run_sorted, state.sortedLines ?: 0))
+        }
+        OutlinedButton(
+            enabled = !busy && (state.unsortedLines ?: 0) > 0,
+            onClick = { viewModel.run(RunKind.UNSORTED) },
+        ) {
+            Text(stringResource(R.string.lab_run_unsorted, state.unsortedLines ?: 0))
         }
         if (state.running) {
             OutlinedButton(onClick = viewModel::stop) { Text(stringResource(R.string.lab_stop)) }
@@ -144,6 +153,7 @@ private fun ModelCard(
     busy: Boolean,
     onPick: () -> Unit,
     onDelete: () -> Unit,
+    onGpu: (Boolean) -> Unit,
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -161,6 +171,32 @@ private fun ModelCard(
                     }
                 }
             }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Switch(checked = state.gpu, enabled = !busy, onCheckedChange = onGpu)
+                Text(stringResource(R.string.lab_gpu), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BackupCard(
+    state: LabState,
+    busy: Boolean,
+    onPick: () -> Unit,
+) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val sorted = state.sortedLines
+            val unsorted = state.unsortedLines
+            val text =
+                when {
+                    state.readingBackup -> stringResource(R.string.lab_backup_reading)
+                    sorted != null && unsorted != null -> stringResource(R.string.lab_backup_loaded, sorted, unsorted)
+                    else -> stringResource(R.string.lab_no_backup)
+                }
+            Text(text, style = MaterialTheme.typography.titleSmall)
+            Button(enabled = !busy, onClick = onPick) { Text(stringResource(R.string.lab_pick_backup)) }
         }
     }
 }
@@ -168,15 +204,34 @@ private fun ModelCard(
 @Composable
 private fun SummaryCard(state: LabState) {
     val times = state.results.map { it.millis }
-    val understood = state.results.count { it.suggestion != null }
+    val score = Score.of(state.results)
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(R.string.lab_progress, state.results.size, state.linesTotal))
             state.loadMillis?.let { Text(stringResource(R.string.lab_load_time, it)) }
             if (times.isNotEmpty()) {
                 Text(stringResource(R.string.lab_times, times.average().toLong(), times.max()))
-                Text(stringResource(R.string.lab_understood, understood, state.results.size))
             }
+            Text(
+                stringResource(
+                    R.string.lab_score_categories,
+                    score.categoryRight,
+                    score.categoryWrong,
+                    score.categoryNoAnswer,
+                    score.categoryToJudge,
+                ),
+            )
+            Text(
+                stringResource(
+                    R.string.lab_score_names,
+                    score.nameRight,
+                    score.nameWrong,
+                    score.nameNoAnswer,
+                    score.nameToJudge,
+                ),
+            )
+            Text(stringResource(R.string.lab_score_rejected, score.namesRejected))
+            if (!state.constrained) Text(stringResource(R.string.lab_not_constrained))
             state.peakMemoryMb?.let { Text(stringResource(R.string.lab_memory, it)) }
             val start = state.batteryStart
             val end = state.batteryEnd
@@ -186,26 +241,47 @@ private fun SummaryCard(state: LabState) {
 }
 
 @Composable
-private fun ResultRow(result: LineResult) {
+private fun ResultRow(result: TaskResult) {
+    val task = result.task
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(text = result.printed, style = MaterialTheme.typography.titleSmall)
-        val today = result.dictionaryCategory ?: stringResource(R.string.lab_unassigned)
+        Text(text = task.line.printed, style = MaterialTheme.typography.titleSmall)
+        val today = task.todayCategory?.name ?: stringResource(R.string.lab_unassigned)
         Text(stringResource(R.string.lab_today, today), style = MaterialTheme.typography.bodySmall)
-        val suggestion = result.suggestion
-        val model =
-            if (suggestion == null) {
-                stringResource(R.string.lab_unreadable, result.rawAnswer.take(RAW_PREVIEW).trim())
-            } else {
-                stringResource(
-                    R.string.lab_answer,
-                    suggestion.name ?: stringResource(R.string.lab_no_name),
-                    suggestion.category ?: stringResource(R.string.lab_unassigned),
-                )
-            }
-        Text(model, style = MaterialTheme.typography.bodyMedium)
+        if (task.hasUserAnswer) {
+            val yours = listOfNotNull(task.line.ownName, task.ownCategoryName).joinToString(" · ")
+            Text(stringResource(R.string.lab_yours, yours), style = MaterialTheme.typography.bodySmall)
+        }
+        result.categoryVerdict?.let { verdict ->
+            val category = result.category?.name ?: stringResource(R.string.lab_dont_know)
+            Text(
+                stringResource(R.string.lab_model_category, category, verdictText(verdict)),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        result.nameVerdict?.let { verdict ->
+            val name = result.name ?: stringResource(R.string.lab_dont_know)
+            val source = if (result.chosenName != null) R.string.lab_name_chosen else R.string.lab_name_written
+            Text(
+                stringResource(R.string.lab_model_name, name, stringResource(source), verdictText(verdict)),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        result.rejectedName?.let {
+            Text(stringResource(R.string.lab_name_rejected, it), style = MaterialTheme.typography.bodySmall)
+        }
         Text(stringResource(R.string.lab_line_time, result.millis), style = MaterialTheme.typography.bodySmall)
     }
 }
 
+@Composable
+private fun verdictText(verdict: Verdict): String =
+    stringResource(
+        when (verdict) {
+            Verdict.RIGHT -> R.string.lab_verdict_right
+            Verdict.WRONG -> R.string.lab_verdict_wrong
+            Verdict.NO_ANSWER -> R.string.lab_verdict_none
+            Verdict.TO_JUDGE -> R.string.lab_verdict_judge
+        },
+    )
+
 private const val BYTES_PER_MB = 1L shl 20
-private const val RAW_PREVIEW = 120

@@ -18,7 +18,7 @@ junit4 = "4.13.2"
 robolectric = "4.18.1"
 androidxTestCore = "1.7.0"
 # Only in the separate test app "lab" (M6, prova D2), never in the receipts app.
-mediapipeTasksGenai = "0.10.24"
+litertlm = "0.20.1"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
@@ -42,7 +42,7 @@ androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "
 junit4 = { module = "junit:junit", version.ref = "junit4" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
-mediapipe-tasks-genai = { module = "com.google.mediapipe:tasks-genai", version.ref = "mediapipeTasksGenai" }
+litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "litertlm" }
 kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 
 [plugins]

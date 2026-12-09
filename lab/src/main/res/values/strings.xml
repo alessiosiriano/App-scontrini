@@ -1,49 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="it">
     <string name="lab_app_name">Scontrini laboratorio</string>
-    <string name="lab_title">Prova del modello linguistico</string>
-    <string name="lab_intro">Questa app di prova non tocca l\'app Scontrini né i tuoi dati. Carica un modello, poi prova le righe vere della raccolta di test: per ogni riga vedi cosa propone il modello e quanto ci mette.</string>
+    <string name="lab_title">Prova del modello linguistico (Laboratorio 2)</string>
+    <string name="lab_intro">Questa app di prova non tocca l\'app Scontrini né i tuoi dati: legge una copia del tuo backup e la tiene solo in memoria. Il modello sceglie la categoria tra le tue e il nome tra quelli che hai già scritto; solo se nessuno va bene scrive un nome, che viene scartato se non corrisponde alle lettere della riga.</string>
     <string name="lab_model">Modello: %1$s</string>
     <string name="lab_no_model">Nessun modello caricato.</string>
     <string name="lab_pick_model">Scegli il file del modello</string>
     <string name="lab_delete_model">Elimina modello</string>
     <string name="lab_copying">Copia del modello: %1$d MB…</string>
-    <string name="lab_run_doubtful">Prova le righe dubbie</string>
-    <string name="lab_run_all">Prova tutte le righe</string>
+    <string name="lab_gpu">Usa la scheda grafica (più veloce; se dà errore, spegnilo)</string>
+    <string name="lab_no_backup">Nessun backup caricato.</string>
+    <string name="lab_pick_backup">Scegli il file di backup</string>
+    <string name="lab_backup_reading">Lettura del backup…</string>
+    <string name="lab_backup_loaded">Backup letto: %1$d righe che avevi sistemato tu, %2$d righe ancora da sistemare.</string>
+    <string name="lab_run_sorted">Prova le righe sistemate da te (%1$d)</string>
+    <string name="lab_run_unsorted">Prova le righe ancora da sistemare (%1$d)</string>
     <string name="lab_stop">Ferma</string>
     <string name="lab_single_label">Scrivi una riga da provare</string>
     <string name="lab_single_run">Prova questa riga</string>
     <string name="lab_progress">Righe provate: %1$d di %2$d</string>
     <string name="lab_load_time">Caricamento del modello: %1$d ms</string>
     <string name="lab_times">Tempo per riga: medio %1$d ms, massimo %2$d ms</string>
-    <string name="lab_understood">Risposte leggibili: %1$d di %2$d</string>
+    <string name="lab_score_categories">Categorie: %1$d giuste, %2$d sbagliate, %3$d \"non so\", %4$d da giudicare</string>
+    <string name="lab_score_names">Nomi: %1$d giusti, %2$d diversi dai tuoi, %3$d nessuno, %4$d da giudicare</string>
+    <string name="lab_score_rejected">Nomi scritti e scartati dal controllo: %1$d</string>
+    <string name="lab_not_constrained">Attenzione: il motore non ha accettato il formato fisso delle risposte, il modello ha scritto libero.</string>
     <string name="lab_memory">Memoria usata (massimo): %1$d MB</string>
     <string name="lab_battery">Batteria: %1$d%% all\'inizio, %2$d%% alla fine</string>
-    <string name="lab_today">Oggi l\'app direbbe: %1$s</string>
-    <string name="lab_answer">Modello: %1$s · %2$s</string>
-    <string name="lab_unreadable">Risposta non leggibile: %1$s</string>
-    <string name="lab_no_name">(nessun nome)</string>
+    <string name="lab_today">Oggi l\'app, senza la tua correzione: %1$s</string>
+    <string name="lab_yours">Tua scelta: %1$s</string>
+    <string name="lab_model_category">Categoria del modello: %1$s (%2$s)</string>
+    <string name="lab_model_name">Nome del modello: %1$s, %2$s (%3$s)</string>
+    <string name="lab_name_chosen">scelto tra i tuoi</string>
+    <string name="lab_name_written">scritto</string>
+    <string name="lab_name_rejected">Nome scartato: %1$s</string>
+    <string name="lab_dont_know">non so</string>
+    <string name="lab_verdict_right">giusto</string>
+    <string name="lab_verdict_wrong">diverso dal tuo</string>
+    <string name="lab_verdict_none">nessuna proposta</string>
+    <string name="lab_verdict_judge">giudica tu</string>
     <string name="lab_unassigned">Da assegnare</string>
     <string name="lab_line_time">%1$d ms</string>
     <string name="lab_error_copy">Non sono riuscito a copiare il modello: %1$s</string>
+    <string name="lab_error_backup">Non sono riuscito a leggere il backup (serve il file creato da Scontrini, Backup ed esportazione): %1$s</string>
     <string name="lab_error_run">Il modello non è partito o si è fermato: %1$s</string>
-
-    <!-- The user's categories, in the same order as DefaultCategory: sent to the model as the only allowed answers. -->
-    <string-array name="lab_categories">
-        <item>Frutta e verdura</item>
-        <item>Carne</item>
-        <item>Pesce</item>
-        <item>Affettati</item>
-        <item>Latticini e uova</item>
-        <item>Pane, pasta e riso</item>
-        <item>Dispensa</item>
-        <item>Colazione e dolci</item>
-        <item>Surgelati</item>
-        <item>Acqua e bibite</item>
-        <item>Vino, birra e alcolici</item>
-        <item>Casa e pulizia</item>
-        <item>Igiene e cura persona</item>
-        <item>Animali</item>
-        <item>Altro</item>
-    </string-array>
 </resources>
