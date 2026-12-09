@@ -37,6 +37,7 @@ class PlannerTest {
                 rule("ZXQW.KLMB", "Zxqw klmb", pantry.id),
                 rule("ZXQWAA.KLM", "Zxqwaa klmbaa", pantry.id),
                 rule("ZXQWZZ ALTRO", "Prodotto diverso", pantry.id),
+                rule("ZXQWBB KLM", "Zxqwbb klm", pantry.id),
             )
         val line = RealLine("ZXQW.KLMB", "Lidl", "Zxqw klmb", pantry.id)
         val task = Planner.plan(data(rules, listOf(line))).single()
@@ -44,9 +45,18 @@ class PlannerTest {
         assertEquals("Dispensa", task.ownCategoryName)
         // Only names the line can abbreviate are offered; the line's own correction never is.
         assertEquals(listOf("Zxqwaa klmbaa"), task.nameCandidates)
-        assertEquals(2, task.categoryExamples.size)
-        // An example is only useful when its name spells out its text: "Prodotto diverso" does not.
+        assertEquals(3, task.categoryExamples.size)
+        // An example is only useful when its name spells out its text: "Prodotto diverso" does not, "Zxqwbb klm" is a
+        // copy of its text.
         assertEquals(listOf(Example("ZXQWAA KLM", "Zxqwaa klmbaa")), task.nameExamples)
+    }
+
+    @Test
+    fun `a saved text with a weight is still an example`() {
+        val rules = listOf(rule("MOZZ.FDL 125G", "Mozzarella fior di latte 125 g", dairy.id))
+        val line = RealLine("MOZZ.FDL", "Lidl", null, dairy.id)
+        val task = Planner.plan(data(rules, listOf(line))).single()
+        assertEquals(listOf("Mozzarella fior di latte 125 g"), task.nameExamples.map { it.answer })
     }
 
     @Test

@@ -106,8 +106,17 @@ object Planner {
             .distinctBy { it.key }
             .mapNotNull { rule -> rule.name?.let { Example(rule.key.value, it) } }
             .filter { NameCheck.words(it.answer) != NameCheck.words(it.printed) }
-            .filter { NameCheck.isConsistent(it.printed, it.answer) }
-            .take(MAX_EXAMPLES)
+            // Saved texts read digits as letters ("125G" is "I SG"): short words are left out of the check.
+            .filter {
+                NameCheck.isConsistent(
+                    it.printed
+                        .split(' ')
+                        .filter { word ->
+                            word.length > 2
+                        }.joinToString(" "),
+                    it.answer,
+                )
+            }.take(MAX_EXAMPLES)
 
     private fun List<Pair<ProductRule, Int>>.ranked(): List<ProductRule> =
         sortedWith(
