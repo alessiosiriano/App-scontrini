@@ -604,7 +604,8 @@ quelle tecniche del coordinatore.
   nella foto incollano due righe in una.
 - Alessio ha proposto una "griglia di lettura invisibile" basata sulle scritte. `TiltedFragment.upright` ora:
   scarta le righe lette a più di 30° dalla direzione dello scontrino; porta ogni frammento all'altezza dell'inizio
-  della sua riga seguendo l'inclinazione mediana delle righe lunghe vicine (3 righe sopra e sotto), non un solo
+  della sua riga seguendo la riga lunga (il nome) che prolungata passa più vicina e quelle accanto con la stessa
+  inclinazione (non quelle oltre una piega); senza righe lunghe vicine vale l'inclinazione di tutto lo scontrino. Non un solo
   angolo per tutta la foto; usa l'altezza vera del testo, non quella del riquadro inclinato.
 - Scartato un "migliora immagine" (contrasto, nitidezza): il lettore di testo lo fa già; il problema è dove
   finiscono le righe, non leggere le lettere.

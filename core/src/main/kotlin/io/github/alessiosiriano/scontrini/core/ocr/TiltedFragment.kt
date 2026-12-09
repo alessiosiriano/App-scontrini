@@ -52,10 +52,15 @@ data class TiltedFragment(
                 usable
                     .map { fragment -> Placed(fragment.text, fragment.corners.map { it.rotated(turn) }) }
                     .filter { abs(difference(it.angle, turnedTilt)) <= MAX_ANGLE_FROM_TYPICAL_DEGREES }
-            val left = placed.minOfOrNull { it.minX } ?: 0.0
-            val flattened = placed.map { it to it.centerY - it.centerX.minus(left) * localSlope(it, placed) }
+            val long = placed.filter { it.isLong }
+            val overall = median(long.map { it.slope })
+            // Rows are compared where the product names start, not at a stray fragment far to the left: there,
+            // small differences in slope between rows would grow into whole rows.
+            val anchor = median(long.map { it.minX }.ifEmpty { placed.map { it.minX } })
+            val flattened =
+                placed.map { it to it.centerY - (it.centerX - anchor) * (localSlope(it, long) ?: overall) }
             // Moving fragments can make coordinates negative: shift everything back into positive pixels.
-            val minX = left
+            val minX = placed.minOfOrNull { it.minX } ?: 0.0
             val minY = flattened.minOfOrNull { (fragment, rowY) -> rowY - fragment.height / 2 } ?: 0.0
             return flattened.map { (fragment, rowY) ->
                 TextFragment(
@@ -69,22 +74,36 @@ data class TiltedFragment(
         }
 
         /**
-         * The slope of the printed rows around [fragment]: the median slope of the long lines (mostly product names,
-         * whose two ends give a reliable direction) whose centre is within a few rows above or below it. A short
-         * fragment such as a price is too short to tell its own slope.
+         * The slope of the row of [fragment]. Each long line (mostly a product name, whose two ends give a reliable
+         * direction) is extended along its own slope to where the fragment is: the one passing closest is most
+         * likely its own row, even on a sloping part where a price sits rows lower than the start of its name.
+         * Its slope is then smoothed with the other nearby lines of about the same slope, but not with those on
+         * the other side of a fold. Null when no long line passes within a few rows.
          */
         private fun localSlope(
             fragment: Placed,
-            all: List<Placed>,
-        ): Double {
+            long: List<Placed>,
+        ): Double? {
             val reach = fragment.height * NEIGHBOUR_ROWS
-            val slopes =
-                all
-                    .filter { it.isLong && abs(it.centerY - fragment.centerY) <= reach }
-                    .map { it.slope }
-                    .sorted()
-            return if (slopes.isEmpty()) 0.0 else slopes[slopes.size / 2]
+            val nearby =
+                long
+                    .map { it to abs(it.centerY + (fragment.centerX - it.centerX) * it.slope - fragment.centerY) }
+                    .filter { (_, distance) -> distance <= reach }
+            val closest = nearby.minByOrNull { (_, distance) -> distance }?.first ?: return null
+            return median(nearby.map { it.first.slope }.filter { abs(it - closest.slope) <= SAME_SLOPE })
         }
+
+        private fun median(values: List<Double>): Double =
+            values.sorted().let {
+                if (it.isEmpty()) {
+                    0.0
+                } else {
+                    it[
+                        it.size /
+                            2,
+                    ]
+                }
+            }
 
         /** A fragment after turning the photo, with what the rows are rebuilt from. */
         private class Placed(
@@ -114,6 +133,9 @@ data class TiltedFragment(
 
         /** How many rows (in text heights) above and below a fragment the slope of its row is taken from. */
         private const val NEIGHBOUR_ROWS = 3.0
+
+        /** Slopes this close (about 1°) belong to the same flat or curved part of the paper. */
+        private const val SAME_SLOPE = 0.02
 
         /** A line at least this many times longer than high tells its slope reliably. */
         private const val LONG_LINE_RATIO = 4.0

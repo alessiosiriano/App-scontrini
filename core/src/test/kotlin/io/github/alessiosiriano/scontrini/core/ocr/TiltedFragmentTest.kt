@@ -133,6 +133,47 @@ class TiltedFragmentTest {
     }
 
     @Test
+    fun `a receipt folded the other way follows the slope of each part`() {
+        val sloped = ReceiptLineAssembler.assemble(TiltedFragment.upright(curved { row -> if (row < 3) 0.09 else 0.0 }))
+        val rising =
+            ReceiptLineAssembler.assemble(
+                TiltedFragment.upright(
+                    curved { row ->
+                        if (row <
+                            3
+                        ) {
+                            0.0
+                        } else {
+                            -0.09
+                        }
+                    },
+                ),
+            )
+
+        assertEquals(curvedRows, sloped)
+        assertEquals(curvedRows, rising)
+    }
+
+    @Test
+    fun `the last prices keep the slope of the receipt even far from any name`() {
+        val steep = ReceiptLineAssembler.assemble(TiltedFragment.upright(curved { 0.15 }))
+
+        assertEquals(curvedRows, steep)
+    }
+
+    @Test
+    fun `a speck far to the left does not move the rows apart`() {
+        val speck =
+            TiltedFragment(
+                ".",
+                listOf(Point(-500.0, 850.0), Point(-480.0, 850.0), Point(-480.0, 870.0), Point(-500.0, 870.0)),
+            )
+        val lines = ReceiptLineAssembler.assemble(TiltedFragment.upright(curved { row -> 0.03 + row * 0.012 } + speck))
+
+        assertEquals(curvedRows, lines.map { it.removePrefix(". ") })
+    }
+
+    @Test
     fun `text running across the receipt does not glue rows together`() {
         // The edge of another receipt, printed sideways and standing next to these rows.
         val edge =
