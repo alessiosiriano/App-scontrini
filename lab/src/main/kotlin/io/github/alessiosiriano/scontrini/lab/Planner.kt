@@ -84,28 +84,39 @@ object Planner {
                     .ranked()
                     .mapNotNull { it.name }
                     .distinct()
+                    // Only names the line could be an abbreviation of: a small model picks a wrong product otherwise.
+                    .filter { NameCheck.isConsistent(line.printed, it) }
                     .take(MAX_CANDIDATES),
             categoryExamples =
                 similar
                     .ranked()
                     .mapNotNull { rule -> data.category(rule.categoryId)?.let { Example(rule.key.value, it.name) } }
                     .take(MAX_EXAMPLES),
-            nameExamples = nameExamples(similar, rules),
+            nameExamples = nameExamples(similar),
         )
     }
 
-    /** Names of similar products first; the newest names fill up, to show how the user writes them. */
-    private fun nameExamples(
-        similar: List<Pair<ProductRule, Int>>,
-        rules: List<ProductRule>,
-    ): List<Example> {
-        val close = similar.ranked()
-        val newest = rules.sortedByDescending { it.updatedAtEpochMs }
-        return (close + newest)
+    /**
+     * Names the user gave to similar products, when they really spell out the receipt's text. Unrelated examples are
+     * left out: in the Laboratorio 2 test a small model copied them instead of reading the line.
+     */
+    private fun nameExamples(similar: List<Pair<ProductRule, Int>>): List<Example> =
+        similar
+            .ranked()
             .distinctBy { it.key }
             .mapNotNull { rule -> rule.name?.let { Example(rule.key.value, it) } }
-            .take(MAX_EXAMPLES)
-    }
+            .filter { NameCheck.words(it.answer) != NameCheck.words(it.printed) }
+            // Saved texts read digits as letters ("125G" is "I SG"): short words are left out of the check.
+            .filter {
+                NameCheck.isConsistent(
+                    it.printed
+                        .split(' ')
+                        .filter { word ->
+                            word.length > 2
+                        }.joinToString(" "),
+                    it.answer,
+                )
+            }.take(MAX_EXAMPLES)
 
     private fun List<Pair<ProductRule, Int>>.ranked(): List<ProductRule> =
         sortedWith(
