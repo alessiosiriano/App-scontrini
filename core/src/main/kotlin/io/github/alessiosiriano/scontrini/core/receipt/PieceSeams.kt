@@ -6,7 +6,7 @@ import io.github.alessiosiriano.scontrini.core.EuroAmount
 internal data class Seam(
     val upperDrop: Int,
     val lowerDrop: Int,
-    /** Found from prices alone: trusted only when the total confirms it. */
+    /** Found from prices alone, or past several spoiled edge rows: trusted only when the total confirms it. */
     val fromPrices: Boolean = false,
 )
 
@@ -19,7 +19,37 @@ internal object PieceSeams {
     fun candidates(
         upper: List<String>,
         lower: List<String>,
-    ): List<Seam> = (listOfNotNull(sameRows(upper, lower)) + samePrices(upper, lower) + Seam(0, 0)).distinct()
+    ): List<Seam> =
+        (
+            listOfNotNull(sameRows(upper, lower)) + samePrices(upper, lower) +
+                pastSpoiledEdges(upper, lower) +
+                Seam(0, 0)
+        ).distinct()
+
+    /**
+     * Rows read alike in both photos, past several spoiled rows at the edges: where the paper bends or the photo cuts
+     * it, the last rows of the upper photo and the first ones of the lower photo can be glued together, cut or moved
+     * to the wrong price, while the rows just inside read well in both. Leaving out that many rows needs a longer
+     * match, and the total must confirm it, so the few best matches are all offered to it.
+     */
+    private fun pastSpoiledEdges(
+        upper: List<String>,
+        lower: List<String>,
+    ): List<Seam> =
+        (minOf(MAX_OVERLAP_ROWS, upper.size, lower.size) downTo MIN_ROWS_PAST_SPOILED_EDGES)
+            .asSequence()
+            .flatMap { rows ->
+                DEEP_CUTS
+                    .asSequence()
+                    .filter { (cutUpper, cutLower) -> rows + cutUpper <= upper.size && rows + cutLower <= lower.size }
+                    .filter { (cutUpper, cutLower) ->
+                        val end = upper.size - cutUpper
+                        (0 until rows).all { i -> sameRow(upper[end - rows + i], lower[cutLower + i]) } &&
+                            !extends(upper, lower, end, cutLower, rows)
+                    }.map { (cutUpper, cutLower) -> Seam(cutUpper, cutLower + rows, fromPrices = true) }
+            }.distinct()
+            .take(MAX_PRICE_RUNS)
+            .toList()
 
     /**
      * The longest run of rows ending [upper] (maybe before its last, cut row) that also starts [lower] (maybe after
@@ -118,7 +148,7 @@ internal object PieceSeams {
     private val EDGE_SPECKS = Regex("""(?<=\d)\s+[A-Z]{2}$""")
 
     /** The same printed row read twice: equal ignoring case and spaces, or one OCR mistake apart if long enough. */
-    private fun sameRow(
+    fun sameRow(
         a: String,
         b: String,
     ): Boolean {
@@ -133,10 +163,35 @@ internal object PieceSeams {
     /** Rows left out at the edges, tried in this order: none first. */
     private val CUTS = listOf(0 to 0, 1 to 0, 0 to 1, 1 to 1)
 
+    /** Spoiled rows left out at either edge, fewest first, beyond the single cut row of [CUTS]. */
+    private val DEEP_CUTS =
+        (0..MAX_SPOILED_EDGE_ROWS)
+            .flatMap { up -> (0..MAX_SPOILED_EDGE_ROWS).map { low -> up to low } }
+            .filter { (up, low) -> maxOf(up, low) > 1 }
+            .sortedBy { (up, low) -> up + low }
+
+    private const val MAX_SPOILED_EDGE_ROWS = 10
+    private const val MIN_ROWS_PAST_SPOILED_EDGES = 3
     private const val MAX_OVERLAP_ROWS = 20
     private const val MIN_ROWS_WITH_CUT = 2
     private const val FUZZY_MIN_LENGTH = 6
     private const val MIN_PRICES = 2
     private const val MIN_PRICES_WITH_MISREAD = 4
     private const val MAX_PRICE_RUNS = 3
+}
+
+/**
+ * Whether the match of [rows] rows ending at [end] in [upper] and starting at [start] in [lower] goes on towards
+ * the edges: then it is only part of a longer overlap, the same join as a shorter cut, not spoiled rows.
+ */
+private fun extends(
+    upper: List<String>,
+    lower: List<String>,
+    end: Int,
+    start: Int,
+    rows: Int,
+): Boolean {
+    val down = end < upper.size && start + rows < lower.size && PieceSeams.sameRow(upper[end], lower[start + rows])
+    val up = start > 0 && end - rows > 0 && PieceSeams.sameRow(upper[end - rows - 1], lower[start - 1])
+    return down || up
 }

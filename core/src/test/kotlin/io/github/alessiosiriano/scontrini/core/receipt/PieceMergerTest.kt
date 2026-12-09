@@ -35,6 +35,44 @@ class PieceMergerTest {
     }
 
     @Test
+    fun `several spoiled rows at both edges are left out when the total confirms it`() {
+        // The paper bent at the bottom of the first photo and the top of the second: rows glued, cut or moved.
+        val upper =
+            listOf(
+                "LIDL",
+                "PANE 4,00% 1,20",
+                "LATTE 4,00% 1,29",
+                "MELE 4,00% 2,10",
+                "PERE 4,00% 1,80 1,50",
+                "UVA 4,00%",
+                "0,99",
+            )
+        val lower =
+            listOf(
+                "ATTE 1,29 MEL",
+                "4,00% 2,10",
+                "PANE 4,00% 1,20",
+                "LATTE 4,00% 1,29",
+                "MELE 4,00% 2,10",
+                "PERE 4,00% 1,80",
+                "UVA 4,00% 1,50",
+                "TOTALE 7,89",
+            )
+        assertEquals(
+            listOf(
+                "LIDL",
+                "PANE 4,00% 1,20",
+                "LATTE 4,00% 1,29",
+                "MELE 4,00% 2,10",
+                "PERE 4,00% 1,80",
+                "UVA 4,00% 1,50",
+                "TOTALE 7,89",
+            ),
+            merge(upper, lower),
+        )
+    }
+
+    @Test
     fun `pieces without common rows are put one after the other`() {
         val upper = listOf("LIDL", "PANE 1,20")
         val lower = listOf("MELE 2,10", "TOTALE 3,30")

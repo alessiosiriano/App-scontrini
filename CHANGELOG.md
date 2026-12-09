@@ -2,6 +2,14 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## v0.8.7 — 2026-12-09
+
+Non modifica il database.
+
+- **Scontrini lunghi con i bordi delle foto rovinati** (carta arrotolata o foto storta): le due foto si uniscono
+  anche quando le ultime righe della prima e le prime della seconda sono illeggibili, se il totale lo conferma.
+- **Totale**: se sulla riga del totale finisce anche l'importo dell'IVA, vale quello uguale al subtotale.
+
 ## v0.8.6 — 2026-12-09
 
 Non modifica il database.
