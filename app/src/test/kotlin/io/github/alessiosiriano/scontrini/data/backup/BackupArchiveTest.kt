@@ -40,6 +40,31 @@ class BackupArchiveTest {
     }
 
     @Test
+    fun `reading details are written to the backup and never restored`() {
+        val database = temp.newFile("details.db").apply { writeText("database") }
+        val details = File(temp.newFolder("details-source"), photoName).apply { writeText("0 0 1 0 1 1 0 1\tPANE\n") }
+        val bytes = ByteArrayOutputStream()
+        BackupArchive.write(
+            bytes,
+            database,
+            emptyList(),
+            BackupArchive.Info(BackupArchive.FORMAT, 2, null),
+            listOf(details),
+        )
+
+        val names =
+            java.util.zip.ZipInputStream(ByteArrayInputStream(bytes.toByteArray())).use { zip ->
+                generateSequence { zip.nextEntry }.map { it.name }.toList()
+            }
+        val folder = File(temp.root, "unpacked-details")
+        val unpacked = assertNotNull(BackupArchive.unpack(ByteArrayInputStream(bytes.toByteArray()), folder))
+
+        assertEquals(listOf("backup.properties", "scontrini.db", "letture/$photoName.txt"), names)
+        assertEquals(emptyList(), unpacked.photos)
+        assertFalse(File(folder, "letture").exists())
+    }
+
+    @Test
     fun `entries trying to write outside the folder are ignored`() {
         val bytes =
             zip(

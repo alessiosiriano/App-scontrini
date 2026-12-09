@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.core.net.toUri
 import androidx.sqlite.db.SupportSQLiteDatabase
 import io.github.alessiosiriano.scontrini.data.db.ScontriniDatabase
+import io.github.alessiosiriano.scontrini.data.ocr.MlKitReceiptTextRecognizer
 import io.github.alessiosiriano.scontrini.data.photo.PARTIAL_SUFFIX
 import io.github.alessiosiriano.scontrini.domain.backup.BackupRepository
 import io.github.alessiosiriano.scontrini.domain.backup.RestoreCheck
@@ -54,7 +55,8 @@ class AndroidBackupRepository(
                         Instant.ofEpochMilli(nowEpochMs()),
                     )
                 val output = checkNotNull(appContext.contentResolver.openOutputStream(targetUri.toUri(), "wt"))
-                output.use { BackupArchive.write(it, snapshot, photos.filter(File::isFile), info) }
+                val details = readingDetails()
+                output.use { BackupArchive.write(it, snapshot, photos.filter(File::isFile), info, details) }
                 true
             } catch (e: CancellationException) {
                 throw e
@@ -64,6 +66,27 @@ class AndroidBackupRepository(
                 snapshot.delete()
             }
         }
+
+    /**
+     * The details of the readings, always included, also without photos: small, and what lets a bad reading be
+     * checked again. Only those of photos still kept: details left behind (a restore replaced the receipts, a
+     * delete failed) belong to receipts that are gone, so they are removed instead of being sent along.
+     */
+    private fun readingDetails(): List<File> {
+        val kept =
+            pendingRestore.photoFolder
+                .list()
+                .orEmpty()
+                .toSet()
+        val (current, orphans) =
+            File(appContext.filesDir, MlKitReceiptTextRecognizer.DETAILS_FOLDER)
+                .listFiles()
+                .orEmpty()
+                .filter(File::isFile)
+                .partition { it.name in kept }
+        orphans.forEach(File::delete)
+        return current
+    }
 
     @Suppress("TooGenericExceptionCaught") // A file that cannot be read is simply not a valid backup.
     override suspend fun inspect(sourceUri: String): RestoreCheck =

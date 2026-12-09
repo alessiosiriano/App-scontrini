@@ -12,7 +12,8 @@ import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
 /**
- * The backup file: a zip with `backup.properties` (format, database version, date), the database and the photos.
+ * The backup file: a zip with `backup.properties` (format, database version, date), the database, the photos and
+ * the details of the readings (`letture/`, only to check readings on a computer: never restored).
  * Reading accepts only these entries, with safe names, so a damaged or foreign file can never write outside the
  * folder it is unpacked into.
  */
@@ -22,6 +23,7 @@ internal object BackupArchive {
     const val DATABASE = "scontrini.db"
     const val PHOTO_FOLDER = "photos"
     private const val PHOTOS = "$PHOTO_FOLDER/"
+    private const val READING_DETAILS = "letture/"
     private val PHOTO_NAME = Regex("""^[A-Za-z0-9-]{1,64}$""")
 
     /** At most this many bytes are unpacked, so that a broken file cannot fill the phone. */
@@ -38,6 +40,7 @@ internal object BackupArchive {
         database: File,
         photos: List<File>,
         info: Info,
+        readingDetails: List<File> = emptyList(),
     ) {
         ZipOutputStream(output.buffered()).use { zip ->
             zip.putNextEntry(ZipEntry(INFO))
@@ -54,6 +57,11 @@ internal object BackupArchive {
             photos.filter { PHOTO_NAME.matches(it.name) }.forEach { photo ->
                 zip.putNextEntry(ZipEntry(PHOTOS + photo.name))
                 photo.inputStream().use { it.copyTo(zip) }
+                zip.closeEntry()
+            }
+            readingDetails.filter { PHOTO_NAME.matches(it.name) }.forEach { details ->
+                zip.putNextEntry(ZipEntry("$READING_DETAILS${details.name}.txt"))
+                details.inputStream().use { it.copyTo(zip) }
                 zip.closeEntry()
             }
         }
