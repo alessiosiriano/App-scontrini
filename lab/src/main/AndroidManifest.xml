@@ -17,6 +17,13 @@
         android:label="@string/lab_app_name"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <!-- Graphics processor libraries the model engine uses when "Usa la scheda grafica" is on (optional). -->
+        <uses-native-library
+            android:name="libvndksupport.so"
+            android:required="false" />
+        <uses-native-library
+            android:name="libOpenCL.so"
+            android:required="false" />
         <activity
             android:name=".LabActivity"
             android:exported="true">

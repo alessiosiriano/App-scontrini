@@ -471,7 +471,7 @@ quelle tecniche del coordinatore.
   dati. Carica un file di modello dal telefono, prova le righe della raccolta di test (`core/src/test/resources/
   corpus`, incluse come asset; vere fino al 2026-12-01, inventate nel repository pubblico) e mostra per ogni riga
   la proposta del modello, il tempo, la memoria e la batteria.
-- **Motore:** MediaPipe LLM Inference (`com.google.mediapipe:tasks-genai`), solo nel modulo `lab`: esegue sul
+- **Motore:** MediaPipe LLM Inference (`com.google.mediapipe:tasks-genai`; sostituito il 2026-12-09, vedi Laboratorio 2), solo nel modulo `lab`: esegue sul
   telefono modelli piccoli in formato `.task` (per esempio Gemma 3 1B o Qwen 2.5 0,5B compressi, 0,5-0,7 GB), senza
   rete. Il modello non è nell'APK: Alessio lo scarica sul computer e lo sceglie dall'app. La CI controlla che anche
   l'APK di prova non abbia permessi di rete.
@@ -667,3 +667,31 @@ quelle tecniche del coordinatore.
 - Licenza ODbL: la tabella è un database derivato, distribuito con la stessa licenza (intestazione del file e README);
   la fonte è citata nella schermata Categorie.
 - Il modello linguistico locale resta per dopo, eventualmente usando anche questi dati per le abbreviazioni.
+
+## 2026-12-09 — M6: Laboratorio 2, il modello sceglie tra candidati *(tecnica; scelta A di Alessio)*
+
+- **Perché:** dopo v0.8.0 e v0.9.0 l'app sistema da sola gran parte delle righe; il modello serve solo per quelle
+  che restano "Da assegnare" o con il nome abbreviato. Alessio ha scelto la prova completa: categoria scelta, nome
+  scelto tra i suoi o scritto con controllo.
+- **Motore:** LiteRT-LM (`com.google.ai.edge.litertlm:litertlm-android`, solo nel modulo `lab`) al posto di
+  MediaPipe LLM Inference, che Google ha sostituito con questo. Applica da solo il formato di conversazione del
+  modello (la causa principale del fallimento del Laboratorio 1), usa anche la scheda grafica (interruttore
+  nell'app, perché non tutti i telefoni la supportano) e **vincola la risposta** a un'espressione regolare: un
+  numero per le scelte, una riga corta per il nome. Se il motore rifiuta il vincolo, la prova continua senza e lo
+  dice. Modelli in formato `.litertlm` (Gemma 3 1B, Gemma 4 E2B), sempre fuori dall'APK.
+- **Dati veri senza GitHub:** il laboratorio legge un file di backup dell'app (solo `scontrini.db`, foto saltate),
+  copiato nella cache, letto in sola lettura e cancellato subito; i dati restano solo in memoria. Nessun scontrino
+  vero entra nel repository pubblico.
+- **Prova "lascia fuori":** per ogni riga che Alessio ha sistemato, l'app viene simulata senza le sue correzioni di
+  quella scritta; se la riga risulta dubbia il modello risponde e la risposta è confrontata con la scelta di
+  Alessio (giusta, diversa, nessuna). Così il punteggio è automatico. Le righe mai sistemate sono provate a parte e
+  le giudica lui.
+- **Domande (`Prompts`, `Planner`, testati):** categoria come numero dall'elenco delle sue categorie con "0 = non
+  so", ed esempi presi dai suoi prodotti simili (stesse prime tre lettere di una parola); nome prima scelto tra i
+  nomi che ha dato a prodotti simili, poi, se nessuno va, scritto con esempi dei suoi nomi. Una conversazione
+  nuova per domanda, temperatura 0.
+- **Controllo dei nomi scritti (`NameCheck`):** ogni parola della riga deve essere l'inizio di parole del nome
+  ("LENT" → "Lenticchie", "FDL" → "fior di latte", una lettera letta male tollerata nelle parole lunghe), i numeri
+  devono restare e ogni parola lunga del nome deve venire da una parola della riga. Altrimenti il nome è scartato.
+- **Alternative scartate:** restare su MediaPipe con il formato di chat scritto a mano (motore sostituito, niente
+  risposta vincolata); scontrini veri inclusi nell'APK (finirebbero nella pre-release pubblica).

@@ -18,8 +18,8 @@ android {
         applicationId = "io.github.alessiosiriano.scontrini.lab"
         minSdk = 36
         targetSdk = 37
-        versionCode = 1
-        versionName = "lab-0.1.0"
+        versionCode = 2
+        versionName = "lab-0.2.0"
     }
 
     buildTypes {
@@ -45,16 +45,6 @@ android {
     }
 }
 
-// The receipts of the test corpus (invented ones in this public repository), read by the app as assets: the same
-// lines the parser tests use.
-androidComponents {
-    onVariants { variant ->
-        variant.sources.assets?.addStaticSourceDirectory(
-            rootProject.file("core/src/test/resources/corpus").absolutePath,
-        )
-    }
-}
-
 kotlin {
     compilerOptions {
         allWarningsAsErrors = true
@@ -72,7 +62,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.mediapipe.tasks.genai)
+    implementation(libs.litertlm.android)
 
     testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.junit4)
