@@ -69,7 +69,7 @@ class ProductDbTest {
                 List(5) { "$it\tLenticchie giganti\tValle Verde\ten:legumes,en:dried-legumes\ten:italy" } +
                     "9\tLentilles\tX\ten:dried-legumes\ten:france",
             )
-        val beauty = gz(dir, "beauty", columns, List(5) { "$it\tBagnoschiuma idratante\tNeutro\t\ten:france" })
+        val beauty = gz(dir, "beauty", columns, List(5) { "$it\tBagnoschiuma idratante\tNeutro\t\ten:italy" })
         val empty = gz(dir, "empty", columns, emptyList())
         val corpus = File(dir, "corpus").apply { mkdirs() }
         File(corpus, "a.txt").writeText("LENT.GIGANTI VVERDEB 1,98 B\nTOTALE 1,98\n")

@@ -19,39 +19,30 @@ enum class Source(
     /** Every product of the source is in this category; otherwise the rules of [sections] decide, in order. */
     val fixed: DefaultCategory?,
     val sections: List<String>,
-    /**
-     * Only products sold in Italy. The smaller non-food databases have few Italian products: all of them are read,
-     * since foreign names rarely meet the words of an Italian receipt and their category is the same anyway.
-     */
-    val italyOnly: Boolean,
 ) {
     FOOD(
         "Open Food Facts",
         "https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz",
         null,
         listOf("food", "nonfood"),
-        italyOnly = true,
     ),
     BEAUTY(
         "Open Beauty Facts",
         "https://static.openbeautyfacts.org/data/en.openbeautyfacts.org.products.csv.gz",
         DefaultCategory.PERSONAL_CARE,
         emptyList(),
-        italyOnly = false,
     ),
     PET_FOOD(
         "Open Pet Food Facts",
         "https://static.openpetfoodfacts.org/data/en.openpetfoodfacts.org.products.csv.gz",
         DefaultCategory.PETS,
         emptyList(),
-        italyOnly = false,
     ),
     PRODUCTS(
         "Open Products Facts",
         "https://static.openproductsfacts.org/data/en.openproductsfacts.org.products.csv.gz",
         null,
         listOf("nonfood"),
-        italyOnly = false,
     ),
 }
 
@@ -114,7 +105,9 @@ private fun readSource(
             stats.rows++
             val fields = line.split('\t')
             val countries = fields.field("countries_tags").split(',')
-            if (source.italyOnly && ITALY !in countries) return@forEach
+            // Only products sold in Italy: foreign names share words with Italian receipts that mean something else
+            // (read from every country, "COOP" became pet food), and they would fill the table for nothing.
+            if (ITALY !in countries) return@forEach
             stats.selected++
             val tags = fields.field("categories_tags").split(',').filter { it.isNotEmpty() }
             val category = source.fixed ?: sectionRules.firstNotNullOfOrNull { it.categoryOf(tags) }
@@ -149,7 +142,7 @@ private fun report(
     buildString {
         appendLine("# Tabella prodotti: rapporto dell'ultima generazione (${LocalDate.now()})")
         appendLine()
-        appendLine("| Fonte | Righe | Lette (solo Italia per Open Food Facts) | Con categoria |")
+        appendLine("| Fonte | Righe | Vendute in Italia | Con categoria |")
         appendLine("|---|---|---|---|")
         stats.forEach { appendLine("| ${it.source.label} | ${it.rows} | ${it.selected} | ${it.used} |") }
         appendLine()

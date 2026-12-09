@@ -638,16 +638,20 @@ quelle tecniche del coordinatore.
   completo dei prodotti con ricerca del più simile (+10-20 MB, più lento, più abbinamenti sbagliati con le
   abbreviazioni), C solo il dizionario scritto a mano. Alessio ha scelto A, con anche i database non alimentari.
 - Fonti: le esportazioni notturne di Open Food Facts, Open Beauty Facts (tutto "Igiene e cura persona"), Open Pet
-  Food Facts (tutto "Animali") e Open Products Facts. Solo i prodotti venduti in Italia (`countries_tags`).
+  Food Facts (tutto "Animali") e Open Products Facts. Solo i prodotti venduti in Italia (`countries_tags`): provato
+  a leggere tutti i paesi per i database non alimentari, ma i nomi stranieri condividono parole con gli scontrini
+  italiani con altro significato (es. "COOP" diventava cibo per animali).
   Scartati: GS1 GPC (solo categorie, nessun prodotto), dataset prezzi Zenodo (solo carne, frutta e verdura).
 - `tools/productdb` (modulo JVM, usa `ProductKey` di `core` così le parole sono normalizzate come le righe dello
   scontrino) traduce le categorie delle fonti nelle 15 dell'app con `open-facts-categories.txt` (prima regola che
   corrisponde vince, coerente col dizionario: tonno e pesce in scatola in Dispensa, patatine in Colazione e dolci),
-  conta per ogni parola del nome (senza numeri) e per ogni marca quanti prodotti ha in ogni categoria e tiene quelle
-  con almeno 3 prodotti e una categoria con almeno metà dei prodotti. Gira solo su GitHub Actions (workflow
+  conta per le prime due parole del nome (senza numeri e senza parole generiche come EXTRA o FRESCO: le parole dopo
+  descrivono altro, "Gnocchi di patate") e per ogni marca quanti prodotti ha in ogni categoria e tiene quelle con
+  almeno 5 prodotti e una categoria con almeno metà dei prodotti. Le categorie di casa e pulizia vengono anche da Open
+  Food Facts, che ne contiene molte con etichette in francese (regole `[nonfood]` con `*`). Gira solo su GitHub Actions (workflow
   "Tabella prodotti", a mano o quando cambia lo strumento) e committa tabella e rapporto: il telefono non scarica nulla.
 - Nell'app (`ProductWordTable`) la tabella è l'ultima ipotesi: prima correzioni, dizionario, abitudini. Decide la
-  prima parola del nome che indica una categoria con almeno 3 prodotti e il 75% dei prodotti d'accordo; una parola
+  prima parola del nome che indica una categoria con almeno 5 prodotti e il 75% dei prodotti d'accordo; una parola
   dello scontrino che non è nella tabella vale come abbreviazione delle parole che iniziano così ("LENT" →
   LENTICCHIE...), sommando i loro prodotti. Le marche valgono solo se nessuna parola decide. Il risultato è una
   proposta come quelle del dizionario. Nessuna modifica al database.
