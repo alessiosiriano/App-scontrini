@@ -385,4 +385,14 @@ class ReceiptParserTest {
     fun `Pewex is a known store`() {
         assertEquals("Pewex", ReceiptParser.parse("PEWEX SUPERMERCATI\nDESCRIZIONE IVA Prezzo\nPANE 1,20").store)
     }
+
+    @Test
+    fun `the VAT amount glued to the total row does not replace the total`() {
+        val receipt =
+            ReceiptParser.parse(
+                "PANE 4,00% 3,00\nLATTE 4,00% 2,00\nSUBTOTALE 5,00\nTOTALE COMPLESSIVO 5, 00 0,19\ndi cui IVA",
+            )
+
+        assertEquals(euro("5,00"), receipt.total)
+    }
 }

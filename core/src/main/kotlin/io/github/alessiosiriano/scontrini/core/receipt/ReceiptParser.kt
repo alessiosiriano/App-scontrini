@@ -29,7 +29,7 @@ object ReceiptParser {
             store = StoreFinder.find(header),
             date = date,
             time = time,
-            total = findTotal(footer),
+            total = findTotal(footer, lines.subList(0, footerStart)),
             items = section.items,
             receiptDiscounts = section.receiptDiscounts + findVouchers(footer),
             unreadableReceiptDiscounts = section.unreadableReceiptDiscounts,
@@ -41,13 +41,19 @@ object ReceiptParser {
      * when "Importo pagato" agrees with the subtotal or the electronic payment and the printed total matches none
      * of them. Cash and voucher lines never vote: they can include change or cover only part of the total.
      */
-    private fun findTotal(footer: List<String>): EuroAmount? {
+    private fun findTotal(
+        footer: List<String>,
+        before: List<String>,
+    ): EuroAmount? {
         val paid = footer.witness(LineKind::isAmountPaid)
         val others = listOfNotNull(footer.witness(LineKind::isSubtotal), footer.witness(LineKind::isCardPayment))
+        val totalRow = footer.indexOfFirst(LineKind::isTotal)
+        val lastSubtotal =
+            (before + footer.take(maxOf(totalRow, 0))).lastOrNull(LineKind::isSubtotal)?.let { PricedLine.of(it).price }
         // A TOTALE in the middle of a line (another receipt glued before it) is trusted only when a witness confirms
         // it: it could be "RISPARMIO TOTALE" or the other receipt's total.
         val printed =
-            footer.firstOrNull(LineKind::isTotal)?.let(PricedLine::of)?.price
+            footer.getOrNull(totalRow)?.let { totalOf(it, listOfNotNull(lastSubtotal, paid) + others) }
                 ?: footer
                     .filter(LineKind::containsTotal)
                     .mapNotNull { PricedLine.of(it).price }
@@ -78,6 +84,21 @@ object ReceiptParser {
     }
 
     private val NEGATIVE_AMOUNT = Regex("""-\s?\d{1,4}\s?[,.]\s?\d{2}(?!\d)""")
+
+    /**
+     * The amount on the TOTALE line. On a tilted photo the next row's amount can end up on it too ("TOTALE
+     * COMPLESSIVO 12,18 1,38", with the VAT below): then the one agreeing with the last subtotal or a payment wins.
+     */
+    private fun totalOf(
+        line: String,
+        witnesses: List<EuroAmount>,
+    ): EuroAmount? {
+        val amounts = AMOUNT.findAll(line).mapNotNull { EuroAmount.parse(it.value) }.toList()
+        val agreed = amounts.takeIf { it.size > 1 }?.firstOrNull { it in witnesses }
+        return agreed ?: PricedLine.of(line).price
+    }
+
+    private val AMOUNT = Regex("""(?<![\d,.])-?\d{1,6}\s?[,.]\s?\d{2}(?![\d%])""")
 
     private fun List<String>.witness(kind: (String) -> Boolean): EuroAmount? =
         firstOrNull(kind)?.let { PricedLine.of(it).price }

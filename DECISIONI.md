@@ -609,3 +609,14 @@ quelle tecniche del coordinatore.
   angolo per tutta la foto; usa l'altezza vera del testo, non quella del riquadro inclinato.
 - Scartato un "migliora immagine" (contrasto, nitidezza): il lettore di testo lo fa già; il problema è dove
   finiscono le righe, non leggere le lettere.
+
+## 2026-12-09 — Giunzione oltre le righe rovinate ai bordi, totale con due importi *(scelta di Alessio e tecnica)*
+
+- Dopo la griglia, sugli scontrini arrotolati restavano rovinate le righe ai bordi delle foto (fino a 3 in fondo
+  alla prima e 7 in cima alla seconda): la giunzione ne saltava al massimo una per bordo, quindi le foto venivano
+  attaccate intere e le righe in comune contate due volte. Alessio ha scelto, tra più righe saltate, più
+  sovrapposizione chiesta allo scatto o entrambe, la prima.
+- `PieceSeams` cerca ora anche almeno 3 righe uguali saltando fino a 10 righe rovinate per bordo; le 3 migliori
+  vengono proposte e valgono solo se il totale le conferma.
+- Se sulla riga del TOTALE finiscono due importi (l'IVA della riga sotto), vale quello uguale all'ultimo
+  SUBTOTALE o al pagato.
