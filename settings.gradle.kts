@@ -25,3 +25,7 @@ rootProject.name = "app-scontrini"
 include(":app")
 include(":core")
 include(":lab")
+
+// Tool that builds the product word table from the open product databases (GitHub Actions only).
+include(":productdb")
+project(":productdb").projectDir = file("tools/productdb")
