@@ -33,14 +33,29 @@ class PlannerTest {
     @Test
     fun `a line the user sorted is replayed without the user's correction of that text`() {
         val rules =
-            listOf(rule("ZXQW KLMB", "Prodotto strano", pantry.id), rule("ZXQW ALTRO", "Altro strano", pantry.id))
-        val line = RealLine("ZXQW KLMB", "Lidl", "Prodotto strano", pantry.id)
+            listOf(
+                rule("ZXQW.KLMB", "Zxqw klmb", pantry.id),
+                rule("ZXQWAA.KLM", "Zxqwaa klmbaa", pantry.id),
+                rule("ZXQWZZ ALTRO", "Prodotto diverso", pantry.id),
+            )
+        val line = RealLine("ZXQW.KLMB", "Lidl", "Zxqw klmb", pantry.id)
         val task = Planner.plan(data(rules, listOf(line))).single()
         assertTrue(task.hasUserAnswer)
         assertEquals("Dispensa", task.ownCategoryName)
-        // The other product sharing a word is offered as candidate and example, the line's own rule is not.
-        assertEquals(listOf("Altro strano"), task.nameCandidates)
-        assertEquals(listOf(Example("ZXQW ALTRO", "Dispensa")), task.categoryExamples)
+        // Only names the line can abbreviate are offered; the line's own correction never is.
+        assertEquals(listOf("Zxqwaa klmbaa"), task.nameCandidates)
+        assertEquals(2, task.categoryExamples.size)
+        // An example is only useful when its name spells out its text: "Prodotto diverso" does not.
+        assertEquals(listOf(Example("ZXQWAA KLM", "Zxqwaa klmbaa")), task.nameExamples)
+    }
+
+    @Test
+    fun `unrelated products are never examples`() {
+        val rules = listOf(rule("CUKI VASCHETTA", "Cuki vaschetta alluminio", pantry.id))
+        val line = RealLine("PAN.TIPO 0", "Lidl", "Pane tipo 0", pantry.id)
+        val task = Planner.plan(data(rules, listOf(line))).single()
+        assertTrue(task.nameExamples.isEmpty())
+        assertTrue(task.nameCandidates.isEmpty())
     }
 
     @Test

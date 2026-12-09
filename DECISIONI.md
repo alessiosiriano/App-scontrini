@@ -695,3 +695,6 @@ quelle tecniche del coordinatore.
   devono restare e ogni parola lunga del nome deve venire da una parola della riga. Altrimenti il nome è scartato.
 - **Alternative scartate:** restare su MediaPipe con il formato di chat scritto a mano (motore sostituito, niente
   risposta vincolata); scontrini veri inclusi nell'APK (finirebbero nella pre-release pubblica).
+- **Correzione dopo la prova di Gemma 3 1B (2026-12-10):** il modello ricopiava gli esempi di nomi non simili alla
+  riga e sceglieva nomi di prodotti diversi. Ora gli esempi di nomi sono solo di prodotti simili che sciolgono
+  davvero la propria scritta, e i nomi da scegliere sono solo quelli che passano `NameCheck` per la riga.
