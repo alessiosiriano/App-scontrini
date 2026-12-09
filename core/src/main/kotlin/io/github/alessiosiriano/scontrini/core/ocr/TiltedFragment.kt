@@ -1,7 +1,9 @@
 package io.github.alessiosiriano.scontrini.core.ocr
 
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
@@ -31,25 +33,90 @@ data class TiltedFragment(
          */
         private const val MIN_TILT_DEGREES = 10.0
 
-        /** The fragments as if the receipt had been photographed upright. */
+        /**
+         * The fragments as if the receipt had been photographed upright and flat. Three steps:
+         * - the whole photo is turned by the direction most lines run in (a photo taken sideways or tilted);
+         * - lines running across the others (the edge of another receipt in the photo, a logo printed sideways)
+         *   are left out, because a box standing on end spans many rows and glues them together;
+         * - each fragment is moved up or down to where its row starts on the left, following the slope of the long
+         *   lines around it. A folded or rolled receipt slopes differently in different places, so one angle for
+         *   the whole photo is not enough: on a curved part the price at the right edge sits almost a row lower
+         *   than the start of its name, and would end up next to the following product.
+         */
         fun upright(fragments: List<TiltedFragment>): List<TextFragment> {
             val usable = fragments.filter { it.corners.size == CORNERS }
             val tilt = typicalAngle(usable.map { it.angleDegrees })
-            val turn = if (kotlin.math.abs(tilt) < MIN_TILT_DEGREES) 0.0 else Math.toRadians(-tilt)
-            val turned = usable.map { fragment -> fragment.text to fragment.corners.map { it.rotated(turn) } }
-            // Turning can make coordinates negative: shift everything back into positive pixels.
-            val minX = turned.flatMap { it.second }.minOfOrNull { it.x } ?: 0.0
-            val minY = turned.flatMap { it.second }.minOfOrNull { it.y } ?: 0.0
-            return turned.map { (text, points) ->
+            val turn = if (abs(tilt) < MIN_TILT_DEGREES) 0.0 else Math.toRadians(-tilt)
+            val turnedTilt = if (turn == 0.0) tilt else 0.0
+            val placed =
+                usable
+                    .map { fragment -> Placed(fragment.text, fragment.corners.map { it.rotated(turn) }) }
+                    .filter { abs(difference(it.angle, turnedTilt)) <= MAX_ANGLE_FROM_TYPICAL_DEGREES }
+            val left = placed.minOfOrNull { it.minX } ?: 0.0
+            val flattened = placed.map { it to it.centerY - it.centerX.minus(left) * localSlope(it, placed) }
+            // Moving fragments can make coordinates negative: shift everything back into positive pixels.
+            val minX = left
+            val minY = flattened.minOfOrNull { (fragment, rowY) -> rowY - fragment.height / 2 } ?: 0.0
+            return flattened.map { (fragment, rowY) ->
                 TextFragment(
-                    text = text,
-                    left = (points.minOf { it.x } - minX).roundToInt(),
-                    top = (points.minOf { it.y } - minY).roundToInt(),
-                    right = (points.maxOf { it.x } - minX).roundToInt(),
-                    bottom = (points.maxOf { it.y } - minY).roundToInt(),
+                    text = fragment.text,
+                    left = (fragment.minX - minX).roundToInt(),
+                    top = (rowY - fragment.height / 2 - minY).roundToInt(),
+                    right = (fragment.maxX - minX).roundToInt(),
+                    bottom = (rowY + fragment.height / 2 - minY).roundToInt(),
                 )
             }
         }
+
+        /**
+         * The slope of the printed rows around [fragment]: the median slope of the long lines (mostly product names,
+         * whose two ends give a reliable direction) whose centre is within a few rows above or below it. A short
+         * fragment such as a price is too short to tell its own slope.
+         */
+        private fun localSlope(
+            fragment: Placed,
+            all: List<Placed>,
+        ): Double {
+            val reach = fragment.height * NEIGHBOUR_ROWS
+            val slopes =
+                all
+                    .filter { it.isLong && abs(it.centerY - fragment.centerY) <= reach }
+                    .map { it.slope }
+                    .sorted()
+            return if (slopes.isEmpty()) 0.0 else slopes[slopes.size / 2]
+        }
+
+        /** A fragment after turning the photo, with what the rows are rebuilt from. */
+        private class Placed(
+            val text: String,
+            corners: List<Point>,
+        ) {
+            private val dx = corners[1].x - corners[0].x
+            private val dy = corners[1].y - corners[0].y
+
+            /** Height of the text itself, not of the box around a sloping line, which grows with its length. */
+            val height: Double = hypot(corners[3].x - corners[0].x, corners[3].y - corners[0].y)
+            val width: Double = hypot(dx, dy)
+            val angle: Double = Math.toDegrees(atan2(dy, dx))
+            val slope: Double = if (dx == 0.0) 0.0 else dy / dx
+            val minX: Double = corners.minOf { it.x }
+            val maxX: Double = corners.maxOf { it.x }
+            val centerX: Double = corners.sumOf { it.x } / corners.size
+            val centerY: Double = corners.sumOf { it.y } / corners.size
+            val isLong: Boolean get() = width >= height * LONG_LINE_RATIO && dx > 0
+        }
+
+        /**
+         * A line more than this off the receipt's direction runs across it: text on the edge of another receipt
+         * or of the paper roll, a logo printed sideways.
+         */
+        private const val MAX_ANGLE_FROM_TYPICAL_DEGREES = 30.0
+
+        /** How many rows (in text heights) above and below a fragment the slope of its row is taken from. */
+        private const val NEIGHBOUR_ROWS = 3.0
+
+        /** A line at least this many times longer than high tells its slope reliably. */
+        private const val LONG_LINE_RATIO = 4.0
 
         private const val CORNERS = 4
         private const val HALF_TURN = 180.0
@@ -64,9 +131,15 @@ data class TiltedFragment(
             if (degrees.isEmpty()) return 0.0
             val radians = degrees.map(Math::toRadians)
             val mean = Math.toDegrees(atan2(radians.sumOf { sin(it) }, radians.sumOf { cos(it) }))
-            val differences = degrees.map { ((it - mean + FULL_TURN + HALF_TURN) % FULL_TURN) - HALF_TURN }.sorted()
+            val differences = degrees.map { difference(it, mean) }.sorted()
             return mean + differences[differences.size / 2]
         }
+
+        /** From [b] to [a] the short way round, between -180° and 180°. */
+        private fun difference(
+            a: Double,
+            b: Double,
+        ): Double = ((a - b) % FULL_TURN + FULL_TURN + HALF_TURN) % FULL_TURN - HALF_TURN
 
         private fun Point.rotated(radians: Double): Point =
             if (radians == 0.0) {

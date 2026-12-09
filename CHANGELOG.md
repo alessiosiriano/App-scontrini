@@ -2,6 +2,14 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## Prossima versione (non ancora pubblicata)
+
+Non modifica il database.
+
+- **Scontrini piegati, arrotolati o fotografati storti**: le righe seguono la curva della carta, così ogni prezzo
+  resta accanto al suo prodotto. Le scritte di traverso (il bordo di un altro scontrino nella foto) non incollano
+  più due righe in una.
+
 ## v0.8.5 — 2026-12-08
 
 Non modifica il database.
