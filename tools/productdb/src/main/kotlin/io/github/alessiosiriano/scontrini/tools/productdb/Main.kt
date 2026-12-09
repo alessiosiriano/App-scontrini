@@ -221,7 +221,8 @@ private fun CategoryChoice.label(): String =
 private const val PATH_ARGS = 3
 private const val MIN_PRODUCTS_ARG = "--min-food-products="
 private const val MIN_FOOD_USED = 50_000
-private val REQUIRED_COLUMNS = setOf("product_name", "brands", "categories_tags", "countries_tags")
+// "brands" is optional: the Open Beauty Facts export has none.
+private val REQUIRED_COLUMNS = setOf("product_name", "categories_tags", "countries_tags")
 private const val ITALY = "en:italy"
 private const val BUFFER = 1 shl 16
 private const val TOP_WORDS = 25
