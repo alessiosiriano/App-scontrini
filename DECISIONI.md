@@ -647,12 +647,13 @@ quelle tecniche del coordinatore.
   corrisponde vince, coerente col dizionario: tonno e pesce in scatola in Dispensa, patatine in Colazione e dolci),
   conta per le prime due parole del nome (senza numeri e senza parole generiche come EXTRA o FRESCO: le parole dopo
   descrivono altro, "Gnocchi di patate") e per ogni marca quanti prodotti ha in ogni categoria e tiene quelle con
-  almeno 5 prodotti e una categoria con almeno metà dei prodotti. Le categorie di casa e pulizia vengono anche da Open
+  almeno 5 prodotti, anche se divise tra più categorie (l'app deve conoscerle per fermarsi lì). Le categorie di casa e pulizia vengono anche da Open
   Food Facts, che ne contiene molte con etichette in francese (regole `[nonfood]` con `*`). Gira solo su GitHub Actions (workflow
   "Tabella prodotti", a mano o quando cambia lo strumento) e committa tabella e rapporto: il telefono non scarica nulla.
 - Nell'app (`ProductWordTable`) la tabella è l'ultima ipotesi: prima correzioni, dizionario, abitudini. Decide prima
-  una marca che ha almeno il 75% dei prodotti in una categoria (sugli scontrini spesso viene prima del prodotto, e
-  "LENTI" sembrerebbe l'inizio di LENTICCHIE); poi la prima parola che la tabella conosce (almeno 5 prodotti): se
+  una marca che ha almeno il 75% dei prodotti in una categoria (sugli scontrini spesso viene prima del prodotto),
+  purché il suo nome letto come parola non indichi un'altra categoria ("PASQUA" è un vino, "CIOCC.PASQUA" un uovo;
+  la marca di affettati LENTI, che sembrerebbe l'inizio di LENTICCHIE, è quindi nel dizionario); poi la prima parola che la tabella conosce (almeno 5 prodotti): se
   i suoi prodotti sono per il 75% in una categoria decide, altrimenti non si propone niente, perché le parole dopo
   descrivono il prodotto ("TORT.INI-PROS/CRUDO" non è un affettato). Una parola dello scontrino che non è nella
   tabella vale come abbreviazione delle parole che iniziano così ("LENT" → LENTICCHIE...), sommando i loro

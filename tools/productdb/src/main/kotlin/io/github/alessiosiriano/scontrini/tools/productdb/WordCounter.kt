@@ -34,8 +34,8 @@ class WordCounter {
     }
 
     /**
-     * Lines of the table: words and brands seen on enough products, most of them in one category. Words shared by
-     * many categories are left out: the app could not use them, and the table stays small.
+     * Lines of the table: words and brands seen on enough products. Words shared by many categories stay too: the app
+     * must know them to stop at them ("FUNGHI" is fresh, dried, frozen...) instead of reading the next word.
      */
     fun tableLines(): List<String> = linesOf(words, "") + linesOf(brands, "~")
 
@@ -67,7 +67,7 @@ class WordCounter {
 
     private fun kept(perCategory: IntArray): Boolean {
         val total = perCategory.sum()
-        return total >= ProductWordTable.MIN_PRODUCTS && perCategory[bestOf(perCategory)] * 2 >= total
+        return total >= ProductWordTable.MIN_PRODUCTS
     }
 
     private fun bestOf(perCategory: IntArray): Int = perCategory.indices.maxBy { perCategory[it] }

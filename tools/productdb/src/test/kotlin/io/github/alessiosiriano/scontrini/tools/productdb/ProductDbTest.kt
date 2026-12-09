@@ -8,6 +8,7 @@ import java.util.zip.GZIPOutputStream
 import kotlin.io.path.createTempDirectory
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -53,7 +54,7 @@ class ProductDbTest {
         assertTrue("LENTICCHIE\tpantry\t5\t5" in lines)
         assertTrue("SECCHE\tpantry\t5\t5" in lines)
         assertTrue("~VALLE VERDE\tpantry\t5\t5" in lines)
-        // Only the first two words name the product; numbers and words of every product are left out.
+        // Only the first two words name the product; numbers and words on fewer than 5 products are left out.
         assertTrue(lines.none { it.startsWith("SGUSCIATE") || it.startsWith("SOOG") || it.startsWith("FILETTI") })
     }
 
@@ -85,6 +86,7 @@ class ProductDbTest {
                 "BEAUTY=${beauty.path}",
                 "PET_FOOD=${empty.path}",
                 "PRODUCTS=${empty.path}",
+                "--min-food-products=1",
             ),
         )
 
@@ -93,6 +95,17 @@ class ProductDbTest {
         assertEquals(DefaultCategory.PERSONAL_CARE, parsed.categoryOf(ProductKey.of("BAGNOSC.")))
         assertNull(parsed.categoryOf(ProductKey.of("LENTILLES")))
         assertTrue(report.readText().contains("Open Food Facts | 6 | 5 | 5"))
+    }
+
+    @Test
+    fun `an export without the needed columns stops the job`() {
+        val dir = createTempDirectory().toFile()
+        val food = gz(dir, "food", "code\tproduct_name", listOf("1\tLenticchie"))
+        val corpus = File(dir, "corpus").apply { mkdirs() }
+
+        assertFailsWith<IllegalStateException> {
+            main(arrayOf(File(dir, "t").path, File(dir, "r").path, corpus.path, "FOOD=${food.path}"))
+        }
     }
 
     private fun gz(

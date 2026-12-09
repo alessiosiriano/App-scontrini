@@ -83,6 +83,12 @@ class CategoryDictionaryTest {
     }
 
     @Test
+    fun `a cold cuts maker whose name starts like lentils`() {
+        assertEquals(DefaultCategory.COLD_CUTS, categoryOf("R LENTI GRAN FESA TACCH"))
+        assertEquals(DefaultCategory.PANTRY, categoryOf("LENTICCHIE LENTI"))
+    }
+
+    @Test
     fun `unknown words give no category`() {
         assertEquals(null, categoryOf("GUSTOSO XYZ"))
         assertEquals(null, categoryOf(""))

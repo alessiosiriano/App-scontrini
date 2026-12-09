@@ -57,12 +57,17 @@ class SourceStats(
 }
 
 /**
- * Usage: `<table output> <report output> <corpus directory> [SOURCE=path-or-url ...]`. Without overrides the
- * exports are downloaded from the Open Facts servers.
+ * Usage: `<table output> <report output> <corpus directory> [SOURCE=path-or-url ...] [--min-food-products=N]`.
+ * Without overrides the exports are downloaded from the Open Facts servers. The job fails when fewer than N
+ * (default 50 000) Open Food Facts products could be used.
  */
 fun main(args: Array<String>) {
     require(args.size >= PATH_ARGS) { "Usage: <table output> <report output> <corpus directory> [SOURCE=location ...]" }
-    val overrides = args.drop(PATH_ARGS).associate { it.substringBefore('=') to it.substringAfter('=') }
+    val overrides =
+        args.drop(PATH_ARGS).filterNot { it.startsWith(MIN_PRODUCTS_ARG) }.associate {
+            it.substringBefore('=') to
+                it.substringAfter('=')
+        }
     val rules = CategoryRules.load()
     val counter = WordCounter()
     val stats =
@@ -71,6 +76,10 @@ fun main(args: Array<String>) {
             println("Reading ${source.label} from $location")
             readSource(source, open(location), rules, counter).also { println("  ${it.selected} products selected") }
         }
+    // A changed export format must stop the job, not replace the table with an empty one.
+    val minimum = args.firstOrNull { it.startsWith(MIN_PRODUCTS_ARG) }?.substringAfter('=')?.toInt() ?: MIN_FOOD_USED
+    val food = stats.first { it.source == Source.FOOD }
+    check(food.used >= minimum) { "Only ${food.used} Open Food Facts products used: has the export format changed?" }
     val lines = counter.tableLines()
     File(args[0]).writeText((header() + lines).joinToString("\n", postfix = "\n"))
     println("Wrote ${lines.size} lines to ${args[0]}")
@@ -99,10 +108,14 @@ private fun readSource(
                 .split('\t')
                 .withIndex()
                 .associate { it.value to it.index }
+        val missing = REQUIRED_COLUMNS - columns.keys
+        check(missing.isEmpty()) { "${source.label}: missing columns $missing" }
 
         fun List<String>.field(name: String): String = columns[name]?.let(::getOrNull).orEmpty()
         iterator.forEach { line ->
             stats.rows++
+            // Cheap test first: most of the five million rows are not sold in Italy.
+            if (!line.contains(ITALY)) return@forEach
             val fields = line.split('\t')
             val countries = fields.field("countries_tags").split(',')
             // Only products sold in Italy: foreign names share words with Italian receipts that mean something else
@@ -206,6 +219,9 @@ private fun CategoryChoice.label(): String =
     }
 
 private const val PATH_ARGS = 3
+private const val MIN_PRODUCTS_ARG = "--min-food-products="
+private const val MIN_FOOD_USED = 50_000
+private val REQUIRED_COLUMNS = setOf("product_name", "brands", "categories_tags", "countries_tags")
 private const val ITALY = "en:italy"
 private const val BUFFER = 1 shl 16
 private const val TOP_WORDS = 25

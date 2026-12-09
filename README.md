@@ -54,7 +54,7 @@ Per chi sviluppa in locale (JDK 17 e Android SDK):
 | `config/detekt/` | Regole dell'analisi statica. |
 | `scripts/` | Script usati dalla CI (es. controllo dei permessi dell'APK). |
 | `docs/` | Guide (chiave di firma). |
-| `.github/workflows/` | Compilazione, rilascio e app di prova del modello linguistico. |
+| `.github/workflows/` | Compilazione, rilascio, app di prova del modello linguistico e "Tabella prodotti" (rigenera la tabella dai database aperti; avviata a mano su main crea un branch `chore/tabella-prodotti-…` da unire con una pull request). |
 | `gradle/libs.versions.toml` | Elenco unico delle librerie con le versioni fissate. |
 
 ## Dati di terzi
