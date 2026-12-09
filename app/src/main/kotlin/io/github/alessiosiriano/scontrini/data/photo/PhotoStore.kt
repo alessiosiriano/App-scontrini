@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import androidx.core.net.toUri
+import io.github.alessiosiriano.scontrini.data.ocr.MlKitReceiptTextRecognizer
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -114,9 +115,12 @@ class PhotoStore(
 
     fun uriOf(fileName: String): String = File(folder, fileName).toUri().toString()
 
-    /** Deletes a photo; a missing file counts as deleted. */
+    /** Deletes a photo and the details of its reading; a missing file counts as deleted. */
     suspend fun delete(fileName: String) {
-        withContext(ioDispatcher) { File(folder, fileName).delete() }
+        withContext(ioDispatcher) {
+            File(folder, fileName).delete()
+            File(File(appContext.filesDir, MlKitReceiptTextRecognizer.DETAILS_FOLDER), fileName).delete()
+        }
     }
 
     /**

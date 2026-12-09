@@ -85,6 +85,7 @@ Stato aggiornato al 2026-11-28.
 - [x] v0.8.5: scontrini a peso senza nomi (frutteria), date con uno spazio.
 - [x] v0.8.6: griglia di lettura per scontrini piegati e foto storte.
 - [x] v0.8.7: giunzione oltre le righe rovinate ai bordi, totale con due importi.
+- [x] v0.8.8: dettagli della lettura (posizione delle scritte) nel backup.
 - [ ] Laboratorio 2: il modello sceglie tra i prodotti simili già salvati invece di scrivere il nome da zero
 
 ## Prossimi passi (scelte di Alessio del 2026-11-26)

@@ -9,6 +9,7 @@ import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import io.github.alessiosiriano.scontrini.core.ocr.ReadingDetails
 import io.github.alessiosiriano.scontrini.core.ocr.ReceiptLineAssembler
 import io.github.alessiosiriano.scontrini.core.ocr.TiltedFragment
 import io.github.alessiosiriano.scontrini.data.photo.framed
@@ -20,6 +21,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.IOException
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -31,6 +33,8 @@ import kotlin.coroutines.resumeWithException
 class MlKitReceiptTextRecognizer(
     private val context: Context,
     private val decodeDispatcher: CoroutineDispatcher,
+    /** Where the details of each photo's last reading are kept for the backup; see [ReadingDetails]. */
+    private val detailsFolder: File? = null,
 ) : ReceiptTextRecognizer {
     // Lives as long as the app (it is created once by AppContainer), so it is never closed.
     private val recognizer by lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
@@ -43,10 +47,30 @@ class MlKitReceiptTextRecognizer(
         // Only the part chosen by the user is read: a table or a second receipt beside it no longer gets mixed in.
         val bitmap = decoded?.let { withContext(decodeDispatcher) { frameSafely(it, frame) } }
         val fragments = bitmap?.let { readText(it) }?.toFragments()
+        fragments?.let { withContext(decodeDispatcher) { keepDetails(imageUri, it) } }
         val lines = fragments?.let { ReceiptLineAssembler.assemble(TiltedFragment.upright(it)) }
         if (bitmap !== decoded) bitmap?.recycle()
         decoded?.recycle()
         return ocrResultOf(imageLoaded = bitmap != null, lines = lines)
+    }
+
+    /**
+     * Keeps the details of this reading, named after the photo's file, replacing those of an earlier reading. Only
+     * for photos kept by the app: their names are generated, so they are safe as file names. A failure only loses
+     * the details, never the reading.
+     */
+    private fun keepDetails(
+        imageUri: String,
+        fragments: List<TiltedFragment>,
+    ) {
+        val folder = detailsFolder ?: return
+        val name = imageUri.toUri().lastPathSegment?.takeIf { DETAILS_NAME.matches(it) } ?: return
+        try {
+            folder.mkdirs()
+            File(folder, name).writeText(ReadingDetails.write(fragments))
+        } catch (_: IOException) {
+            // Not needed to use the app.
+        }
     }
 
     /** The framed photo; the whole photo if there is not enough memory to turn it. */
@@ -126,8 +150,14 @@ class MlKitReceiptTextRecognizer(
             }
         }
 
-    private companion object {
-        const val MAX_SIDE_PX = 4000
-        const val CORNERS = 4
+    companion object {
+        /** The folder, inside the app's files, with the details of each photo's last reading. */
+        const val DETAILS_FOLDER = "reading_details"
+
+        private const val MAX_SIDE_PX = 4000
+        private const val CORNERS = 4
+
+        /** The names the app gives its photos (a UUID), the only ones used for details. */
+        private val DETAILS_NAME = Regex("""^[A-Za-z0-9-]{1,64}$""")
     }
 }

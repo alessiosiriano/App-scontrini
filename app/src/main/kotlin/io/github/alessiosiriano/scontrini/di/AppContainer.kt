@@ -25,6 +25,7 @@ import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import java.io.File
 
 /**
  * Manual dependency injection: creates the app-wide objects once and hands them to the screens.
@@ -54,7 +55,11 @@ class AppContainer(
 
     val receiptTextRecognizer: ReceiptTextRecognizer by lazy {
         // Decoding a photo is CPU work: keep it off the main thread.
-        MlKitReceiptTextRecognizer(appContext, Dispatchers.Default)
+        MlKitReceiptTextRecognizer(
+            appContext,
+            Dispatchers.Default,
+            File(appContext.filesDir, MlKitReceiptTextRecognizer.DETAILS_FOLDER),
+        )
     }
 
     val captureStorage: CaptureStorage by lazy { CacheCaptureStorage(appContext, Dispatchers.IO) }

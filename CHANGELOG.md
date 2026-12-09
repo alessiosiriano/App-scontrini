@@ -2,6 +2,14 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## v0.8.8 — 2026-12-09
+
+Non modifica il database.
+
+- **Dettagli della lettura nel backup**: per ogni foto letta (o riletta) da questa versione, il backup contiene anche
+  dove stanno le scritte nella foto (cartella `letture`), così una lettura sbagliata si può ricontrollare senza la
+  foto. Non vengono ripristinati e si cancellano insieme alla foto.
+
 ## v0.8.7 — 2026-12-09
 
 Non modifica il database.

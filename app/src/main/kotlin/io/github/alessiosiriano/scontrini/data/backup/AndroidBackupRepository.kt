@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.core.net.toUri
 import androidx.sqlite.db.SupportSQLiteDatabase
 import io.github.alessiosiriano.scontrini.data.db.ScontriniDatabase
+import io.github.alessiosiriano.scontrini.data.ocr.MlKitReceiptTextRecognizer
 import io.github.alessiosiriano.scontrini.data.photo.PARTIAL_SUFFIX
 import io.github.alessiosiriano.scontrini.domain.backup.BackupRepository
 import io.github.alessiosiriano.scontrini.domain.backup.RestoreCheck
@@ -54,7 +55,13 @@ class AndroidBackupRepository(
                         Instant.ofEpochMilli(nowEpochMs()),
                     )
                 val output = checkNotNull(appContext.contentResolver.openOutputStream(targetUri.toUri(), "wt"))
-                output.use { BackupArchive.write(it, snapshot, photos.filter(File::isFile), info) }
+                // Always included, also without photos: small, and what lets a bad reading be checked again.
+                val details =
+                    File(
+                        appContext.filesDir,
+                        MlKitReceiptTextRecognizer.DETAILS_FOLDER,
+                    ).listFiles().orEmpty().filter(File::isFile)
+                output.use { BackupArchive.write(it, snapshot, photos.filter(File::isFile), info, details) }
                 true
             } catch (e: CancellationException) {
                 throw e
