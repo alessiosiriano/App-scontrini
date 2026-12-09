@@ -44,6 +44,20 @@ class PlannerTest {
     }
 
     @Test
+    fun `a correction of the same text read differently is left out too`() {
+        val rules = listOf(rule("ZXQW KLMRUA", null, pantry.id))
+        val line = RealLine("ZXQW KLMBUA", "Lidl", null, pantry.id)
+        val task = Planner.plan(data(rules, listOf(line))).single()
+        assertTrue(task.askCategory)
+    }
+
+    @Test
+    fun `a sorted product bought at two stores counts once`() {
+        val lines = listOf(RealLine("ZUQAKLMB", "Lidl", null, pantry.id), RealLine("ZUQAKLMB", "Coop", null, pantry.id))
+        assertEquals(1, Planner.plan(data(emptyList(), lines)).size)
+    }
+
+    @Test
     fun `lines the app already sorts are not asked`() {
         val known = RealLine("MOZZARELLA", "Lidl", null, null)
         assertTrue(Planner.plan(data(emptyList(), listOf(known))).isEmpty())

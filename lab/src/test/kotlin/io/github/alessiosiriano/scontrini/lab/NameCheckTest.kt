@@ -31,6 +31,19 @@ class NameCheckTest {
     }
 
     @Test
+    fun `digits misread inside a word are no number, numbers keep their groups`() {
+        assertTrue(NameCheck.isConsistent("M0ZZ.FDL", "Mozzarella fior di latte"))
+        assertTrue(NameCheck.isConsistent("ACQ.NAT 6X1,5L", "Acqua naturale 6 x 1,5 L"))
+        assertFalse(NameCheck.isConsistent("ACQ.NAT 5L", "Acqua naturale 500 ml"))
+    }
+
+    @Test
+    fun `a short invented word is not a joining word`() {
+        assertFalse(NameCheck.isConsistent("BISC.FROLL", "Biscotti frollini bio"))
+        assertTrue(NameCheck.isConsistent("PASSATA POM", "Passata di pomodoro"))
+    }
+
+    @Test
     fun `an empty name is never consistent`() {
         assertFalse(NameCheck.isConsistent("PANE", " . "))
     }

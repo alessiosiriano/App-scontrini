@@ -36,9 +36,9 @@ object NameCheck {
             if (span == null && word.length >= MIN_LETTERS) return false
             span?.forEach { covered[it] = true }
         }
-        // Digits and short joining words ("di", "al", "e") may appear without a word of the line behind them.
+        // Numbers, units and joining words ("di", "al", "g") may appear without a word of the line behind them.
         return nameWords.indices.all { index ->
-            covered[index] || nameWords[index].count { it.isLetter() } <= SHORT_WORD
+            covered[index] || nameWords[index] in FREE_WORDS || nameWords[index].first().isDigit()
         }
     }
 
@@ -89,22 +89,68 @@ object NameCheck {
         return true
     }
 
+    /**
+     * Every number of the line ("125G", "6X1,5L") is in the name. Digits inside a word ("M0ZZ") are letters misread by
+     * the reader, not numbers.
+     */
     private fun numbersKept(
         lineWords: List<String>,
         nameWords: List<String>,
     ): Boolean {
-        val nameDigits = nameWords.joinToString(" ") { word -> word.filter { it.isDigit() } }
-        return lineWords
-            .map { word -> word.filter { it.isDigit() } }
-            .filter { it.isNotEmpty() }
-            .all { it in nameDigits }
+        fun numbers(words: List<String>) =
+            words.filter { it.first().isDigit() }.flatMap { word -> NUMBER.findAll(word).map { it.value } }
+        val inName = numbers(nameWords).toSet()
+        return numbers(lineWords).all { it in inName }
     }
 
     private const val MIN_LETTERS = 2
-    private const val SHORT_WORD = 3
     private const val TOLERANT_LENGTH = 5
     private const val MAX_WORDS_PER_ABBREVIATION = 3
     private const val EXTRA_WORDS = 2
     private val SEPARATORS = Regex("[^A-Z0-9]+")
+    private val NUMBER = Regex("[0-9]+")
+
+    /** Joining words and units: they add no product to the name. */
+    private val FREE_WORDS =
+        setOf(
+            "A",
+            "AD",
+            "AI",
+            "AL",
+            "ALLA",
+            "ALLE",
+            "ALLO",
+            "CON",
+            "DA",
+            "DAL",
+            "DALLA",
+            "DEI",
+            "DEL",
+            "DELLA",
+            "DELLE",
+            "DELLO",
+            "DI",
+            "E",
+            "ED",
+            "GLI",
+            "I",
+            "IL",
+            "IN",
+            "LA",
+            "LE",
+            "LO",
+            "PER",
+            "SU",
+            "UN",
+            "UNA",
+            "G",
+            "GR",
+            "KG",
+            "L",
+            "ML",
+            "CL",
+            "PZ",
+            "X",
+        )
     private val COMBINING_MARKS = Regex("\\p{Mn}+")
 }

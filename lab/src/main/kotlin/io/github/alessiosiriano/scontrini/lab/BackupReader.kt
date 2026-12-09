@@ -20,15 +20,20 @@ class BackupReader(
     private val scratch: File,
 ) {
     fun read(input: InputStream): UserData {
-        scratch.delete()
+        clear()
         try {
             check(unpackDatabase(input)) { "scontrini.db" }
             val db = SQLiteDatabase.openDatabase(scratch.path, null, SQLiteDatabase.OPEN_READONLY)
             return db.use { readData(it) }
         } finally {
-            scratch.delete()
-            listOf("-journal", "-wal", "-shm").forEach { File(scratch.path + it).delete() }
+            clear()
         }
+    }
+
+    /** Deletes the copy of the database, also one left by an earlier session that stopped while reading. */
+    fun clear() {
+        scratch.delete()
+        listOf("-journal", "-wal", "-shm").forEach { File(scratch.path + it).delete() }
     }
 
     private fun unpackDatabase(input: InputStream): Boolean =
@@ -76,47 +81,63 @@ class BackupReader(
                     updatedAtEpochMs = it.long("updated_at_epoch_ms"),
                 )
             }
-        val stores = storesOf(db)
-        val lines =
+        val receipts = receiptsOf(db)
+        val edited =
             db.rows(
                 "SELECT receipt_id, printed_text, name, category_id FROM receipt_item ORDER BY receipt_id, position",
             ) {
+                val receipt = receipts[it.long("receipt_id")]
                 RealLine(
                     printed = it.string("printed_text"),
-                    store = stores[it.long("receipt_id")],
+                    store = receipt?.store,
                     ownName = it.stringOrNull("name"),
                     ownCategoryId = it.longOrNull("category_id")?.takeIf(known::contains),
                 )
             }
-        return UserData(categories, defaults, rules, lines)
+        // Receipts never edited keep no item rows: the receipts app reads them again from their text every time.
+        val read =
+            receipts.values.filter { !it.edited }.flatMap { receipt ->
+                receipt.items.map { RealLine(it, receipt.store, null, null) }
+            }
+        return UserData(categories, defaults, rules, edited + read)
     }
 
+    /** What the lab needs of one receipt. */
+    private class ReceiptRow(
+        val store: String?,
+        val edited: Boolean,
+        /** Product lines read from the text, as the receipts app shows them when the user never edited them. */
+        val items: List<String>,
+    )
+
     /**
-     * The store of each receipt: the one the user typed, else the one the parser reads in the receipt's text. An
-     * unreadable receipt text only loses its store, never the whole backup.
+     * Every receipt, read from the text of all its pieces joined as the receipts app does. An unreadable receipt
+     * text only loses its lines and store, never the whole backup.
      */
     @Suppress("TooGenericExceptionCaught", "SwallowedException")
-    private fun storesOf(db: SQLiteDatabase): Map<Long, String> {
+    private fun receiptsOf(db: SQLiteDatabase): Map<Long, ReceiptRow> {
         val pieces =
             db
-                .rows("SELECT receipt_id, ocr_text FROM receipt_piece WHERE ocr_text IS NOT NULL ORDER BY position") {
-                    it.getLong(0) to it.getString(1)
+                .rows("SELECT receipt_id, reading_status, ocr_text FROM receipt_piece ORDER BY receipt_id, position") {
+                    it.long("receipt_id") to it.readText()
                 }.groupBy({ it.first }, { it.second })
         return db
-            .rows("SELECT id, store_override, ocr_text FROM receipt") { row ->
-                val id = row.getLong(0)
-                val text = row.stringOrNull("ocr_text") ?: pieces[id]?.firstOrNull()
+            .rows("SELECT id, store_override, items_edited, reading_status, ocr_text FROM receipt") { row ->
+                val id = row.long("id")
+                val text = ReceiptText.joined(row.readText(), pieces[id].orEmpty())
                 val parsed =
-                    text?.let {
-                        try {
-                            ReceiptParser.parse(it).store
-                        } catch (e: RuntimeException) {
-                            null
-                        }
+                    try {
+                        text?.let(ReceiptParser::parse)
+                    } catch (e: RuntimeException) {
+                        null
                     }
-                (row.stringOrNull("store_override") ?: parsed)?.let { id to it }
-            }.filterNotNull()
-            .toMap()
+                id to
+                    ReceiptRow(
+                        store = row.stringOrNull("store_override") ?: parsed?.store,
+                        edited = row.long("items_edited") != 0L,
+                        items = parsed?.items.orEmpty().map { it.description },
+                    )
+            }.toMap()
     }
 
     private fun <T> SQLiteDatabase.rows(
@@ -145,3 +166,8 @@ private fun Cursor.long(name: String): Long = getLong(column(name))
 private fun Cursor.stringOrNull(name: String): String? = column(name).let { if (isNull(it)) null else getString(it) }
 
 private fun Cursor.longOrNull(name: String): Long? = column(name).let { if (isNull(it)) null else getLong(it) }
+
+/** The text of a piece, or null while it is not read. */
+private fun Cursor.readText(): String? = stringOrNull("ocr_text")?.takeIf { string("reading_status") == READ }
+
+private const val READ = "READ"

@@ -31,14 +31,14 @@ class ModelRunner private constructor(
      */
     @Suppress("TooGenericExceptionCaught", "SwallowedException")
     override fun answer(question: Question): String {
-        if (constrained) {
-            try {
-                return send(question, constrainedFormat = true)
-            } catch (e: RuntimeException) {
-                constrained = false
-            }
+        if (!constrained) return send(question, constrainedFormat = false)
+        return try {
+            send(question, constrainedFormat = true)
+        } catch (e: RuntimeException) {
+            // Only when the same question works without the format was the format the problem; otherwise the
+            // second failure reaches the screen as it is.
+            send(question, constrainedFormat = false).also { constrained = false }
         }
-        return send(question, constrainedFormat = false)
     }
 
     private fun send(

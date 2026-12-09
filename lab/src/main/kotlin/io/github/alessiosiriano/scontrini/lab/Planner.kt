@@ -1,6 +1,7 @@
 package io.github.alessiosiriano.scontrini.lab
 
 import io.github.alessiosiriano.scontrini.core.category.Categorizer
+import io.github.alessiosiriano.scontrini.core.category.CategoryChoice
 import io.github.alessiosiriano.scontrini.core.category.ProductKey
 import io.github.alessiosiriano.scontrini.core.category.ProductRule
 
@@ -40,11 +41,17 @@ object Planner {
 
     fun plan(data: UserData): List<LineTask> {
         val everything = Categorizer(data.rules)
+        val sortedKeys =
+            data.lines
+                .filter { it.isSorted }
+                .map { ProductKey.of(it.printed) }
+                .toSet()
         return data.lines
             .filter { ProductKey.of(it.printed).value.isNotEmpty() }
-            // One task per product and store: the user's own answer wins over a line left to the app.
-            .sortedByDescending { it.ownName != null || it.ownCategoryId != null }
-            .distinctBy { ProductKey.of(it.printed) to it.store?.lowercase() }
+            .filter { it.isSorted || ProductKey.of(it.printed) !in sortedKeys }
+            // One task per product (and store, for lines to judge): a product the user sorted is only asked as sorted,
+            // and counts once in the score even when bought at two stores.
+            .distinctBy { ProductKey.of(it.printed) to if (it.isSorted) null else it.store?.lowercase() }
             .mapNotNull { line -> task(line, data, everything) }
     }
 
@@ -54,8 +61,9 @@ object Planner {
         everything: Categorizer,
     ): LineTask? {
         val key = ProductKey.of(line.printed)
-        val sorted = line.ownName != null || line.ownCategoryId != null
-        val rules = if (sorted) data.rules.filter { it.key != key } else data.rules
+        val sorted = line.isSorted
+        // The receipts app finds a correction also on the same text read a little differently: all of them go.
+        val rules = if (sorted) data.rules.filterNot { sameProduct(it, line) } else data.rules
         val categorizer = if (sorted) Categorizer(rules) else everything
         val classification = categorizer.classify(line.printed, line.store)
         val today = data.categoryOf(classification.category)
@@ -103,6 +111,18 @@ object Planner {
         sortedWith(
             compareByDescending<Pair<ProductRule, Int>> { it.second }.thenByDescending { it.first.updatedAtEpochMs },
         ).map { it.first }
+
+    /** Whether the receipts app would apply [rule] to [line]: same text, or the same text read differently. */
+    private fun sameProduct(
+        rule: ProductRule,
+        line: RealLine,
+    ): Boolean {
+        if (rule.key == ProductKey.of(line.printed)) return true
+        val found = Categorizer(listOf(rule)).classify(line.printed, line.store)
+        return found.name != null || found.category is CategoryChoice.Learned
+    }
+
+    private val RealLine.isSorted: Boolean get() = ownName != null || ownCategoryId != null
 
     /** How many words of [line] start like a word of [other] (first three letters), ignoring short words. */
     fun similarity(

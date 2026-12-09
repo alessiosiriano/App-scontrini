@@ -65,6 +65,12 @@ class EvaluationTest {
     }
 
     @Test
+    fun `a short abbreviation spelled out is a name, not a copy`() {
+        val result = task(RealLine("PNE", null, null, null)).copy(askCategory = false).ask(answers("Pane"), data, clock)
+        assertEquals("Pane", result.writtenName)
+    }
+
+    @Test
     fun `a different category is wrong`() {
         val line = RealLine("ZXQW", null, null, dairy.id)
         val result = task(line).copy(askName = false).ask(answers("2"), data, clock)
@@ -88,5 +94,6 @@ class EvaluationTest {
         assertTrue(sameName("Caffè Lavazza", "CAFFE LAVAZZA"))
         assertTrue(sameName("Mozzarella fior di latte", "Mozzarela fior di latte"))
         assertFalse(sameName("Pane", "Pera"))
+        assertFalse(sameName("Uova", "Uva"))
     }
 }

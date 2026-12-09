@@ -112,8 +112,13 @@ object Prompts {
     fun name(answer: String): String? =
         answer
             .lineSequence()
-            .map { it.trim().trim('"', '*', '.').trim() }
-            .firstOrNull { it.isNotEmpty() }
+            .map {
+                it
+                    .trim()
+                    .replace(LABEL, "")
+                    .trim('"', '*', '.')
+                    .trim()
+            }.firstOrNull { it.isNotEmpty() }
             ?.takeIf { it.length <= MAX_NAME_LENGTH }
 
     private fun StringBuilder.appendExamples(
@@ -126,4 +131,7 @@ object Prompts {
     }
 
     private val NUMBER = Regex("[0-9]+")
+
+    /** "Nome: Mozzarella" written when the answer is not bound to the format. */
+    private val LABEL = Regex("^\\p{L}+:\\s*")
 }

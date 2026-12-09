@@ -64,7 +64,7 @@ class LabViewModel(
 ) : AndroidViewModel(application) {
     private val app = application
     private val modelDir = File(app.filesDir, "model")
-    private val backupReader = BackupReader(File(app.cacheDir, "backup.db"))
+    private val backupReader = BackupReader(File(app.cacheDir, "backup.db")).apply { clear() }
 
     private val _state = MutableStateFlow(LabState(modelName = currentModel()?.name))
     val state: StateFlow<LabState> = _state.asStateFlow()
@@ -87,7 +87,8 @@ class LabViewModel(
                 val name = withContext(Dispatchers.IO) { copyModel(uri) }
                 _state.update { it.copy(modelName = name, results = emptyList(), loadMillis = null) }
             } finally {
-                _state.update { it.copy(copiedBytes = null) }
+                // After a failed copy the old model is gone too: the screen must not offer it any more.
+                _state.update { it.copy(copiedBytes = null, modelName = currentModel()?.name, single = null) }
             }
         }
 
@@ -116,6 +117,7 @@ class LabViewModel(
                         sortedLines = planned.count { task -> task.hasUserAnswer },
                         unsortedLines = planned.count { task -> !task.hasUserAnswer },
                         results = emptyList(),
+                        single = null,
                     )
                 }
             } finally {
@@ -143,6 +145,7 @@ class LabViewModel(
                     batteryStart = batteryLevel(app),
                     batteryEnd = null,
                     peakMemoryMb = null,
+                    constrained = true,
                 )
             }
             try {
@@ -181,7 +184,7 @@ class LabViewModel(
                                 ?: forcedTask(line)
                         task.ask(loadedRunner(), userData, SystemClock::elapsedRealtime)
                     }
-                _state.update { it.copy(single = result) }
+                _state.update { it.copy(single = result, constrained = runner?.constrained ?: it.constrained) }
             } finally {
                 _state.update { it.copy(running = false) }
             }

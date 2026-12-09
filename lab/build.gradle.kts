@@ -1,5 +1,5 @@
-// "Laboratorio": a separate test app (M6, prova D2) that measures an on-device language model on the receipt
-// corpus. It has its own application id and never touches the receipts app or its data.
+// "Laboratorio": a separate test app (M6, prova D2) that measures an on-device language model on the user's own
+// receipts, read from a backup file. It has its own application id and never touches the receipts app or its data.
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)

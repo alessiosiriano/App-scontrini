@@ -95,7 +95,7 @@ fun LineTask.ask(
         if (chosen == null) {
             val name = Prompts.name(ask(Prompts.writeName(line.printed, line.store, nameExamples)))
             // A copy of the line teaches nothing: it is no name.
-            val usable = name?.takeUnless { sameName(it, line.printed) }
+            val usable = name?.takeUnless { plain(it) == plain(line.printed) }
             if (usable != null && NameCheck.isConsistent(line.printed, usable)) written = usable else rejected = usable
         }
     }
@@ -133,18 +133,28 @@ data class Score(
     }
 }
 
-/** Same name ignoring case, accents, punctuation, and a typo (one letter, two in longer names). */
+/** Same name ignoring case, accents, punctuation, and a typo (none in short names, two in long ones). */
 fun sameName(
     a: String,
     b: String,
 ): Boolean {
     val x = plain(a)
     val y = plain(b)
-    val tolerance = if (minOf(x.length, y.length) >= LONG_NAME) 2 else 1
+    val shorter = minOf(x.length, y.length)
+    val tolerance =
+        when {
+            shorter >= LONG_NAME -> 2
+
+            shorter >= MEDIUM_NAME -> 1
+
+            // "Uova" and "Uva" are different products.
+            else -> 0
+        }
     return x == y || editDistance(x, y) <= tolerance
 }
 
 private const val LONG_NAME = 10
+private const val MEDIUM_NAME = 5
 
 private fun plain(text: String): String =
     Normalizer

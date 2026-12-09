@@ -30,6 +30,7 @@ class PromptsTest {
     @Test
     fun `the written name is the first line without quotes`() {
         assertEquals("Mozzarella fior di latte", Prompts.name("\"Mozzarella fior di latte\"\naltro"))
+        assertEquals("Mozzarella", Prompts.name("Nome: Mozzarella"))
         assertNull(Prompts.name("   "))
         assertNull(Prompts.name("x".repeat(61)))
     }
