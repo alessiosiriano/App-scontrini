@@ -1,201 +1,201 @@
 # Tabella prodotti: rapporto dell'ultima generazione (2026-12-09)
 
-| Fonte | Righe | In Italia | Usate |
+| Fonte | Righe | Lette (solo Italia per Open Food Facts) | Con categoria |
 |---|---|---|---|
-| Open Food Facts | 4954788 | 274774 | 117709 |
-| Open Beauty Facts | 82397 | 1970 | 1970 |
-| Open Pet Food Facts | 16409 | 1431 | 1431 |
-| Open Products Facts | 51757 | 998 | 41 |
+| Open Food Facts | 4954788 | 274774 | 124773 |
+| Open Beauty Facts | 82397 | 82397 | 82397 |
+| Open Pet Food Facts | 16409 | 16409 | 16409 |
+| Open Products Facts | 51757 | 51757 | 11371 |
 
-Voci nella tabella: 10160
+Voci nella tabella: 9694
 
 ## Prodotti per categoria e parole più frequenti
 
-- fruit_vegetables: 3535 prodotti
-  POMODORI (540), SECCHI (491), CAROTE (235), INSALATA (235), BANANE (215), DATTERI (155), AVOCADO (103), TRIFOLATI (95), KIWI (94), RUCOLA (90), CHAMPIGNON (77), JULIENNE (54), VARIETA (40), ESSICCATI (38), COLTIVATI (36), MEDJOUL (32), DEGLET (30), ICEBERG (30), MACEDONIA (28), RONDELLE (28), NOVELLE (28), MISTICANZA (27), NOUR (26), HASS (26), LATTUGHINO (24)
+- fruit_vegetables: 3529 prodotti
+  POMODORI (503), SECCHI (365), INSALATA (232), BANANE (202), CAROTE (176), DATTERI (150), PORCINI (124), AVOCADO (117), MISTA (99), KIWI (75), POMODORINI (75), CHAMPIGNON (69), RUCOLA (68), PATATA (52), DATTERINO (51), JULIENNE (49), TRIFOLATI (41), CILIEGINO (37), ICEBERG (31), MEDJOUL (29), MACEDONIA (28), MISTICANZA (27), NOVELLE (27), DEGLET (26), HASS (25)
 
-- meat: 1664 prodotti
-  POLLO (798), HAMBURGER (377), COTOLETTE (120), BOVINO (119), ADULTO (79), BLEU (73), CORDON (73), SCOTTONA (73), NDUJA (64), COTOLETTA (58), NUGGETS (46), FESA (45), CHIANINA (44), TARTARE (38), TAGLIATA (36), SALSICCE (34), ANGUS (33), PANATI (32), SOTTILISSIME (29), GELATINA (22), SPILINGA (21), POLPETTINE (21), LONZA (20), EQUINO (20), RAZZA (20)
+- meat: 1893 prodotti
+  POLLO (668), HAMBURGER (370), COTOLETTE (119), SUINO (105), BLEU (87), BOVINO (87), CORDON (73), SCOTTONA (59), COTOLETTA (57), NDUJA (56), NUGGETS (52), TARTARE (40), TAGLIATA (34), SALSICCE (33), SOTTILISSIME (27), CHIANINA (22), POLPETTINE (21), EQUINO (20), LONZA (19), KEBAB (19), BATTUTA (19), ARISTA (19), ARROSTICINI (18), CONIGLIO (16), HAMBURGHER (15)
 
-- fish: 3123 prodotti
-  FILETTI (1153), SALMONE (1114), AFFUMICATO (577), NORVEGESE (337), FILETTO (266), SGOMBRO (244), ALICI (169), ACCIUGHE (136), VONGOLE (103), SCOZZESE (94), SELVAGGIO (89), SURIMI (77), ALASKA (70), SPADA (52), CARPACCIO (47), PACIFICO (46), TROTA (42), SALMON (41), POLPO (35), SMOKED (33), CANTABRICO (30), FISHBURGER (29), NORDICO (27), SOCKEYE (24), GAMBERO (22)
+- fish: 3122 prodotti
+  FILETTI (1127), SALMONE (1055), FILETTO (261), AFFUMICATO (251), NORVEGESE (251), SGOMBRO (236), ALICI (162), MARE (131), ACCIUGHE (123), VONGOLE (97), SCOZZESE (84), SURIMI (76), COZZE (49), SELVAGGIO (48), POLPO (35), TROTA (33), PACIFICO (30), FISHBURGER (29), SPADA (24), RITAGLI (21), GAMBERO (19), CHELE (19), ALGHE (16), ALGA (16), LOMPO (14)
 
-- cold_cuts: 3790 prodotti
-  PROSCIUTTO (1477), CRUDO (733), COTTO (544), BRESAOLA (472), SALAME (375), TACCHINO (368), SPECK (256), PANCETTA (253), WURSTEL (246), MORTADELLA (216), ARROSTO (210), VALTELLINA (201), STAGIONATO (193), SUINO (189), SALSICCIA (156), MILANO (142), PARMA (127), BOLOGNA (93), ADIGE (79), PUNTA (70), ANCA (70), NAZIONALE (54), UNGHERESE (48), JAMBON (46), SCELTO (44)
+- cold_cuts: 4571 prodotti
+  PROSCIUTTO (1530), CRUDO (536), COTTO (518), BRESAOLA (513), SALAME (415), TACCHINO (295), PANCETTA (264), WURSTEL (255), SPECK (231), MORTADELLA (220), PETTO (216), ARROSTO (200), VALTELLINA (178), SALSICCIA (165), MILANO (134), PARMA (130), BOLOGNA (88), ALTO (65), PUNTA (62), COTECHINO (54), FESA (54), UNGHERESE (51), STAGIONATO (45), JAMBON (43), GUANCIALE (38)
 
-- dairy_eggs: 18507 prodotti
-  LATTE (3470), YOGURT (3241), MOZZARELLA (1436), GRANA (1291), PADANO (1258), UOVA (1188), INTERO (1119), FORMAGGIO (1085), RICOTTA (874), BURRO (748), FRESCO (729), PANNA (719), REGGIANO (712), SCREMATO (691), PARMIGIANO (688), MAGRO (590), BUFALA (587), PARZIALMENTE (587), FRESCHE (555), LATTOSIO (553), MILK (458), BEVANDA (453), GRECO (421), STRACCHINO (380), ALTA (367)
+- dairy_eggs: 18768 prodotti
+  YOGURT (2950), LATTE (2845), MOZZARELLA (1293), GRANA (1276), UOVA (1138), PADANO (1088), FORMAGGIO (963), INTERO (811), RICOTTA (796), BURRO (708), PARMIGIANO (653), PANNA (605), REGGIANO (605), FRESCO (553), BEVANDA (492), BUFALA (457), FRESCHE (456), PARZIALMENTE (406), MAGRO (398), STRACCHINO (370), GRECO (335), SOIA (309), LATTOSIO (300), CREMOSO (282), KEFIR (266)
 
-- bread_pasta_rice: 19787 prodotti
-  RISO (2262), PASTA (1776), INTEGRALE (1426), FARINA (1308), GRANO (1120), PIZZA (1004), PANE (943), MAIS (930), FARRO (698), GRISSINI (615), PATATE (600), DURO (533), PENNE (525), GNOCCHI (522), SPINACI (522), SPAGHETTI (521), SEMOLA (462), RIGATE (457), GALLETTE (454), RAVIOLI (428), PIADINA (400), FUSILLI (394), MARGHERITA (371), TORTELLINI (362), CARNE (328)
+- bread_pasta_rice: 19419 prodotti
+  RISO (1964), PASTA (1678), PIZZA (922), PANE (915), INTEGRALI (655), MAIS (639), GRISSINI (598), INTEGRALE (554), FARRO (549), TARALLI (530), GNOCCHI (517), PENNE (502), SPAGHETTI (497), PATATE (492), GALLETTE (452), RAVIOLI (419), PIADINA (397), FUSILLI (381), TORTELLINI (360), SEMOLA (348), TARALLINI (333), RIGATE (320), MARGHERITA (312), ORECCHIETTE (278), POLENTA (239)
 
-- pantry: 17767 prodotti
-  OLIO (3800), OLIVA (2625), TONNO (1780), PESTO (1178), VERGINE (959), OLIVE (956), POMODORO (912), EXTRAVERGINE (834), SALSA (670), SUGO (653), CECI (518), GENOVESE (497), ZUCCHERO (467), LENTICCHIE (457), ACETO (442), ARACHIDI (437), PASSATA (424), FAGIOLI (415), NOCI (409), SALE (392), GIRASOLE (349), MAIONESE (345), PISELLI (327), ZUPPA (313), SAUCE (305)
+- pantry: 18630 prodotti
+  OLIO (3099), TONNO (1724), FARINA (1180), PESTO (1151), SEMI (923), OLIVE (796), POMODORO (713), EXTRAVERGINE (706), SUGO (647), SALSA (645), MANDORLE (519), CECI (456), PASSATA (415), GENOVESE (412), LENTICCHIE (402), ACETO (399), FAGIOLI (397), ARACHIDI (378), ZUCCHERO (351), MAIONESE (340), ZUPPA (317), SAUCE (303), NOCI (293), PISELLI (282), ZUCCA (282)
 
-- breakfast_sweets: 34153 prodotti
-  CIOCCOLATO (3614), EXTRA (2606), MIELE (2039), CREMA (1671), CACAO (1462), PANETTONE (1460), FONDENTE (1249), CONFETTURA (1202), BISCOTTI (1021), INTEGRALI (963), CEREALI (868), CAFFE (827), PISTACCHIO (816), FRUTTA (816), FROLLINI (792), MANDORLE (779), COLOMBA (740), NOCCIOLE (698), AVENA (691), CLASSICO (682), FRUTTI (651), NOCCIOLA (608), CHOCOLATE (575), ARANCIA (503), BOSCO (502)
+- breakfast_sweets: 34637 prodotti
+  CIOCCOLATO (2210), MIELE (1857), PANETTONE (1445), CONFETTURA (1175), BISCOTTI (979), FROLLINI (776), COLOMBA (734), CAFFE (704), CACAO (700), UOVO (670), FONDENTE (597), FETTE (585), FRUTTA (567), CEREALI (565), PISTACCHIO (539), SNACK (499), CLASSICO (493), CROISSANT (459), MARMELLATA (455), PROTEIN (405), PANDORO (393), ALBICOCCA (363), CROSTATA (363), BISCOTTATE (357), MUESLI (344)
 
 - frozen: 6142 prodotti
-  GELATO (1140), MERLUZZO (298), SURGELATI (156), SORBETTO (148), AMARENA (123), GAMBERI (102), VARIEGATO (88), SURGELATA (82), FROZEN (80), CONO (75), FINISSIMI (74), LEGUMES (72), SURGELATE (70), STECCO (69), CONI (68), SURGELES (67), SURGELE (63), GHIACCIOLI (62), AFFOGATO (56), COZZE (55), GLACE (52), SURGELATO (52), CONTORNO (51), BRANZINO (50), SURGELEES (47)
+  GELATO (1090), MERLUZZO (246), SORBETTO (145), GAMBERI (85), LEGUMES (81), CONO (73), FINISSIMI (69), FROZEN (67), CONI (67), STECCO (65), CONTORNO (63), GHIACCIOLI (60), VARIEGATO (55), AFFOGATO (48), BRANZINO (48), ORATA (46), GLACE (45), PLATESSA (40), GELATI (36), BARATTOLINO (35), STECCHI (31), PAELLA (28), SURGELATI (27), GRANITA (27), SPAGNOLA (26)
 
-- water_soft_drinks: 3499 prodotti
-  ACQUA (757), SUCCO (742), POLPA (423), MINERALE (372), PERA (287), FRIZZANTE (218), NETTARE (216), COLA (153), ENERGY (117), ALOE (103), VERA (99), SPREMUTA (83), OLIGOMINERALE (75), COCA (64), CAROTA (62), RAFRAICHISSANTE (57), ANALCOLICA (49), MELAGRANA (47), CONCENTRE (46), FONTE (43), SODA (43), ARANCIATA (42), WATER (41), JUICE (40), TROPICALE (40)
+- water_soft_drinks: 4976 prodotti
+  ACQUA (811), SUCCO (731), POLPA (388), MINERALE (353), ARANCIA (320), SCIROPPO (280), NETTARE (217), ANANAS (203), COLA (164), PERA (144), BOISSON (128), SOLUBILE (104), GINGER (83), SPREMUTA (78), FRIZZANTE (72), COCA (67), RAFRAICHISSANTE (61), ARANCIATA (59), NECTAR (52), ANALCOLICA (51), SODA (50), POMPELMO (45), CHINOTTO (45), AGAVE (45), CICORIA (43)
 
 - alcohol: 4605 prodotti
-  VINO (1025), BIRRA (348), PROSECCO (234), SPUMANTE (96), ABRUZZO (95), GRAPPA (92), LIMONCELLO (86), LAMBRUSCO (83), ROSE (79), CHIANTI (73), SUPERIORE (71), PINOT (67), BARBERA (65), ALBA (64), MONTEPULCIANO (64), LIQUORE (63), MERLOT (63), VALPOLICELLA (62), BEER (61), CABERNET (59), SANGIOVESE (56), PRIMITIVO (55), BRUT (55), MOSCATO (54), BIERE (53)
+  VINO (959), BIRRA (348), PROSECCO (232), GRAPPA (90), LAMBRUSCO (84), SPUMANTE (77), ABRUZZO (76), LIMONCELLO (70), PINOT (65), MERLOT (61), BARBERA (61), CHIANTI (60), CABERNET (58), ALBA (56), BIERE (54), LIQUORE (54), BEER (53), MONTEPULCIANO (53), MOSCATO (52), PRIMITIVO (49), VALPOLICELLA (49), DOLCETTO (47), SANGIOVESE (47), SAUVIGNON (43), ASTI (43)
 
-- household: 20 prodotti
-  
+- household: 2776 prodotti
+  LIQUIDE (528), LESSIVE (353), VAISSELLE (236), PAPIER (159), CAPSULES (98), PERSIL (72), CONCENTRE (72), DETERGENT (71), ADOUCISSANT (71), SACS (70), SKIP (70), TOUT (67), POUBELLE (63), LAVE (61), JAVEL (48), LAUNDRY (48), TABLETTES (46), BOUGIE (44), ESSUIE (41), EPONGE (32), ASSOUPLISSANT (30), PASTILLES (30), CAJOLINE (28), BLOC (26), MENAGER (24)
 
-- personal_care: 990 prodotti
-  SHAMPOO (68), SAPONE (51), CAPELLI (37), LIQUIDO (36), DETERGENTE (31), VISO (29), CARE (29), IDRATANTE (27), CORPO (27), MANI (27), SOLARE (23), BALSAMO (23), INTIMO (22), BAGNODOCCIA (21), DENTIFRICIO (21), DEODORANTE (19), DOCCIA (19), PROTEZIONE (17), BODY (17), BAGNO (16), HAND (16), PARFUM (15), NEUTRO (15), ANTI (15), SCHIUMA (14)
+- personal_care: 55743 prodotti
+  CREME (1566), SHAMPOO (1404), NIVEA (1243), DOUCHE (1034), DEODORANT (979), OREAL (894), BODY (870), ANTI (828), SHAMPOOING (719), PARIS (718), SAVON (690), CREAM (671), CARE (648), ULTRA (644), BABY (643), SENSITIVE (634), FRESH (632), DOVE (631), LAIT (616), DENTIFRICE (591), HAND (562), COSMIA (526), HUILE (499), SPRAY (494), NATURAL (463)
 
-- pets: 1087 prodotti
-  POUR (345), ALIMENT (241), COMPLET (225), COMPANINO (155), VITALIVE (122), CROCCANTINI (83), CHAT (79), MANZO (72), ADULTES (72), CHIEN (67), CROCCHETTE (60), TERRINE (60), GATTI (59), GATTO (52), CHATS (47), COMPLEMENTAIRE (42), CANE (39), CHIENS (36), ADULT (35), MIGLIOR (35), CIBO (32), EXPERT (32), CANI (32), JUNIOR (31), FOOD (26)
+- pets: 13133 prodotti
+  ALIMENT (799), COMPLET (723), POUR (652), ADULT (502), FOOD (463), CROQUETTES (393), PATE (337), CHICKEN (299), PURINA (285), CHAT (279), ROYAL (264), PEDIGREE (249), WHISKAS (249), CANIN (211), CHIEN (197), COMPANINO (185), TERRINE (179), GOURMET (178), JUNIOR (166), FISH (159), DENTAL (152), KATZENFUTTER (151), VITALIVE (142), POULET (140), STICKS (140)
 
-- other: 2 prodotti
-  
+- other: 3312 prodotti
+  LIVRE (137), MARLBORO (94), TABAC (79), CIGARETTE (75), IPHONE (58), CIGARETTES (54), BATTERIEN (42), SAMSUNG (39), TOBACCO (38), WINSTON (37), TABAK (36), LUCKY (31), PILES (30), PUZZLE (28), CAHIER (27), CAMEL (25), GALAXY (23), PALL (22), TOME (22), HARRY (22), PIECE (21), MALL (21), TABACO (20), DRAGON (20), JOURNAL (20)
 
 ## Categorie delle fonti senza regola (le più frequenti)
 
 - Open Food Facts:
-  - en:plant-based-foods-and-beverages (7181)
-  - en:plant-based-foods (5661)
-  - en:meals (1456)
-  - en:beverages (1258)
-  - en:dietary-supplements (1068)
-  - fr:tissue-paper-and-tissue-products (1007)
-  - en:beverages-and-beverages-preparations (891)
-  - en:meats-and-their-products (791)
-  - fr:hard-surface-cleaning-products (734)
-  - en:italian-meat-products (733)
-  - en:bodybuilding-supplements (613)
-  - en:meat-alternatives (580)
-  - en:sandwiches (514)
-  - en:baby-foods (496)
-  - fr:indoor-and-outdoor-paints-and-varnishes (473)
-  - fr:textile-products (426)
-  - en:sweet-pies (422)
-  - en:seeds (410)
-  - en:cereals-and-potatoes (371)
-  - en:specific-products (360)
-  - en:products-for-specific-diets (359)
-  - en:beverage-preparations (292)
+  - en:plant-based-foods-and-beverages (6297)
+  - en:plant-based-foods (5021)
+  - en:meals (1418)
+  - en:dietary-supplements (1058)
+  - en:bodybuilding-supplements (608)
+  - en:meat-alternatives (578)
+  - en:sandwiches (513)
+  - en:baby-foods (494)
+  - en:specific-products (359)
+  - en:products-for-specific-diets (358)
   - en:meat-analogues (291)
-  - en:pies (288)
-  - en:capsules (281)
-  - en:protein-powders (266)
-  - en:syrups (230)
-  - en:crostata (224)
-  - en:spreads (218)
-  - en:plant-based-beverages (201)
+  - en:protein-powders (262)
+  - en:cereals-and-potatoes (245)
+  - en:spreads (214)
   - en:food-additives (196)
-  - en:tartlets (192)
-  - en:crostatina (185)
   - en:vegetarian-patties (179)
-  - fr:industrial-and-institutional-dishwasher-detergents (175)
-  - en:prepared-salads (169)
-  - en:instant-beverages (159)
-  - en:rice-dishes (158)
-  - en:pasta-dishes (150)
-  - en:flavoured-syrups (147)
-  - en:products-without-gluten (129)
+  - en:prepared-salads (168)
+  - en:pasta-dishes (149)
+  - en:rice-dishes (143)
+  - en:products-without-gluten (128)
   - en:protein-bars (120)
-  - en:meat-products (118)
-  - en:pumpkin-seeds-and-their-products (117)
-  - en:pumpkin-and-squash-plant-products (117)
-  - en:bakery-products (117)
-  - en:cucurbitacea-seeds (116)
-  - en:pumpkin-seeds (116)
-  - en:non-food-products (110)
-  - en:dairy-substitutes (110)
   - en:club-sandwiches (101)
-  - en:meals-with-meat (101)
-  - en:incorrect-product-type (100)
-  - it:taralli (98)
   - en:meals-with-fish (96)
-  - fr:hand-dishwashing-detergents (95)
-  - en:open-beauty-facts (89)
-  - en:plant-based-spreads (89)
-  - en:cereal-based-dishes (87)
+  - en:plant-based-spreads (87)
   - en:risottos (85)
+  - en:olive-tree-products (85)
+  - en:cereal-based-dishes (84)
+  - en:crepes-and-pancakes (84)
+  - en:festive-foods (79)
+  - en:prepared-lasagne (75)
+  - en:meals-with-meat (70)
+  - en:skewers (65)
+  - en:dried-products (64)
+  - en:fish-and-meat-and-eggs (64)
+  - en:vegetarian-balls (63)
+  - en:microwave-meals (59)
+  - en:dried-products-to-be-rehydrated (55)
+  - en:salted-spreads (55)
+  - it:tagliolini (54)
+  - en:sushi-and-maki (54)
+  - en:purees (53)
+  - en:pizzas-pies-and-quiches (52)
+  - en:fish-eggs (52)
+  - en:yeast (51)
+  - en:vegan-products (49)
+  - en:oils (48)
+  - en:vegetarian-hamburgers (47)
+  - en:breaded-products (46)
+  - en:meat-lasagnas (43)
+  - en:sushis (43)
+  - en:pancakes (42)
+  - en:focaccia (40)
+  - en:potato-preparations (40)
+  - en:bolognese-lasagne (40)
+  - en:fish-sandwiches (39)
+  - en:hamburgers (38)
+  - es:ensalada-rusa (38)
+  - en:beverages-and-beverages-preparations (37)
+  - en:vegan-patties (37)
+  - en:beverage-preparations (37)
 
 - Open Products Facts:
-  - en:publications (49)
-  - fr:tissue-paper-and-tissue-products (28)
-  - en:home-garden (27)
-  - en:tobacco-products (23)
-  - en:kitchen-dining (22)
-  - en:cigarettes (13)
-  - en:electronics (10)
-  - en:health-beauty (9)
-  - en:printed-publications (8)
-  - en:media (8)
-  - en:kitchen-tools-utensils (8)
-  - en:apparel-accessories (8)
-  - en:video-games (7)
-  - en:tableware (7)
-  - en:software (7)
-  - en:published-products (6)
-  - en:health-care (6)
-  - en:clothing (6)
-  - en:printed-media (6)
-  - en:vitamins-supplements (6)
-  - en:fitness-nutrition (6)
-  - en:cookware-bakeware (5)
-  - it:Integratori (5)
-  - en:books (5)
-  - en:cookware-accessories (4)
-  - en:plant-based-foods-and-beverages (4)
-  - fr:hand-dishwashing-detergents (4)
-  - it:integratori (4)
-  - en:open-products-facts (4)
-  - it:pulizia (4)
-  - it:integratore (3)
-  - en:audio (3)
-  - en:beverages (3)
-  - en:drinkware (3)
-  - en:audio-components (3)
-  - en:plant-based-foods (3)
-  - en:hobbies-creative-arts (3)
-  - it:insetticida (3)
-  - en:kitchen-appliances (3)
-  - en:headphones-headsets (3)
-  - it:vino (3)
-  - en:toys-games (3)
-  - en:arts-entertainment (3)
-  - en:personal-care (3)
-  - fr:produits-non-alimentaires (3)
-  - en:dietary-supplements (2)
-  - en:decor (2)
-  - en:Prodotto per la Pulizia (2)
-  - fr:hard-surface-cleaning-products (2)
-  - it:detersivo-lavastoviglie (2)
-  - it:ammorbidente (2)
-  - en:electronics-accessories (2)
-  - en:office-supplies (2)
-  - en:art-crafting-materials (2)
-  - it:sacchetti (2)
-  - en:toys (2)
-  - it:biscotti (2)
-  - en:underwear-socks (2)
-  - en:kitchen-knives (2)
-  - en:craft-paint-ink-glaze (2)
+  - fr:hard-covering-products (4501)
+  - fr:ordinateur-portable (1025)
+  - en:media (701)
+  - en:books (588)
+  - en:office-supplies (507)
+  - en:Open-products-facts (406)
+  - en:apparel-accessories (346)
+  - fr:lave-vaisselle (307)
+  - en:hardware (263)
+  - en:clothing (243)
+  - en:general-office-supplies (235)
+  - en:open-products-facts (221)
+  - en:paper-products (169)
+  - de:haushalt (144)
+  - en:tools (137)
+  - en:office-instruments (137)
+  - en:arts-entertainment (129)
+  - en:writing-drawing-instruments (129)
+  - fr:graphic-paper (125)
+  - fr:lubricants (120)
+  - en:software (115)
+  - en:pet-supplies (100)
+  - en:animals-pet-supplies (100)
+  - en:hobbies-creative-arts (96)
+  - en:video-games (95)
+  - en:plant-based-foods-and-beverages (86)
+  - en:dvds-videos (83)
+  - en:notebooks-notepads (82)
+  - en:clothing-accessories (82)
+  - en:beverages (77)
+  - fr:furniture (74)
+  - en:sporting-goods (74)
+  - en:pens-pencils (74)
+  - en:film-television-dvds (74)
+  - en:underwear-socks (74)
+  - en:furniture (73)
+  - en:shoes (71)
+  - en:plant-based-foods (70)
+  - en:arts-crafts (68)
+  - en:hair-accessories (66)
+  - fr:aspirateurs (64)
+  - en:notebooks (64)
+  - fr:lave-linge-top (58)
+  - en:beverages-and-beverages-preparations (56)
+  - en:art-crafting-materials (53)
+  - nl:Verzorging (52)
+  - en:pens (52)
+  - en:outdoor-recreation (52)
+  - en:paper-materials-and-products (51)
+  - en:socks (49)
+  - en:printing-and-writing-paper (49)
+  - en:markers-highlighters (48)
+  - en:incorrect-product-type (47)
+  - en:snacks (47)
+  - en:pet-litter (47)
+  - en:non-beauty-products (44)
+  - en:halloween-supplies (42)
+  - en:paper-pads-or-notebooks (42)
+  - en:non-food (42)
+  - fr:mouchoirs (39)
 
 ## Prove su parole di scontrino
 
 - FILETTI DI SGOMBRO P: -
 - LENT.GIGANTI VVERDEB: pantry
 - SFOGLIATISS. LORIANA: bread_pasta_rice
-- KINI COOP IT 75-85: -
+- KINI COOP IT 75-85: pets
 - POMODORINI FF G400: -
-- SALVASLIP COOP MAXI: -
+- SALVASLIP COOP MAXI: pets
 - ALTU.LAVAZZA250GN2: breakfast_sweets
 - VIGORSOL AST-AIR ACT: breakfast_sweets
-- EMULSIO SPLENDILEGN: -
+- EMULSIO SPLENDILEGN: personal_care
 - AMMORB. COCCOLINO: -
 - CROCCANTINI GATTO: -
-- BAGNOSCHIUMA: personal_care
+- BAGNOSCHIUMA: -
 - CANDEGGINA ACE: -
 - STRACCHINO: dairy_eggs
 - GRISSINI TORINESI: bread_pasta_rice
@@ -205,7 +205,7 @@ Voci nella tabella: 10160
 - TOFU NATURALE: pantry
 - KOMBUCHA: breakfast_sweets
 - PROSECCO DOC: alcohol
-- SPAZZ. DENTI: pantry
+- SPAZZ. DENTI: personal_care
 
 ## Scontrini di prova (core/src/test/resources/corpus)
 
