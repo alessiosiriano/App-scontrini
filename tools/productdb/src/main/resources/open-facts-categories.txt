@@ -1,0 +1,256 @@
+# How the categories of the open product databases (categories_tags, English taxonomy ids) become the app's
+# categories (DefaultCategory keys). One rule per line: "<tag> <key>". The FIRST rule matching any tag of a product
+# wins, so specific rules come before general ones. "*" in a tag matches any text ("*detergent*"). Section [food]
+# is for Open Food Facts only, [nonfood] for Open Food Facts (which also holds some household products) and Open
+# Products Facts; Open Beauty Facts is all personal care and Open Pet Food Facts all pets. Tags may have a language
+# prefix other than "en:" ("fr:hand-dishwashing-detergents"), so non-food rules start with "*".
+# The choices follow the built-in dictionary (core/src/main/resources/scontrini-category-dictionary.txt):
+# tuna and other canned fish are pantry, crisps are breakfast and sweets, rusks are breakfast, crackers are bread.
+
+[food]
+
+# Frozen food first: frozen peas are frozen, not vegetables.
+en:frozen-foods frozen
+en:frozen-desserts frozen
+en:ice-creams-and-sorbets frozen
+en:ice-creams frozen
+en:frozen-* frozen
+
+en:pet-food pets
+en:cat-food pets
+en:dog-food pets
+
+en:alcoholic-beverages alcohol
+en:wines alcohol
+en:beers alcohol
+en:spirits alcohol
+en:liqueurs alcohol
+
+# Coffee and tea before beverages in general.
+en:coffees breakfast_sweets
+en:coffee-* breakfast_sweets
+en:teas breakfast_sweets
+en:herbal-teas breakfast_sweets
+en:tea-* breakfast_sweets
+en:cocoa-and-its-products breakfast_sweets
+en:chocolates breakfast_sweets
+en:hot-beverages breakfast_sweets
+
+# Plant drinks ("latte di soia") sit with milk, as LATTE does in the dictionary.
+en:plant-based-milk-alternatives dairy_eggs
+en:milk-substitutes dairy_eggs
+en:plant-milks dairy_eggs
+en:dairy-substitutes dairy_eggs
+
+en:waters water_soft_drinks
+en:mineral-waters water_soft_drinks
+en:spring-waters water_soft_drinks
+en:sodas water_soft_drinks
+en:fruit-juices water_soft_drinks
+en:juices-and-nectars water_soft_drinks
+en:fruit-based-beverages water_soft_drinks
+en:iced-teas water_soft_drinks
+en:energy-drinks water_soft_drinks
+en:carbonated-drinks water_soft_drinks
+en:soft-drinks water_soft_drinks
+en:sweetened-beverages water_soft_drinks
+en:artificially-sweetened-beverages water_soft_drinks
+en:non-alcoholic-beverages water_soft_drinks
+en:syrups water_soft_drinks
+en:flavoured-syrups water_soft_drinks
+
+# Canned fish is pantry (TONNO, "SGOMBRO IN" in the dictionary).
+en:canned-fishes pantry
+en:canned-tunas pantry
+en:tunas-in-olive-oil pantry
+en:fish-preserves pantry
+
+en:hams cold_cuts
+en:cooked-hams cold_cuts
+en:white-hams cold_cuts
+en:dry-hams cold_cuts
+en:raw-hams cold_cuts
+en:prosciutto* cold_cuts
+en:salami* cold_cuts
+en:mortadella* cold_cuts
+en:bresaola cold_cuts
+en:speck cold_cuts
+en:cured-meats cold_cuts
+en:dried-meats cold_cuts
+en:frankfurters cold_cuts
+en:wurstel cold_cuts
+en:bacon* cold_cuts
+en:pancetta cold_cuts
+en:sliced-cold-cuts cold_cuts
+en:charcuteries cold_cuts
+en:prepared-meats cold_cuts
+
+en:seafood fish
+en:fishes fish
+en:fish-and-seafood fish
+en:crustaceans fish
+en:molluscs fish
+en:smoked-fishes fish
+
+en:italian-meat-products cold_cuts
+
+en:meats meat
+en:meats-and-their-products meat
+en:meat-products meat
+en:poultries meat
+en:meat-preparations meat
+
+en:eggs dairy_eggs
+en:dairies dairy_eggs
+en:cheeses dairy_eggs
+en:milks dairy_eggs
+en:yogurts dairy_eggs
+en:butters dairy_eggs
+en:creams dairy_eggs
+en:fermented-milk-products dairy_eggs
+
+# Rusks ("fette biscottate") are breakfast, before breads.
+en:rusks breakfast_sweets
+en:breakfast-cereals breakfast_sweets
+en:breakfasts breakfast_sweets
+
+# Flour is pantry (FARIN in the dictionary), not a cereal product.
+en:flours pantry
+en:semolinas pantry
+
+en:breads bread_pasta_rice
+it:taralli bread_pasta_rice
+en:crackers bread_pasta_rice
+en:breadsticks bread_pasta_rice
+en:flatbreads bread_pasta_rice
+en:pastas bread_pasta_rice
+en:fresh-pastas bread_pasta_rice
+en:stuffed-pastas bread_pasta_rice
+en:gnocchi bread_pasta_rice
+en:rices bread_pasta_rice
+en:couscous bread_pasta_rice
+en:pizzas bread_pasta_rice
+en:cereal-grains bread_pasta_rice
+en:cereals-and-their-products bread_pasta_rice
+
+en:capsules breakfast_sweets
+en:sweet-pies breakfast_sweets
+en:pies breakfast_sweets
+en:crostata breakfast_sweets
+en:crostatina breakfast_sweets
+en:tartlets breakfast_sweets
+en:bakery-products breakfast_sweets
+en:biscuits-and-cakes breakfast_sweets
+en:biscuits breakfast_sweets
+en:cakes breakfast_sweets
+en:pastries breakfast_sweets
+en:viennoiseries breakfast_sweets
+en:sweet-snacks breakfast_sweets
+en:confectioneries breakfast_sweets
+en:candies breakfast_sweets
+en:chewing-gum breakfast_sweets
+en:sweet-spreads breakfast_sweets
+en:jams breakfast_sweets
+en:honeys breakfast_sweets
+en:desserts breakfast_sweets
+en:puddings breakfast_sweets
+en:salty-snacks breakfast_sweets
+en:crisps breakfast_sweets
+en:snacks breakfast_sweets
+
+en:canned-foods pantry
+en:canned-vegetables pantry
+en:canned-legumes pantry
+en:condiments pantry
+en:sauces pantry
+en:tomato-sauces pantry
+en:pestos pantry
+en:fats pantry
+en:vegetable-oils pantry
+en:olive-oils pantry
+en:vinegars pantry
+en:salts pantry
+en:spices pantry
+en:sugars pantry
+en:sweeteners pantry
+en:dried-legumes pantry
+en:legumes-and-their-products pantry
+en:nuts pantry
+en:nuts-and-their-products pantry
+en:dried-fruits pantry
+en:seeds pantry
+en:soups pantry
+en:broths pantry
+en:pickles pantry
+en:olives pantry
+en:baking-decorations pantry
+en:cooking-helpers pantry
+
+en:fresh-fruits fruit_vegetables
+en:fresh-vegetables fruit_vegetables
+en:fruits fruit_vegetables
+en:vegetables fruit_vegetables
+en:salads fruit_vegetables
+en:leaf-vegetables fruit_vegetables
+en:root-vegetables fruit_vegetables
+en:potatoes fruit_vegetables
+en:mushrooms fruit_vegetables
+en:fruits-and-vegetables-based-foods fruit_vegetables
+
+# Last resort for food: grocery products and drinks not placed above.
+en:groceries pantry
+en:beverages water_soft_drinks
+
+[nonfood]
+
+en:open-beauty-facts personal_care
+*pet-food* pets
+*pets* pets
+*tissue-paper* household
+*toilet-paper* household
+*kitchen-paper* household
+*paper-towel* household
+*cleaning* household
+*cleaner* household
+*detergent* household
+*laundry* household
+*dishwash* household
+*washing-up* household
+*fabric-softener* household
+*air-freshener* household
+*insecticid* household
+*bin-bag* household
+*trash-bag* household
+*garbage-bag* household
+*sponge* household
+*aluminium-foil* household
+*cling-film* household
+*household* household
+*home-garden* household
+*kitchen-dining* household
+*tableware* household
+*cookware* household
+*pulizia* household
+*detersivo* household
+*ammorbidente* household
+*sacchetti* household
+it:insetticida household
+*hygiene* personal_care
+*personal-care* personal_care
+*health-beauty* personal_care
+*cosmetic* personal_care
+*toothpaste* personal_care
+*shampoo* personal_care
+*soap* personal_care
+*diaper* personal_care
+*nappies* personal_care
+*tobacco* other
+*cigarette* other
+*publications* other
+*electronics* other
+*battery* other
+*batteries* other
+*light-bulb* other
+*paints* other
+*textile* other
+*toys* other

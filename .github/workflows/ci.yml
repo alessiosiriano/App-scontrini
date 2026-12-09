@@ -63,6 +63,10 @@ jobs:
         # Read by absolute path at run time (see DECISIONI.md): without it no category could be suggested.
         run: unzip -l app/build/outputs/apk/release/app-release-unsigned.apk scontrini-category-dictionary.txt > /dev/null
 
+      - name: Check that the product word table is in the APK
+        # Same as the dictionary: the words of the open product databases (tools/productdb), read by absolute path.
+        run: unzip -l app/build/outputs/apk/release/app-release-unsigned.apk scontrini-product-words.txt > /dev/null
+
       - name: Check that the APK has no network permission
         run: scripts/check-no-network-permission.sh app/build/outputs/apk/release/app-release-unsigned.apk
 

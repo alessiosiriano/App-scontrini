@@ -11,9 +11,13 @@ import io.github.alessiosiriano.scontrini.core.receipt.WeighedRows
  * same store wins over one made elsewhere, an exact match wins over a close one, a closer one over a farther one,
  * and the newest wins among equals. Name and category are looked up separately, so fixing only the name of a
  * product keeps its learned category.
+ *
+ * Products never corrected get a guess: the dictionary, the user's habits, and last the words of real Italian
+ * products from the open product databases ([ProductWordTable]).
  */
 class Categorizer(
     rules: List<ProductRule>,
+    private val productWords: ProductWordTable = ProductWordTable.shipped,
 ) {
     private val byKey: Map<ProductKey, List<ProductRule>> = rules.groupBy { it.key }
     private val history = WordHistory(rules)
@@ -48,7 +52,7 @@ class Categorizer(
     /**
      * A product never corrected: a product word of the dictionary ("BISCOTTI") wins; then the user's habits, when a
      * word always went to the same category at least twice; then a brand of the dictionary ("LAVAZZA"); then a habit
-     * seen once.
+     * seen once; then the words of real products from the open product databases.
      */
     private fun guessed(
         key: ProductKey,
@@ -64,9 +68,14 @@ class Categorizer(
             habit != null && habit.strong -> CategoryChoice.FromHistory(habit.categoryId)
             brand != null -> CategoryChoice.Suggested(brand)
             habit != null -> CategoryChoice.FromHistory(habit.categoryId)
-            else -> CategoryChoice.Unassigned
+            else -> openDatabaseGuess(words, key)?.let(CategoryChoice::Suggested) ?: CategoryChoice.Unassigned
         }
     }
+
+    private fun openDatabaseGuess(
+        words: ProductKey,
+        key: ProductKey,
+    ): DefaultCategory? = productWords.categoryOf(words) ?: if (words != key) productWords.categoryOf(key) else null
 
     /** Rules that apply to [key], best first. */
     private fun candidatesFor(

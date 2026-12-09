@@ -161,6 +161,15 @@ private fun CategoriesContent(
                 )
                 HorizontalDivider()
             }
+            item {
+                // Attribution required by the Open Database License of the product databases (DECISIONI.md).
+                Text(
+                    text = stringResource(R.string.categories_open_data_credit),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 16.dp),
+                )
+            }
         }
     }
 }

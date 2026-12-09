@@ -50,8 +50,16 @@ Per chi sviluppa in locale (JDK 17 e Android SDK):
 | `app/` | App Android: schermate (`ui`), regole e modelli (`domain`), database, foto e lettura del testo (`data`), risorse e testi in italiano. |
 | `app/schemas/` | Schema del database per ogni versione, usato per scrivere e testare le migrazioni. |
 | `core/` | Logica pura in Kotlin, senza Android (importi, lettura delle righe, unione dei pezzi di uno scontrino lungo, categorie, statistiche). Testata in isolamento. |
+| `tools/productdb/` | Programma che, su GitHub Actions (workflow "Tabella prodotti"), crea dai database aperti Open Food Facts, Open Beauty Facts, Open Pet Food Facts e Open Products Facts la tabella di parole e marche con la loro categoria (`core/src/main/resources/scontrini-product-words.txt`), più un rapporto (`ultimo-rapporto.md`). Non gira sul telefono. |
 | `config/detekt/` | Regole dell'analisi statica. |
 | `scripts/` | Script usati dalla CI (es. controllo dei permessi dell'APK). |
 | `docs/` | Guide (chiave di firma). |
-| `.github/workflows/` | Compilazione, rilascio e app di prova del modello linguistico. |
+| `.github/workflows/` | Compilazione, rilascio, app di prova del modello linguistico e "Tabella prodotti" (rigenera la tabella dai database aperti; avviata a mano su main crea un branch `chore/tabella-prodotti-…` da unire con una pull request). |
 | `gradle/libs.versions.toml` | Elenco unico delle librerie con le versioni fissate. |
+
+## Dati di terzi
+
+La tabella `core/src/main/resources/scontrini-product-words.txt` contiene informazioni da
+[Open Food Facts](https://world.openfoodfacts.org), Open Beauty Facts, Open Pet Food Facts e Open Products Facts,
+rese disponibili con la [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+La tabella è un database derivato ed è distribuita con la stessa licenza.

@@ -23,7 +23,9 @@ class CategorizerTest {
 
     @Test
     fun `unknown product is unassigned`() {
-        assertEquals(CategoryChoice.Unassigned, Categorizer(emptyList()).classify("KINI COOP", "Coop").category)
+        val categorizer = Categorizer(emptyList(), ProductWordTable.empty)
+
+        assertEquals(CategoryChoice.Unassigned, categorizer.classify("KINI COOP", "Coop").category)
     }
 
     @Test
@@ -137,6 +139,7 @@ class CategorizerTest {
                     rule("KINI COOP", categoryId = 1),
                     rule("BISCOTTI COOP", categoryId = 8),
                 ),
+                ProductWordTable.empty,
             )
 
         assertEquals(CategoryChoice.Unassigned, categorizer.classify("QWERTY COOP", null).category)
@@ -178,8 +181,29 @@ class CategorizerTest {
                     rule("KINI COOP", store = "Coop", categoryId = 1),
                     rule("QWERTY COOP", store = "Coop", categoryId = 1),
                 ),
+                ProductWordTable.empty,
             )
 
         assertEquals(CategoryChoice.Unassigned, categorizer.classify("ASDFGH COOP", "Coop").category)
+    }
+
+    @Test
+    fun `the open product databases fill in only where nothing else knows the product`() {
+        val table =
+            ProductWordTable.parse(
+                sequenceOf("ZORBULACCI\tpantry\t40\t42", "QWERTY\tfish\t9\t9", "LATTERIA\tpantry\t9\t9"),
+            )
+        val categorizer = Categorizer(listOf(rule("LATTE STERILGARDA", categoryId = 9)), table)
+
+        assertEquals(
+            CategoryChoice.Suggested(DefaultCategory.PANTRY),
+            categorizer.classify("ZORB.GIGANTI", null).category,
+        )
+        // The dictionary and the user's habits come first.
+        assertEquals(
+            CategoryChoice.Suggested(DefaultCategory.DAIRY_EGGS),
+            categorizer.classify("LATTERIA FRESCO", null).category,
+        )
+        assertEquals(CategoryChoice.FromHistory(9), categorizer.classify("QWERTY STERILGARDA", null).category)
     }
 }
