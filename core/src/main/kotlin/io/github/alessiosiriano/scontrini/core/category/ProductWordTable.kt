@@ -91,8 +91,8 @@ class ProductWordTable internal constructor(
         /** Shorter words ("GR", "BIO", "CON") are on products of every kind. */
         const val MIN_WORD = 4
 
-        /** Fewer products than this say too little. */
-        const val MIN_PRODUCTS = 3
+        /** Fewer products than this say too little: the databases are written by volunteers and have mistakes. */
+        const val MIN_PRODUCTS = 5
 
         /** Share of the products that must agree, in percent. */
         const val CLEAR_SHARE_PERCENT = 75

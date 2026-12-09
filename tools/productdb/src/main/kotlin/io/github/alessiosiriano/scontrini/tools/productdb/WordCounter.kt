@@ -81,9 +81,18 @@ class WordCounter {
     }
 
     companion object {
-        /** Words of a product name that could be printed on a receipt. */
+        /**
+         * The first words of a product name, those a receipt prints: Italian names start with the product
+         * ("Gnocchi di patate"), so later words describe other products ("PATATE" would count as pasta).
+         */
         fun wordsOf(name: String): List<String> =
-            ProductKey.of(withoutNumbers(name)).words.filter { it.length >= ProductWordTable.MIN_WORD && it !in STOP }
+            ProductKey
+                .of(withoutNumbers(name))
+                .words
+                .filter { it.length >= ProductWordTable.MIN_WORD && it !in STOP }
+                .take(HEAD_WORDS)
+
+        private const val HEAD_WORDS = 2
 
         // The app reads digits as letters ("1L" as "IL"): quantities like "500g" would become false words.
         private fun withoutNumbers(text: String): String = text.replace(NUMBERS, " ")

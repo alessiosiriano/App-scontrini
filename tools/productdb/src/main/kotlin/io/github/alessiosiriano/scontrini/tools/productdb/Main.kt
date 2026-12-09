@@ -16,28 +16,42 @@ import java.util.zip.GZIPInputStream
 enum class Source(
     val label: String,
     val url: String,
-    /** Every product of the source is in this category; otherwise the rules of [section] decide. */
+    /** Every product of the source is in this category; otherwise the rules of [sections] decide, in order. */
     val fixed: DefaultCategory?,
-    val section: String?,
+    val sections: List<String>,
+    /**
+     * Only products sold in Italy. The smaller non-food databases have few Italian products: all of them are read,
+     * since foreign names rarely meet the words of an Italian receipt and their category is the same anyway.
+     */
+    val italyOnly: Boolean,
 ) {
-    FOOD("Open Food Facts", "https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz", null, "food"),
+    FOOD(
+        "Open Food Facts",
+        "https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz",
+        null,
+        listOf("food", "nonfood"),
+        italyOnly = true,
+    ),
     BEAUTY(
         "Open Beauty Facts",
         "https://static.openbeautyfacts.org/data/en.openbeautyfacts.org.products.csv.gz",
         DefaultCategory.PERSONAL_CARE,
-        null,
+        emptyList(),
+        italyOnly = false,
     ),
     PET_FOOD(
         "Open Pet Food Facts",
         "https://static.openpetfoodfacts.org/data/en.openpetfoodfacts.org.products.csv.gz",
         DefaultCategory.PETS,
-        null,
+        emptyList(),
+        italyOnly = false,
     ),
     PRODUCTS(
         "Open Products Facts",
         "https://static.openproductsfacts.org/data/en.openproductsfacts.org.products.csv.gz",
         null,
-        "products",
+        listOf("nonfood"),
+        italyOnly = false,
     ),
 }
 
@@ -46,7 +60,7 @@ class SourceStats(
     val source: Source,
 ) {
     var rows = 0
-    var italian = 0
+    var selected = 0
     var used = 0
     val unmappedTags = HashMap<String, Int>()
 }
@@ -64,7 +78,7 @@ fun main(args: Array<String>) {
         Source.entries.map { source ->
             val location = overrides[source.name] ?: source.url
             println("Reading ${source.label} from $location")
-            readSource(source, open(location), rules, counter).also { println("  ${it.italian} Italian products") }
+            readSource(source, open(location), rules, counter).also { println("  ${it.selected} products selected") }
         }
     val lines = counter.tableLines()
     File(args[0]).writeText((header() + lines).joinToString("\n", postfix = "\n"))
@@ -85,7 +99,7 @@ private fun readSource(
     counter: WordCounter,
 ): SourceStats {
     val stats = SourceStats(source)
-    val sectionRules = source.section?.let { checkNotNull(rules[it]) { "No section [$it]" } }
+    val sectionRules = source.sections.map { checkNotNull(rules[it]) { "No section [$it]" } }
     input.bufferedReader().useLines { lines ->
         val iterator = lines.iterator()
         val columns =
@@ -100,10 +114,10 @@ private fun readSource(
             stats.rows++
             val fields = line.split('\t')
             val countries = fields.field("countries_tags").split(',')
-            if (ITALY !in countries) return@forEach
-            stats.italian++
+            if (source.italyOnly && ITALY !in countries) return@forEach
+            stats.selected++
             val tags = fields.field("categories_tags").split(',').filter { it.isNotEmpty() }
-            val category = source.fixed ?: sectionRules?.categoryOf(tags)
+            val category = source.fixed ?: sectionRules.firstNotNullOfOrNull { it.categoryOf(tags) }
             if (category == null) {
                 tags.forEach { stats.unmappedTags.merge(it, 1, Int::plus) }
                 return@forEach
@@ -135,9 +149,9 @@ private fun report(
     buildString {
         appendLine("# Tabella prodotti: rapporto dell'ultima generazione (${LocalDate.now()})")
         appendLine()
-        appendLine("| Fonte | Righe | In Italia | Usate |")
+        appendLine("| Fonte | Righe | Lette (solo Italia per Open Food Facts) | Con categoria |")
         appendLine("|---|---|---|---|")
-        stats.forEach { appendLine("| ${it.source.label} | ${it.rows} | ${it.italian} | ${it.used} |") }
+        stats.forEach { appendLine("| ${it.source.label} | ${it.rows} | ${it.selected} | ${it.used} |") }
         appendLine()
         appendLine("Voci nella tabella: ${table.size}")
         appendLine()
@@ -149,7 +163,7 @@ private fun report(
         }
         appendLine()
         appendLine("## Categorie delle fonti senza regola (le più frequenti)")
-        stats.filter { it.source.section != null }.forEach { source ->
+        stats.filter { it.source.sections.isNotEmpty() }.forEach { source ->
             appendLine()
             appendLine("- ${source.source.label}:")
             source.unmappedTags.entries

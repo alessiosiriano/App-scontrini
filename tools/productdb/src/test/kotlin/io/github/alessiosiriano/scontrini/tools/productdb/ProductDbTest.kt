@@ -20,8 +20,8 @@ class ProductDbTest {
                 [food]
                 en:frozen-foods frozen
                 en:vegetables fruit_vegetables
-                [products]
-                en:*detergent* household
+                [nonfood]
+                *detergent* household
                 """.trimIndent(),
             )
 
@@ -30,29 +30,31 @@ class ProductDbTest {
         assertNull(food.categoryOf(listOf("en:laundry-detergents")))
         assertEquals(
             DefaultCategory.HOUSEHOLD,
-            checkNotNull(rules["products"]).categoryOf(listOf("en:laundry-detergents")),
+            checkNotNull(rules["nonfood"]).categoryOf(listOf("fr:laundry-detergents")),
         )
     }
 
     @Test
     fun `the shipped rules load`() {
         val rules = CategoryRules.load()
-        assertEquals(setOf("food", "products"), rules.keys)
+        assertEquals(setOf("food", "nonfood"), rules.keys)
         assertEquals(DefaultCategory.PANTRY, rules.getValue("food").categoryOf(listOf("en:canned-fishes", "en:fishes")))
     }
 
     @Test
     fun `words without numbers and with enough products in one category make the table`() {
         val counter = WordCounter()
-        repeat(3) { counter.add(listOf("Lenticchie secche 500g"), "Valle Verde", DefaultCategory.PANTRY) }
+        repeat(5) { counter.add(listOf("Lenticchie secche 500g sgusciate"), "Valle Verde", DefaultCategory.PANTRY) }
         counter.add(listOf("Filetti di sgombro"), "", DefaultCategory.FISH)
         counter.add(listOf("Filetti di pollo"), "", DefaultCategory.MEAT)
 
         val lines = counter.tableLines()
 
-        assertTrue("LENTICCHIE\tpantry\t3\t3" in lines)
-        assertTrue("~VALLE VERDE\tpantry\t3\t3" in lines)
-        assertTrue(lines.none { it.startsWith("SOOG") || it.startsWith("FILETTI") || it.startsWith("DELLA") })
+        assertTrue("LENTICCHIE\tpantry\t5\t5" in lines)
+        assertTrue("SECCHE\tpantry\t5\t5" in lines)
+        assertTrue("~VALLE VERDE\tpantry\t5\t5" in lines)
+        // Only the first two words name the product; numbers and words of every product are left out.
+        assertTrue(lines.none { it.startsWith("SGUSCIATE") || it.startsWith("SOOG") || it.startsWith("FILETTI") })
     }
 
     @Test
@@ -64,10 +66,10 @@ class ProductDbTest {
                 dir,
                 "food",
                 columns,
-                List(3) { "$it\tLenticchie giganti\tValle Verde\ten:legumes,en:dried-legumes\ten:italy" } +
+                List(5) { "$it\tLenticchie giganti\tValle Verde\ten:legumes,en:dried-legumes\ten:italy" } +
                     "9\tLentilles\tX\ten:dried-legumes\ten:france",
             )
-        val beauty = gz(dir, "beauty", columns, List(3) { "$it\tBagnoschiuma idratante\tNeutro\t\ten:italy" })
+        val beauty = gz(dir, "beauty", columns, List(5) { "$it\tBagnoschiuma idratante\tNeutro\t\ten:france" })
         val empty = gz(dir, "empty", columns, emptyList())
         val corpus = File(dir, "corpus").apply { mkdirs() }
         File(corpus, "a.txt").writeText("LENT.GIGANTI VVERDEB 1,98 B\nTOTALE 1,98\n")
@@ -90,7 +92,7 @@ class ProductDbTest {
         assertEquals(DefaultCategory.PANTRY, parsed.categoryOf(ProductKey.of("LENT.GIGANTI")))
         assertEquals(DefaultCategory.PERSONAL_CARE, parsed.categoryOf(ProductKey.of("BAGNOSC.")))
         assertNull(parsed.categoryOf(ProductKey.of("LENTILLES")))
-        assertTrue(report.readText().contains("Open Food Facts | 4 | 3 | 3"))
+        assertTrue(report.readText().contains("Open Food Facts | 6 | 5 | 5"))
     }
 
     private fun gz(

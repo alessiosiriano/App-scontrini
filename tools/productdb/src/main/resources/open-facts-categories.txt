@@ -1,8 +1,9 @@
 # How the categories of the open product databases (categories_tags, English taxonomy ids) become the app's
 # categories (DefaultCategory keys). One rule per line: "<tag> <key>". The FIRST rule matching any tag of a product
 # wins, so specific rules come before general ones. "*" in a tag matches any text ("*detergent*"). Section [food]
-# is for Open Food Facts, [products] for Open Products Facts; Open Beauty Facts is all personal care and Open Pet
-# Food Facts all pets.
+# is for Open Food Facts only, [nonfood] for Open Food Facts (which also holds some household products) and Open
+# Products Facts; Open Beauty Facts is all personal care and Open Pet Food Facts all pets. Tags may have a language
+# prefix other than "en:" ("fr:hand-dishwashing-detergents"), so non-food rules start with "*".
 # The choices follow the built-in dictionary (core/src/main/resources/scontrini-category-dictionary.txt):
 # tuna and other canned fish are pantry, crisps are breakfast and sweets, rusks are breakfast, crackers are bread.
 
@@ -39,6 +40,7 @@ en:hot-beverages breakfast_sweets
 en:plant-based-milk-alternatives dairy_eggs
 en:milk-substitutes dairy_eggs
 en:plant-milks dairy_eggs
+en:dairy-substitutes dairy_eggs
 
 en:waters water_soft_drinks
 en:mineral-waters water_soft_drinks
@@ -54,6 +56,8 @@ en:soft-drinks water_soft_drinks
 en:sweetened-beverages water_soft_drinks
 en:artificially-sweetened-beverages water_soft_drinks
 en:non-alcoholic-beverages water_soft_drinks
+en:syrups water_soft_drinks
+en:flavoured-syrups water_soft_drinks
 
 # Canned fish is pantry (TONNO, "SGOMBRO IN" in the dictionary).
 en:canned-fishes pantry
@@ -88,7 +92,11 @@ en:crustaceans fish
 en:molluscs fish
 en:smoked-fishes fish
 
+en:italian-meat-products cold_cuts
+
 en:meats meat
+en:meats-and-their-products meat
+en:meat-products meat
 en:poultries meat
 en:meat-preparations meat
 
@@ -106,7 +114,12 @@ en:rusks breakfast_sweets
 en:breakfast-cereals breakfast_sweets
 en:breakfasts breakfast_sweets
 
+# Flour is pantry (FARIN in the dictionary), not a cereal product.
+en:flours pantry
+en:semolinas pantry
+
 en:breads bread_pasta_rice
+it:taralli bread_pasta_rice
 en:crackers bread_pasta_rice
 en:breadsticks bread_pasta_rice
 en:flatbreads bread_pasta_rice
@@ -120,6 +133,13 @@ en:pizzas bread_pasta_rice
 en:cereal-grains bread_pasta_rice
 en:cereals-and-their-products bread_pasta_rice
 
+en:capsules breakfast_sweets
+en:sweet-pies breakfast_sweets
+en:pies breakfast_sweets
+en:crostata breakfast_sweets
+en:crostatina breakfast_sweets
+en:tartlets breakfast_sweets
+en:bakery-products breakfast_sweets
 en:biscuits-and-cakes breakfast_sweets
 en:biscuits breakfast_sweets
 en:cakes breakfast_sweets
@@ -151,7 +171,6 @@ en:olive-oils pantry
 en:vinegars pantry
 en:salts pantry
 en:spices pantry
-en:flours pantry
 en:sugars pantry
 en:sweeteners pantry
 en:dried-legumes pantry
@@ -159,6 +178,7 @@ en:legumes-and-their-products pantry
 en:nuts pantry
 en:nuts-and-their-products pantry
 en:dried-fruits pantry
+en:seeds pantry
 en:soups pantry
 en:broths pantry
 en:pickles pantry
@@ -177,38 +197,60 @@ en:potatoes fruit_vegetables
 en:mushrooms fruit_vegetables
 en:fruits-and-vegetables-based-foods fruit_vegetables
 
-# Last resort for food: grocery products not placed above.
+# Last resort for food: grocery products and drinks not placed above.
 en:groceries pantry
+en:beverages water_soft_drinks
 
-[products]
+[nonfood]
 
-en:*pet* pets
-en:*cleaning* household
-en:*cleaner* household
-en:*detergent* household
-en:*laundry* household
-en:*dishwash* household
-en:*washing-up* household
-en:*toilet-paper* household
-en:*kitchen-paper* household
-en:*paper-towel* household
-en:*tissue* personal_care
-en:*air-freshener* household
-en:*insecticide* household
-en:*bin-bag* household
-en:*trash-bag* household
-en:*garbage-bag* household
-en:*sponge* household
-en:*aluminium-foil* household
-en:*cling-film* household
-en:*household* household
-en:*hygiene* personal_care
-en:*cosmetic* personal_care
-en:*toothpaste* personal_care
-en:*shampoo* personal_care
-en:*soap* personal_care
-en:*diaper* personal_care
-en:*nappies* personal_care
-en:*battery* other
-en:*batteries* other
-en:*light-bulb* other
+en:open-beauty-facts personal_care
+*pet-food* pets
+*pets* pets
+*tissue-paper* household
+*toilet-paper* household
+*kitchen-paper* household
+*paper-towel* household
+*cleaning* household
+*cleaner* household
+*detergent* household
+*laundry* household
+*dishwash* household
+*washing-up* household
+*fabric-softener* household
+*air-freshener* household
+*insecticid* household
+*bin-bag* household
+*trash-bag* household
+*garbage-bag* household
+*sponge* household
+*aluminium-foil* household
+*cling-film* household
+*household* household
+*home-garden* household
+*kitchen-dining* household
+*tableware* household
+*cookware* household
+*pulizia* household
+*detersivo* household
+*ammorbidente* household
+*sacchetti* household
+it:insetticida household
+*hygiene* personal_care
+*personal-care* personal_care
+*health-beauty* personal_care
+*cosmetic* personal_care
+*toothpaste* personal_care
+*shampoo* personal_care
+*soap* personal_care
+*diaper* personal_care
+*nappies* personal_care
+*tobacco* other
+*cigarette* other
+*publications* other
+*electronics* other
+*battery* other
+*batteries* other
+*light-bulb* other
+*paints* other
+*textile* other
+*toys* other
