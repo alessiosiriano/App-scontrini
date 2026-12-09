@@ -633,35 +633,37 @@ quelle tecniche del coordinatore.
 
 ## 2026-12-09 — Categorie dai database aperti di prodotti *(scelta di Alessio e tecnica)*
 
-- Alessio vuole ridurre al minimo le categorie da assegnare a mano prima di tornare al modello linguistico.
-  Opzioni presentate: A tabella di parole e marche dai database aperti (circa +1 MB, consigliata), B catalogo
-  completo dei prodotti con ricerca del più simile (+10-20 MB, più lento, più abbinamenti sbagliati con le
-  abbreviazioni), C solo il dizionario scritto a mano. Alessio ha scelto A, con anche i database non alimentari.
-- Fonti: le esportazioni notturne di Open Food Facts, Open Beauty Facts (tutto "Igiene e cura persona"), Open Pet
-  Food Facts (tutto "Animali") e Open Products Facts. Solo i prodotti venduti in Italia (`countries_tags`): provato
-  a leggere tutti i paesi per i database non alimentari, ma i nomi stranieri condividono parole con gli scontrini
-  italiani con altro significato (es. "COOP" diventava cibo per animali).
-  Scartati: GS1 GPC (solo categorie, nessun prodotto), dataset prezzi Zenodo (solo carne, frutta e verdura).
+- Alessio vuole ridurre al minimo le categorie da assegnare a mano prima di tornare al modello linguistico. Opzioni
+  presentate: A tabella di parole e marche dai database aperti (circa +1 MB, consigliata), B catalogo completo dei
+  prodotti con ricerca del più simile (+10-20 MB, più lento, più abbinamenti sbagliati con le abbreviazioni), C solo il
+  dizionario scritto a mano. Alessio ha scelto A, con anche i database non alimentari.
+- Fonti: le esportazioni notturne di Open Food Facts, Open Beauty Facts (tutto "Igiene e cura persona"), Open Pet Food
+  Facts (tutto "Animali") e Open Products Facts. Solo i prodotti venduti in Italia (`countries_tags`): provato a leggere
+  tutti i paesi per i database non alimentari, ma i nomi stranieri condividono parole con gli scontrini italiani con
+  altro significato (es. "COOP" diventava cibo per animali). Scartati: GS1 GPC (solo categorie, nessun prodotto),
+  dataset prezzi Zenodo (solo carne, frutta e verdura).
 - `tools/productdb` (modulo JVM, usa `ProductKey` di `core` così le parole sono normalizzate come le righe dello
   scontrino) traduce le categorie delle fonti nelle 15 dell'app con `open-facts-categories.txt` (prima regola che
   corrisponde vince, coerente col dizionario: tonno e pesce in scatola in Dispensa, patatine in Colazione e dolci),
   conta per le prime due parole del nome (senza numeri e senza parole generiche come EXTRA o FRESCO: le parole dopo
-  descrivono altro, "Gnocchi di patate") e per ogni marca quanti prodotti ha in ogni categoria e tiene quelle con
-  almeno 5 prodotti, anche se divise tra più categorie (l'app deve conoscerle per fermarsi lì). Le categorie di casa e pulizia vengono anche da Open
-  Food Facts, che ne contiene molte con etichette in francese (regole `[nonfood]` con `*`). Gira solo su GitHub Actions (workflow
-  "Tabella prodotti", a mano o quando cambia lo strumento) e committa tabella e rapporto: il telefono non scarica nulla.
-- Nell'app (`ProductWordTable`) la tabella è l'ultima ipotesi: prima correzioni, dizionario, abitudini. Decide prima
-  una marca che ha almeno il 75% dei prodotti in una categoria (sugli scontrini spesso viene prima del prodotto),
-  purché il suo nome letto come parola non indichi un'altra categoria ("PASQUA" è un vino, "CIOCC.PASQUA" un uovo;
-  la marca di affettati LENTI, che sembrerebbe l'inizio di LENTICCHIE, è quindi nel dizionario); poi la prima parola che la tabella conosce (almeno 5 prodotti): se
-  i suoi prodotti sono per il 75% in una categoria decide, altrimenti non si propone niente, perché le parole dopo
-  descrivono il prodotto ("TORT.INI-PROS/CRUDO" non è un affettato). Una parola dello scontrino che non è nella
-  tabella vale come abbreviazione delle parole che iniziano così ("LENT" → LENTICCHIE...), sommando i loro
-  prodotti. Il risultato è una proposta come quelle del dizionario. Nessuna modifica al database.
-- Misura sugli scontrini veri dell'archivio privato (247 righe): righe "Da assegnare" da 73 (v0.8.8) a 44, nessuna
-  delle nuove proposte sbagliata. Scartata la regola "la prima parola che decide, saltando quelle ambigue" (73 → 35,
-  ma LENTI e TORT.INI-PROS/CRUDO sbagliati) e le marche senza controllo sulla parola ("SPAZZ. DENTI" in Dispensa,
-  trovato dalla revisione): meglio "Da assegnare" che una categoria sbagliata.
-- Licenza ODbL: la tabella è un database derivato, distribuito con la stessa licenza (intestazione del file e
-  README); la fonte è citata nella schermata Categorie.
+  descrivono altro, "Gnocchi di patate") e per ogni marca quanti prodotti ha in ogni categoria e tiene quelle con almeno
+  5 prodotti, anche se divise tra più categorie (l'app deve conoscerle per fermarsi lì). Le categorie di casa e pulizia
+  vengono anche da Open Food Facts, che ne contiene molte con etichette in francese (regole `[nonfood]` con `*`). Gira
+  solo su GitHub Actions (workflow "Tabella prodotti", a mano o quando cambia lo strumento) e committa tabella e
+  rapporto: il telefono non scarica nulla.
+- Nell'app (`ProductWordTable`) la tabella è l'ultima ipotesi: prima correzioni, dizionario, abitudini. Decide prima una
+  marca che ha almeno il 75% dei prodotti in una categoria (sugli scontrini spesso viene prima del prodotto), purché il
+  suo nome, letto come parola, non sia usato soprattutto per un'altra categoria ("PASQUA" è un vino, "CIOCC.PASQUA" un
+  uovo; la marca di affettati LENTI, che sembrerebbe l'inizio di LENTICCHIE, è quindi nel dizionario); poi la prima
+  parola che la tabella conosce (almeno 5 prodotti): se i suoi prodotti sono per il 75% in una categoria decide,
+  altrimenti non si propone niente, perché le parole dopo descrivono il prodotto ("TORT.INI-PROS/CRUDO" non è un
+  affettato). Una parola dello scontrino che non è nella tabella vale come abbreviazione delle parole che iniziano così
+  ("LENT" → LENTICCHIE...), sommando i loro prodotti. Il risultato è una proposta come quelle del dizionario. Nessuna
+  modifica al database.
+- Misura sugli scontrini veri dell'archivio privato (247 righe): righe "Da assegnare" da 73 (v0.8.8) a 44, nessuna delle
+  nuove proposte sbagliata. Scartata la regola "la prima parola che decide, saltando quelle ambigue" (73 → 35, ma LENTI
+  e TORT.INI-PROS/CRUDO sbagliati) e le marche senza controllo sulla parola ("SPAZZ. DENTI" in Dispensa, trovato dalla
+  revisione): meglio "Da assegnare" che una categoria sbagliata.
+- Licenza ODbL: la tabella è un database derivato, distribuito con la stessa licenza (intestazione del file e README);
+  la fonte è citata nella schermata Categorie.
 - Il modello linguistico locale resta per dopo, eventualmente usando anche questi dati per le abbreviazioni.

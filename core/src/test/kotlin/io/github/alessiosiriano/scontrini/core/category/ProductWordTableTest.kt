@@ -21,6 +21,8 @@ class ProductWordTableTest {
                 "~LAVAZZA\tbreakfast_sweets\t80\t81",
                 "~PASQUA\talcohol\t25\t25",
                 "PASQUA\tbreakfast_sweets\t170\t172",
+                "~MULLER\tdairy_eggs\t120\t124",
+                "MULLER\tdairy_eggs\t24\t40",
                 "~VALLE VERDE\tpantry\t9\t10",
                 "~COOP\tpantry\t100\t900",
             ),
@@ -69,6 +71,8 @@ class ProductWordTableTest {
     @Test
     fun `a brand whose name is a word of another category does not decide`() {
         assertEquals(DefaultCategory.BREAKFAST_SWEETS, categoryOf("QWERTY PASQUA"))
+        // An unclear word mostly of the brand's own category keeps the brand.
+        assertEquals(DefaultCategory.DAIRY_EGGS, categoryOf("MULLER CREMOSO"))
     }
 
     @Test

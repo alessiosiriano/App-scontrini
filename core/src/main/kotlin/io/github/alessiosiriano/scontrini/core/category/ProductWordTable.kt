@@ -55,10 +55,11 @@ class ProductWordTable internal constructor(
         val best: IntArray,
         val total: Int,
     ) {
-        fun clearCategory(): DefaultCategory? {
-            val winner = best.indices.maxBy { best[it] }
-            return DefaultCategory.entries[winner].takeIf { isClear(best[winner], total) }
-        }
+        fun topCategory(): DefaultCategory = DefaultCategory.entries[winner()]
+
+        fun clearCategory(): DefaultCategory? = topCategory().takeIf { isClear(best[winner()], total) }
+
+        private fun winner(): Int = best.indices.maxBy { best[it] }
     }
 
     /** The longest known brand at the first position where one clearly decides. */
@@ -75,10 +76,13 @@ class ProductWordTable internal constructor(
             .firstOrNull()
             ?.category
 
-    /** False when the brand's name, read as a word, points to another category or to none clearly. */
+    /**
+     * False when the brand's name, read as a word, is mostly used for another category. A name that is an unclear
+     * word of the brand's own category ("MULLER": yogurt, but also other products) keeps the brand.
+     */
     private fun Entry.agreesWithWord(): Boolean {
         val asWord = if (' ' in text) null else wordVote(text)
-        return asWord == null || asWord.clearCategory() == category
+        return asWord == null || asWord.topCategory() == category
     }
 
     /** Index of the first word not smaller than [text]. */
