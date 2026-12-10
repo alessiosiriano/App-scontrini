@@ -442,11 +442,8 @@ Scontrini di prova (core/src/test/resources/corpus):
 
 ## Esempi per addestrare il modello dei nomi
 
-304574 righe da 122848 prodotti con nome italiano. File: 4081 KB.
+304489 righe da 122848 prodotti con nome italiano. File: 4080 KB.
 
-- 16000085 TABASC PP -> 16000085 tabasco pepper
-- MC ILHNNY 16000085 T -> Mc ilhenny 16000085 tabasco
-- 16000085 TBSC PEP. SAU -> 16000085 tabasco pepper sauce
 - WONDERFUL PISTACHIOS -> Wonderful pistachios
 - WOND. PISTACHIOS -> Wonderful pistachios
 - PEZZ. DI ANANA. CON SC -> Pezzi di ananas con sciroppo
@@ -474,3 +471,6 @@ Scontrini di prova (core/src/test/resources/corpus):
 - ALL BUTTER SHORTBREA -> All butter shortbread
 - WALKERS ALL BUTT. SH -> Walkers all butter shortbread
 - MELO. E ARANC SPARKLING -> Melograno e arancia sparkling
+- MELOG. E ARANCIA SPA -> Melograno e arancia sparkling
+- MELOGRANO E ARANC. SPARKL. PMG -> Melograno e arancia sparkling pomegranate
+- RTN. VANIGLIA -> Ringo vaniglia
