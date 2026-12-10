@@ -40,6 +40,9 @@ data class LabState(
     /** Read from the user's backup: lines the model can be checked on, and lines still unsorted. */
     val sortedLines: Int? = null,
     val unsortedLines: Int? = null,
+    /** The same, counting only lines without a category today: the classifier answers nothing else. */
+    val sortedCategoryLines: Int? = null,
+    val unsortedCategoryLines: Int? = null,
     val readingBackup: Boolean = false,
     val running: Boolean = false,
     val loadMillis: Long? = null,
@@ -119,6 +122,8 @@ class LabViewModel(
                     it.copy(
                         sortedLines = planned.count { task -> task.hasUserAnswer },
                         unsortedLines = planned.count { task -> !task.hasUserAnswer },
+                        sortedCategoryLines = planned.count { task -> task.hasUserAnswer && task.askCategory },
+                        unsortedCategoryLines = planned.count { task -> !task.hasUserAnswer && task.askCategory },
                         results = emptyList(),
                         single = null,
                     )
