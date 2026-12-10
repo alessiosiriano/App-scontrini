@@ -256,8 +256,10 @@ class LabViewModel(
         val start = SystemClock.elapsedRealtime()
         val model = CategoryModel.shipped ?: error(app.getString(R.string.lab_no_classifier))
         val expander = NameExpander.shipped ?: error(app.getString(R.string.lab_no_classifier))
+        // A model file chosen next to the trained models is the one trained for names.
+        val names = currentModel()?.let { loadedRunner() }
         _state.update { it.copy(loadMillis = SystemClock.elapsedRealtime() - start) }
-        return { task, userData -> task.classify(model, expander, userData, SystemClock::elapsedRealtime) }
+        return { task, userData -> task.classify(model, expander, userData, names, SystemClock::elapsedRealtime) }
     }
 
     private fun closeRunner() {

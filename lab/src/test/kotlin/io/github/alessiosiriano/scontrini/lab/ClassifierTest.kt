@@ -73,4 +73,29 @@ class ClassifierTest {
         assertEquals("Mozzarella bufala", result.writtenName)
         assertEquals(Verdict.RIGHT, result.nameVerdict)
     }
+
+    @Test
+    fun `a trained name model writes first, and its name is checked against the line`() {
+        val line = RealLine("MOZZ. BUF.", null, "Mozzarella di bufala", dairy.id)
+        val good =
+            task(
+                line,
+                askName = true,
+            ).classify(model("X", 1f), expander, data, { "Mozzarella di bufala" }) { 0L }
+        val invented =
+            task(
+                line,
+                askName = true,
+            ).classify(model("X", 1f), expander, data, { "Burrata pugliese" }) { 0L }
+
+        assertEquals("Mozzarella di bufala", good.writtenName)
+        assertEquals(Verdict.RIGHT, good.nameVerdict)
+        assertEquals("Burrata pugliese", invented.rejectedName)
+        assertEquals("Mozzarella bufala", invented.writtenName)
+    }
+
+    @Test
+    fun `the name question is the line alone`() {
+        assertEquals("PROSC.CRUDO", nameQuestion("  PROSC.CRUDO ").text)
+    }
 }

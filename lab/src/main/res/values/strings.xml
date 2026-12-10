@@ -15,7 +15,7 @@
     <string name="lab_backup_loaded">Backup letto: %1$d righe che avevi sistemato tu, %2$d righe ancora da sistemare.</string>
     <string name="lab_run_sorted">Prova le righe sistemate da te (%1$d)</string>
     <string name="lab_run_unsorted">Prova le righe ancora da sistemare (%1$d)</string>
-    <string name="lab_use_classifier">Usa i modelli addestrati (già inclusi, non serve scaricare nulla): il classificatore propone la categoria solo se è sicuro almeno all\'80%, l\'espansore scioglie le abbreviazioni del nome parola per parola</string>
+    <string name="lab_use_classifier">Usa i modelli addestrati (già inclusi, non serve scaricare nulla): il classificatore propone la categoria solo se è sicuro almeno all\'80%, l\'espansore scioglie le abbreviazioni del nome parola per parola. Se scegli anche il file del modello addestrato per i nomi, i nomi li scrive lui (e l\'espansore solo quando il suo nome non corrisponde alla riga)</string>
     <string name="lab_no_classifier">I modelli addestrati non sono inclusi in questa versione.</string>
     <string name="lab_guess">Ipotesi del classificatore: %1$s</string>
     <string name="lab_stop">Ferma</string>
