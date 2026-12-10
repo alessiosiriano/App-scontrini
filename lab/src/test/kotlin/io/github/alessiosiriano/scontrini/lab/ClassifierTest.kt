@@ -95,7 +95,21 @@ class ClassifierTest {
     }
 
     @Test
+    fun `a name without the store marks is kept`() {
+        val line = RealLine("OFF.MOZZ. BUF.", null, "Mozzarella bufala", dairy.id)
+        val result =
+            task(line, askName = true).classify(model("X", 1f), expander, data, { "Mozzarella bufala" }) { 0L }
+
+        assertNull(result.rejectedName)
+        assertEquals("Mozzarella bufala", result.writtenName)
+    }
+
+    @Test
     fun `the name question is the line alone`() {
         assertEquals("PROSC.CRUDO", nameQuestion("  PROSC.CRUDO ").text)
+        assertEquals("LENTI P.COTTO GRIGL.R", nameQuestion("R LENTI P.COTTO GRIGL.R").text)
+        assertEquals("IGIENIDA SCOTTEX", nameQuestion("OFF.IGIENIDA SCOTTEX").text)
+        assertEquals("RISO", nameQuestion("RISO").text)
+        assertEquals("OFF.", nameQuestion("OFF.").text)
     }
 }

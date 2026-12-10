@@ -29,8 +29,9 @@ fun LineTask.classify(
     val category = guessed?.takeIf { prediction.probability >= CLASSIFIER_THRESHOLD }
     // The language model trained for names reads the line first; a name that does not match the line's letters is
     // thrown away and the expander answers instead.
-    val raw = if (askName && nameModel != null) nameModel.answer(nameQuestion(line.printed)) else null
-    val modelName = raw?.let(Prompts::name)?.takeIf { NameCheck.isConsistent(line.printed, it) }
+    val question = nameQuestion(line.printed)
+    val raw = if (askName && nameModel != null) nameModel.answer(question) else null
+    val modelName = raw?.let(Prompts::name)?.takeIf { NameCheck.isConsistent(question.text, it) }
     val rejected = raw?.let(Prompts::name)?.takeIf { modelName == null }
     val written = if (askName) modelName ?: expander.expand(line.printed) else null
     val guess =
@@ -50,8 +51,18 @@ fun LineTask.classify(
     )
 }
 
-/** Exactly what the model was trained on: the line alone, answered by the name alone (see tools/colab). */
-fun nameQuestion(printed: String): Question = Question(printed.trim(), NAME_PATTERN, NAME_TOKENS)
+/**
+ * Exactly what the model was trained on: the line alone, answered by the name alone (see tools/colab). Marks a store
+ * prints before the name ("R " or "NS " for its own products, "OFF." for an offer) are left out: they are no part of
+ * it, and the answer is checked against the same text. A line made only of marks is asked as printed.
+ */
+fun nameQuestion(printed: String): Question {
+    val line = printed.trim()
+    val name = line.replace(STORE_MARKS, "").trim()
+    return Question(name.ifEmpty { line }, NAME_PATTERN, NAME_TOKENS)
+}
+
+private val STORE_MARKS = Regex("^(?:(?:R|NS)\\s+|OFF\\.\\s*)+", RegexOption.IGNORE_CASE)
 
 private const val NAME_PATTERN = "[^\\n]{1,60}"
 private const val NAME_TOKENS = 32
