@@ -46,6 +46,17 @@ class NameExpanderTest {
     }
 
     @Test
+    fun `an unknown word inside the line stays, only the last one may be cut`() {
+        assertEquals("Set mozzarella", expander.expand("SET MOZZ"))
+        assertEquals("Pane mozzarella", expander.expand("PANE MOZZARE"))
+    }
+
+    @Test
+    fun `offer marks are no part of the name`() {
+        assertEquals("Olio", expander.expand("OFF.OLIO"))
+    }
+
+    @Test
     fun `a digit read for a letter is read back`() {
         assertEquals("Olio", expander.expand("0LIO"))
     }
@@ -54,6 +65,7 @@ class NameExpanderTest {
     fun `a shortened word that fits nothing gives no name`() {
         assertNull(expander.expand("XQZ. GIGANTI"))
         assertNull(expander.expand("125G"))
+        assertNull(expander.expand("1,130 kg × 1,00 €/kg"))
     }
 
     @Test

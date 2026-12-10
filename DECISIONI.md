@@ -735,3 +735,20 @@ quelle tecniche del coordinatore.
   81%), 93% sopra la soglia 0.8; guanti, Cuki, salvaslip, sacchetti, Pril e Scottex ora giusti. I nomi inventati
   servono solo all'addestramento, non alla prova; un test controlla che non contraddicano il dizionario, salvo
   dove è il dizionario a sbagliare (sale per lavastoviglie, sacchetti gelo, deodorante per ambienti, burrocacao).
+
+## 2026-12-10 — Nomi leggibili con un espansore di parole *(tecnica; richiesta di Alessio)*
+
+- **Perché:** Alessio vuole che il modello addestrato sistemi anche i nomi. Un classificatore sceglie tra classi fisse
+  e non scrive nomi; prima di addestrare un modello linguistico piccolo (Gemma 3 270M, da addestrare su Colab) si
+  prova una soluzione senza rete neurale.
+- **Come (`NameExpander` in `core`):** dai nomi dei prodotti venduti in Italia si contano parole e coppie di parole
+  vicine (viste almeno 3 volte; 91 KB). Ogni parola della riga diventa la parola più comune che inizia così
+  ("LENT." -> "lenticchie") o di cui è le consonanti ("PRSCTT" -> "prosciutto"); tra le possibilità vince la sequenza
+  con parole più comuni e coppie note ("prosciutto crudo"). Una parola intera nota resta se stessa; una sconosciuta
+  resta com'è (spesso una marca), salvo l'ultima, che lo scontrino può aver tagliato. Pesi, "R", "OFF." e "NS"
+  saltati. Se una parola abbreviata non corrisponde a nulla, nessun nome: non può inventare.
+- **Misure:** su righe abbreviate di prodotti tenuti fuori propone un nome per l'84% e per il 58% di quelli le parole
+  sono quelle vere (il resto sono spesso nomi giusti ma diversi, o prodotti stranieri). Sugli scontrini veri
+  dell'archivio: "Lenticchie giganti", "Frosta filetti di platessa", "Valfrutta polpa cubetti"; sbaglia per esempio
+  "PESTO UHT GE" (gelato invece di genovese).
+- **Nel laboratorio:** insieme al classificatore, per le righe senza nome; confronto con i nomi scritti da Alessio.

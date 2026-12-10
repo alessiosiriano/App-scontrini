@@ -1,6 +1,7 @@
 package io.github.alessiosiriano.scontrini.core.category
 
 import io.github.alessiosiriano.scontrini.core.receipt.OcrText
+import io.github.alessiosiriano.scontrini.core.receipt.WeighedRows
 import java.io.InputStream
 import java.io.OutputStream
 import java.text.Normalizer
@@ -37,8 +38,9 @@ class NameExpander internal constructor(
 
     /** The readable name of [printed], or null when a shortened word fits no known word. */
     fun expand(printed: String): String? {
-        val tokens = tokens(printed)
-        val options = tokens.mapNotNull(::candidates)
+        // A scale row ("1,130 kg × 1,00 €/kg") has no name to read.
+        val tokens = if (WeighedRows.isRowName(printed)) emptyList() else tokens(printed)
+        val options = tokens.mapIndexedNotNull { index, token -> candidates(token, last = index == tokens.lastIndex) }
         if (tokens.isEmpty() || options.size < tokens.size) return null
         return best(options).joinToString(" ").replaceFirstChar { it.uppercase() }
     }
@@ -46,24 +48,30 @@ class NameExpander internal constructor(
     /**
      * The words that [token] may stand for, best first. A known word without a dot stands for itself ("PANE" is not
      * "panettone"); otherwise the words it starts, or whose consonants it is. An unknown word that does not look
-     * shortened stays as it is.
+     * shortened stays as it is (often a brand), unless it is the [last] one: the receipt may have cut it.
      */
-    private fun candidates(token: Token): List<Candidate>? {
+    private fun candidates(
+        token: Token,
+        last: Boolean,
+    ): List<Candidate>? {
         val text = token.text
         val sameStart = byStart[text.take(INDEX_LETTERS)].orEmpty()
         val exact = sameStart.filter { it.plain == text }
-        if (exact.isNotEmpty() && !token.shortened) return exact.take(MAX_CANDIDATES)
-        val fitting =
+        val fitting by lazy {
             sameStart
                 .filter { word ->
                     word.plain == text ||
                         (word.plain.length > text.length && word.plain.startsWith(text)) ||
                         (text.none { it in VOWELS } && isConsonantsOf(text, word.plain))
                 }.take(MAX_CANDIDATES)
+        }
+        val unchanged = listOf(Candidate(text.lowercase(), text, 0.0))
         return when {
+            exact.isNotEmpty() && !token.shortened -> exact.take(MAX_CANDIDATES)
+            !token.shortened && !last -> unchanged
             fitting.isNotEmpty() -> fitting
             token.shortened -> null
-            else -> listOf(Candidate(text.lowercase(), text, 0.0))
+            else -> unchanged
         }
     }
 
@@ -130,6 +138,10 @@ class NameExpander internal constructor(
         private const val MAX_CANDIDATES = 8
         private const val PAIR_WEIGHT = 1.5
         private const val VOWELS = "AEIOU"
+        private val QUANTITY = Regex("[0-9]+[A-Z]{1,2}\\.?")
+
+        /** Marks printed before the name: "OFF." is an offer, "NS" a store's own product. */
+        private val NOT_NAMES = setOf("OFF", "NS")
 
         /** The lists shipped with the app, or `null` when the APK has none. */
         val shipped: NameExpander? by lazy {
@@ -169,12 +181,12 @@ class NameExpander internal constructor(
             return Regex("[A-Z0-9]+\\.?")
                 .findAll(plainLine)
                 .map { it.value }
-                // "125G" is a weight, "0LIO" is "OLIO" read badly.
-                .filter { raw -> raw.count(Char::isLetter) > raw.count(Char::isDigit) }
+                // "125G" and "1KG" are weights, "0LIO" is "OLIO" read badly.
+                .filter { raw -> raw.count(Char::isLetter) > raw.count(Char::isDigit) && !QUANTITY.matches(raw) }
                 .map { raw ->
                     val text = OcrText.words(raw).joinToString("")
                     Token(text, raw.endsWith('.') || (text.length >= MIN_SKELETON && text.none { it in VOWELS }))
-                }.filter { it.text.length >= MIN_WORD }
+                }.filter { it.text.length >= MIN_WORD && it.text !in NOT_NAMES }
                 .toList()
         }
     }
