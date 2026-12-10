@@ -442,35 +442,35 @@ Scontrini di prova (core/src/test/resources/corpus):
 
 ## Esempi per addestrare il modello dei nomi
 
-304489 righe da 122848 prodotti con nome italiano. File: 4080 KB.
+304489 righe da 117838 prodotti con nome italiano e 5010 non alimentari inventati. File: 4082 KB.
 
-- WONDERFUL PISTACHIOS -> Wonderful pistachios
-- WOND. PISTACHIOS -> Wonderful pistachios
+- WONDERFUL PISTACHIOS -> Wonderful Pistachios
+- WOND. PISTACHIOS -> Wonderful Pistachios
 - PEZZ. DI ANANA. CON SC -> Pezzi di ananas con sciroppo
 - PCZZI DI ANA. CON SCI. -> Pezzi di ananas con sciroppo
 - PEZZ. DI ANANAS CON -> Pezzi di ananas con
-- DEL MNT GOLD ANAN OP S -> Del monte gold ananasschijven op sap
-- DEL MONTE GOLD ANN -> Del monte gold ananasschijven
-- DEL MON. GOLD ANA. -> Del monte gold ananasschijven
-- PASTI. DE1 PANETTONE -> Pasticceria dei panettone
-- PASTICCERIA DEI PANETT -> Pasticceria dei panettone
+- DEL MNT GOLD ANAN OP S -> Del Monte Gold Ananasschijven Op Sap
+- DEL MONTE GOLD ANN -> Del Monte Gold Ananasschijven
+- DEL MON. GOLD ANA. -> Del Monte Gold Ananasschijven
+- PASTI. DE1 PANETTONE -> Pasticceria Dei Panettone
+- PASTICCERIA DEI PANETT -> Pasticceria Dei Panettone
 - PANETTONE -> Panettone
-- ORIGINAL SYRP -> Original syrup
-- ORIGIN SYRP -> Original syrup
-- AUNT JEMIMA ORIGIN S -> Aunt jemima original syrup
-- PEANUT BUT -> Peanut butter
-- PEANUT BTTR -> Peanut butter
-- PEANUT BUTTER SKPP -> Peanut butter skippy
+- ORIGINAL SYRP -> Original Syrup
+- ORIGIN SYRP -> Original Syrup
+- AUNT JEMIMA ORIGIN S -> Aunt Jemima Original Syrup
+- PEANUT BUT -> Peanut Butter
+- PEANUT BTTR -> Peanut Butter
+- PEANUT BUTTER SKPP -> Peanut Butter Skippy
 - BRESAOLA -> Bresaola
-- BRES RASPINI -> Bresaola raspini
-- RASPIN. BRE -> Raspini bresaola
-- PURE BTTR SHORTBREAD WALKERS -> Pure butter shortbread walkers
-- WALKERS PURE BUT. SH -> Walkers pure butter shortbread
-- WALKE. PURE BUT. S -> Walkers pure butter shortbread
-- ALL BTTR SHOR FNGRS -> All butter shortbread fingers
-- ALL BUTTER SHORTBREA -> All butter shortbread
-- WALKERS ALL BUTT. SH -> Walkers all butter shortbread
-- MELO. E ARANC SPARKLING -> Melograno e arancia sparkling
-- MELOG. E ARANCIA SPA -> Melograno e arancia sparkling
-- MELOGRANO E ARANC. SPARKL. PMG -> Melograno e arancia sparkling pomegranate
+- BRES RASPINI -> Bresaola Raspini
+- RASPIN. BRE -> Raspini Bresaola
+- PURE BTTR SHORTBREAD WALKERS -> Pure Butter Shortbread Walkers
+- WALKERS PURE BUT. SH -> Walkers Pure Butter Shortbread
+- WALKE. PURE BUT. S -> Walkers Pure Butter Shortbread
+- ALL BTTR SHOR FNGRS -> All-butter shortbread fingers
+- ALL BUTTER SHORTBREA -> All-butter shortbread
+- WALKERS ALL BUTT. SH -> Walkers all-butter shortbread
+- MELO. E ARANC SPARKLING -> Melograno E Arancia Sparkling
+- MELOG. E ARANCIA SPA -> Melograno E Arancia Sparkling
+- MELOGRANO E ARANC. SPARKL. PMG -> Melograno E Arancia Sparkling Pomegranate
 - RTN. VANIGLIA -> Ringo vaniglia
