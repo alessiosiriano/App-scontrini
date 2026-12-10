@@ -6,6 +6,7 @@ import android.os.SystemClock
 import android.provider.OpenableColumns
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.alessiosiriano.scontrini.core.category.CategoryModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -34,6 +35,8 @@ data class LabState(
     /** Bytes copied so far while importing a model, or null when not importing. */
     val copiedBytes: Long? = null,
     val gpu: Boolean = true,
+    /** Run the small category classifier shipped with the app instead of the language model file. */
+    val useClassifier: Boolean = true,
     /** Read from the user's backup: lines the model can be checked on, and lines still unsorted. */
     val sortedLines: Int? = null,
     val unsortedLines: Int? = null,
@@ -131,10 +134,19 @@ class LabViewModel(
         _state.update { it.copy(gpu = gpu, loadMillis = null) }
     }
 
-    /** Asks the model about every line of [kind]. */
+    fun setClassifier(use: Boolean) {
+        if (busy) return
+        _state.update { it.copy(useClassifier = use, results = emptyList(), loadMillis = null, single = null) }
+    }
+
+    /** Asks the model about every line of [kind]; the classifier only about lines without a category today. */
     fun run(kind: RunKind) {
         val userData = data ?: return
-        val chosen = tasks.filter { it.hasUserAnswer == (kind == RunKind.SORTED) }
+        val classifier = _state.value.useClassifier
+        val chosen =
+            tasks
+                .filter { it.hasUserAnswer == (kind == RunKind.SORTED) }
+                .filter { !classifier || it.askCategory }
         launchGuarded(R.string.lab_error_run) {
             _state.update {
                 it.copy(
@@ -149,17 +161,17 @@ class LabViewModel(
                 )
             }
             try {
-                val model = withContext(Dispatchers.Default) { loadedRunner() }
+                val answer = withContext(Dispatchers.Default) { answerer(classifier) }
                 for (task in chosen) {
                     val (result, memory) =
                         withContext(Dispatchers.Default) {
-                            task.ask(model, userData, SystemClock::elapsedRealtime) to memoryUsedMb()
+                            answer(task, userData) to memoryUsedMb()
                         }
                     _state.update {
                         it.copy(
                             results = it.results + result,
                             peakMemoryMb = maxOf(it.peakMemoryMb ?: 0, memory),
-                            constrained = model.constrained,
+                            constrained = runner?.constrained ?: true,
                         )
                     }
                 }
@@ -182,7 +194,7 @@ class LabViewModel(
                         val task =
                             Planner.plan(userData.copy(lines = listOf(line))).firstOrNull()
                                 ?: forcedTask(line)
-                        task.ask(loadedRunner(), userData, SystemClock::elapsedRealtime)
+                        answerer(_state.value.useClassifier)(task, userData)
                     }
                 _state.update { it.copy(single = result, constrained = runner?.constrained ?: it.constrained) }
             } finally {
@@ -233,6 +245,18 @@ class LabViewModel(
                     _state.update { it.copy(error = app.getString(errorText, e.message ?: e.javaClass.simpleName)) }
                 }
             }
+    }
+
+    /** The language model or the classifier, loaded and ready to answer one line at a time. */
+    private fun answerer(classifier: Boolean): (LineTask, UserData) -> TaskResult {
+        if (!classifier) {
+            val model = loadedRunner()
+            return { task, userData -> task.ask(model, userData, SystemClock::elapsedRealtime) }
+        }
+        val start = SystemClock.elapsedRealtime()
+        val model = CategoryModel.shipped ?: error(app.getString(R.string.lab_no_classifier))
+        _state.update { it.copy(loadMillis = SystemClock.elapsedRealtime() - start) }
+        return { task, userData -> task.classify(model, userData, SystemClock::elapsedRealtime) }
     }
 
     private fun closeRunner() {

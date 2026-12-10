@@ -36,6 +36,8 @@ data class TaskResult(
     /** The model's answers as written, for lines that look wrong. */
     val rawAnswers: List<String>,
     val millis: Long,
+    /** The classifier's best category and its probability, also when too unsure to count. */
+    val guess: String? = null,
 ) {
     val name: String? get() = chosenName ?: writtenName
 

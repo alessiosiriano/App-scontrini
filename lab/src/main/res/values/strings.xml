@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="it">
     <string name="lab_app_name">Scontrini laboratorio</string>
     <string name="lab_title">Prova del modello linguistico (Laboratorio 2)</string>
-    <string name="lab_intro">Questa app di prova non tocca l\'app Scontrini né i tuoi dati: legge una copia del tuo backup e la tiene solo in memoria. Il modello sceglie la categoria tra le tue e il nome tra quelli che hai già scritto; solo se nessuno va bene scrive un nome, che viene scartato se non corrisponde alle lettere della riga.</string>
+    <string name="lab_intro">Questa app di prova non tocca l\'app Scontrini né i tuoi dati: legge una copia del tuo backup e la tiene solo in memoria. Il modello sceglie la categoria tra le tue e il nome tra quelli che hai già scritto; solo se nessuno va bene scrive un nome, che viene scartato se non corrisponde alle lettere della riga. In alternativa puoi provare il classificatore delle categorie, già incluso: non serve scegliere un file.</string>
     <string name="lab_model">Modello: %1$s</string>
     <string name="lab_no_model">Nessun modello caricato.</string>
     <string name="lab_pick_model">Scegli il file del modello</string>
@@ -15,6 +15,9 @@
     <string name="lab_backup_loaded">Backup letto: %1$d righe che avevi sistemato tu, %2$d righe ancora da sistemare.</string>
     <string name="lab_run_sorted">Prova le righe sistemate da te (%1$d)</string>
     <string name="lab_run_unsorted">Prova le righe ancora da sistemare (%1$d)</string>
+    <string name="lab_use_classifier">Usa il classificatore delle categorie (già incluso, non serve scaricare nulla; propone solo la categoria, e solo se è sicuro almeno all\'80%)</string>
+    <string name="lab_no_classifier">Il classificatore non è incluso in questa versione.</string>
+    <string name="lab_guess">Ipotesi del classificatore: %1$s</string>
     <string name="lab_stop">Ferma</string>
     <string name="lab_single_label">Scrivi una riga da provare</string>
     <string name="lab_single_run">Prova questa riga</string>
