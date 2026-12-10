@@ -1,11 +1,11 @@
-# Tabella prodotti: rapporto dell'ultima generazione (2026-12-09)
+# Tabella prodotti: rapporto dell'ultima generazione (2026-12-10)
 
 | Fonte | Righe | Vendute in Italia | Con categoria |
 |---|---|---|---|
 | Open Food Facts | 4954788 | 274774 | 124773 |
-| Open Beauty Facts | 82397 | 1970 | 1970 |
-| Open Pet Food Facts | 16409 | 1431 | 1431 |
-| Open Products Facts | 51757 | 998 | 216 |
+| Open Beauty Facts | 82524 | 1971 | 1971 |
+| Open Pet Food Facts | 16415 | 1431 | 1431 |
+| Open Products Facts | 51791 | 999 | 216 |
 
 Voci nella tabella: 7264
 
@@ -211,3 +211,121 @@ Voci nella tabella: 7264
 
 
 Righe: 46. Da assegnare: 1 senza tabella, 1 con la tabella.
+
+## Modello delle categorie
+
+Righe di addestramento: 582805 (da 116561 prodotti). File: 1019 KB.
+
+Prova su 10528 righe abbreviate di prodotti mai visti:
+
+| Soglia | Righe con risposta | Giuste tra quelle |
+|---|---|---|
+| 0.5 | 91% | 85% |
+| 0.6 | 84% | 88% |
+| 0.7 | 78% | 90% |
+| 0.8 | 69% | 92% |
+| 0.9 | 59% | 95% |
+
+Esempi (riga abbreviata: categoria vera -> modello):
+
+- MAMB. CASATELLA DI ROM: dairy_eggs -> dairy_eggs (98%)
+- MAMBELLI CSTLL DI: dairy_eggs -> dairy_eggs (76%)
+- ESSELUNGA CONO ALLA: frozen -> frozen (99%)
+- ESSELUNGA CONO ALLA PAN.: frozen -> frozen (99%)
+- GENTILINI GENTILI PIACER: breakfast_sweets -> breakfast_sweets (94%)
+- GENTILI PIACE. CON F: breakfast_sweets -> breakfast_sweets (86%)
+- PIZZA RIC. VRDR GRIGLI. SURGEL: frozen -> frozen (99%)
+- PIZ. RICC VRDR GRIGL: frozen -> frozen (97%)
+- CRACKERS SLT SFOGL: breakfast_sweets -> breakfast_sweets (78%)
+- CRACKERS 5LT SFOGLIA D: breakfast_sweets -> breakfast_sweets (79%)
+- CRACKER MISURA IPSL CO: breakfast_sweets -> breakfast_sweets (60%)
+- CRACKER MIS. IPOSALE: breakfast_sweets -> bread_pasta_rice (87%)
+- BIAG. BIAGLVT, FETT: bread_pasta_rice -> dairy_eggs (50%)
+- BIAGIUT, FETTE TOSTATE CLASSIC: bread_pasta_rice -> breakfast_sweets (60%)
+- SCH SAVOIARDI: breakfast_sweets -> breakfast_sweets (95%)
+- SCHAR SVRD: breakfast_sweets -> breakfast_sweets (77%)
+- MULINO BIANCO, PAN BAULE. AI C: bread_pasta_rice -> bread_pasta_rice (97%)
+- MULINO BNC, PAN BAULETTO AI CE: bread_pasta_rice -> bread_pasta_rice (98%)
+- PERNIGOTTI GIANDUIA: breakfast_sweets -> breakfast_sweets (99%)
+- PERNIGOTTI GIAN: breakfast_sweets -> breakfast_sweets (99%)
+- GRAN COL: breakfast_sweets -> breakfast_sweets (49%)
+- MAINA GRAN CLMB: breakfast_sweets -> breakfast_sweets (99%)
+- WUR DI PETTO DI TACC: cold_cuts -> cold_cuts (96%)
+- WURSTEL DI PETTO DI TCCHN PRNC: cold_cuts -> cold_cuts (99%)
+- TOFU BIO AL NATU.: pantry -> pantry (99%)
+- VEMONDO LIDL TOFU BIO AL: pantry -> pantry (99%)
+- NU5SMIX: pantry -> breakfast_sweets (62%)
+- NUSS.: pantry -> breakfast_sweets (61%)
+- ALESTO PINIENKERNE NAT: pantry -> breakfast_sweets (60%)
+- ALESTO PNNKRN NATURBELASSEN: pantry -> pantry (98%)
+- MEDJOOL DTS: pantry -> fruit_vegetables (92%)
+- MED DATES: pantry -> fruit_vegetables (97%)
+- LIDL LATTE PARZ. SCR: dairy_eggs -> dairy_eggs (98%)
+- LIDL LATT. PARZIALMEMT: dairy_eggs -> dairy_eggs (99%)
+- PIZ. ARR.: frozen -> bread_pasta_rice (73%)
+- ITALIAMO PZZ ARR.: frozen -> bread_pasta_rice (62%)
+- HAZE. CHOPPED ROASTED 8E: pantry -> breakfast_sweets (54%)
+- HAZ CHOP ROASTED B: pantry -> breakfast_sweets (70%)
+- MILBONA SKYR AUF FRUCH: dairy_eggs -> dairy_eggs (99%)
+- MILBON SKYR AUF FRUC: dairy_eggs -> dairy_eggs (99%)
+- MIXED FRUIT AND NUT: breakfast_sweets -> breakfast_sweets (73%)
+- MIXED FRUI AND NUT A: breakfast_sweets -> breakfast_sweets (73%)
+- PAN BAULET.: bread_pasta_rice -> bread_pasta_rice (96%)
+- PAN BAULET: bread_pasta_rice -> bread_pasta_rice (96%)
+- NESCAFE, GOLD CAPPUCCINO, CAPP: breakfast_sweets -> breakfast_sweets (99%)
+- NESCAFE, GOLD CAPPUCCINO, CAP.: breakfast_sweets -> breakfast_sweets (99%)
+- LINDT EXCELLENCE A TDUC OF SEA: breakfast_sweets -> breakfast_sweets (99%)
+- LINDT EXCLLN A TOU.: breakfast_sweets -> breakfast_sweets (98%)
+- HARIBO BONBONS GEL: breakfast_sweets -> breakfast_sweets (74%)
+- HARIBO BONBONS GEL: breakfast_sweets -> breakfast_sweets (74%)
+- KELL. S CEREAL. EXTR PEPITES C: breakfast_sweets -> breakfast_sweets (99%)
+- CER. EXTRA PEPTTES C: breakfast_sweets -> bread_pasta_rice (41%)
+- NAVETTES DF PRVNC: breakfast_sweets -> fish (51%)
+- NAVETTES DE PROVENCE: breakfast_sweets -> cold_cuts (39%)
+- GALETTES BRETONNES S: breakfast_sweets -> breakfast_sweets (58%)
+- GALET. BRETONNES SPE: breakfast_sweets -> breakfast_sweets (52%)
+- POEL. DE LGMS GRIL: frozen -> frozen (99%)
+- POELE. DE LGMS GRLL: frozen -> frozen (99%)
+- CARREFOUR PIEL DE NARANJA CON.: breakfast_sweets -> breakfast_sweets (86%)
+- CARREFDUR PIEL DE NA: breakfast_sweets -> pantry (25%)
+
+Scontrini di prova (core/src/test/resources/corpus):
+
+- ACQUA NATURALE 1,5L: water_soft_drinks (99%)
+- RISO CARNAROLI 1KG: bread_pasta_rice (99%)
+- PETTO DI POLLO FETT.: meat (96%)
+- YOGURT BIANCO X2: dairy_eggs (99%)
+- LATTE PS UHT 1L: dairy_eggs (87%)
+- MELE GOLDEN IT: fruit_vegetables (96%)
+- INSALATA ICEBERG: fruit_vegetables (99%)
+- NS SACCHETTO COMPOST: breakfast_sweets (98%)
+- BANANE BIO EC: fruit_vegetables (99%)
+- PASSATA POMODORO 700: pantry (87%)
+- SPAGHETTI N.5: bread_pasta_rice (91%)
+- TONNO OLIO OLIVA X3: pantry (87%)
+- CAFFE MACINATO 250G: breakfast_sweets (97%)
+- FAGIOLI BORLOTTI: pantry (95%)
+- DETERSIVO PIATTI: household (99%)
+- OFF.CARTA CUCINA X2: breakfast_sweets (53%)
+- FORMAGG1O SPALM ES: dairy_eggs (99%)
+- Off.0L10 EXTRAV. 1L: pantry (89%)
+- ZUCCHER0 SEMOLATO 1KG: pantry (99%)
+- BISCOTTI SECCHI 500G: breakfast_sweets (98%)
+- DFF.SAPONE LIQ.MANI: personal_care (99%)
+- SHAMP0 NUTRIENTE: personal_care (99%)
+- BISCOTTI FROLLINI: breakfast_sweets (99%)
+- FILONE INTEGRALE: bread_pasta_rice (98%)
+- SPUGNE CUCINA 3PZ-1234567: breakfast_sweets (47%)
+- R CACCIAVITE SET RIC-7654321: frozen (69%)
+- R ESEMPIO FARINA 00 1KG: pantry (99%)
+- R MACINATO MISTO 500G: meat (72%)
+- R ESEMPIO BISCOTTI MAIS: bread_pasta_rice (66%)
+- R PROSCIUTTO COTTO FETT: cold_cuts (99%)
+- R MOZZARELLA FDL 125G: dairy_eggs (99%)
+- R ESEMPIO LATTE P.S. 1L: dairy_eggs (22%)
+- R ZUCCHINE VASCHETTA: frozen (75%)
+- R FAGIOLINI SURG 450G: frozen (98%)
+- R PISELLI FINISS1MI: frozen (69%)
+- R PISELLI FINISSIMI: frozen (69%)
+- R OLIVE VERDI DENOCC: pantry (97%)
+- R PANE CASERECCIO: bread_pasta_rice (90%)

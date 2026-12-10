@@ -91,7 +91,7 @@ private fun LabScreen(viewModel: LabViewModel) {
             )
         }
         item { BackupCard(state = state, busy = busy, onPick = { pickBackup.launch(arrayOf("*/*")) }) }
-        if (state.modelName != null && state.sortedLines != null) {
+        if (state.sortedLines != null) {
             item {
                 RunSection(
                     state = state,
@@ -120,12 +120,17 @@ private fun RunSection(
     onSingleChange: (String) -> Unit,
     viewModel: LabViewModel,
 ) {
+    val ready = !busy && (state.useClassifier || state.modelName != null)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(enabled = !busy && (state.sortedLines ?: 0) > 0, onClick = { viewModel.run(RunKind.SORTED) }) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Switch(checked = state.useClassifier, enabled = !busy, onCheckedChange = viewModel::setClassifier)
+            Text(stringResource(R.string.lab_use_classifier), style = MaterialTheme.typography.bodyMedium)
+        }
+        Button(enabled = ready && (state.sortedLines ?: 0) > 0, onClick = { viewModel.run(RunKind.SORTED) }) {
             Text(stringResource(R.string.lab_run_sorted, state.sortedLines ?: 0))
         }
         OutlinedButton(
-            enabled = !busy && (state.unsortedLines ?: 0) > 0,
+            enabled = ready && (state.unsortedLines ?: 0) > 0,
             onClick = { viewModel.run(RunKind.UNSORTED) },
         ) {
             Text(stringResource(R.string.lab_run_unsorted, state.unsortedLines ?: 0))
@@ -140,7 +145,7 @@ private fun RunSection(
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
-        OutlinedButton(enabled = !busy && single.isNotBlank(), onClick = { viewModel.runSingle(single) }) {
+        OutlinedButton(enabled = ready && single.isNotBlank(), onClick = { viewModel.runSingle(single) }) {
             Text(stringResource(R.string.lab_single_run))
         }
         state.single?.let { ResultRow(it) }
@@ -257,6 +262,9 @@ private fun ResultRow(result: TaskResult) {
                 stringResource(R.string.lab_model_category, category, verdictText(verdict)),
                 style = MaterialTheme.typography.bodyMedium,
             )
+        }
+        result.guess?.let {
+            Text(stringResource(R.string.lab_guess, it), style = MaterialTheme.typography.bodySmall)
         }
         result.nameVerdict?.let { verdict ->
             val name = result.name ?: stringResource(R.string.lab_dont_know)

@@ -698,3 +698,33 @@ quelle tecniche del coordinatore.
 - **Correzione dopo la prova di Gemma 3 1B (2026-12-10):** il modello ricopiava gli esempi di nomi non simili alla
   riga e sceglieva nomi di prodotti diversi. Ora gli esempi di nomi sono solo di prodotti simili che sciolgono
   davvero la propria scritta, e i nomi da scegliere sono solo quelli che passano `NameCheck` per la riga.
+
+## 2026-12-10 — Classificatore delle categorie addestrato apposta *(tecnica; scelta di Alessio)*
+
+- **Perché:** nel Laboratorio 2 Gemma 3 1B ha indovinato 2 categorie su 14 e Gemma 4 E2B 5 su 14: i modelli
+  generici non conoscono i prodotti e le marche dei supermercati italiani. Alessio ha chiesto un modello addestrato
+  apposta e ha scelto "prima categorie, poi nomi".
+- **Modello (`CategoryModel` in `core`):** regressione logistica a più classi sulle 15 categorie predefinite. Legge
+  pezzi della riga (parole intere, prime 3-6 lettere, consonanti, gruppi di tre lettere, coppie di parole), ognuno
+  mappato in una tabella di 2^17 caselle (hash FNV-1a). Pesi a 8 bit compressi: 1 MB, risposta in meno di un
+  millisecondo, nessuna libreria in più. La categoria predefinita si collega a quella dell'utente come per il
+  dizionario (`category_default`), quindi le categorie aggiunte da Alessio non sono proposte dal modello ma restano
+  imparabili con le correzioni.
+- **Addestramento (`tools/productdb`, workflow "Tabella prodotti"):** nessun database pubblico ha testi di
+  scontrini, quindi `ReceiptAbbreviator` scrive i nomi dei prodotti venduti in Italia (Open Food/Beauty/Pet/Products
+  Facts) come li stampa una cassa: maiuscolo, marca prima o dopo, parole troncate o senza vocali, larghezza 18-30
+  caratteri, qualche lettera letta male. 4 varianti più il nome semplice per prodotto, AdaGrad, 3 passate, pesi
+  maggiori alle categorie con pochi prodotti. Seme fisso: stesso risultato a ogni esecuzione. Circa 2 minuti.
+- **Misure (2026-12-10):** su prodotti tenuti fuori dall'addestramento (divisi per nome, così lo stesso prodotto
+  con più codici non sta da entrambe le parti), alla soglia 0.8 risponde al 69% delle righe e ne indovina il 92%.
+  Sugli scontrini veri dell'archivio privato (117 righe) indovina come l'app l'81% delle righe già classificate,
+  contando pesce e surgelati come equivalenti (87% quando è sicuro almeno all'80%); delle 24 "Da assegnare" ne
+  sistemerebbe circa 10, ~8 bene. Punto debole: prodotti non alimentari e reparti (guanti, "MACELLERIA").
+- **Revisione:** ogni pezzo della riga conta una volta sola, nell'addestramento come nell'app (`CategoryModel.slots`).
+- **Prova nel laboratorio:** interruttore "Usa il classificatore" (predefinito acceso, nessun file da scaricare):
+  stesse righe e stessa prova "lascia fuori" del modello linguistico, solo le righe senza categoria oggi; sotto
+  0.8 l'ipotesi è mostrata ma conta come "non so". Nell'app vera entrerà, se Alessio lo approva, solo come ultima
+  ipotesi dopo dizionario, correzioni, storia e tabella.
+- **Alternative scartate:** LLM generici con domande migliori (errori di conoscenza, non di domanda); Gemini online
+  (dati fuori dal telefono, regola offline); reti neurali più grandi (servirebbe TensorFlow Lite nell'app, guadagno
+  incerto con dati sintetici).

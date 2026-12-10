@@ -10,6 +10,7 @@ on:
     paths:
       - 'tools/productdb/**'
       - 'core/src/main/kotlin/io/github/alessiosiriano/scontrini/core/category/ProductWordTable.kt'
+      - 'core/src/main/kotlin/io/github/alessiosiriano/scontrini/core/category/CategoryModel.kt'
       - '.github/workflows/product-words.yml'
       - '!tools/productdb/ultimo-rapporto.md'
 
@@ -41,19 +42,21 @@ jobs:
       - name: Generate the table
         run: >-
           ./gradlew :productdb:run --args="core/src/main/resources/scontrini-product-words.txt
-          tools/productdb/ultimo-rapporto.md core/src/test/resources/corpus"
+          tools/productdb/ultimo-rapporto.md core/src/test/resources/corpus
+          --model=core/src/main/resources/scontrini-category-model.bin"
 
       - name: Commit the table and the report
         # On main the result goes to a new branch, to be merged through a pull request like any change.
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add core/src/main/resources/scontrini-product-words.txt tools/productdb/ultimo-rapporto.md
+          git add core/src/main/resources/scontrini-product-words.txt core/src/main/resources/scontrini-category-model.bin \
+            tools/productdb/ultimo-rapporto.md
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
           fi
-          git commit -m "chore: aggiorna la tabella prodotti dai database Open Facts"
+          git commit -m "chore: aggiorna tabella prodotti e modello delle categorie dai database Open Facts"
           if [ "$GITHUB_REF_NAME" = "main" ]; then
             # Nobody else writes this new branch; a pull request has to be opened by hand.
             git push origin "HEAD:refs/heads/chore/tabella-prodotti-$GITHUB_RUN_ID"

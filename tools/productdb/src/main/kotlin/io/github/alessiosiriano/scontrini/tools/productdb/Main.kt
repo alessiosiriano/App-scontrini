@@ -56,25 +56,40 @@ class SourceStats(
     val unmappedTags = HashMap<String, Int>()
 }
 
+/** A product kept for training the category model: its first name, brands and category. */
+class Product(
+    val name: String,
+    val brands: String,
+    val category: DefaultCategory,
+)
+
 /**
- * Usage: `<table output> <report output> <corpus directory> [SOURCE=path-or-url ...] [--min-food-products=N]`.
+ * Usage: `<table output> <report output> <corpus directory> [SOURCE=path-or-url ...] [--min-food-products=N]
+ * [--model=<model output>]`.
  * Without overrides the exports are downloaded from the Open Facts servers. The job fails when fewer than N
  * (default 50 000) Open Food Facts products could be used.
  */
 fun main(args: Array<String>) {
     require(args.size >= PATH_ARGS) { "Usage: <table output> <report output> <corpus directory> [SOURCE=location ...]" }
     val overrides =
-        args.drop(PATH_ARGS).filterNot { it.startsWith(MIN_PRODUCTS_ARG) }.associate {
+        args.drop(PATH_ARGS).filterNot { it.startsWith("--") }.associate {
             it.substringBefore('=') to
                 it.substringAfter('=')
         }
     val rules = CategoryRules.load()
     val counter = WordCounter()
+    val products = mutableListOf<Product>()
     val stats =
         Source.entries.map { source ->
             val location = overrides[source.name] ?: source.url
             println("Reading ${source.label} from $location")
-            readSource(source, open(location), rules, counter).also { println("  ${it.selected} products selected") }
+            readSource(
+                source,
+                open(location),
+                rules,
+                counter,
+                products,
+            ).also { println("  ${it.selected} products selected") }
         }
     // A changed export format must stop the job, not replace the table with an empty one.
     val minimum = args.firstOrNull { it.startsWith(MIN_PRODUCTS_ARG) }?.substringAfter('=')?.toInt() ?: MIN_FOOD_USED
@@ -84,7 +99,9 @@ fun main(args: Array<String>) {
     File(args[0]).writeText((header() + lines).joinToString("\n", postfix = "\n"))
     println("Wrote ${lines.size} lines to ${args[0]}")
     val table = ProductWordTable.parse(lines.asSequence())
-    File(args[1]).writeText(report(stats, counter, table, File(args[2])))
+    val modelPath = args.firstOrNull { it.startsWith(MODEL_ARG) }?.substringAfter('=')
+    val modelReport = modelPath?.let { trainModel(products, File(it), File(args[2])) }.orEmpty()
+    File(args[1]).writeText(report(stats, counter, table, File(args[2])) + modelReport)
 }
 
 private fun open(location: String): InputStream {
@@ -97,6 +114,7 @@ private fun readSource(
     input: InputStream,
     rules: Map<String, CategoryRules>,
     counter: WordCounter,
+    products: MutableList<Product>,
 ): SourceStats {
     val stats = SourceStats(source)
     val sectionRules = source.sections.map { checkNotNull(rules[it]) { "No section [$it]" } }
@@ -130,6 +148,7 @@ private fun readSource(
             }
             val names = NAME_COLUMNS.map { fields.field(it) }.filter { it.isNotBlank() }
             counter.add(names, fields.field("brands"), category)
+            names.firstOrNull()?.let { products += Product(it, fields.field("brands"), category) }
             stats.used++
         }
     }
@@ -220,6 +239,7 @@ private fun CategoryChoice.label(): String =
 
 private const val PATH_ARGS = 3
 private const val MIN_PRODUCTS_ARG = "--min-food-products="
+private const val MODEL_ARG = "--model="
 private const val MIN_FOOD_USED = 50_000
 
 // "brands" is optional: the Open Beauty Facts export has none.
