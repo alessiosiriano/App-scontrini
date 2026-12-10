@@ -45,7 +45,7 @@ class CategoryModel internal constructor(
     }
 
     /** The slots of the pieces of [key]'s words. */
-    fun features(key: ProductKey): IntArray = Features.of(key).map { slot(it, buckets) }.toIntArray()
+    fun features(key: ProductKey): IntArray = slots(key, buckets)
 
     /** Writes the model; numbers are stored as 8 bits each with one scale, then compressed. */
     fun write(output: OutputStream) {
@@ -116,6 +116,7 @@ class CategoryModel internal constructor(
             DataInputStream(GZIPInputStream(input.buffered())).use { data ->
                 require(data.readInt() == MAGIC) { "Not a category model" }
                 val buckets = data.readInt()
+                require(buckets > 0) { "Broken category model" }
                 require(data.readInt() == CLASSES) { "The model has other categories" }
                 val scale = data.readFloat()
                 val bias = FloatArray(CLASSES) { data.readFloat() }
@@ -123,6 +124,17 @@ class CategoryModel internal constructor(
                 data.readFully(bytes)
                 CategoryModel(FloatArray(bytes.size) { bytes[it] * scale }, bias)
             }
+
+        /** The slots of the pieces of [key]'s words, each once: the trainer and the app must count them alike. */
+        fun slots(
+            key: ProductKey,
+            buckets: Int,
+        ): IntArray =
+            Features
+                .of(key)
+                .map { slot(it, buckets) }
+                .distinct()
+                .toIntArray()
 
         /** A model with the given weights, for the trainer and tests. */
         fun of(

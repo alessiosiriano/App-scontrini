@@ -25,21 +25,22 @@ fun trainModel(
 ): String {
     val random = Random(SEED)
     val abbreviator = ReceiptAbbreviator(random)
-    val (test, train) = products.withIndex().partition { it.index % HOLD_OUT == 0 }
+    // Split by name, not by position: the same product sold under many barcodes must not be on both sides.
+    val (test, train) = products.partition { CategoryModel.slot(ProductKey.of(it.name).value, HOLD_OUT) == 0 }
 
     fun examples(list: List<Product>) =
         list.flatMap { product ->
             listOf(Example(product.name, product.category)) +
                 List(VARIANTS) { Example(abbreviator.line(product.name, product.brands), product.category) }
         }
-    val trainExamples = examples(train.map { it.value })
+    val trainExamples = examples(train)
     println("Training the category model on ${trainExamples.size} lines")
     val model = CategoryTrainer().train(trainExamples)
     output.outputStream().use(model::write)
     // Measured on the stored model, with its 8-bit weights, as the app will read it.
     val stored = output.inputStream().use(CategoryModel::read)
     val testExamples =
-        test.flatMap { (_, product) ->
+        test.flatMap { product ->
             List(2) { Example(abbreviator.line(product.name, product.brands), product.category) }
         }
     return buildString {

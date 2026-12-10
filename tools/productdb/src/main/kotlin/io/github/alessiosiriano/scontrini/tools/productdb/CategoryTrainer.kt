@@ -53,12 +53,7 @@ class CategoryTrainer(
         return CategoryModel.of(weights, bias)
     }
 
-    private fun slots(line: String): IntArray =
-        CategoryModel.Features
-            .of(ProductKey.of(line))
-            .map { CategoryModel.slot(it, buckets) }
-            .distinct()
-            .toIntArray()
+    private fun slots(line: String): IntArray = CategoryModel.slots(ProductKey.of(line), buckets)
 
     private fun classWeights(examples: List<Example>): FloatArray {
         val counts = IntArray(classes)

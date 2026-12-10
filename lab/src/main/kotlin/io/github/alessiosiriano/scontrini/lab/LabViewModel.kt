@@ -136,6 +136,8 @@ class LabViewModel(
 
     fun setClassifier(use: Boolean) {
         if (busy) return
+        // The language model leaves memory: a classifier run measures only itself.
+        closeRunner()
         _state.update { it.copy(useClassifier = use, results = emptyList(), loadMillis = null, single = null) }
     }
 
