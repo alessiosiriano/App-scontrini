@@ -753,3 +753,21 @@ quelle tecniche del coordinatore.
   dell'archivio: "Lenticchie giganti", "Frosta filetti di platessa", "Valfrutta polpa cubetti"; sbaglia per esempio
   "PESTO UHT GE" (gelato invece di genovese).
 - **Nel laboratorio:** insieme al classificatore, per le righe senza nome; confronto con i nomi scritti da Alessio.
+
+## 2026-12-10 — Modello dei nomi: Gemma 3 270M addestrato su Colab *(tecnica; scelta di Alessio)*
+
+- **Perché:** l'espansore di parole sbaglia dove serve il contesto ("P.COTTO" è prosciutto cotto, "S/COP." senza
+  coperchio). Alessio ha scelto di provare un modello linguistico piccolo addestrato apposta.
+- **Esempi:** il workflow "Tabella prodotti" scrive coppie riga abbreviata / nome leggibile (`ReceiptAbbreviator.pair`,
+  `NamePairs`) dai prodotti con nome italiano (colonna italiana o lingua "it"; altrimenti nomi senza parole o lettere
+  di altre lingue) più quelli non alimentari, copiando i nomi come sono scritti (apostrofi, maiuscole delle marche), e
+  solo da `main` le pubblica nella pre-release `dati-nomi` (dati aperti Open Facts, ODbL; nessun dato di Alessio).
+  Circa 300 mila righe da 118 mila prodotti.
+- **Addestramento:** `tools/colab/addestra-nomi.ipynb`, aperto da Alessio su Google Colab con scheda grafica T4
+  gratuita: addestramento completo di Gemma 3 270M (copia senza registrazione `unsloth/gemma-3-270m-it`, in
+  alternativa quella di Google con un token) su 120 mila esempi, una passata; domanda = la riga sola, risposta = il
+  nome solo. Conversione con `litert-torch export_hf` e prova con `litert-lm` prima di scaricare il file.
+  GitHub Actions non ha schede grafiche, per questo Colab.
+- **Nel laboratorio:** con "Usa i modelli addestrati" e un file di modello scelto, il nome lo scrive il modello; se
+  non corrisponde alle lettere della riga (`NameCheck`) è scartato e risponde l'espansore. La categoria resta al
+  classificatore.

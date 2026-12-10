@@ -23,6 +23,27 @@ class CategoryModelTrainingTest {
     }
 
     @Test
+    fun `a pair keeps the readable words still on the line, accents included`() {
+        val random = Random(5)
+        repeat(30) {
+            val (line, name) = checkNotNull(ReceiptAbbreviator(random).pair("Caffè macinato per moka", "Lavazza"))
+            val words = name.lowercase().split(' ')
+
+            assertTrue(words.all { it in setOf("caffè", "macinato", "per", "moka", "lavazza") }, name)
+            assertEquals(line.split(' ').size, words.size, "$line -> $name")
+        }
+    }
+
+    @Test
+    fun `a pair copies the name as written, apostrophes and brand capitals included`() {
+        val random = Random(9)
+        val names = List(40) { ReceiptAbbreviator(random).pair("PASTA ALL'UOVO", "Barilla")?.second }.toSet()
+
+        assertTrue("Pasta all'uovo" in names || "Barilla pasta all'uovo" in names, names.toString())
+        assertTrue(names.filterNotNull().all { "all uovo" !in it }, names.toString())
+    }
+
+    @Test
     fun `the trainer learns to tell two kinds of products apart`() {
         val random = Random(3)
         val abbreviator = ReceiptAbbreviator(random)
