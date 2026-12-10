@@ -46,9 +46,8 @@ fun trainModel(
         appendLine()
         appendLine("## Modello delle categorie")
         appendLine()
-        appendLine(
-            "Righe di addestramento: ${trainExamples.size} (da ${train.size} prodotti). File: ${output.length() / KB} KB.",
-        )
+        append("Righe di addestramento: ${trainExamples.size} (da ${train.size} prodotti). ")
+        appendLine("File: ${output.length() / KB} KB.")
         appendLine()
         appendLine("Prova su ${testExamples.size} righe abbreviate di prodotti mai visti:")
         appendLine()
