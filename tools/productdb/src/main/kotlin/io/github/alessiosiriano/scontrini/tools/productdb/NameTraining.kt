@@ -51,7 +51,9 @@ fun buildNames(
     output: File,
     corpus: File,
 ): String {
-    val (test, train) = products.partition { CategoryModel.slot(ProductKey.of(it.name).value, NAME_HOLD_OUT) == 0 }
+    val (held, train) = products.partition { CategoryModel.slot(ProductKey.of(it.name).value, NAME_HOLD_OUT) == 0 }
+    // One trial per name: a product sold under many barcodes counts once.
+    val test = held.distinctBy { ProductKey.of(it.name) }
     val (trainWords, trainPairs) = wordLists(train.map { it.name })
     val measured = NameExpander.of(trainWords, trainPairs)
     val abbreviator = ReceiptAbbreviator(Random(NAME_SEED))

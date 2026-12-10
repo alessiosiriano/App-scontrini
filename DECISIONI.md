@@ -748,7 +748,8 @@ quelle tecniche del coordinatore.
   resta com'è (spesso una marca), salvo l'ultima, che lo scontrino può aver tagliato. Pesi, "R", "OFF." e "NS"
   saltati. Se una parola abbreviata non corrisponde a nulla, nessun nome: non può inventare.
 - **Misure:** su righe abbreviate di prodotti tenuti fuori propone un nome per l'84% e per il 58% di quelli le parole
-  sono quelle vere (il resto sono spesso nomi giusti ma diversi, o prodotti stranieri). Sugli scontrini veri
+  sono quelle vere (misura severa: il resto sono spesso nomi giusti ma diversi, parole come "di" saltate dallo
+  scontrino, o prodotti stranieri). Sugli scontrini veri
   dell'archivio: "Lenticchie giganti", "Frosta filetti di platessa", "Valfrutta polpa cubetti"; sbaglia per esempio
   "PESTO UHT GE" (gelato invece di genovese).
 - **Nel laboratorio:** insieme al classificatore, per le righe senza nome; confronto con i nomi scritti da Alessio.

@@ -21,6 +21,7 @@ class NameExpanderTest {
                     "panettone" to 300,
                     "mozzarella" to 80,
                     "olio" to 90,
+                    "latte" to 70,
                 ),
             pairs = mapOf("prosciutto crudo" to 40, "lenticchie giganti" to 5),
         )
@@ -33,6 +34,17 @@ class NameExpanderTest {
     @Test
     fun `words without vowels are read as consonants, and pairs that go together win`() {
         assertEquals("Prosciutto crudo", expander.expand("PRSCTT CRD"))
+    }
+
+    @Test
+    fun `consonants find words that start with a vowel after the first letter`() {
+        assertEquals("Mozzarella", expander.expand("MZZRLL"))
+        assertEquals("Latte", expander.expand("LTT"))
+    }
+
+    @Test
+    fun `units around a quantity are no part of the name`() {
+        assertEquals("Olio", expander.expand("OLIO 1 LT"))
     }
 
     @Test

@@ -23,12 +23,17 @@ class NameExpander internal constructor(
     /** "first second" -> how many names hold the two words one after the other. */
     private val pairs: Map<String, Int>,
 ) {
-    private val byStart: Map<String, List<Candidate>> =
+    private val all: List<Candidate> =
         words.entries
             .map { Candidate(it.key, plain(it.key), ln(it.value.toDouble() + 1)) }
             .filter { it.plain.length >= MIN_WORD }
-            .groupBy { it.plain.take(INDEX_LETTERS) }
-            .mapValues { (_, list) -> list.sortedByDescending { it.weight } }
+            .sortedByDescending { it.weight }
+
+    private val byStart: Map<String, List<Candidate>> = all.groupBy { it.plain.take(INDEX_LETTERS) }
+
+    /** By the first two consonants: "MZZRLL" is looked up under "MZ", where "mozzarella" is. */
+    private val byConsonants: Map<String, List<Candidate>> =
+        all.groupBy { word -> word.plain.filter { it !in VOWELS }.take(INDEX_LETTERS) }
 
     private class Candidate(
         val written: String,
@@ -58,12 +63,20 @@ class NameExpander internal constructor(
         val sameStart = byStart[text.take(INDEX_LETTERS)].orEmpty()
         val exact = sameStart.filter { it.plain == text }
         val fitting by lazy {
-            sameStart
-                .filter { word ->
-                    word.plain == text ||
-                        (word.plain.length > text.length && word.plain.startsWith(text)) ||
-                        (text.none { it in VOWELS } && isConsonantsOf(text, word.plain))
-                }.take(MAX_CANDIDATES)
+            val byLetters =
+                sameStart.filter { word ->
+                    word.plain == text || (word.plain.length > text.length && word.plain.startsWith(text))
+                }
+            val bySkeleton =
+                if (text.none { it in VOWELS }) {
+                    byConsonants[text.take(INDEX_LETTERS)].orEmpty().filter { isConsonantsOf(text, it.plain) }
+                } else {
+                    emptyList()
+                }
+            (byLetters + bySkeleton)
+                .distinctBy { it.written }
+                .sortedByDescending { it.weight }
+                .take(MAX_CANDIDATES)
         }
         val unchanged = listOf(Candidate(text.lowercase(), text, 0.0))
         return when {
@@ -140,8 +153,8 @@ class NameExpander internal constructor(
         private const val VOWELS = "AEIOU"
         private val QUANTITY = Regex("[0-9]+[A-Z]{1,2}\\.?")
 
-        /** Marks printed before the name: "OFF." is an offer, "NS" a store's own product. */
-        private val NOT_NAMES = setOf("OFF", "NS")
+        /** Marks printed around the name: "OFF." is an offer, "NS" a store's own product, then units of quantity. */
+        private val NOT_NAMES = setOf("OFF", "NS", "KG", "GR", "LT", "ML", "CL", "PZ", "CF", "X")
 
         /** The lists shipped with the app, or `null` when the APK has none. */
         val shipped: NameExpander? by lazy {
