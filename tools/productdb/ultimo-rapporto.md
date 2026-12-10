@@ -442,35 +442,35 @@ Scontrini di prova (core/src/test/resources/corpus):
 
 ## Esempi per addestrare il modello dei nomi
 
-11991 righe da 5010 prodotti con nome italiano. File: 86 KB.
+304574 righe da 122848 prodotti con nome italiano. File: 4081 KB.
 
-- GUANT1 IN LATT. TABS -> Guanti in lattice tabs
-- GUA IN LATTI TABS -> Guanti in lattice tabs
-- GUA. IN IAT. TABS -> Guanti in lattice tabs
-- GUANTI IN LATTICE GELSOM -> Guanti in lattice gelsomino
-- GUANTI IN LTTC GEL -> Guanti in lattice gelsomino
-- GUANTI IN LATTICE GISM -> Guanti in lattice gelsomino
-- GUANTI IN LTTC 20 PZ -> Guanti in lattice 20 pz
-- GUANTI IN LATTICE -> Guanti in lattice
-- GUA. IN LTTC 20 PZ -> Guanti in lattice 20 pz
-- GUANTI IN LAT -> Guanti in lattice
-- GUANTI IM LATTICE -> Guanti in lattice
-- GUAN IN LATTICE -> Guanti in lattice
-- GVANTI IN LAT. -> Guanti in lattice
-- LYSOFO GUAN IN LATTICE -> Lysoform guanti in lattice
-- GUANTI IN LATTIC -> Guanti in lattice
-- GUANTI IN LATT. -> Guanti in lattice
-- GUANT. IN LATTIC. -> Guanti in lattice
-- GUANTI 1N LATTICE -> Guanti in lattice
-- GUANT. IN LTTC SGRASSANT -> Guanti in lattice sgrassante
-- GUANTI IN LATTICE SGRASSANTE -> Guanti in lattice sgrassante
-- GUANT IN LATT. SGRAS -> Guanti in lattice sgrassante
-- GUANTI IN LATTI DOPP. -> Guanti in lattice doppio
-- GUAN. IN LATTI DOPP. -> Guanti in lattice doppio
-- GUANTI IN LATTICE DOP VE -> Guanti in lattice doppio velo
-- GUANTI IN LTTC -> Guanti in lattice
-- GUANTI IN LATTI -> Guanti in lattice
-- GUANTI IN LAT. -> Guanti in lattice
-- GUANTI IN LAT. SGRAS -> Guanti in lattice sgrassante
-- GUAN. IN LTTC SGRAS. -> Guanti in lattice sgrassante
-- GUANTI IN LTTC SGRA -> Guanti in lattice sgrassante
+- 16000085 TABASC PP -> 16000085 tabasco pepper
+- MC ILHNNY 16000085 T -> Mc ilhenny 16000085 tabasco
+- 16000085 TBSC PEP. SAU -> 16000085 tabasco pepper sauce
+- WONDERFUL PISTACHIOS -> Wonderful pistachios
+- WOND. PISTACHIOS -> Wonderful pistachios
+- PEZZ. DI ANANA. CON SC -> Pezzi di ananas con sciroppo
+- PCZZI DI ANA. CON SCI. -> Pezzi di ananas con sciroppo
+- PEZZ. DI ANANAS CON -> Pezzi di ananas con
+- DEL MNT GOLD ANAN OP S -> Del monte gold ananasschijven op sap
+- DEL MONTE GOLD ANN -> Del monte gold ananasschijven
+- DEL MON. GOLD ANA. -> Del monte gold ananasschijven
+- PASTI. DE1 PANETTONE -> Pasticceria dei panettone
+- PASTICCERIA DEI PANETT -> Pasticceria dei panettone
+- PANETTONE -> Panettone
+- ORIGINAL SYRP -> Original syrup
+- ORIGIN SYRP -> Original syrup
+- AUNT JEMIMA ORIGIN S -> Aunt jemima original syrup
+- PEANUT BUT -> Peanut butter
+- PEANUT BTTR -> Peanut butter
+- PEANUT BUTTER SKPP -> Peanut butter skippy
+- BRESAOLA -> Bresaola
+- BRES RASPINI -> Bresaola raspini
+- RASPIN. BRE -> Raspini bresaola
+- PURE BTTR SHORTBREAD WALKERS -> Pure butter shortbread walkers
+- WALKERS PURE BUT. SH -> Walkers pure butter shortbread
+- WALKE. PURE BUT. S -> Walkers pure butter shortbread
+- ALL BTTR SHOR FNGRS -> All butter shortbread fingers
+- ALL BUTTER SHORTBREA -> All butter shortbread
+- WALKERS ALL BUTT. SH -> Walkers all butter shortbread
+- MELO. E ARANC SPARKLING -> Melograno e arancia sparkling
