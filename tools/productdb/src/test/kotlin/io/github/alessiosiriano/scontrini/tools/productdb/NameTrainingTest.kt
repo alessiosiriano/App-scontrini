@@ -21,4 +21,14 @@ class NameTrainingTest {
         assertFalse(sameWords("Lenticchie giganti", "Lenti giganti"))
         assertFalse(sameWords("Pane", "Pane bianco"))
     }
+
+    @Test
+    fun `names in other languages are not taught`() {
+        assertTrue(looksItalian("Prosciutto crudo di Parma"))
+        assertTrue(looksItalian("Caffè macinato per moka"))
+        assertFalse(looksItalian("Pois chiches à l'huile"))
+        assertFalse(looksItalian("Pâte à tartiner aux noisettes"))
+        assertFalse(looksItalian("Skyr mit Heidelbeere"))
+        assertFalse(looksItalian("Mixed fruit and nuts"))
+    }
 }

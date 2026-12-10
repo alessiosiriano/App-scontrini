@@ -41,3 +41,53 @@ fun writeNamePairs(
         pairs.take(PAIR_SAMPLES).forEach { (line, name) -> appendLine("- $line -> $name") }
     }
 }
+
+/**
+ * Whether a product name reads as Italian, for exports that do not say the language: no letters Italian does not use
+ * and no common words of the other languages of the databases ("de", "und", "with").
+ */
+internal fun looksItalian(name: String): Boolean {
+    val lower = name.lowercase()
+    if (lower.any { it in FOREIGN_LETTERS }) return false
+    return lower.split(Regex("[^\\p{L}]+")).none { it in FOREIGN_WORDS }
+}
+
+private const val FOREIGN_LETTERS = "çßñêûôâëïüöäåøæœãõ"
+private val FOREIGN_WORDS =
+    setOf(
+        "de",
+        "du",
+        "des",
+        "le",
+        "les",
+        "aux",
+        "au",
+        "et",
+        "avec",
+        "sans",
+        "pour",
+        "und",
+        "mit",
+        "der",
+        "die",
+        "das",
+        "ohne",
+        "the",
+        "and",
+        "with",
+        "of",
+        "for",
+        "y",
+        "el",
+        "los",
+        "las",
+        "sin",
+        "em",
+        "com",
+        "og",
+        "en",
+        "van",
+        "het",
+        "à",
+        "très",
+    )

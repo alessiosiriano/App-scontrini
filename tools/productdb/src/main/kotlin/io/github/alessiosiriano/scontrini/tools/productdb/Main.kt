@@ -155,7 +155,16 @@ private fun readSource(
             val names = NAME_COLUMNS.map { fields.field(it) }.filter { it.isNotBlank() }
             counter.add(names, fields.field("brands"), category)
             names.firstOrNull()?.let {
-                products += Product(it, fields.field("brands"), category, fields.field("product_name_it"))
+                val language = fields.field("lang").ifEmpty { fields.field("lc") }
+                val italian =
+                    fields.field("product_name_it").ifEmpty {
+                        fields
+                            .field("product_name")
+                            .takeIf { name ->
+                                language == "it" || (language.isEmpty() && looksItalian(name))
+                            }.orEmpty()
+                    }
+                products += Product(it, fields.field("brands"), category, italian)
             }
             stats.used++
         }
