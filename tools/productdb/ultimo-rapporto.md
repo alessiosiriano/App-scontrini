@@ -329,3 +329,113 @@ Scontrini di prova (core/src/test/resources/corpus):
 - R PISELLI FINISSIMI: frozen (51%)
 - R OLIVE VERDI DENOCC: pantry (98%)
 - R PANE CASERECCIO: bread_pasta_rice (91%)
+
+## Nomi leggibili (espansore di parole)
+
+Parole: 7470, coppie di parole: 11495. File: 91 KB.
+
+Prova su 3239 righe abbreviate di prodotti mai visti: nome proposto per 93%, con le parole giuste in 42% di quelli.
+
+Esempi (riga abbreviata -> nome proposto; nome vero):
+
+- MAMBE CASATELLA DI -> Mambe casatella di; Mambelli Casatella di Romagna
+- CONO ALLA PAN. -> Cono alla panna; Cono alla panna
+- GENTI. PCR COM FARINA -> Gentile pecorino com farina; Gentili piacere con farina integrale
+- PIZZA RICCA VERD. GR -> Pizza ricca verdure; Pizza ricca verdure grigliate surgelata
+- CRACKERS SALATI SFGL D -> Crackers salati sfoglia; crackers salati sfoglia di grano mulino bianco
+- CRACKER MISURA IPO -> Cracker misura iposodico; Cracker Misura iposale con riso soffiato
+- BIAGLUT, FTT TOS. -> Biaglut fette tostate; BiAglut, fette tostate classiche
+- SCHAR SAVOIARDI -> Schar savoiardi; Schar savoiardi
+- MULINO BIANCO. PAN B -> Mulino bianco pan; Mulino Bianco, pan bauletto ai cereali e soia 
+- PERNI. GIA. -> Pernigotti gianduia; pernigotti gianduia
+- GRAN CLMB -> Gran colomba; Gran colomba
+- WURS. DI PETT. DI TC -> Wurstel di petto di tc; Wurstel di petto di tacchino Principe
+- TOFU BIO AL NAT -> Tofu bio al nat; Tofu Bio al naturale
+- NUSSMIX -> Nussmix; Nussmix
+- PTNTCNKERNE NAT -> Ptntcnkerne nat; Pinienkerne naturbelassen
+- MEDJOOL DATE. -> Medjool dates; medjool dates
+- LAT. PARZI. SCRE. UH -> Latte parzialmente scremato uht; Latte parzialmente scremato uht senza lattosio
+- PIZZA ARRAB -> Pizza arrabbiata; Pizza Arrabbiata
+- HAZELNUTS CHOPPED R0 -> Hazelnuts chopped; Hazelnuts chopped & roasted
+- SKYR AUF FRUCHT HEIDEL -> Skyr auf frucht heidelbeere; Skyr auf Frucht Heidelbeere
+- MIXED FRUI. AND NU -> Mixed fruits and nuts; Mixed fruit and nut
+- PAN BAU. -> Pan bauletto; Pan Bauletto
+- NESCAFE, GOLD CAPPUCCTMO, CAPP -> Nescafe gold cappucctmo cappelletti; Nescafé, Gold cappuccino, Cappuccino
+- LINDT EXCEL A TQU. O -> -; Lindt Excellence A Touch of Sea Salt Dark
+- BONBONS GELIFIES CRC -> Bonbons gelifies croccante; Bonbons Gélifiés Crocodiles Hari Haribo,
+- CEREALES EXT. PEP. CHOCO -> Céréales extra peperoncino choco; Céréales Extra Pépites Chocolat Noisettes
+- NAVET DE PRQVENCE -> Navet de prqvence; Navettes de Provence
+- GALETTES BRETONNES SPECIAIITC -> Galettes bretonnes speciaiitc; Galettes Bretonnes Spécialité de Pont-Aven au beurre
+- POE. DE LEGU GRLLS -> Poêlée de legù grillées; Poêlée de légumes grillés
+- PIEL DE NARANJA CON. N -> Piel de naranja con; Piel de naranja confitadas negro
+- NUGGETS DE POULET -> Nuggets de poulet; Nuggets de Poulet
+- BOI. OVAL ROSE -> Boisson oval rose; Boite ovale rose
+- BOITE OVAL. MAND BIO -> Boite ovale mand bio; Boite ovale mandarine bio
+- 12 PET. PVS AUX CERE -> Petto pavese aux cereali; 12 petits pavés aux céréales
+- ORANG. SANS PVLP. -> -; Orange sans pulpe
+- BOUDOI -> Boudoi; Boudoirs
+- HAR VERT. -> Har vert; Haricots verts
+- PETITS PNS GRILLES AU FROMENT -> Petits pains grillés au froment; Petits pains grillés au froment
+- SANDWICH BIS. -> Sandwich biscotti; Sandwich biscuits
+- BISCUIT ASS -> Biscuit assortiti; Biscuit assortment
+- CROIS. -> Croissant; Croissants
+- PAEILA -> Paeila; Paella
+- THAI RICE -> Thai rice; Thai rice
+- EN CA5 HYPERPROTEI -> En cas hyperprotei; En-cas hyperprotéiné Biscuits à l'orange
+- COEUR DE MOUS -> Coeur de mousse; COEUR de Mousse
+- HARICOTS VERT. TRES FINS -> Haricots verts très fins; Haricots Verts Très Fins
+- MULTI 100% -> Multi; multifruits 100%
+- PETALE. DE MAIS -> -; Pétales de maïs
+- MORCEAUX DE PECHC5 -> Morceaux de pechcs; Morceaux de pêches
+- PETIT BFURRE POCKET -> Petit bfurre pocket; Petit beurre pocket
+- MINI GATEAUX AU CH0COLAT -> Mini gateaux au chocolat; Mini gâteaux au chocolat
+- GALFTTES SUEDOI. -> -; Galettes suédoises
+- BISCU. PETIT DJNR CE -> -; Biscuits Petit déjeuner Céréales Pépites de Chocolat et Noisettes
+- CROC POULET AU FRO. -> Croc poulet au frollini; Croc'poulet au fromage
+- CHOU FLEUR. EN FLEURETTE -> Chou fleur en fleurette; CHOUX-FLEURS En fleurette
+- BIS. AUX PEP DE CHOC -> Biscotti aux pep de choc; Biscuit aux pépites de chocolat
+- MINT COO. ALL CHO. -> Mint cookies all chocolate; Mini cookies all chocolate
+- PALM. -> Palma; Palmiers
+- NOIX DE CAJO -> Noix de cajou; Noix de cajou
+- OAT BISC. -> Oat biscotti; Oat Biscuit
+
+Scontrini di prova (core/src/test/resources/corpus):
+
+- ACQUA NATURALE 1,5L -> Acqua naturale
+- RISO CARNAROLI 1KG -> Riso carnaroli
+- PETTO DI POLLO FETT. -> Petto di pollo fette
+- YOGURT BIANCO X2 -> Yogurt bianco
+- LATTE PS UHT 1L -> Latte ps uht
+- MELE GOLDEN IT -> Mele golden it
+- INSALATA ICEBERG -> Insalata iceberg
+- NS SACCHETTO COMPOST -> Sacchetto composta
+- BANANE BIO EC -> Banane bio ecuador
+- PASSATA POMODORO 700 -> Passata pomodoro
+- SPAGHETTI N.5 -> Spaghetti
+- TONNO OLIO OLIVA X3 -> Tonno olio oliva
+- CAFFE MACINATO 250G -> Caffè macinato
+- FAGIOLI BORLOTTI -> Fagioli borlotti
+- DETERSIVO PIATTI -> Detersivo piatti
+- OFF.CARTA CUCINA X2 -> Carta cucina
+- FORMAGG1O SPALM ES -> Formaggio spalm espresso
+- Off.0L10 EXTRAV. 1L -> Extravergine
+- ZUCCHER0 SEMOLATO 1KG -> Zucchero semolato
+- BISCOTTI SECCHI 500G -> Biscotti secchi
+- DFF.SAPONE LIQ.MANI -> -
+- SHAMP0 NUTRIENTE -> Shampo nutriente
+- BISCOTTI FROLLINI -> Biscotti frollini
+- FILONE INTEGRALE -> Filone integrale
+- SPUGNE CUCINA 3PZ-1234567 -> Spugne cucina
+- R CACCIAVITE SET RIC-7654321 -> Cacciavite set ricotta
+- R ESEMPIO FARINA 00 1KG -> Esempio farina
+- R MACINATO MISTO 500G -> Macinato misto
+- R ESEMPIO BISCOTTI MAIS -> Esempio biscotti mais
+- R PROSCIUTTO COTTO FETT -> Prosciutto cotto fett
+- R MOZZARELLA FDL 125G -> -
+- R ESEMPIO LATTE P.S. 1L -> Esempio latte
+- R ZUCCHINE VASCHETTA -> Zucchine vaschetta
+- R FAGIOLINI SURG 450G -> Fagiolini surgelati
+- R PISELLI FINISS1MI -> Piselli finissimi
+- R PISELLI FINISSIMI -> Piselli finissimi
+- R OLIVE VERDI DENOCC -> Olive verdi denocciolate
+- R PANE CASERECCIO -> Pane casereccio

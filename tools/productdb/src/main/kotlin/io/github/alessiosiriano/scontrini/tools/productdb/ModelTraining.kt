@@ -93,7 +93,7 @@ fun trainModel(
 private fun CategoryModel.Prediction?.label(): String =
     if (this == null) "-" else "${category.key} (${(probability * PERCENT).toInt()}%)"
 
-private fun percent(
+internal fun percent(
     part: Int,
     whole: Int,
 ): String = if (whole == 0) "-" else "${part * PERCENT / whole}%"

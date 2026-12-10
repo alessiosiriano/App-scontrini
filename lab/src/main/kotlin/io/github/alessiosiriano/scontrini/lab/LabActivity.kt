@@ -121,8 +121,8 @@ private fun RunSection(
     viewModel: LabViewModel,
 ) {
     val ready = !busy && (state.useClassifier || state.modelName != null)
-    val sorted = (if (state.useClassifier) state.sortedCategoryLines else state.sortedLines) ?: 0
-    val unsorted = (if (state.useClassifier) state.unsortedCategoryLines else state.unsortedLines) ?: 0
+    val sorted = state.sortedLines ?: 0
+    val unsorted = state.unsortedLines ?: 0
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Switch(checked = state.useClassifier, enabled = !busy, onCheckedChange = viewModel::setClassifier)

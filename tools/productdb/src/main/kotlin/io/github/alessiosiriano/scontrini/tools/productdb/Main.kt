@@ -65,7 +65,7 @@ class Product(
 
 /**
  * Usage: `<table output> <report output> <corpus directory> [SOURCE=path-or-url ...] [--min-food-products=N]
- * [--model=<model output>]`.
+ * [--model=<model output>] [--names=<name words output>]`.
  * Without overrides the exports are downloaded from the Open Facts servers. The job fails when fewer than N
  * (default 50 000) Open Food Facts products could be used.
  */
@@ -101,7 +101,9 @@ fun main(args: Array<String>) {
     val table = ProductWordTable.parse(lines.asSequence())
     val modelPath = args.firstOrNull { it.startsWith(MODEL_ARG) }?.substringAfter('=')
     val modelReport = modelPath?.let { trainModel(products, File(it), File(args[2])) }.orEmpty()
-    File(args[1]).writeText(report(stats, counter, table, File(args[2])) + modelReport)
+    val namesPath = args.firstOrNull { it.startsWith(NAMES_ARG) }?.substringAfter('=')
+    val namesReport = namesPath?.let { buildNames(products, File(it), File(args[2])) }.orEmpty()
+    File(args[1]).writeText(report(stats, counter, table, File(args[2])) + modelReport + namesReport)
 }
 
 private fun open(location: String): InputStream {
@@ -240,6 +242,7 @@ private fun CategoryChoice.label(): String =
 private const val PATH_ARGS = 3
 private const val MIN_PRODUCTS_ARG = "--min-food-products="
 private const val MODEL_ARG = "--model="
+private const val NAMES_ARG = "--names="
 private const val MIN_FOOD_USED = 50_000
 
 // "brands" is optional: the Open Beauty Facts export has none.

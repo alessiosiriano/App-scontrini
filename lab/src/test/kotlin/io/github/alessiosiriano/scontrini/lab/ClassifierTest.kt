@@ -2,6 +2,7 @@ package io.github.alessiosiriano.scontrini.lab
 
 import io.github.alessiosiriano.scontrini.core.category.CategoryModel
 import io.github.alessiosiriano.scontrini.core.category.DefaultCategory
+import io.github.alessiosiriano.scontrini.core.category.NameExpander
 import io.github.alessiosiriano.scontrini.core.category.ProductKey
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -13,6 +14,7 @@ class ClassifierTest {
     private val data =
         UserData(listOf(dairy), mapOf(DefaultCategory.DAIRY_EGGS to dairy.id), emptyList(), emptyList())
     private val buckets = 64
+    private val expander = NameExpander.of(mapOf("mozzarella" to 10, "bufala" to 5), emptyMap())
 
     /** A model that puts [strength] on dairy for every piece of [word]. */
     private fun model(
@@ -27,23 +29,25 @@ class ClassifierTest {
         return CategoryModel.of(weights, FloatArray(CategoryModel.CLASSES))
     }
 
-    private fun task(line: RealLine) =
-        LineTask(
-            line = line,
-            todayCategory = null,
-            todayName = null,
-            ownCategoryName = null,
-            askCategory = true,
-            askName = true,
-            nameCandidates = emptyList(),
-            categoryExamples = emptyList(),
-            nameExamples = emptyList(),
-        )
+    private fun task(
+        line: RealLine,
+        askName: Boolean = false,
+    ) = LineTask(
+        line = line,
+        todayCategory = null,
+        todayName = null,
+        ownCategoryName = null,
+        askCategory = true,
+        askName = askName,
+        nameCandidates = emptyList(),
+        categoryExamples = emptyList(),
+        nameExamples = emptyList(),
+    )
 
     @Test
-    fun `a sure guess becomes the user's category and is checked, the name is not asked`() {
+    fun `a sure guess becomes the user's category and is checked`() {
         val line = RealLine("MOZZARELLA", null, null, dairy.id)
-        val result = task(line).classify(model("MOZZARELLA", 1f), data) { 0L }
+        val result = task(line).classify(model("MOZZARELLA", 1f), expander, data) { 0L }
 
         assertEquals(dairy, result.category)
         assertEquals(Verdict.RIGHT, result.categoryVerdict)
@@ -54,10 +58,19 @@ class ClassifierTest {
     @Test
     fun `an unsure guess is shown but counts as no answer`() {
         val line = RealLine("MOZZARELLA", null, null, dairy.id)
-        val result = task(line).classify(model("MOZZARELLA", 0.05f), data) { 0L }
+        val result = task(line).classify(model("MOZZARELLA", 0.05f), expander, data) { 0L }
 
         assertNull(result.category)
         assertEquals(Verdict.NO_ANSWER, result.categoryVerdict)
         assertTrue(result.guess != null)
+    }
+
+    @Test
+    fun `the expander writes the name when the line needs one`() {
+        val line = RealLine("MOZZ. BUF.", null, "Mozzarella bufala", dairy.id)
+        val result = task(line, askName = true).classify(model("MOZZARELLA", 1f), expander, data) { 0L }
+
+        assertEquals("Mozzarella bufala", result.writtenName)
+        assertEquals(Verdict.RIGHT, result.nameVerdict)
     }
 }
