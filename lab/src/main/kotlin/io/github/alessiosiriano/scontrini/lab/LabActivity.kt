@@ -121,19 +121,21 @@ private fun RunSection(
     viewModel: LabViewModel,
 ) {
     val ready = !busy && (state.useClassifier || state.modelName != null)
+    val sorted = (if (state.useClassifier) state.sortedCategoryLines else state.sortedLines) ?: 0
+    val unsorted = (if (state.useClassifier) state.unsortedCategoryLines else state.unsortedLines) ?: 0
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Switch(checked = state.useClassifier, enabled = !busy, onCheckedChange = viewModel::setClassifier)
             Text(stringResource(R.string.lab_use_classifier), style = MaterialTheme.typography.bodyMedium)
         }
-        Button(enabled = ready && (state.sortedLines ?: 0) > 0, onClick = { viewModel.run(RunKind.SORTED) }) {
-            Text(stringResource(R.string.lab_run_sorted, state.sortedLines ?: 0))
+        Button(enabled = ready && sorted > 0, onClick = { viewModel.run(RunKind.SORTED) }) {
+            Text(stringResource(R.string.lab_run_sorted, sorted))
         }
         OutlinedButton(
-            enabled = ready && (state.unsortedLines ?: 0) > 0,
+            enabled = ready && unsorted > 0,
             onClick = { viewModel.run(RunKind.UNSORTED) },
         ) {
-            Text(stringResource(R.string.lab_run_unsorted, state.unsortedLines ?: 0))
+            Text(stringResource(R.string.lab_run_unsorted, unsorted))
         }
         if (state.running) {
             OutlinedButton(onClick = viewModel::stop) { Text(stringResource(R.string.lab_stop)) }

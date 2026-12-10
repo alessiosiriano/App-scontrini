@@ -17,16 +17,23 @@ private const val SEED = 20261210
 /** Probabilities from which the app would use the model's answer, shown in the report. */
 private val THRESHOLDS = listOf(0.5f, 0.6f, 0.7f, 0.8f, 0.9f)
 
-/** Trains the category model on [products], writes it to [output] and returns the report section. */
+/**
+ * Trains the category model on [databaseProducts] and made-up non-food products, writes it to [output] and returns
+ * the report section.
+ */
 fun trainModel(
-    products: List<Product>,
+    databaseProducts: List<Product>,
     output: File,
     corpus: File,
 ): String {
     val random = Random(SEED)
     val abbreviator = ReceiptAbbreviator(random)
-    // Split by name, not by position: the same product sold under many barcodes must not be on both sides.
-    val (test, train) = products.partition { CategoryModel.slot(ProductKey.of(it.name).value, HOLD_OUT) == 0 }
+    val nonFood = NonFoodCatalog.load().products(Random(SEED))
+    // Split by name, not by position: the same product sold under many barcodes must not be on both sides. Made-up
+    // products are near-copies of each other, so they only train: the test measures real products.
+    val (test, fromDatabases) =
+        databaseProducts.partition { CategoryModel.slot(ProductKey.of(it.name).value, HOLD_OUT) == 0 }
+    val train = fromDatabases + nonFood
 
     fun examples(list: List<Product>) =
         list.flatMap { product ->
@@ -47,7 +54,8 @@ fun trainModel(
         appendLine()
         appendLine("## Modello delle categorie")
         appendLine()
-        append("Righe di addestramento: ${trainExamples.size} (da ${train.size} prodotti). ")
+        append("Righe di addestramento: ${trainExamples.size} (da ${train.size} prodotti, ")
+        append("di cui ${nonFood.size} non alimentari inventati da non-food-products.txt). ")
         appendLine("File: ${output.length() / KB} KB.")
         appendLine()
         appendLine("Prova su ${testExamples.size} righe abbreviate di prodotti mai visti:")

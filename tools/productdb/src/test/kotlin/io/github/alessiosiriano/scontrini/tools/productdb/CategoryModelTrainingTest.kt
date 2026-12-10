@@ -1,5 +1,6 @@
 package io.github.alessiosiriano.scontrini.tools.productdb
 
+import io.github.alessiosiriano.scontrini.core.category.CategoryDictionary
 import io.github.alessiosiriano.scontrini.core.category.DefaultCategory
 import io.github.alessiosiriano.scontrini.core.category.ProductKey
 import kotlin.random.Random
@@ -42,7 +43,66 @@ class CategoryModelTrainingTest {
         assertEquals(household, model.predict(ProductKey.of("DET.PIATTI"))?.category)
     }
 
+    @Test
+    fun `the non-food catalog makes products for every type, with known categories only`() {
+        val catalog =
+            NonFoodCatalog.parse(
+                """
+                # comment
+                [household]
+                types: guanti, spugna
+                details: x10
+                brands: Vileda
+                [other]
+                types: pile
+                """.trimIndent(),
+            )
+
+        val products = catalog.products(Random(1), perType = 3)
+
+        assertEquals(9, products.size)
+        assertEquals(6, products.count { it.category == DefaultCategory.HOUSEHOLD })
+        assertTrue(products.all { it.name.startsWith("guanti") || it.name.startsWith("spugna") || it.name == "pile" })
+    }
+
+    @Test
+    fun `the shipped non-food catalog reads`() {
+        val products = NonFoodCatalog.load().products(Random(1), perType = 1)
+
+        assertTrue(products.any { it.category == DefaultCategory.PERSONAL_CARE })
+        assertTrue(products.any { it.name.startsWith("guanti") && it.category == DefaultCategory.HOUSEHOLD })
+    }
+
+    @Test
+    fun `no made-up product type contradicts the built-in dictionary`() {
+        val conflicts =
+            NonFoodCatalog.load().sections.flatMap { (category, section) ->
+                section.types.mapNotNull { type ->
+                    val dictionary = CategoryDictionary.categoryOf(ProductKey.of(type))
+                    "$type: $category, dictionary $dictionary".takeIf {
+                        dictionary != null && dictionary != category && type !in DICTIONARY_WRONG
+                    }
+                }
+            }
+
+        assertEquals(emptyList(), conflicts)
+    }
+
     private companion object {
+        /**
+         * Types where the dictionary reads one word alone and is wrong ("SALE" is pantry, but dishwasher salt is
+         * household): the made-up names teach the model the right category.
+         */
+        val DICTIONARY_WRONG =
+            setOf(
+                "sale lavastoviglie",
+                "sacchetti gelo",
+                "sacchetti freezer",
+                "deodorante ambiente",
+                "latte detergente",
+                "burrocacao",
+            )
+
         const val MAX_WIDTH = 30
     }
 }
