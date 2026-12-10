@@ -35,6 +35,15 @@ class CategoryModelTrainingTest {
     }
 
     @Test
+    fun `a pair copies the name as written, apostrophes and brand capitals included`() {
+        val random = Random(9)
+        val names = List(40) { ReceiptAbbreviator(random).pair("PASTA ALL'UOVO", "Barilla")?.second }.toSet()
+
+        assertTrue("Pasta all'uovo" in names || "Barilla pasta all'uovo" in names, names.toString())
+        assertTrue(names.filterNotNull().all { "all uovo" !in it }, names.toString())
+    }
+
+    @Test
     fun `the trainer learns to tell two kinds of products apart`() {
         val random = Random(3)
         val abbreviator = ReceiptAbbreviator(random)

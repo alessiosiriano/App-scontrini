@@ -28,15 +28,15 @@ class ReceiptAbbreviator(
         brand: String,
     ): Pair<String, String>? {
         val (line, kept) = build(name, brand)
-        val readable = kept.takeIf { it.isNotEmpty() } ?: return null
-        return line to readable.joinToString(" ").replaceFirstChar { it.uppercase() }
+        val readable = original(kept).takeIf { it.isNotEmpty() } ?: return null
+        return line to readable.replaceFirstChar { it.uppercase() }
     }
 
     /** The line, and the readable words it still shows. */
     private fun build(
         name: String,
         brand: String,
-    ): Pair<String, List<String>> {
+    ): Pair<String, List<Piece>> {
         val nameWords = words(name)
         val brandWords = words(brand.substringBefore(',')).take(MAX_BRAND_WORDS)
         val nameReadable = readable(name).takeIf { it.size == nameWords.size }
@@ -81,6 +81,33 @@ class ReceiptAbbreviator(
                 ?.take(shown)
                 .orEmpty()
         return misread(joined) to kept
+    }
+
+    /** A word of a name or brand, where it stands in the text it comes from. */
+    private class Piece(
+        val text: String,
+        val start: Int,
+        val end: Int,
+    )
+
+    /**
+     * The kept words as the database writes them, apostrophes and hyphens included ("Pasta all'uovo", "Coca-Cola"):
+     * each run of words from the same text is copied whole. Names written in capitals only are put in lower case.
+     */
+    private fun original(kept: List<Piece>): String {
+        val runs = mutableListOf<MutableList<Piece>>()
+        kept.forEach { piece ->
+            val last = runs.lastOrNull()?.last()
+            if (last != null && last.text === piece.text && last.end <= piece.start) {
+                runs.last() += piece
+            } else {
+                runs += mutableListOf(piece)
+            }
+        }
+        return runs.joinToString(" ") { run ->
+            val text = run.first().text.substring(run.first().start, run.last().end)
+            if (text.none { it.isLowerCase() }) text.lowercase() else text
+        }
     }
 
     private fun shorten(
@@ -139,12 +166,13 @@ class ReceiptAbbreviator(
                 'L' to listOf('I'),
             )
 
-        /** The same words as [words], in lower case with accents kept. */
-        fun readable(text: String): List<String> =
-            text
-                .lowercase()
-                .split(Regex("[^\\p{L}0-9,%]+"))
-                .filter { it.isNotEmpty() }
+        /** The same words as [words], with accents kept and where they stand in the text. */
+        private fun readable(text: String): List<Piece> {
+            val composed = Normalizer.normalize(text, Normalizer.Form.NFC)
+            return Regex(
+                "[\\p{L}0-9,%]+",
+            ).findAll(composed).map { Piece(composed, it.range.first, it.range.last + 1) }.toList()
+        }
 
         fun words(text: String): List<String> =
             Normalizer

@@ -256,8 +256,9 @@ class LabViewModel(
         val start = SystemClock.elapsedRealtime()
         val model = CategoryModel.shipped ?: error(app.getString(R.string.lab_no_classifier))
         val expander = NameExpander.shipped ?: error(app.getString(R.string.lab_no_classifier))
-        // A model file chosen next to the trained models is the one trained for names.
-        val names = currentModel()?.let { loadedRunner() }
+        // Only the model trained for names (tools/colab names its file "modello-nomi") writes names here: a general
+        // model, asked with the line alone, would be slow and mostly thrown away.
+        val names = currentModel()?.takeIf { NAME_MODEL in it.name.lowercase() }?.let { loadedRunner() }
         _state.update { it.copy(loadMillis = SystemClock.elapsedRealtime() - start) }
         return { task, userData -> task.classify(model, expander, userData, names, SystemClock::elapsedRealtime) }
     }
@@ -300,6 +301,7 @@ class LabViewModel(
 
 private const val BUFFER_SIZE = 1 shl 16
 private const val PARTIAL = "model.part"
+private const val NAME_MODEL = "nomi"
 
 /** Progress is reported every 8 MB copied. */
 private const val PROGRESS_STEP = 8L shl 20

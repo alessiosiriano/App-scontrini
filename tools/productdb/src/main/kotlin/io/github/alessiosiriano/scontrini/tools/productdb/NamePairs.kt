@@ -20,9 +20,9 @@ fun writeNamePairs(
     output: File,
 ): String {
     val abbreviator = ReceiptAbbreviator(Random(PAIRS_SEED))
-    val italian =
-        products.filter { it.italianName.isNotBlank() }.map { Product(it.italianName, it.brands, it.category) } +
-            NonFoodCatalog.load().products(Random(PAIRS_SEED))
+    val fromDatabases =
+        products.filter { it.italianName.isNotBlank() }.map { Product(it.italianName, it.brands, it.category) }
+    val italian = fromDatabases + NonFoodCatalog.load().products(Random(PAIRS_SEED))
     val pairs =
         italian
             .flatMap { product -> List(PAIR_VARIANTS) { abbreviator.pair(product.name, product.brands) } }
@@ -38,7 +38,8 @@ fun writeNamePairs(
         appendLine()
         appendLine("## Esempi per addestrare il modello dei nomi")
         appendLine()
-        append("${pairs.size} righe da ${italian.size} prodotti con nome italiano. ")
+        append("${pairs.size} righe da ${fromDatabases.size} prodotti con nome italiano ")
+        append("e ${italian.size - fromDatabases.size} non alimentari inventati. ")
         appendLine("File: ${output.length() / PAIR_KB} KB.")
         appendLine()
         pairs.take(PAIR_SAMPLES).forEach { (line, name) -> appendLine("- $line -> $name") }
