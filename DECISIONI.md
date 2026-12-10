@@ -747,8 +747,8 @@ quelle tecniche del coordinatore.
   con parole più comuni e coppie note ("prosciutto crudo"). Una parola intera nota resta se stessa; una sconosciuta
   resta com'è (spesso una marca), salvo l'ultima, che lo scontrino può aver tagliato. Pesi, "R", "OFF." e "NS"
   saltati. Se una parola abbreviata non corrisponde a nulla, nessun nome: non può inventare.
-- **Misure:** su righe abbreviate di prodotti tenuti fuori propone un nome per l'84% e per il 58% di quelli le parole
-  sono quelle vere (misura severa: il resto sono spesso nomi giusti ma diversi, parole come "di" saltate dallo
+- **Misure:** su righe abbreviate di prodotti tenuti fuori (uno per nome) propone un nome per il 93% e per il 42% di
+  quelli le parole sono quelle vere (misura severa: il resto sono spesso nomi giusti ma diversi, parole come "di" saltate dallo
   scontrino, o prodotti stranieri). Sugli scontrini veri
   dell'archivio: "Lenticchie giganti", "Frosta filetti di platessa", "Valfrutta polpa cubetti"; sbaglia per esempio
   "PESTO UHT GE" (gelato invece di genovese).
