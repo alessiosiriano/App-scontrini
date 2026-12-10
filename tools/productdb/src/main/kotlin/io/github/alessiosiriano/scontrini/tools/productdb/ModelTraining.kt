@@ -29,9 +29,11 @@ fun trainModel(
     val random = Random(SEED)
     val abbreviator = ReceiptAbbreviator(random)
     val nonFood = NonFoodCatalog.load().products(Random(SEED))
-    val products = databaseProducts + nonFood
-    // Split by name, not by position: the same product sold under many barcodes must not be on both sides.
-    val (test, train) = products.partition { CategoryModel.slot(ProductKey.of(it.name).value, HOLD_OUT) == 0 }
+    // Split by name, not by position: the same product sold under many barcodes must not be on both sides. Made-up
+    // products are near-copies of each other, so they only train: the test measures real products.
+    val (test, fromDatabases) =
+        databaseProducts.partition { CategoryModel.slot(ProductKey.of(it.name).value, HOLD_OUT) == 0 }
+    val train = fromDatabases + nonFood
 
     fun examples(list: List<Product>) =
         list.flatMap { product ->
@@ -53,7 +55,7 @@ fun trainModel(
         appendLine("## Modello delle categorie")
         appendLine()
         append("Righe di addestramento: ${trainExamples.size} (da ${train.size} prodotti, ")
-        append("di cui ${nonFood.size} non alimentari inventati da non-food-products.txt prima della divisione). ")
+        append("di cui ${nonFood.size} non alimentari inventati da non-food-products.txt). ")
         appendLine("File: ${output.length() / KB} KB.")
         appendLine()
         appendLine("Prova su ${testExamples.size} righe abbreviate di prodotti mai visti:")

@@ -732,4 +732,6 @@ quelle tecniche del coordinatore.
   ci sono solo 110 prodotti per la casa (35 mila dolci), quindi "PUL.GUANTI RIUTIL." finiva negli affettati. Ora
   `NonFoodCatalog` inventa circa 5 mila nomi di casa, igiene e "altro" (tipo, dettaglio, marca) dagli elenchi in
   `tools/productdb/src/main/resources/non-food-products.txt`. Sugli scontrini veri: 88% d'accordo con l'app (era
-  81%), 91% sopra la soglia 0.8; guanti, Cuki, salvaslip, sacchetti, Pril e Scottex ora giusti.
+  81%), 91% sopra la soglia 0.8; guanti, Cuki, salvaslip, sacchetti, Pril e Scottex ora giusti. I nomi inventati
+  servono solo all'addestramento, non alla prova; un test controlla che non contraddicano il dizionario, salvo
+  dove è il dizionario a sbagliare (sale per lavastoviglie, sacchetti gelo, deodorante per ambienti, burrocacao).

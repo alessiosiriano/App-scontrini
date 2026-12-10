@@ -8,7 +8,7 @@ import kotlin.random.Random
  * sometimes a brand. They stand in for the household and personal care products the open databases lack.
  */
 class NonFoodCatalog private constructor(
-    private val sections: Map<DefaultCategory, Section>,
+    val sections: Map<DefaultCategory, Section>,
 ) {
     class Section(
         val types: List<String>,
@@ -36,6 +36,7 @@ class NonFoodCatalog private constructor(
         private const val DEFAULT_PER_TYPE = 30
         private const val DETAIL = 0.6
         private const val BRAND = 0.6
+        private val KEYS = setOf("types", "details", "brands")
 
         fun load(): NonFoodCatalog =
             parse(checkNotNull(NonFoodCatalog::class.java.getResource(RESOURCE)) { RESOURCE }.readText())
@@ -45,15 +46,19 @@ class NonFoodCatalog private constructor(
             var current: MutableMap<String, List<String>>? = null
             text.lineSequence().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.forEach { line ->
                 if (line.startsWith("[")) {
+                    require(line.endsWith("]")) { "Bad section: $line" }
                     val key = line.removeSurrounding("[", "]")
                     val category = requireNotNull(DefaultCategory.ofKey(key)) { "Unknown category $key" }
                     current = sections.getOrPut(category) { mutableMapOf() }
                 } else {
+                    require(':' in line) { "Bad line: $line" }
                     val (name, values) = line.split(':', limit = 2)
+                    require(name.trim() in KEYS) { "Unknown list ${name.trim()}" }
                     requireNotNull(current) { "Entries before a category: $line" }[name.trim()] =
                         values.split(',').map { it.trim() }.filter { it.isNotEmpty() }
                 }
             }
+            require(sections.values.all { !it["types"].isNullOrEmpty() }) { "A category without types" }
             return NonFoodCatalog(
                 sections.mapValues { (_, lists) ->
                     Section(lists["types"].orEmpty(), lists["details"].orEmpty(), lists["brands"].orEmpty())

@@ -1,5 +1,6 @@
 package io.github.alessiosiriano.scontrini.tools.productdb
 
+import io.github.alessiosiriano.scontrini.core.category.CategoryDictionary
 import io.github.alessiosiriano.scontrini.core.category.DefaultCategory
 import io.github.alessiosiriano.scontrini.core.category.ProductKey
 import kotlin.random.Random
@@ -72,7 +73,36 @@ class CategoryModelTrainingTest {
         assertTrue(products.any { it.name.startsWith("guanti") && it.category == DefaultCategory.HOUSEHOLD })
     }
 
+    @Test
+    fun `no made-up product type contradicts the built-in dictionary`() {
+        val conflicts =
+            NonFoodCatalog.load().sections.flatMap { (category, section) ->
+                section.types.mapNotNull { type ->
+                    val dictionary = CategoryDictionary.categoryOf(ProductKey.of(type))
+                    "$type: $category, dictionary $dictionary".takeIf {
+                        dictionary != null && dictionary != category && type !in DICTIONARY_WRONG
+                    }
+                }
+            }
+
+        assertEquals(emptyList(), conflicts)
+    }
+
     private companion object {
+        /**
+         * Types where the dictionary reads one word alone and is wrong ("SALE" is pantry, but dishwasher salt is
+         * household): the made-up names teach the model the right category.
+         */
+        val DICTIONARY_WRONG =
+            setOf(
+                "sale lavastoviglie",
+                "sacchetti gelo",
+                "sacchetti freezer",
+                "deodorante ambiente",
+                "latte detergente",
+                "burrocacao",
+            )
+
         const val MAX_WIDTH = 30
     }
 }
