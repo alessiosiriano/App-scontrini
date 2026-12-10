@@ -439,3 +439,38 @@ Scontrini di prova (core/src/test/resources/corpus):
 - R PISELLI FINISSIMI -> Piselli finissimi
 - R OLIVE VERDI DENOCC -> Olive verdi denocciolate
 - R PANE CASERECCIO -> Pane casereccio
+
+## Esempi per addestrare il modello dei nomi
+
+11991 righe da 5010 prodotti con nome italiano. File: 86 KB.
+
+- GUANT1 IN LATT. TABS -> Guanti in lattice tabs
+- GUA IN LATTI TABS -> Guanti in lattice tabs
+- GUA. IN IAT. TABS -> Guanti in lattice tabs
+- GUANTI IN LATTICE GELSOM -> Guanti in lattice gelsomino
+- GUANTI IN LTTC GEL -> Guanti in lattice gelsomino
+- GUANTI IN LATTICE GISM -> Guanti in lattice gelsomino
+- GUANTI IN LTTC 20 PZ -> Guanti in lattice 20 pz
+- GUANTI IN LATTICE -> Guanti in lattice
+- GUA. IN LTTC 20 PZ -> Guanti in lattice 20 pz
+- GUANTI IN LAT -> Guanti in lattice
+- GUANTI IM LATTICE -> Guanti in lattice
+- GUAN IN LATTICE -> Guanti in lattice
+- GVANTI IN LAT. -> Guanti in lattice
+- LYSOFO GUAN IN LATTICE -> Lysoform guanti in lattice
+- GUANTI IN LATTIC -> Guanti in lattice
+- GUANTI IN LATT. -> Guanti in lattice
+- GUANT. IN LATTIC. -> Guanti in lattice
+- GUANTI 1N LATTICE -> Guanti in lattice
+- GUANT. IN LTTC SGRASSANT -> Guanti in lattice sgrassante
+- GUANTI IN LATTICE SGRASSANTE -> Guanti in lattice sgrassante
+- GUANT IN LATT. SGRAS -> Guanti in lattice sgrassante
+- GUANTI IN LATTI DOPP. -> Guanti in lattice doppio
+- GUAN. IN LATTI DOPP. -> Guanti in lattice doppio
+- GUANTI IN LATTICE DOP VE -> Guanti in lattice doppio velo
+- GUANTI IN LTTC -> Guanti in lattice
+- GUANTI IN LATTI -> Guanti in lattice
+- GUANTI IN LAT. -> Guanti in lattice
+- GUANTI IN LAT. SGRAS -> Guanti in lattice sgrassante
+- GUAN. IN LTTC SGRAS. -> Guanti in lattice sgrassante
+- GUANTI IN LTTC SGRA -> Guanti in lattice sgrassante
