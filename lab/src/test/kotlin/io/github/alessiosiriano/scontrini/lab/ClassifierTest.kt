@@ -97,5 +97,8 @@ class ClassifierTest {
     @Test
     fun `the name question is the line alone`() {
         assertEquals("PROSC.CRUDO", nameQuestion("  PROSC.CRUDO ").text)
+        assertEquals("LENTI P.COTTO GRIGL.R", nameQuestion("R LENTI P.COTTO GRIGL.R").text)
+        assertEquals("IGIENIDA SCOTTEX", nameQuestion("OFF.IGIENIDA SCOTTEX").text)
+        assertEquals("RISO", nameQuestion("RISO").text)
     }
 }

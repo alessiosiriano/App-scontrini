@@ -50,8 +50,14 @@ fun LineTask.classify(
     )
 }
 
-/** Exactly what the model was trained on: the line alone, answered by the name alone (see tools/colab). */
-fun nameQuestion(printed: String): Question = Question(printed.trim(), NAME_PATTERN, NAME_TOKENS)
+/**
+ * Exactly what the model was trained on: the line alone, answered by the name alone (see tools/colab). Marks a store
+ * prints before the name ("R " for its own products, "OFF." for an offer) are left out: they are no part of it.
+ */
+fun nameQuestion(printed: String): Question =
+    Question(printed.trim().replace(STORE_MARKS, "").trim(), NAME_PATTERN, NAME_TOKENS)
+
+private val STORE_MARKS = Regex("^(?:(?:R|NS)\\s+|OFF\\.\\s*)+", RegexOption.IGNORE_CASE)
 
 private const val NAME_PATTERN = "[^\\n]{1,60}"
 private const val NAME_TOKENS = 32
