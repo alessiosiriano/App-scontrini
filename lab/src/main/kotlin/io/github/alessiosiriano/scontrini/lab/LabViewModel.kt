@@ -7,6 +7,7 @@ import android.provider.OpenableColumns
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.alessiosiriano.scontrini.core.category.CategoryModel
+import io.github.alessiosiriano.scontrini.core.category.NameExpander
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -40,9 +41,6 @@ data class LabState(
     /** Read from the user's backup: lines the model can be checked on, and lines still unsorted. */
     val sortedLines: Int? = null,
     val unsortedLines: Int? = null,
-    /** The same, counting only lines without a category today: the classifier answers nothing else. */
-    val sortedCategoryLines: Int? = null,
-    val unsortedCategoryLines: Int? = null,
     val readingBackup: Boolean = false,
     val running: Boolean = false,
     val loadMillis: Long? = null,
@@ -122,8 +120,6 @@ class LabViewModel(
                     it.copy(
                         sortedLines = planned.count { task -> task.hasUserAnswer },
                         unsortedLines = planned.count { task -> !task.hasUserAnswer },
-                        sortedCategoryLines = planned.count { task -> task.hasUserAnswer && task.askCategory },
-                        unsortedCategoryLines = planned.count { task -> !task.hasUserAnswer && task.askCategory },
                         results = emptyList(),
                         single = null,
                     )
@@ -146,14 +142,11 @@ class LabViewModel(
         _state.update { it.copy(useClassifier = use, results = emptyList(), loadMillis = null, single = null) }
     }
 
-    /** Asks the model about every line of [kind]; the classifier only about lines without a category today. */
+    /** Asks the model, or the trained classifier and word expander, about every line of [kind]. */
     fun run(kind: RunKind) {
         val userData = data ?: return
         val classifier = _state.value.useClassifier
-        val chosen =
-            tasks
-                .filter { it.hasUserAnswer == (kind == RunKind.SORTED) }
-                .filter { !classifier || it.askCategory }
+        val chosen = tasks.filter { it.hasUserAnswer == (kind == RunKind.SORTED) }
         launchGuarded(R.string.lab_error_run) {
             _state.update {
                 it.copy(
@@ -262,8 +255,9 @@ class LabViewModel(
         }
         val start = SystemClock.elapsedRealtime()
         val model = CategoryModel.shipped ?: error(app.getString(R.string.lab_no_classifier))
+        val expander = NameExpander.shipped ?: error(app.getString(R.string.lab_no_classifier))
         _state.update { it.copy(loadMillis = SystemClock.elapsedRealtime() - start) }
-        return { task, userData -> task.classify(model, userData, SystemClock::elapsedRealtime) }
+        return { task, userData -> task.classify(model, expander, userData, SystemClock::elapsedRealtime) }
     }
 
     private fun closeRunner() {
