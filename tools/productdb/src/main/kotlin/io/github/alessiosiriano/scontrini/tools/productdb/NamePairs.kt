@@ -8,6 +8,7 @@ private const val PAIRS_SEED = 20261212
 private const val PAIR_VARIANTS = 3
 private const val PAIR_SAMPLES = 30
 private const val PAIR_KB = 1024
+private val CODE = Regex("[0-9]{5,}")
 
 /**
  * Writes the examples that teach a small language model to read receipt lines: one line per example, the
@@ -27,6 +28,8 @@ fun writeNamePairs(
             .flatMap { product -> List(PAIR_VARIANTS) { abbreviator.pair(product.name, product.brands) } }
             .filterNotNull()
             .filter { (line, name) -> '\t' !in line && '\t' !in name && '\n' !in name }
+            // A barcode in the name ("16000085 tabasco") is no part of what a receipt prints.
+            .filterNot { (_, name) -> CODE.containsMatchIn(name) }
             .distinctBy { it.first }
     GZIPOutputStream(output.outputStream()).bufferedWriter().use { writer ->
         pairs.forEach { (line, name) -> writer.write("$line\t$name\n") }
