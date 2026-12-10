@@ -715,10 +715,12 @@ quelle tecniche del coordinatore.
   Facts) come li stampa una cassa: maiuscolo, marca prima o dopo, parole troncate o senza vocali, larghezza 18-30
   caratteri, qualche lettera letta male. 4 varianti più il nome semplice per prodotto, AdaGrad, 3 passate, pesi
   maggiori alle categorie con pochi prodotti. Seme fisso: stesso risultato a ogni esecuzione. Circa 2 minuti.
-- **Misure (2026-12-10):** su prodotti tenuti fuori dall'addestramento, alla soglia 0.8 risponde al 75% delle righe
-  e ne indovina il 94%. Sugli scontrini veri dell'archivio privato (117 righe) indovina come l'app il 78% delle
-  righe già classificate (90% quando è sicuro almeno all'80%); delle 24 "Da assegnare" ne sistemerebbe circa 9, ~7
-  bene. Punto debole: prodotti non alimentari e reparti (guanti, sacchetti, "MACELLERIA").
+- **Misure (2026-12-10):** su prodotti tenuti fuori dall'addestramento (divisi per nome, così lo stesso prodotto
+  con più codici non sta da entrambe le parti), alla soglia 0.8 risponde al 69% delle righe e ne indovina il 92%.
+  Sugli scontrini veri dell'archivio privato (117 righe) indovina come l'app l'81% delle righe già classificate,
+  contando pesce e surgelati come equivalenti (87% quando è sicuro almeno all'80%); delle 24 "Da assegnare" ne
+  sistemerebbe circa 10, ~8 bene. Punto debole: prodotti non alimentari e reparti (guanti, "MACELLERIA").
+- **Revisione:** ogni pezzo della riga conta una volta sola, nell'addestramento come nell'app (`CategoryModel.slots`).
 - **Prova nel laboratorio:** interruttore "Usa il classificatore" (predefinito acceso, nessun file da scaricare):
   stesse righe e stessa prova "lascia fuori" del modello linguistico, solo le righe senza categoria oggi; sotto
   0.8 l'ipotesi è mostrata ma conta come "non so". Nell'app vera entrerà, se Alessio lo approva, solo come ultima
