@@ -61,11 +61,13 @@ class Product(
     val name: String,
     val brands: String,
     val category: DefaultCategory,
+    /** The Italian name, when the database has one: readable names are taught from these only. */
+    val italianName: String = "",
 )
 
 /**
  * Usage: `<table output> <report output> <corpus directory> [SOURCE=path-or-url ...] [--min-food-products=N]
- * [--model=<model output>] [--names=<name words output>]`.
+ * [--model=<model output>] [--names=<name words output>] [--name-pairs=<training pairs output>]`.
  * Without overrides the exports are downloaded from the Open Facts servers. The job fails when fewer than N
  * (default 50 000) Open Food Facts products could be used.
  */
@@ -103,7 +105,9 @@ fun main(args: Array<String>) {
     val modelReport = modelPath?.let { trainModel(products, File(it), File(args[2])) }.orEmpty()
     val namesPath = args.firstOrNull { it.startsWith(NAMES_ARG) }?.substringAfter('=')
     val namesReport = namesPath?.let { buildNames(products, File(it), File(args[2])) }.orEmpty()
-    File(args[1]).writeText(report(stats, counter, table, File(args[2])) + modelReport + namesReport)
+    val pairsPath = args.firstOrNull { it.startsWith(PAIRS_ARG) }?.substringAfter('=')
+    val pairsReport = pairsPath?.let { writeNamePairs(products, File(it)) }.orEmpty()
+    File(args[1]).writeText(report(stats, counter, table, File(args[2])) + modelReport + namesReport + pairsReport)
 }
 
 private fun open(location: String): InputStream {
@@ -150,7 +154,9 @@ private fun readSource(
             }
             val names = NAME_COLUMNS.map { fields.field(it) }.filter { it.isNotBlank() }
             counter.add(names, fields.field("brands"), category)
-            names.firstOrNull()?.let { products += Product(it, fields.field("brands"), category) }
+            names.firstOrNull()?.let {
+                products += Product(it, fields.field("brands"), category, fields.field("product_name_it"))
+            }
             stats.used++
         }
     }
@@ -243,6 +249,7 @@ private const val PATH_ARGS = 3
 private const val MIN_PRODUCTS_ARG = "--min-food-products="
 private const val MODEL_ARG = "--model="
 private const val NAMES_ARG = "--names="
+private const val PAIRS_ARG = "--name-pairs="
 private const val MIN_FOOD_USED = 50_000
 
 // "brands" is optional: the Open Beauty Facts export has none.

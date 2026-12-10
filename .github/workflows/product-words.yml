@@ -45,7 +45,18 @@ jobs:
           ./gradlew :productdb:run --args="core/src/main/resources/scontrini-product-words.txt
           tools/productdb/ultimo-rapporto.md core/src/test/resources/corpus
           --model=core/src/main/resources/scontrini-category-model.bin
-          --names=core/src/main/resources/scontrini-name-words.bin"
+          --names=core/src/main/resources/scontrini-name-words.bin
+          --name-pairs=tools/productdb/build/esempi-nomi.tsv.gz"
+
+      - name: Publish the name examples for the Colab training
+        # Public data (Open Facts, ODbL) read by tools/colab/addestra-nomi.ipynb; not part of the app.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view dati-nomi > /dev/null 2>&1 || gh release create dati-nomi --prerelease --target main \
+            --title "Esempi per il modello dei nomi" \
+            --notes "Righe abbreviate e nomi leggibili ricavati da Open Food Facts (ODbL), per addestrare il modello dei nomi su Colab."
+          gh release upload dati-nomi tools/productdb/build/esempi-nomi.tsv.gz --clobber
 
       - name: Commit the table and the report
         # On main the result goes to a new branch, to be merged through a pull request like any change.

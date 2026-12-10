@@ -16,20 +16,71 @@ class ReceiptAbbreviator(
     fun line(
         name: String,
         brand: String,
-    ): String {
+    ): String = build(name, brand).first
+
+    /**
+     * A receipt-like line and the readable name it stands for: the words of [brand] and [name] that are still on the
+     * line, in its order, in lower case with accents ("PROSC.CRUDO DI P" -> "Prosciutto crudo di parma"). Null when
+     * the words cannot be matched back (a letter the receipt alphabet does not have).
+     */
+    fun pair(
+        name: String,
+        brand: String,
+    ): Pair<String, String>? {
+        val (line, kept) = build(name, brand)
+        val readable = kept.takeIf { it.isNotEmpty() } ?: return null
+        return line to readable.joinToString(" ").replaceFirstChar { it.uppercase() }
+    }
+
+    /** The line, and the readable words it still shows. */
+    private fun build(
+        name: String,
+        brand: String,
+    ): Pair<String, List<String>> {
         val nameWords = words(name)
         val brandWords = words(brand.substringBefore(',')).take(MAX_BRAND_WORDS)
-        val ordered =
+        val nameReadable = readable(name).takeIf { it.size == nameWords.size }
+        val brandReadable =
+            readable(brand.substringBefore(',')).take(MAX_BRAND_WORDS).takeIf {
+                it.size ==
+                    brandWords.size
+            }
+        val (ordered, readableOrder) =
             when {
-                brandWords.isEmpty() || nameWords.any { it in brandWords } -> nameWords
-                random.nextDouble() < BRAND_FIRST -> brandWords + nameWords
-                random.nextDouble() < BRAND_LAST -> nameWords + brandWords
-                else -> nameWords
+                brandWords.isEmpty() || nameWords.any { it in brandWords } -> {
+                    nameWords to nameReadable
+                }
+
+                random.nextDouble() < BRAND_FIRST -> {
+                    (brandWords + nameWords) to
+                        brandReadable?.plus(nameReadable.orEmpty())
+                }
+
+                random.nextDouble() < BRAND_LAST -> {
+                    (nameWords + brandWords) to
+                        nameReadable?.plus(brandReadable.orEmpty())
+                }
+
+                else -> {
+                    nameWords to nameReadable
+                }
             }
         val shortened = ordered.mapIndexed { index, word -> shorten(word, first = index == 0) }
         val width = WIDTHS.random(random)
-        val joined = shortened.joinToString(" ").let { if (it.length > width) it.take(width).trimEnd() else it }
-        return misread(joined)
+        val full = shortened.joinToString(" ")
+        val joined = if (full.length > width) full.take(width).trimEnd() else full
+        // Words that start before the cut are on the line, even when cut themselves.
+        var start = 0
+        val shown =
+            shortened.count { word ->
+                (start < joined.length).also { start += word.length + 1 }
+            }
+        val kept =
+            readableOrder
+                ?.takeIf { it.size == ordered.size }
+                ?.take(shown)
+                .orEmpty()
+        return misread(joined) to kept
     }
 
     private fun shorten(
@@ -87,6 +138,13 @@ class ReceiptAbbreviator(
                 'M' to listOf('N'),
                 'L' to listOf('I'),
             )
+
+        /** The same words as [words], in lower case with accents kept. */
+        fun readable(text: String): List<String> =
+            text
+                .lowercase()
+                .split(Regex("[^\\p{L}0-9,%]+"))
+                .filter { it.isNotEmpty() }
 
         fun words(text: String): List<String> =
             Normalizer
