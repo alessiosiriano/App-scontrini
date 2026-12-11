@@ -100,8 +100,8 @@ class ReceiptAbbreviator(
         return when {
             roll < MARK_OWN -> if (random.nextDouble() < MARK_GLUED) "R" else "R "
 
-            // The archive's offers are mostly glued to the name ("OFF.IGIENIDA"), its own products mostly not ("R LENTI",
-            // but also "RFROSTA FIL.DI PLATESS").
+            // The archive's offers are mostly glued to the name ("OFF.IGIENIDA"), its own products mostly not
+            // ("R LENTI", but also "RFROSTA FIL.DI PLATESS").
             roll < MARK_OWN + MARK_OFFER -> if (random.nextDouble() < MARK_GLUED) "OFF. " else "OFF."
 
             roll < MARK_OWN + MARK_OFFER + MARK_NS -> "NS "
