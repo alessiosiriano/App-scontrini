@@ -44,6 +44,21 @@ class CategoryModelTrainingTest {
     }
 
     @Test
+    fun `store style lines carry the store marks, never the readable name`() {
+        val abbreviator = ReceiptAbbreviator(Random(11), storeStyle = true)
+        val pairs = List(300) { checkNotNull(abbreviator.pair("Prosciutto cotto senza polifosfati", "Rovagnati")) }
+        val marks = Regex("^(?:R |R|OFF\\. ?|NS )")
+
+        assertTrue(pairs.count { (line, _) -> line.startsWith("R ") } > 50)
+        assertTrue(pairs.any { (line, _) -> line.startsWith("OFF.") })
+        assertTrue(pairs.any { (line, _) -> "S/" in line })
+        pairs.forEach { (line, name) ->
+            assertTrue(line.replace(marks, "").length <= STORE_WIDTH, line)
+            assertTrue(name.split(' ').none { it.uppercase() in setOf("R", "OFF", "NS") }, name)
+        }
+    }
+
+    @Test
     fun `the trainer learns to tell two kinds of products apart`() {
         val random = Random(3)
         val abbreviator = ReceiptAbbreviator(random)
@@ -125,5 +140,6 @@ class CategoryModelTrainingTest {
             )
 
         const val MAX_WIDTH = 30
+        const val STORE_WIDTH = 22
     }
 }
