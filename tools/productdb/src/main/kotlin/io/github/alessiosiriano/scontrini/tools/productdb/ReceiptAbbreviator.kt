@@ -8,9 +8,16 @@ import kotlin.random.Random
  * cut to the width of the receipt, words shortened ("LENT.GIGANTI"), vowels dropped ("PRSCTT"), and a few letters
  * misread by the reader (O as 0, E as F). Used to teach [io.github.alessiosiriano.scontrini.core.category.CategoryModel]
  * what receipts look like, since no public database has receipt texts.
+ *
+ * With [storeStyle] the lines also carry what real receipts show and the plain style leaves out, learnt from the
+ * receipts of the private archive: a mark before the name ("R " for a store's own products, "OFF." for an offer,
+ * "NS "), the name field cut at 20-21 letters wherever it falls, a shortened word glued to the next one ("FIL.DI",
+ * "P.COTTO"), single initials and "S/" for "senza". Only the examples for the name model use it, so the category
+ * classifier keeps learning from the same lines as before.
  */
 class ReceiptAbbreviator(
     private val random: Random,
+    private val storeStyle: Boolean = false,
 ) {
     /** One receipt-like line for [name] of [brand] (may be blank). */
     fun line(
@@ -65,22 +72,53 @@ class ReceiptAbbreviator(
                     nameWords to nameReadable
                 }
             }
-        val shortened = ordered.mapIndexed { index, word -> shorten(word, first = index == 0) }
-        val width = WIDTHS.random(random)
-        val full = shortened.joinToString(" ")
+        val shortened =
+            ordered.mapIndexed { index, word ->
+                if (storeStyle) storeShorten(word, first = index == 0) else shorten(word, first = index == 0)
+            }
+        val width = if (storeStyle) STORE_WIDTHS.random(random) else WIDTHS.random(random)
+        val separators = separators(shortened)
+        val full = buildString { shortened.forEachIndexed { i, word -> append(word).append(separators[i]) } }.trimEnd()
         val joined = if (full.length > width) full.take(width).trimEnd() else full
         // Words that start before the cut are on the line, even when cut themselves.
         var start = 0
         val shown =
-            shortened.count { word ->
-                (start < joined.length).also { start += word.length + 1 }
+            shortened.indices.count { i ->
+                (start < joined.length).also { start += shortened[i].length + separators[i].length }
             }
         val kept =
             readableOrder
                 ?.takeIf { it.size == ordered.size }
                 ?.take(shown)
                 .orEmpty()
-        return misread(joined) to kept
+        return (if (storeStyle) mark() else "") + misread(joined) to kept
+    }
+
+    /** What a store prints before the name, outside the name field: mostly nothing. */
+    private fun mark(): String {
+        val roll = random.nextDouble()
+        return when {
+            roll < MARK_OWN -> if (random.nextDouble() < MARK_GLUED) "R" else "R "
+
+            // The archive's offers are glued to the name ("OFF.IGIENIDA"), its own products are not ("R LENTI").
+            roll < MARK_OWN + MARK_OFFER -> if (random.nextDouble() < MARK_GLUED) "OFF. " else "OFF."
+
+            roll < MARK_OWN + MARK_OFFER + MARK_NS -> "NS "
+
+            else -> ""
+        }
+    }
+
+    private fun storeShorten(
+        word: String,
+        first: Boolean,
+    ): String {
+        val initial = !first && word.length > KEEP_SHORT && word.none { it.isDigit() }
+        return when {
+            word == "SENZA" || word == "CON" -> if (random.nextDouble() < SLASH) word.first() + "/" else word
+            initial && random.nextDouble() < INITIAL -> word.first() + "."
+            else -> shorten(word, first)
+        }
     }
 
     /** A word of a name or brand, where it stands in the text it comes from. */
@@ -119,13 +157,30 @@ class ReceiptAbbreviator(
         // The first word is the product: receipts shorten it less.
         val keep = if (first) KEEP_FIRST else KEEP_OTHER
         return when {
-            roll < keep -> word
-            roll < keep + CUT -> word.take(random.nextInt(MIN_CUT, minOf(MAX_CUT, word.length - 1) + 1)) + dot()
-            else -> withoutVowels(word)
+            roll < keep -> {
+                word
+            }
+
+            roll < keep + CUT -> {
+                word.take(random.nextInt(MIN_CUT, minOf(MAX_CUT, word.length - 1) + 1)) +
+                    if (random.nextDouble() < DOT) "." else ""
+            }
+
+            else -> {
+                withoutVowels(word)
+            }
         }
     }
 
-    private fun dot(): String = if (random.nextDouble() < DOT) "." else ""
+    /** What follows each word: a space, or in store style nothing, always after "S/" and often after a dot. */
+    private fun separators(words: List<String>): List<String> =
+        words.map { word ->
+            when {
+                !storeStyle -> " "
+                word.endsWith("/") || (word.endsWith(".") && random.nextDouble() < GLUE) -> ""
+                else -> " "
+            }
+        }
 
     private fun withoutVowels(word: String): String =
         word.first() + word.drop(1).filter { it !in VOWELS }.take(random.nextInt(MIN_CUT, MAX_CUT + 1))
@@ -141,6 +196,16 @@ class ReceiptAbbreviator(
 
     private companion object {
         val WIDTHS = listOf(18, 20, 20, 22, 24, 30)
+
+        // Widths of the name field on the receipts of the private archive: nearly all 20 or 21.
+        val STORE_WIDTHS = listOf(19, 20, 20, 20, 21, 21, 21, 22)
+        const val MARK_OWN = 0.3
+        const val MARK_OFFER = 0.06
+        const val MARK_NS = 0.03
+        const val MARK_GLUED = 0.1
+        const val GLUE = 0.5
+        const val INITIAL = 0.05
+        const val SLASH = 0.7
         const val MAX_BRAND_WORDS = 2
         const val BRAND_FIRST = 0.35
         const val BRAND_LAST = 0.3

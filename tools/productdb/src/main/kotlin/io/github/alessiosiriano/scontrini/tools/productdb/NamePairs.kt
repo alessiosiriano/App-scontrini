@@ -19,7 +19,7 @@ fun writeNamePairs(
     products: List<Product>,
     output: File,
 ): String {
-    val abbreviator = ReceiptAbbreviator(Random(PAIRS_SEED))
+    val abbreviator = ReceiptAbbreviator(Random(PAIRS_SEED), storeStyle = true)
     val fromDatabases =
         products.filter { it.italianName.isNotBlank() }.map { Product(it.italianName, it.brands, it.category) }
     val italian = fromDatabases + NonFoodCatalog.load().products(Random(PAIRS_SEED))
