@@ -11,7 +11,7 @@ import kotlin.random.Random
  *
  * With [storeStyle] the lines also carry what real receipts show and the plain style leaves out, learnt from the
  * receipts of the private archive: a mark before the name ("R " for a store's own products, "OFF." for an offer,
- * "NS "), the name field cut at 20-21 letters wherever it falls, a shortened word glued to the next one ("FIL.DI",
+ * "NS "), the name field cut at about 20 letters wherever it falls, a shortened word glued to the next one ("FIL.DI",
  * "P.COTTO"), single initials and "S/" for "senza". Only the examples for the name model use it, so the category
  * classifier keeps learning from the same lines as before.
  */
@@ -100,7 +100,8 @@ class ReceiptAbbreviator(
         return when {
             roll < MARK_OWN -> if (random.nextDouble() < MARK_GLUED) "R" else "R "
 
-            // The archive's offers are glued to the name ("OFF.IGIENIDA"), its own products are not ("R LENTI").
+            // The archive's offers are mostly glued to the name ("OFF.IGIENIDA"), its own products mostly not ("R LENTI",
+            // but also "RFROSTA FIL.DI PLATESS").
             roll < MARK_OWN + MARK_OFFER -> if (random.nextDouble() < MARK_GLUED) "OFF. " else "OFF."
 
             roll < MARK_OWN + MARK_OFFER + MARK_NS -> "NS "
