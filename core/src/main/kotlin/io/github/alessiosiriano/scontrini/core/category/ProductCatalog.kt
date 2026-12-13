@@ -5,7 +5,6 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
-import kotlin.math.ln
 
 /**
  * Recognises the product a receipt line stands for among the names of real products sold in Italy (from the open
@@ -28,7 +27,10 @@ class ProductCatalog internal constructor(
         internal val nameWords: List<Piece> = pieces(name)
     }
 
-    /** The recognised product: its readable [name], its [category], and whether no other product fits nearly as well. */
+    /**
+     * The recognised product: its readable [name], its [category], and whether it is [sure], meaning that it fits
+     * well and no other product fits nearly as well.
+     */
     class Match(
         val name: String,
         val category: DefaultCategory?,
@@ -50,7 +52,21 @@ class ProductCatalog internal constructor(
     /** Words by their first two consonants, for lines that drop the vowels ("PRSCTT"). */
     private val byConsonants: Map<String, List<Int>>
 
+    /** How many names, and how many brands, hold each plain word. */
+    private val nameCounts = HashMap<String, Int>()
+    private val brandCounts = HashMap<String, Int>()
+
     init {
+        products.forEach { entry ->
+            entry.nameWords
+                .map { it.plain }
+                .distinct()
+                .forEach { nameCounts.merge(it, 1, Int::plus) }
+            entry.brandWords
+                .map { it.plain }
+                .distinct()
+                .forEach { brandCounts.merge(it, 1, Int::plus) }
+        }
         val holders = HashMap<String, MutableList<Int>>()
         products.forEachIndexed { index, entry ->
             (entry.brandWords + entry.nameWords).map { it.plain }.distinct().forEach { word ->
@@ -63,21 +79,40 @@ class ProductCatalog internal constructor(
             vocabulary.indices.groupBy { index -> consonants(vocabulary[index]).take(INDEX_LETTERS) }
     }
 
+    private val scorer = ProductScorer(nameCounts, brandCounts)
+
     val size: Int get() = products.size
 
     /** The product [printed] stands for, or null when none fits enough of its words. */
     fun match(printed: String): Match? {
-        if (WeighedRows.isRowName(printed)) return null
-        val tokens = NameExpander.tokens(printed).map { it.text }
-        if (tokens.isEmpty() || tokens.none { it.length >= MIN_LONG_TOKEN }) return null
+        // A scale row ("1,130 kg × 1,00 €/kg") has no name to read.
+        val tokens =
+            if (WeighedRows.isRowName(printed)) emptyList() else withoutGluedMark(NameExpander.tokens(printed, true))
         val ranked =
-            candidates(tokens)
-                .mapNotNull { index -> score(products[index], tokens) }
-                .sortedByDescending { it.score }
-        val best = ranked.firstOrNull() ?: return null
-        val runnerUp = ranked.firstOrNull { it.name.lowercase() != best.name.lowercase() }
-        val sure = best.score >= SURE_SCORE && (runnerUp == null || best.score - runnerUp.score >= SURE_MARGIN)
-        return Match(best.name, best.category, sure, best.score)
+            if (tokens.none { it.text.length >= MIN_LONG_TOKEN }) {
+                emptyList()
+            } else {
+                // Only a line as long as the receipt's name field may have lost words at the end.
+                val cut = printed.trim().length >= CUT_LENGTH
+                candidates(tokens.map { it.text })
+                    .mapNotNull { index -> scorer.score(products[index], tokens, cut) }
+                    .sortedByDescending { it.score }
+            }
+        return ranked.firstOrNull()?.let { best ->
+            val runnerUp = ranked.firstOrNull { it.name.lowercase() != best.name.lowercase() }
+            val alone = runnerUp == null || best.score - runnerUp.score >= SURE_MARGIN
+            val sure = best.score >= SURE_SCORE && !best.gaps && alone
+            Match(best.name, best.category, sure, best.score)
+        }
+    }
+
+    /** "RFROSTA" is "R FROSTA" read without the space: the mark of a store's own products glued to an unknown word. */
+    private fun withoutGluedMark(tokens: List<NameExpander.Token>): List<NameExpander.Token> {
+        val first = tokens.firstOrNull() ?: return tokens
+        val glued =
+            first.text.length > MIN_LONG_TOKEN + 1 && first.text.startsWith("R") && first.text !in nameCounts &&
+                first.text !in brandCounts && first.text.drop(1).let { it in nameCounts || it in brandCounts }
+        return if (glued) listOf(NameExpander.Token(first.text.drop(1), first.shortened)) + tokens.drop(1) else tokens
     }
 
     /** The products that hold a word fitting most of [tokens], the likeliest first. */
@@ -91,7 +126,7 @@ class ProductCatalog internal constructor(
         }
         // Two-letter words are often what is left of a cut word ("RIUTIL.NI"): they need not be found.
         val long = tokens.count { it.length >= MIN_LONG_TOKEN }
-        val needed = if (long <= 2) long else long - 1
+        val needed = maxOf(1, long - 1)
         return hits.entries
             .filter { it.value >= needed }
             .sortedWith(
@@ -100,7 +135,7 @@ class ProductCatalog internal constructor(
             .map { it.key }
     }
 
-    /** The words of the vocabulary that [token] may stand for: itself, a word it starts, or a word it is the consonants of. */
+    /** The words of the vocabulary that [token] may stand for: itself, a word it starts, or whose consonants it is. */
     private fun words(
         token: String,
         last: Boolean,
@@ -122,115 +157,6 @@ class ProductCatalog internal constructor(
         return found
     }
 
-    private class Scored(
-        val name: String,
-        val category: DefaultCategory?,
-        val score: Double,
-    )
-
-    /**
-     * How well [entry] fits [tokens]: every token should be a word of the name, in order, or of the brand, anywhere.
-     * Words of the name skipped between them cost (the receipt prints them all), small joining words do not.
-     */
-    private fun score(
-        entry: Entry,
-        tokens: List<String>,
-    ): Scored? {
-        var position = 0
-        var brandUsed = false
-        var brandFirst = false
-        var matched = 0
-        var unmatched = 0
-        var shortUnmatched = 0
-        var skipped = 0
-        var exact = 0
-        var firstName = -1
-        var lastName = -1
-        tokens.forEachIndexed { tokenIndex, token ->
-            val brand = if (brandUsed) -1 else entry.brandWords.indexOfFirst { fits(token, it.plain) }
-            val ahead = nextFitting(entry, position, token)
-            when {
-                ahead != null -> {
-                    skipped += (position until ahead).count { entry.nameWords[it].plain !in JOINING }
-                    if (entry.nameWords[ahead].plain == token) exact++
-                    if (firstName < 0) firstName = ahead
-                    lastName = ahead
-                    position = ahead + 1
-                    matched++
-                }
-
-                brand >= 0 -> {
-                    brandUsed = true
-                    brandFirst = tokenIndex == 0
-                    if (entry.brandWords[brand].plain == token) exact++
-                    matched++
-                }
-
-                // A short word left over from a cut ("NI") costs less than a word that fits nothing.
-                token.length < MIN_LONG_TOKEN -> {
-                    shortUnmatched++
-                }
-
-                else -> {
-                    unmatched++
-                }
-            }
-        }
-        if (lastName < 0 || unmatched > MAX_UNMATCHED || (unmatched + shortUnmatched) * 2 >= tokens.size) return null
-        val tail = entry.nameWords.size - lastName - 1
-        val score =
-            matched - UNMATCHED_COST * unmatched - SHORT_UNMATCHED_COST * shortUnmatched - SKIP_COST * skipped +
-                EXACT_BONUS * exact -
-                TAIL_COST * minOf(tail, MAX_TAIL) + POPULARITY * ln(entry.count.toDouble())
-        return Scored(readable(entry, lastName, brandUsed, brandFirst), entry.category, score / tokens.size)
-    }
-
-    /**
-     * The first word of the name from [position] on that [token] stands for, skipping at most [MAX_SKIP] words that
-     * are not small joining words.
-     */
-    private fun nextFitting(
-        entry: Entry,
-        position: Int,
-        token: String,
-    ): Int? {
-        var skipped = 0
-        for (index in position until entry.nameWords.size) {
-            val word = entry.nameWords[index].plain
-            if (fits(token, word) || looselyFits(token, word)) return index
-            if (word !in JOINING && ++skipped > MAX_SKIP) return null
-        }
-        return null
-    }
-
-    /** The name up to its last word on the line and a couple more, without weights; the brand where the line has it. */
-    private fun readable(
-        entry: Entry,
-        lastName: Int,
-        brandUsed: Boolean,
-        brandFirst: Boolean,
-    ): String {
-        // Words the receipt had no room for: small joining words and [MORE_WORDS] more, up to a weight.
-        var end = lastName
-        var more = 0
-        while (end + 1 < entry.nameWords.size && !QUANTITY.matches(entry.nameWords[end + 1].plain)) {
-            val joining = entry.nameWords[end + 1].plain in JOINING
-            if (!joining && more == MORE_WORDS) break
-            if (!joining) more++
-            end++
-        }
-        while (end > lastName && entry.nameWords[end].plain in JOINING) end--
-        val name = entry.name.substring(0, entry.nameWords[end].end).let(::lowerIfShouting)
-        val brand = if (brandUsed) lowerIfShouting(entry.brand.substringBefore(',').trim()) else ""
-        val joined =
-            when {
-                brand.isEmpty() -> name
-                brandFirst -> "$brand $name"
-                else -> "$name $brand"
-            }
-        return joined.replaceFirstChar { it.uppercase() }
-    }
-
     /** Writes the catalog; [read] reads it back. */
     fun write(output: OutputStream) {
         GZIPOutputStream(output).bufferedWriter().use { writer ->
@@ -241,45 +167,12 @@ class ProductCatalog internal constructor(
     companion object {
         private const val RESOURCE = "/scontrini-product-names.bin"
         private const val INDEX_LETTERS = 2
-        private const val MIN_SKELETON = 3
-        private const val MIN_LONG_TOKEN = 3
         private const val MAX_CUT_LETTERS = 12
         private const val MAX_BRAND_WORDS = 3
         private const val MAX_SCORED = 400
-        private const val MAX_SKIP = 2
-        private const val MAX_UNMATCHED = 1
-        private const val UNMATCHED_COST = 1.0
-        private const val SHORT_UNMATCHED_COST = 0.3
-        private const val MIN_LOOSE = 5
-        private const val SKIP_COST = 0.4
-        private const val EXACT_BONUS = 0.15
-        private const val TAIL_COST = 0.03
-        private const val MAX_TAIL = 10
-        private const val POPULARITY = 0.05
-        private const val MORE_WORDS = 1
+        private const val CUT_LENGTH = 18
         private const val SURE_SCORE = 0.9
         private const val SURE_MARGIN = 0.1
-        private const val VOWELS = "AEIOU"
-        private val QUANTITY = Regex("[0-9]+(?:G|GR|KG|ML|CL|L|LT|PZ|X)")
-        private val JOINING =
-            setOf(
-                "DI",
-                "DA",
-                "DEL",
-                "DELLA",
-                "DELLE",
-                "DEI",
-                "AL",
-                "ALLA",
-                "ALLE",
-                "AI",
-                "A",
-                "E",
-                "CON",
-                "IN",
-                "IL",
-                "LA",
-            )
 
         /** The catalog shipped with the app, or `null` when the APK has none. */
         val shipped: ProductCatalog? by lazy {
@@ -292,7 +185,8 @@ class ProductCatalog internal constructor(
                 lines.forEach { line ->
                     val fields = line.split('\t', limit = FIELDS)
                     if (fields.size == FIELDS) {
-                        entries += Entry(fields[0].toInt(), DefaultCategory.ofKey(fields[1]), fields[2], fields[3])
+                        entries +=
+                            Entry(fields[0].toInt(), DefaultCategory.ofKey(fields[1]), fields[2], fields[NAME_FIELD])
                     }
                 }
             }
@@ -302,52 +196,7 @@ class ProductCatalog internal constructor(
         fun of(entries: List<Entry>): ProductCatalog = ProductCatalog(entries)
 
         private const val FIELDS = 4
-
-        /** A word of the line stands for a word of a name when it is the word, its start, or its consonants. */
-        private fun fits(
-            token: String,
-            word: String,
-        ): Boolean =
-            word.startsWith(token) ||
-                (
-                    token.length >= MIN_SKELETON &&
-                        token.none { it in VOWELS } &&
-                        word.first() == token.first() &&
-                        consonants(word).startsWith(token)
-                )
-
-        /** A long word misread by one letter ("RUIUTIL" for "RIUTIL..."): the start of the word, one edit away. */
-        private fun looselyFits(
-            token: String,
-            word: String,
-        ): Boolean =
-            token.length >= MIN_LOOSE &&
-                word.first() == token.first() &&
-                (-1..1).any { delta ->
-                    val length = token.length + delta
-                    length <= word.length && oneEdit(token, word.substring(0, length))
-                }
-
-        private fun oneEdit(
-            first: String,
-            second: String,
-        ): Boolean {
-            if (first == second) return true
-            val (short, long) = if (first.length <= second.length) first to second else second to first
-            if (long.length - short.length > 1) return false
-            var i = 0
-            while (i < short.length && short[i] == long[i]) i++
-            return if (short.length == long.length) {
-                short.substring(i + 1) == long.substring(i + 1)
-            } else {
-                short.substring(i) == long.substring(i + 1)
-            }
-        }
-
-        private fun consonants(word: String): String = word.filter { it !in VOWELS }
-
-        private fun lowerIfShouting(text: String): String =
-            if (text.none { it.isLowerCase() }) text.lowercase() else text
+        private const val NAME_FIELD = 3
 
         internal fun pieces(text: String): List<Piece> =
             Regex("[\\p{L}0-9]+")

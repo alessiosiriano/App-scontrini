@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.alessiosiriano.scontrini.core.category.CategoryModel
 import io.github.alessiosiriano.scontrini.core.category.NameExpander
+import io.github.alessiosiriano.scontrini.core.category.ProductCatalog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -259,8 +260,10 @@ class LabViewModel(
         // Only the model trained for names (tools/colab names its file "modello-nomi") writes names here: a general
         // model, asked with the line alone, would be slow and mostly thrown away.
         val names = currentModel()?.takeIf { NAME_MODEL in it.name.lowercase() }?.let { loadedRunner() }
+        val catalog = ProductCatalog.shipped
         _state.update { it.copy(loadMillis = SystemClock.elapsedRealtime() - start) }
-        return { task, userData -> task.classify(model, expander, userData, names, SystemClock::elapsedRealtime) }
+        val models = TrainedModels(model, expander, names, catalog)
+        return { task, userData -> task.classify(models, userData, SystemClock::elapsedRealtime) }
     }
 
     private fun closeRunner() {

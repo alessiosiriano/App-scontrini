@@ -75,6 +75,16 @@ fun buildCatalog(
         trials.take(CATALOG_SAMPLES).forEach { (line, readable, match) ->
             appendLine("- $line -> ${match?.name ?: "-"}${if (match?.sure == true) " (sicuro)" else ""}; $readable")
         }
+        append(corpusMatches(catalog, corpus))
+    }
+}
+
+/** What the catalog recognises on the receipts of [corpus]. */
+private fun corpusMatches(
+    catalog: ProductCatalog,
+    corpus: File,
+): String =
+    buildString {
         appendLine()
         appendLine("Scontrini di prova (${corpus.path}):")
         appendLine()
@@ -90,7 +100,6 @@ fun buildCatalog(
                 appendLine("- $line -> ${match?.name ?: "-"}${if (match?.sure == true) " (sicuro)" else ""}")
             }
     }
-}
 
 private fun nonFoodTypes(): List<ProductCatalog.Entry> =
     NonFoodCatalog.load().sections.flatMap { (category: DefaultCategory, section) ->

@@ -15,7 +15,7 @@
     <string name="lab_backup_loaded">Backup letto: %1$d righe che avevi sistemato tu, %2$d righe ancora da sistemare.</string>
     <string name="lab_run_sorted">Prova le righe sistemate da te (%1$d)</string>
     <string name="lab_run_unsorted">Prova le righe ancora da sistemare (%1$d)</string>
-    <string name="lab_use_classifier">Usa i modelli addestrati (già inclusi, non serve scaricare nulla): il classificatore propone la categoria solo se è sicuro almeno all\'80%, l\'espansore scioglie le abbreviazioni del nome parola per parola. Se scegli anche il file del modello addestrato per i nomi (modello-nomi.litertlm), i nomi li scrive lui (e l\'espansore solo quando il suo nome non corrisponde alla riga)</string>
+    <string name="lab_use_classifier">Usa i modelli addestrati (già inclusi, non serve scaricare nulla): il classificatore propone la categoria solo se è sicuro almeno all\'80%. Per il nome prima si cerca il prodotto nel catalogo dei prodotti veri; se non è sicuro scrive il modello dei nomi (se scegli il file modello-nomi.litertlm), poi il prodotto non sicuro del catalogo, infine l\'espansore parola per parola</string>
     <string name="lab_no_classifier">I modelli addestrati non sono inclusi in questa versione.</string>
     <string name="lab_guess">Ipotesi del classificatore: %1$s</string>
     <string name="lab_stop">Ferma</string>
@@ -36,6 +36,11 @@
     <string name="lab_model_name">Nome del modello: %1$s, %2$s (%3$s)</string>
     <string name="lab_name_chosen">scelto tra i tuoi</string>
     <string name="lab_name_written">scritto</string>
+    <string name="lab_name_catalog_sure">dal catalogo, sicuro</string>
+    <string name="lab_name_catalog">dal catalogo, non sicuro</string>
+    <string name="lab_name_model">scritto dal modello</string>
+    <string name="lab_name_expander">dall\'espansore</string>
+    <string name="lab_catalog_guess">Prodotto più vicino nel catalogo: %1$s</string>
     <string name="lab_name_rejected">Nome scartato: %1$s</string>
     <string name="lab_dont_know">non so</string>
     <string name="lab_verdict_right">giusto</string>

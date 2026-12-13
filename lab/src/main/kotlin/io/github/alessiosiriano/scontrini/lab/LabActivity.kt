@@ -270,7 +270,7 @@ private fun ResultRow(result: TaskResult) {
         }
         result.nameVerdict?.let { verdict ->
             val name = result.name ?: stringResource(R.string.lab_dont_know)
-            val source = if (result.chosenName != null) R.string.lab_name_chosen else R.string.lab_name_written
+            val source = nameSourceText(result)
             Text(
                 stringResource(R.string.lab_model_name, name, stringResource(source), verdictText(verdict)),
                 style = MaterialTheme.typography.bodyMedium,
@@ -279,9 +279,23 @@ private fun ResultRow(result: TaskResult) {
         result.rejectedName?.let {
             Text(stringResource(R.string.lab_name_rejected, it), style = MaterialTheme.typography.bodySmall)
         }
+        result.catalogGuess?.let {
+            Text(stringResource(R.string.lab_catalog_guess, it), style = MaterialTheme.typography.bodySmall)
+        }
         Text(stringResource(R.string.lab_line_time, result.millis), style = MaterialTheme.typography.bodySmall)
     }
 }
+
+/** Where the name of [result] comes from. */
+private fun nameSourceText(result: TaskResult): Int =
+    when {
+        result.chosenName != null -> R.string.lab_name_chosen
+        result.nameSource == NameSource.CATALOG_SURE -> R.string.lab_name_catalog_sure
+        result.nameSource == NameSource.CATALOG -> R.string.lab_name_catalog
+        result.nameSource == NameSource.MODEL -> R.string.lab_name_model
+        result.nameSource == NameSource.EXPANDER -> R.string.lab_name_expander
+        else -> R.string.lab_name_written
+    }
 
 @Composable
 private fun verdictText(verdict: Verdict): String =

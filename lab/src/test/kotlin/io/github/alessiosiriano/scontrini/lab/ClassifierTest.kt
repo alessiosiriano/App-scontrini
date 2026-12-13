@@ -3,6 +3,7 @@ package io.github.alessiosiriano.scontrini.lab
 import io.github.alessiosiriano.scontrini.core.category.CategoryModel
 import io.github.alessiosiriano.scontrini.core.category.DefaultCategory
 import io.github.alessiosiriano.scontrini.core.category.NameExpander
+import io.github.alessiosiriano.scontrini.core.category.ProductCatalog
 import io.github.alessiosiriano.scontrini.core.category.ProductKey
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -47,7 +48,7 @@ class ClassifierTest {
     @Test
     fun `a sure guess becomes the user's category and is checked`() {
         val line = RealLine("MOZZARELLA", null, null, dairy.id)
-        val result = task(line).classify(model("MOZZARELLA", 1f), expander, data) { 0L }
+        val result = task(line).classify(TrainedModels(model("MOZZARELLA", 1f), expander), data) { 0L }
 
         assertEquals(dairy, result.category)
         assertEquals(Verdict.RIGHT, result.categoryVerdict)
@@ -58,7 +59,7 @@ class ClassifierTest {
     @Test
     fun `an unsure guess is shown but counts as no answer`() {
         val line = RealLine("MOZZARELLA", null, null, dairy.id)
-        val result = task(line).classify(model("MOZZARELLA", 0.05f), expander, data) { 0L }
+        val result = task(line).classify(TrainedModels(model("MOZZARELLA", 0.05f), expander), data) { 0L }
 
         assertNull(result.category)
         assertEquals(Verdict.NO_ANSWER, result.categoryVerdict)
@@ -68,7 +69,7 @@ class ClassifierTest {
     @Test
     fun `the expander writes the name when the line needs one`() {
         val line = RealLine("MOZZ. BUF.", null, "Mozzarella bufala", dairy.id)
-        val result = task(line, askName = true).classify(model("MOZZARELLA", 1f), expander, data) { 0L }
+        val result = task(line, askName = true).classify(TrainedModels(model("MOZZARELLA", 1f), expander), data) { 0L }
 
         assertEquals("Mozzarella bufala", result.writtenName)
         assertEquals(Verdict.RIGHT, result.nameVerdict)
@@ -81,12 +82,12 @@ class ClassifierTest {
             task(
                 line,
                 askName = true,
-            ).classify(model("X", 1f), expander, data, { "Mozzarella di bufala" }) { 0L }
+            ).classify(TrainedModels(model("X", 1f), expander, { "Mozzarella di bufala" }), data) { 0L }
         val invented =
             task(
                 line,
                 askName = true,
-            ).classify(model("X", 1f), expander, data, { "Burrata pugliese" }) { 0L }
+            ).classify(TrainedModels(model("X", 1f), expander, { "Burrata pugliese" }), data) { 0L }
 
         assertEquals("Mozzarella di bufala", good.writtenName)
         assertEquals(Verdict.RIGHT, good.nameVerdict)
@@ -98,10 +99,35 @@ class ClassifierTest {
     fun `a name without the store marks is kept`() {
         val line = RealLine("OFF.MOZZ. BUF.", null, "Mozzarella bufala", dairy.id)
         val result =
-            task(line, askName = true).classify(model("X", 1f), expander, data, { "Mozzarella bufala" }) { 0L }
+            task(
+                line,
+                askName = true,
+            ).classify(TrainedModels(model("X", 1f), expander, { "Mozzarella bufala" }), data) { 0L }
 
         assertNull(result.rejectedName)
         assertEquals("Mozzarella bufala", result.writtenName)
+    }
+
+    @Test
+    fun `a product the catalog is sure of names the line and gives the category`() {
+        val catalog =
+            ProductCatalog.of(
+                listOf(
+                    ProductCatalog.Entry(5, DefaultCategory.DAIRY_EGGS, "Granarolo", "Mozzarella di bufala campana"),
+                    ProductCatalog.Entry(2, DefaultCategory.MEAT, "", "Polpette di manzo"),
+                ),
+            )
+        val line = RealLine("R MOZZ.DI BUFALA CAMP", null, null, null)
+        val result =
+            task(line, askName = true).classify(
+                TrainedModels(model("X", 0.05f), expander, { "Burrata pugliese" }, catalog),
+                data,
+            ) { 0L }
+
+        assertEquals("Mozzarella di bufala campana", result.writtenName)
+        assertEquals(NameSource.CATALOG_SURE, result.nameSource)
+        assertEquals(dairy, result.category)
+        assertTrue(result.rawAnswers.isEmpty())
     }
 
     @Test
