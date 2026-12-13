@@ -479,86 +479,86 @@ Scontrini di prova (core/src/test/resources/corpus):
 
 Prodotti: 96032. File: 995 KB.
 
-Prova su 2996 righe abbreviate di prodotti del catalogo: un prodotto per 90% (giusto in 82%), sicuro per 39% (giusto in 97%).
+Prova su 2996 righe abbreviate di prodotti del catalogo: un prodotto per 82% (giusto in 84%), sicuro per 46% (giusto in 97%).
 
-- PENNY TON ALL OLIO DI -> Penny Tonno all'olio di oliva; Penny Tonno all'olio di
-- OFF.BENN. MAXI BIG GEL.A -> Bennet Maxi big Gelato alla vaniglia (sicuro); Bennet Maxi big Gelato alla
-- R CONAD PACCHERI PAS. -> Conad Paccheri Pasta di Gragnano (sicuro); Conad Paccheri Pasta
-- OFF.RANA SFGLVL PECORINO -> Rana Sfogliavelo pecorino e prosciutto (sicuro); Rana Sfogliavelo pecorino
+- PENNY TON ALL OLIO DI -> Penny tonno all'olio di oliva; Penny Tonno all'olio di
+- OFF.BENN. MAXI BIG GEL.A -> Bennet maxi big gelato alla vaniglia (sicuro); Bennet Maxi big Gelato alla
+- R CONAD PACCHERI PAS. -> Conad paccheri pasta di gragnano (sicuro); Conad Paccheri Pasta
+- OFF.RANA SFGLVL PECORINO -> Rana sfogliavelo pecorino e prosciutto (sicuro); Rana Sfogliavelo pecorino
 - TARTUFO BIA. ALLA PAN -> Tartufo bianco alla panna e caffè (sicuro); Tartufo bianco alla panna
-- HEINZ TOMATO KETCHUP -> Heinz Tomato Ketchup; Heinz Tomato Ketchup
-- EUROSPIN CONF. DI ALB -> Eurospin Confettura di albicocca; Eurospin Confettura di albicocca
-- R RANC -> Ranchos; Ranchos
-- R CIOCCOLATO AL LTT FR -> Cioccolato al latte Fragola (sicuro); Cioccolato al latte Fragola
+- HEINZ TOMATO KETCHUP -> Heinz tomato ketchup; Heinz Tomato Ketchup
+- EUROSPIN CONF. DI ALB -> Eurospin confettura di albicocca; Eurospin Confettura di albicocca
+- R RANC -> -; Ranchos
+- R CIOCCOLATO AL LTT FR -> Cioccolato al latte fragola (sicuro); Cioccolato al latte Fragola
 - COLOM.CLA5S. -> Colomba classica; Colomba classica
 - R JOYA SOYA VANIL DRIN -> Joya soya vanille drink (sicuro); Joya soya vanille drink
-- BRIOCHE -> La brioche; Brioche
-- FILETTA DI LAM. -> Filetta di Lamole (sicuro); Filetta di Lamole
-- RAVI ALIA RICOTTA E -> Ravioli con ricotta; Ravioli alla ricotta e
+- BRIOCHE -> Brioche; Brioche
+- FILETTA DI LAM. -> Filetta di lamole (sicuro); Filetta di Lamole
+- RAVI ALIA RICOTTA E -> -; Ravioli alla ricotta e
 - R SEMOLA RMCN DI GRAN -> Semola rimacinata di grano duro; Semola rimacinata di grano
-- R SCIACCIATINE CLA5SI P -> Sciacciatine classiche Prodotto (sicuro); Sciacciatine classiche Prodotto
-- GRI. -> Grissini; Grissini
-- GRANA PAD. A CUBETT -> Grana Padano Cubetti; Grana padano a cubetti
+- R SCIACCIATINE CLA5SI P -> Schiacciatine classiche; Sciacciatine classiche Prodotto
+- GRI. -> Grì; Grissini
+- GRANA PAD. A CUBETT -> Grana padano cubetti; Grana padano a cubetti
 - R CON.EXRA DI UVA FRAGO -> Confettura exra di uva fragola (sicuro); Confettura exra di uva fragola
 - NS ZAFF IN PLVR -> Zafferano in polvere (sicuro); Zafferano in polvere
-- R U BISCOTTI C/RISO -> Biscotti Con Riso; U Biscotti Con Riso
-- R MOZZA. BUFALA -> Mozzarella di bufala campana; Mozzarella bufala
+- R U BISCOTTI C/RISO -> Biscotti con riso; U Biscotti Con Riso
+- R MOZZA. BUFALA -> Mozzarella di bufala; Mozzarella bufala
 - TOVAGLIOLI -> Tovaglioli (sicuro); Tovaglioli
 - R PICOLI. -> Picolit (sicuro); Picolit
 - YOGU BFDS -> Yogurt bifidus; Yogurt bifidus
-- ACET BIANCO DI ALCL G -> Aceto bianco di alcol; Aceto bianco di alcol Gustomanno
-- GRANAROLO YOGUR CRESC -> Granarolo Yogurt crescita (sicuro); Granarolo Yogurt crescita
-- R FORNO MIOTT.CROSTATA -> Forno Miotti Crostata Nocciola (sicuro); Forno Miotti Crostata
-- EURO. RIGATO. -> Eurospin Rigatoni; Eurospin Rigatoni
+- ACET BIANCO DI ALCL G -> -; Aceto bianco di alcol Gustomanno
+- GRANAROLO YOGUR CRESC -> Granarolo yogurt crescita (sicuro); Granarolo Yogurt crescita
+- R FORNO MIOTT.CROSTATA -> Forno miotti crostata nocciola (sicuro); Forno Miotti Crostata
+- EURO. RIGATO. -> Eurospin rigatoni (sicuro); Eurospin Rigatoni
 - YOGURT BNC BYO -> Yogurt bianco Byo+ (sicuro); Yogurt bianco Byo
-- R BIRRA SENZA GLVT. -> Birra senza glutine; Birra senza glutine
-- BROWN RICE CHI.KTCHP -> Brown Rice Chips Ketchup (sicuro); Brown Rice Chips Ketchup
-- R ECO 10 PIATTI -> ECO 10 piatti (sicuro); ECO 10 piatti
+- R BIRRA SENZA GLVT. -> -; Birra senza glutine
+- BROWN RICE CHI.KTCHP -> Brown rice chips ketchup (sicuro); Brown Rice Chips Ketchup
+- R ECO 10 PIATTI -> ECO 10 piatti; ECO 10 piatti
 - TONNO AL NATURALE -> Tonno al naturale; Tonno al naturale
-- R LIB TER. ZUPPA DI LEN -> Zuppa di lenticchie Terra e vita; Libera Terra zuppa di lenticchie
-- SALSA PRONTA PIZZUTEL -> Salsa pronta Pizzutello; Salsa Pronta Pizzutello
-- R WHISKAS PRA. -> Whiskas pranzetti; Whiskas pranzetti
-- ORZO TSTT SOLUB. -> Orzo tostato solubile; Orzo tostato solubile
-- FRESELIE MLTCRL LA C -> -; Freselle multicereali La casa
+- R LIB TER. ZUPPA DI LEN -> Terra e vita zuppa di lenticchie; Libera Terra zuppa di lenticchie
+- SALSA PRONTA PIZZUTEL -> Salsa pronta pizzutello; Salsa Pronta Pizzutello
+- R WHISKAS PRA. -> Whiskas pranzetti (sicuro); Whiskas pranzetti
+- ORZO TSTT SOLUB. -> Orzo tostato solubile (sicuro); Orzo tostato solubile
+- FRESELIE MLTCRL LA C -> Freselle multicereali La casa de I Pasticcini (sicuro); Freselle multicereali La casa
 - GRAN BVRGER P. -> -; Gran burger pollo
 
 Scontrini di prova (core/src/test/resources/corpus):
 
 - ACQUA NATURALE 1,5L -> Acqua naturale
-- RISO CARNAROLI 1KG -> Riso Carnaroli
+- RISO CARNAROLI 1KG -> Riso carnaroli
 - PETTO DI POLLO FETT. -> Petto di pollo a fette
-- YOGURT BIANCO X2 -> Yogurt bianco
+- YOGURT BIANCO X2 -> Yogurt bianco (sicuro)
 - LATTE PS UHT 1L -> Latte uht
-- MELE GOLDEN IT -> Mele golden naturama
-- INSALATA ICEBERG -> Insalata Iceberg (sicuro)
+- MELE GOLDEN IT -> Mele golden
+- INSALATA ICEBERG -> Insalata iceberg (sicuro)
 - NS SACCHETTO COMPOST -> Sacchetto compostabile (sicuro)
 - BANANE BIO EC -> Banane bio
 - PASSATA POMODORO 700 -> Passata di pomodoro
-- SPAGHETTI N.5 -> Spaghetti (sicuro)
-- TONNO OLIO OLIVA X3 -> Tonno Olio di Oliva
+- SPAGHETTI N.5 -> Spaghetti n
+- TONNO OLIO OLIVA X3 -> Tonno olio di oliva
 - CAFFE MACINATO 250G -> Caffè macinato
-- FAGIOLI BORLOTTI -> Fagioli borlotti
+- FAGIOLI BORLOTTI -> Fagioli borlotti (sicuro)
 - DETERSIVO PIATTI -> Detersivo piatti (sicuro)
 - OFF.CARTA CUCINA X2 -> Carta cucina (sicuro)
 - FORMAGG1O SPALM ES -> Formaggio fresco spalmabile Esselunga
 - Off.0L10 EXTRAV. 1L -> Extravirgin
 - ZUCCHER0 SEMOLATO 1KG -> Zucchero semolato
-- BISCOTTI SECCHI 500G -> Biscotti secchi Petit
+- BISCOTTI SECCHI 500G -> Biscotti secchi petit
 - DFF.SAPONE LIQ.MANI -> -
 - SHAMP0 NUTRIENTE -> Shampoo nutriente (sicuro)
-- BISCOTTI FROLLINI -> Biscotti frollini
-- FILONE INTEGRALE -> Filone integrale
+- BISCOTTI FROLLINI -> Biscotti frollini (sicuro)
+- FILONE INTEGRALE -> Filone integrale (sicuro)
 - SPUGNE CUCINA 3PZ-1234567 -> -
 - R CACCIAVITE SET RIC-7654321 -> -
 - R ESEMPIO FARINA 00 1KG -> -
 - R MACINATO MISTO 500G -> Macinato misto
-- R ESEMPIO BISCOTTI MAIS -> Biscotti al mais e cioccolato
-- R PROSCIUTTO COTTO FETT -> Prosciutto Cotto Fette Sublimi
+- R ESEMPIO BISCOTTI MAIS -> Esempio biscotti al mais e cioccolato
+- R PROSCIUTTO COTTO FETT -> Prosciutto cotto Fette Sublimi
 - R MOZZARELLA FDL 125G -> -
-- R ESEMPIO LATTE P.S. 1L -> -
+- R ESEMPIO LATTE P.S. 1L -> Esempio latte parzialmente scremato
 - R ZUCCHINE VASCHETTA -> -
-- R FAGIOLINI SURG 450G -> Fagiolini Surgelati (sicuro)
-- R PISELLI FINISS1MI -> Piselli Finissimi
-- R PISELLI FINISSIMI -> Piselli Finissimi
+- R FAGIOLINI SURG 450G -> Fagiolini surgelati (sicuro)
+- R PISELLI FINISS1MI -> Piselli finissimi
+- R PISELLI FINISSIMI -> Piselli finissimi
 - R OLIVE VERDI DENOCC -> Olive verdi denocciolate
-- R PANE CASERECCIO -> Pane casereccio
+- R PANE CASERECCIO -> Pane casereccio (sicuro)
