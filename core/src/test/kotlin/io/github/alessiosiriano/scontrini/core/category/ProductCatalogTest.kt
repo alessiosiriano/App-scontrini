@@ -73,11 +73,18 @@ class ProductCatalogTest {
     fun `a brand of two words printed whole is read across both tokens`() {
         val brands =
             ProductCatalog.of(
-                listOf(entry("Pan di stelle", "Mulino Bianco"), entry("Spaghetti n.5", "Barilla")),
+                listOf(
+                    entry("Pan di stelle", "Mulino Bianco"),
+                    entry("Pane bianco morbido", "Mulino Bianco"),
+                    entry("Spaghetti n.5", "Barilla"),
+                    entry("Vitamina C arancia", "Supradyn"),
+                ),
             )
 
         assertEquals("Mulino Bianco pan di stelle", brands.match("MULINO BIANCO PAN DI STELLE")?.name)
+        assertEquals("Mulino Bianco pane bianco", brands.match("MULINO BIANCO PANE")?.name)
         assertEquals("Barilla spaghetti", brands.match("BARILLA SPAGHETTI N.5")?.name)
+        assertEquals("Supradyn vitamina C", brands.match("SUPRADYN VITAMINA C")?.name)
     }
 
     @Test

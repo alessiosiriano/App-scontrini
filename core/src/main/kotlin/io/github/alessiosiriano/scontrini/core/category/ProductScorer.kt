@@ -70,9 +70,15 @@ internal class ProductScorer(
         val at = Alignment()
         val fitted =
             tokens.withIndex().all { (index, token) ->
-                onName(entry, token.text, at) ||
-                    onBrand(entry, token, last = index == tokens.lastIndex, at) ||
-                    unplaced(token, first = index == 0, at)
+                val brandBefore = at.lastBrand
+                val placed =
+                    continuesBrand(entry, token.text, at) ||
+                        onName(entry, token.text, at) ||
+                        onBrand(entry, token, last = index == tokens.lastIndex, at) ||
+                        unplaced(token, first = index == 0, at)
+                // A brand printed whole stays together: any other word ends it.
+                if (at.lastBrand == brandBefore) at.lastBrand = -1
+                placed
             }
         val enough = at.nameMatched >= 2 || (at.nameMatched == 1 && at.lineBrand == null && strongSingle(at))
         if (!fitted || !enough || at.shortUnmatched * 2 >= tokens.size) return null
@@ -105,12 +111,9 @@ internal class ProductScorer(
             at.nameMatched++
             at.longest = maxOf(at.longest, text.length)
         }
-        val previous =
-            entry.nameWords
-                .getOrNull(at.lastName)
-                ?.plain
-                .takeIf { at.lastName == at.position - 1 }
-        return ahead != null || (previous != null && previous.length > text.length && previous.endsWith(text))
+        val previous = entry.nameWords.getOrNull(at.lastName)?.plain
+        val tail = previous != null && text.length > 1 && previous.length > text.length && previous.endsWith(text)
+        return ahead != null || tail
     }
 
     /**
@@ -125,23 +128,11 @@ internal class ProductScorer(
     ): Boolean {
         val text = token.text
         val loose = token.shortened || last
-        val next = at.lastBrand + 1
         val brand =
-            when {
-                // "MULINO BIANCO": the next word of the brand already begun.
-                at.lastBrand >= 0 -> {
-                    next.takeIf { next < entry.brandWords.size && entry.brandWords[next].plain == text }
-                }
-
-                at.brandUsed || text.length == 1 -> {
-                    null
-                }
-
-                else -> {
-                    entry.brandWords
-                        .indexOfFirst { it.plain == text || (loose && fits(text, it.plain)) }
-                        .takeIf { it >= 0 }
-                }
+            if (at.brandUsed || text.length == 1) {
+                null
+            } else {
+                entry.brandWords.indexOfFirst { it.plain == text || (loose && fits(text, it.plain)) }.takeIf { it >= 0 }
             }
         if (brand != null) {
             if (!at.brandUsed) at.brandFirst = at.nameMatched == 0
@@ -150,6 +141,18 @@ internal class ProductScorer(
             if (entry.brandWords[brand].plain == text) at.exact++
         }
         return brand != null
+    }
+
+    /** "MULINO BIANCO": [text] is the next word of the brand the previous token began. */
+    private fun continuesBrand(
+        entry: ProductCatalog.Entry,
+        text: String,
+        at: Alignment,
+    ): Boolean {
+        val next = at.lastBrand + 1
+        val continues = at.lastBrand >= 0 && next < entry.brandWords.size && entry.brandWords[next].plain == text
+        if (continues) at.lastBrand = next
+        return continues
     }
 
     /** Whether [token], which fits no word of the product, may stay out of it: a short leftover or an unknown brand. */
@@ -251,8 +254,15 @@ internal class ProductScorer(
             end++
         }
         while (end > lastName && entry.nameWords[end].plain in JOINING) end--
-        // Nor a single letter left before a number ("Spaghetti n.5" -> "Spaghetti").
-        while (end > firstName && entry.nameWords[end].plain.length == 1) end--
+        // Nor a single letter left before a number ("Spaghetti n.5" -> "Spaghetti"; "Vitamina C" stays).
+        while (end > firstName && entry.nameWords[end].plain.length == 1 &&
+            entry.nameWords
+                .getOrNull(end + 1)
+                ?.plain
+                ?.any(Char::isDigit) == true
+        ) {
+            end--
+        }
         return end
     }
 }
