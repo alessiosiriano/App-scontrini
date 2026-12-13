@@ -418,7 +418,7 @@ Scontrini di prova (core/src/test/resources/corpus):
 - DETERSIVO PIATTI -> Detersivo piatti
 - OFF.CARTA CUCINA X2 -> Carta cucina
 - FORMAGG1O SPALM ES -> Formaggio spalm espresso
-- Off.0L10 EXTRAV. 1L -> Extravergine
+- Off.0L10 EXTRAV. 1L -> Olio extravergine
 - ZUCCHER0 SEMOLATO 1KG -> Zucchero semolato
 - BISCOTTI SECCHI 500G -> Biscotti secchi
 - DFF.SAPONE LIQ.MANI -> -
@@ -479,48 +479,48 @@ Scontrini di prova (core/src/test/resources/corpus):
 
 Prodotti: 96032. File: 995 KB.
 
-Prova su 2996 righe abbreviate di prodotti del catalogo: un prodotto per 84% (giusto in 84%), sicuro per 46% (giusto in 97%).
+Prova su 2996 righe abbreviate di prodotti del catalogo: un prodotto per 91% (giusto in 83%), sicuro per 55% (giusto in 94%).
 
 - PENNY TON ALL OLIO DI -> Penny tonno all'olio di oliva; Penny Tonno all'olio di
 - OFF.BENN. MAXI BIG GEL.A -> Bennet maxi big gelato alla vaniglia (sicuro); Bennet Maxi big Gelato alla
 - R CONAD PACCHERI PAS. -> Conad paccheri pasta di gragnano (sicuro); Conad Paccheri Pasta
 - OFF.RANA SFGLVL PECORINO -> Rana sfogliavelo pecorino e prosciutto (sicuro); Rana Sfogliavelo pecorino
 - TARTUFO BIA. ALLA PAN -> Tartufo bianco alla panna e caffè (sicuro); Tartufo bianco alla panna
-- HEINZ TOMATO KETCHUP -> Heinz tomato ketchup; Heinz Tomato Ketchup
+- HEINZ TOMATO KETCHUP -> Heinz tomato ketchup (sicuro); Heinz Tomato Ketchup
 - EUROSPIN CONF. DI ALB -> Eurospin confettura di albicocca; Eurospin Confettura di albicocca
 - R RANC -> -; Ranchos
 - R CIOCCOLATO AL LTT FR -> Cioccolato al latte fragola (sicuro); Cioccolato al latte Fragola
 - COLOM.CLA5S. -> Colomba classica; Colomba classica
 - R JOYA SOYA VANIL DRIN -> Joya soya vanille drink (sicuro); Joya soya vanille drink
-- BRIOCHE -> Brioche; Brioche
-- FILETTA DI LAM. -> Filetta di lamole (sicuro); Filetta di Lamole
+- BRIOCHE -> Brioche (sicuro); Brioche
+- FILETTA DI LAM. -> Filetti di lamole (sicuro); Filetta di Lamole
 - RAVI ALIA RICOTTA E -> -; Ravioli alla ricotta e
 - R SEMOLA RMCN DI GRAN -> Semola rimacinata di grano duro; Semola rimacinata di grano
-- R SCIACCIATINE CLA5SI P -> Schiacciatine classiche; Sciacciatine classiche Prodotto
+- R SCIACCIATINE CLA5SI P -> Schiacciatine classiche prodotto (sicuro); Sciacciatine classiche Prodotto
 - GRI. -> Grì; Grissini
-- GRANA PAD. A CUBETT -> Grana padano cubetti; Grana padano a cubetti
+- GRANA PAD. A CUBETT -> Grana padano cubetti (sicuro); Grana padano a cubetti
 - R CON.EXRA DI UVA FRAGO -> Confettura exra di uva fragola (sicuro); Confettura exra di uva fragola
 - NS ZAFF IN PLVR -> Zafferano in polvere (sicuro); Zafferano in polvere
-- R U BISCOTTI C/RISO -> Biscotti con riso; U Biscotti Con Riso
+- R U BISCOTTI C/RISO -> Biscotti con riso (sicuro); U Biscotti Con Riso
 - R MOZZA. BUFALA -> Mozzarella di bufala; Mozzarella bufala
 - TOVAGLIOLI -> Tovaglioli (sicuro); Tovaglioli
 - R PICOLI. -> Picolit (sicuro); Picolit
-- YOGU BFDS -> Yogurt bifidus; Yogurt bifidus
+- YOGU BFDS -> Yogurt bifidus (sicuro); Yogurt bifidus
 - ACET BIANCO DI ALCL G -> -; Aceto bianco di alcol Gustomanno
 - GRANAROLO YOGUR CRESC -> Granarolo yogurt crescita (sicuro); Granarolo Yogurt crescita
 - R FORNO MIOTT.CROSTATA -> Forno miotti crostata nocciola (sicuro); Forno Miotti Crostata
 - EURO. RIGATO. -> Eurospin rigatoni (sicuro); Eurospin Rigatoni
 - YOGURT BNC BYO -> Yogurt bianco Byo+ (sicuro); Yogurt bianco Byo
-- R BIRRA SENZA GLVT. -> -; Birra senza glutine
+- R BIRRA SENZA GLVT. -> Birra senza glutine; Birra senza glutine
 - BROWN RICE CHI.KTCHP -> Brown rice chips ketchup (sicuro); Brown Rice Chips Ketchup
 - R ECO 10 PIATTI -> ECO 10 piatti; ECO 10 piatti
-- TONNO AL NATURALE -> Tonno al naturale; Tonno al naturale
+- TONNO AL NATURALE -> Tonno al naturale (sicuro); Tonno al naturale
 - R LIB TER. ZUPPA DI LEN -> Terra e vita zuppa di lenticchie; Libera Terra zuppa di lenticchie
 - SALSA PRONTA PIZZUTEL -> Salsa pronta pizzutello; Salsa Pronta Pizzutello
 - R WHISKAS PRA. -> Whiskas pranzetti (sicuro); Whiskas pranzetti
 - ORZO TSTT SOLUB. -> Orzo tostato solubile (sicuro); Orzo tostato solubile
-- FRESELIE MLTCRL LA C -> Freselle multicereali La casa de I Pasticcini (sicuro); Freselle multicereali La casa
-- GRAN BVRGER P. -> -; Gran burger pollo
+- FRESELIE MLTCRL LA C -> Freselle multicereali La casa de I Pasticcini; Freselle multicereali La casa
+- GRAN BVRGER P. -> Gran burger pollo; Gran burger pollo
 
 Scontrini di prova (core/src/test/resources/corpus):
 
@@ -533,16 +533,16 @@ Scontrini di prova (core/src/test/resources/corpus):
 - INSALATA ICEBERG -> Insalata iceberg (sicuro)
 - NS SACCHETTO COMPOST -> Sacchetto compostabile (sicuro)
 - BANANE BIO EC -> Banane bio
-- PASSATA POMODORO 700 -> Passata di pomodoro
-- SPAGHETTI N.5 -> Spaghetti
-- TONNO OLIO OLIVA X3 -> Tonno olio di oliva
-- CAFFE MACINATO 250G -> Caffè macinato
+- PASSATA POMODORO 700 -> Passata di pomodoro (sicuro)
+- SPAGHETTI N.5 -> Spaghetti (sicuro)
+- TONNO OLIO OLIVA X3 -> Tonno olio di oliva (sicuro)
+- CAFFE MACINATO 250G -> Caffè macinato (sicuro)
 - FAGIOLI BORLOTTI -> Fagioli borlotti (sicuro)
 - DETERSIVO PIATTI -> Detersivo piatti (sicuro)
 - OFF.CARTA CUCINA X2 -> Carta cucina (sicuro)
 - FORMAGG1O SPALM ES -> Formaggio fresco spalmabile Esselunga
-- Off.0L10 EXTRAV. 1L -> Extravirgin
-- ZUCCHER0 SEMOLATO 1KG -> Zucchero semolato
+- Off.0L10 EXTRAV. 1L -> Olio extravergine di oliva
+- ZUCCHER0 SEMOLATO 1KG -> Zucchero semolato (sicuro)
 - BISCOTTI SECCHI 500G -> Biscotti secchi petit
 - DFF.SAPONE LIQ.MANI -> -
 - SHAMP0 NUTRIENTE -> Shampoo nutriente (sicuro)
@@ -551,7 +551,7 @@ Scontrini di prova (core/src/test/resources/corpus):
 - SPUGNE CUCINA 3PZ-1234567 -> -
 - R CACCIAVITE SET RIC-7654321 -> -
 - R ESEMPIO FARINA 00 1KG -> -
-- R MACINATO MISTO 500G -> Macinato misto
+- R MACINATO MISTO 500G -> Macinato misto (sicuro)
 - R ESEMPIO BISCOTTI MAIS -> Esempio biscotti al mais e cioccolato
 - R PROSCIUTTO COTTO FETT -> Prosciutto cotto Fette Sublimi
 - R MOZZARELLA FDL 125G -> -
@@ -560,5 +560,5 @@ Scontrini di prova (core/src/test/resources/corpus):
 - R FAGIOLINI SURG 450G -> Fagiolini surgelati (sicuro)
 - R PISELLI FINISS1MI -> Piselli finissimi
 - R PISELLI FINISSIMI -> Piselli finissimi
-- R OLIVE VERDI DENOCC -> Olive verdi denocciolate
+- R OLIVE VERDI DENOCC -> Olive verdi denocciolate (sicuro)
 - R PANE CASERECCIO -> Pane casereccio (sicuro)
