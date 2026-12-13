@@ -771,3 +771,19 @@ quelle tecniche del coordinatore.
 - **Nel laboratorio:** con "Usa i modelli addestrati" e un file di modello scelto, il nome lo scrive il modello; se
   non corrisponde alle lettere della riga (`NameCheck`) è scartato e risponde l'espansore. La categoria resta al
   classificatore.
+
+## 2026-12-13 Catalogo dei prodotti per i nomi (laboratorio)
+
+- **Perché:** due addestramenti di Gemma 3 270M hanno dato nomi al livello dell'espansore (circa 7 su 11) a un costo
+  mille volte più alto, e con nomi inventati: il modello non sa quali prodotti esistono. Alessio ha scelto di provare
+  prima la ricerca della riga tra i prodotti veri.
+- **Come:** `ProductCatalog` (core) tiene i ~96 mila prodotti con nome italiano di Open Food Facts e famiglia, più i
+  tipi della lista dei non alimentari (`scontrini-product-names.bin`, circa 1 MB, generato da "Tabella prodotti").
+  Cerca il prodotto le cui parole corrispondono a tutte le parole della riga insieme e in ordine (inizio della parola,
+  consonanti, una lettera letta male), con la marca in qualunque punto; solo la prima parola può non corrispondere
+  (marca sconosciuta al database). "Sicuro" quando il punteggio è alto, nessuna parola stampabile manca e nessun altro
+  prodotto si avvicina. `ProductScorer` contiene il punteggio.
+- **Nel laboratorio:** il nome lo dà il catalogo quando trova un prodotto; altrimenti il modello dei nomi (se scelto),
+  poi l'espansore. Se il classificatore non è sicuro, la categoria di un prodotto sicuro del catalogo.
+- Il file è già nelle risorse di core ma l'app non lo usa ancora: l'APK cresce di circa 1 MB. Caricato occupa circa
+  60 MB di memoria e un secondo: prima di usarlo nell'app va reso più leggero (o caricato solo quando serve).

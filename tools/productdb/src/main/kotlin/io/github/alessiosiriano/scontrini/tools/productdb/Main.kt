@@ -67,7 +67,8 @@ class Product(
 
 /**
  * Usage: `<table output> <report output> <corpus directory> [SOURCE=path-or-url ...] [--min-food-products=N]
- * [--model=<model output>] [--names=<name words output>] [--name-pairs=<training pairs output>]`.
+ * [--model=<model output>] [--names=<name words output>] [--name-pairs=<training pairs output>]
+ * [--catalog=<product names output>]`.
  * Without overrides the exports are downloaded from the Open Facts servers. The job fails when fewer than N
  * (default 50 000) Open Food Facts products could be used.
  */
@@ -107,7 +108,11 @@ fun main(args: Array<String>) {
     val namesReport = namesPath?.let { buildNames(products, File(it), File(args[2])) }.orEmpty()
     val pairsPath = args.firstOrNull { it.startsWith(PAIRS_ARG) }?.substringAfter('=')
     val pairsReport = pairsPath?.let { writeNamePairs(products, File(it)) }.orEmpty()
-    File(args[1]).writeText(report(stats, counter, table, File(args[2])) + modelReport + namesReport + pairsReport)
+    val catalogPath = args.firstOrNull { it.startsWith(CATALOG_ARG) }?.substringAfter('=')
+    val catalogReport = catalogPath?.let { buildCatalog(products, File(it), File(args[2])) }.orEmpty()
+    File(args[1]).writeText(
+        report(stats, counter, table, File(args[2])) + modelReport + namesReport + pairsReport + catalogReport,
+    )
 }
 
 private fun open(location: String): InputStream {
@@ -259,6 +264,7 @@ private const val MIN_PRODUCTS_ARG = "--min-food-products="
 private const val MODEL_ARG = "--model="
 private const val NAMES_ARG = "--names="
 private const val PAIRS_ARG = "--name-pairs="
+private const val CATALOG_ARG = "--catalog="
 private const val MIN_FOOD_USED = 50_000
 
 // "brands" is optional: the Open Beauty Facts export has none.

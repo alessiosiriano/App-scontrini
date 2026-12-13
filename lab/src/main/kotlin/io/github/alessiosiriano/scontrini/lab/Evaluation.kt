@@ -22,6 +22,9 @@ enum class Verdict {
     TO_JUDGE,
 }
 
+/** Who wrote a name with the trained models. */
+enum class NameSource { CATALOG_SURE, CATALOG, MODEL, EXPANDER }
+
 /** What the model proposed for one line. */
 data class TaskResult(
     val task: LineTask,
@@ -38,6 +41,10 @@ data class TaskResult(
     val millis: Long,
     /** The classifier's best category and its probability, also when too unsure to count. */
     val guess: String? = null,
+    /** Who wrote [writtenName], with the trained models. */
+    val nameSource: NameSource? = null,
+    /** The product catalog's best product, also when not used for the name. */
+    val catalogGuess: String? = null,
 ) {
     val name: String? get() = chosenName ?: writtenName
 
