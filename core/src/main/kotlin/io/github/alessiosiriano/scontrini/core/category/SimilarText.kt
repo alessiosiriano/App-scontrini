@@ -19,7 +19,7 @@ internal object SimilarText {
     private const val MAX_CHEAP = 3
 
     /** Pairs of letters a receipt printer and the reader mix up. */
-    private val CONFUSABLE: Set<Pair<Char, Char>> =
+    val CONFUSABLE: Set<Pair<Char, Char>> =
         listOf("EF", "IL", "IT", "OD", "OQ", "OC", "CG", "UV", "MN", "HN", "BE", "BR", "PR", "KX")
             .flatMap { listOf(it[0] to it[1], it[1] to it[0]) }
             .toSet()

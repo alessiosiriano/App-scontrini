@@ -1,13 +1,12 @@
 package io.github.alessiosiriano.scontrini.lab
 
 import io.github.alessiosiriano.scontrini.core.category.CategoryModel
+import io.github.alessiosiriano.scontrini.core.category.LineRecognizer
 import io.github.alessiosiriano.scontrini.core.category.NameExpander
 import io.github.alessiosiriano.scontrini.core.category.ProductCatalog
-import io.github.alessiosiriano.scontrini.core.category.ProductKey
+import io.github.alessiosiriano.scontrini.core.category.Recognition
 import kotlin.math.roundToInt
-
-/** Below this probability the classifier's guess is shown but counted as "non so", as the receipts app would. */
-const val CLASSIFIER_THRESHOLD = 0.8f
+import io.github.alessiosiriano.scontrini.core.category.NameSource as RecognizedName
 
 private const val PERCENT = 100
 
@@ -17,14 +16,16 @@ class TrainedModels(
     val expander: NameExpander,
     val nameModel: Answerer? = null,
     val catalog: ProductCatalog? = null,
-)
+) {
+    val recognizer = LineRecognizer(categories, expander, catalog)
+}
 
 /**
- * Asks the trained models about one line: the category classifier when the line has no category today, and for a
- * name, in order: the product the catalog recognises, the language model trained for names (if loaded, see
- * `tools/colab`), the word expander. When the classifier is unsure, a sure catalog
- * product gives the category. The classifier's guess is mapped to the user's category the same way the built-in
- * dictionary is; the guess and its probability are kept in [TaskResult.guess] also when it is too unsure to count.
+ * Asks the trained models about one line through the same [LineRecognizer] the private yardstick measures (catalog,
+ * classifier, expander: data only). The language model trained for names (if loaded, see `tools/colab`) is asked only
+ * when the catalog recognised no product, before the expander. The category is mapped to the user's category the same
+ * way the built-in dictionary is; the classifier's guess and its probability are kept in [TaskResult.guess] also when
+ * too unsure to count.
  */
 fun LineTask.classify(
     models: TrainedModels,
@@ -32,20 +33,13 @@ fun LineTask.classify(
     clock: () -> Long,
 ): TaskResult {
     val start = clock()
-    val prediction = if (askCategory) models.categories.predict(ProductKey.of(line.printed)) else null
-    val guessed = prediction?.let { data.defaults[it.category]?.let(data::category) }
-    val product = if (askName || askCategory) models.catalog?.match(line.printed) else null
-    val fromCatalog =
-        product?.takeIf { it.sure && askCategory }?.category?.let {
-            data.defaults[it]?.let(
-                data::category,
-            )
-        }
-    val category = guessed?.takeIf { prediction.probability >= CLASSIFIER_THRESHOLD } ?: fromCatalog
-    val name = if (askName) name(models, product) else NameAnswer()
+    val recognition = models.recognizer.recognize(line.printed)
+    val category =
+        recognition.category?.takeIf { askCategory }?.let { data.defaults[it]?.let(data::category) }
+    val name = if (askName) name(models, recognition) else NameAnswer()
     val guess =
-        prediction?.let {
-            val label = guessed?.name ?: it.category.key
+        recognition.guess?.takeIf { askCategory }?.let {
+            val label = data.defaults[it.category]?.let(data::category)?.name ?: it.category.key
             "$label ${(it.probability * PERCENT).roundToInt()}%"
         }
     return TaskResult(
@@ -58,7 +52,7 @@ fun LineTask.classify(
         millis = clock() - start,
         guess = guess,
         nameSource = name.source,
-        catalogGuess = product?.name?.takeIf { it != name.written },
+        catalogGuess = recognition.product?.name?.takeIf { it != name.written },
     )
 }
 
@@ -75,17 +69,28 @@ private class NameAnswer(
  */
 private fun LineTask.name(
     models: TrainedModels,
-    product: ProductCatalog.Match?,
+    recognition: Recognition,
 ): NameAnswer {
-    if (product != null) {
-        return NameAnswer(product.name, if (product.sure) NameSource.CATALOG_SURE else NameSource.CATALOG)
-    }
+    val fromCatalog =
+        when (recognition.nameSource) {
+            RecognizedName.CATALOG_SURE -> NameSource.CATALOG_SURE
+            RecognizedName.CATALOG -> NameSource.CATALOG
+            RecognizedName.EXPANDER, null -> null
+        }
+    return if (fromCatalog != null) NameAnswer(recognition.name, fromCatalog) else modelOrExpander(models, recognition)
+}
+
+/** The language model trained for names, when it answers with a name that fits the line; else the expander. */
+private fun LineTask.modelOrExpander(
+    models: TrainedModels,
+    recognition: Recognition,
+): NameAnswer {
     val question = nameQuestion(line.printed)
     val raw = models.nameModel?.answer(question)
     val written = raw?.let(Prompts::name)
     val modelName = written?.takeIf { NameCheck.isConsistent(question.text, it) }
     val rejected = written?.takeIf { modelName == null }
-    val expanded by lazy { models.expander.expand(line.printed) }
+    val expanded = recognition.name
     return when {
         modelName != null -> NameAnswer(modelName, NameSource.MODEL, raw)
         else -> NameAnswer(expanded, NameSource.EXPANDER.takeIf { expanded != null }, raw, rejected)
