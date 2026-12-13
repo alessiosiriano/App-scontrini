@@ -1,48 +1,48 @@
-# Tabella prodotti: rapporto dell'ultima generazione (2026-12-11)
+# Tabella prodotti: rapporto dell'ultima generazione (2026-12-13)
 
 | Fonte | Righe | Vendute in Italia | Con categoria |
 |---|---|---|---|
-| Open Food Facts | 4959886 | 274859 | 124816 |
-| Open Beauty Facts | 82621 | 1972 | 1972 |
-| Open Pet Food Facts | 16419 | 1431 | 1431 |
-| Open Products Facts | 51814 | 999 | 216 |
+| Open Food Facts | 4961472 | 274893 | 126567 |
+| Open Beauty Facts | 82896 | 1975 | 1975 |
+| Open Pet Food Facts | 16442 | 1433 | 1433 |
+| Open Products Facts | 51886 | 1000 | 217 |
 
-Voci nella tabella: 7268
+Voci nella tabella: 7303
 
 ## Prodotti per categoria e parole più frequenti
 
-- fruit_vegetables: 3524 prodotti
-  FUNGHI (550), POMODORI (503), SECCHI (365), INSALATA (232), MELE (205), BANANE (197), CAROTE (176), DATTERI (150), PORCINI (124), MOUSSE (116), MISTA (99), AVOCADO (93), ASPARAGI (83), BIOLOGICHE (81), POMODORINI (75), KIWI (71), CHAMPIGNON (68), RUCOLA (68), BABY (56), PATATA (52), FINE (52), DATTERINO (51), JULIENNE (49), GOLDEN (46), TRIFOLATI (41)
+- fruit_vegetables: 3563 prodotti
+  FUNGHI (551), POMODORI (505), SECCHI (365), INSALATA (232), MELE (208), BANANE (197), CAROTE (176), DATTERI (151), PORCINI (124), MOUSSE (116), MISTA (101), AVOCADO (98), POMODORINI (84), ASPARAGI (83), BIOLOGICHE (81), KIWI (72), CHAMPIGNON (68), RUCOLA (68), BABY (56), PATATA (52), FINE (52), DATTERINO (51), JULIENNE (49), GOLDEN (46), DATTERINI (46)
 
-- meat: 1893 prodotti
-  POLLO (630), HAMBURGER (370), COTOLETTE (119), SUINO (106), BOVINO (87), CORDON (73), BLEU (71), BOLOGNESE (68), CHICKEN (60), SCOTTONA (59), COTOLETTA (57), NDUJA (56), MANZO (47), NUGGETS (45), VITELLO (40), TARTARE (40), POLPETTE (39), TAGLIATA (34), SALSICCE (33), SOTTILISSIME (27), BEEF (25), CHIANINA (22), BUONA (22), POLPETTINE (21), POULET (20)
+- meat: 1958 prodotti
+  POLLO (633), HAMBURGER (370), COTOLETTE (119), NDUJA (109), SUINO (106), BOVINO (88), CORDON (73), BLEU (71), BOLOGNESE (68), CHICKEN (61), SCOTTONA (59), COTOLETTA (57), SPILINGA (49), MANZO (47), NUGGETS (45), VITELLO (40), TARTARE (40), POLPETTE (39), TAGLIATA (34), SALSICCE (33), SOTTILISSIME (27), BEEF (25), CHIANINA (22), BUONA (22), POLPETTINE (21)
 
-- fish: 3122 prodotti
-  FILETTI (1127), SALMONE (1051), NATURALE (418), FILETTO (260), AFFUMICATO (251), NORVEGESE (251), SGOMBRO (236), BASTONCINI (170), ALICI (157), MARE (131), ACCIUGHE (123), PESCE (101), VONGOLE (97), SCOZZESE (84), SURIMI (76), CARPACCIO (55), FISH (50), COZZE (49), SELVAGGIO (48), FILETS (37), POLPO (35), TROTA (33), PACIFICO (30), GAMBERETTI (29), FISHBURGER (29)
+- fish: 3220 prodotti
+  FILETTI (1131), SALMONE (1116), NATURALE (420), AFFUMICATO (287), FILETTO (261), NORVEGESE (253), SGOMBRO (241), BASTONCINI (171), ALICI (157), ACCIUGHE (132), MARE (131), VONGOLE (101), PESCE (101), SCOZZESE (99), SURIMI (76), CARPACCIO (61), SELVAGGIO (50), FISH (50), COZZE (49), FILETS (37), POLPO (35), CODE (33), TROTA (33), PACIFICO (33), GAMBERETTI (29)
 
-- cold_cuts: 4574 prodotti
-  PROSCIUTTO (1530), CRUDO (536), COTTO (518), BRESAOLA (513), SALAME (415), TACCHINO (295), PANCETTA (265), WURSTEL (255), SPECK (231), MORTADELLA (220), PETTO (214), ARROSTO (200), VALTELLINA (178), SALSICCIA (165), CUBETTI (142), MILANO (132), COPPA (119), PARMA (112), BOLOGNA (87), PURO (68), TOSCANO (66), ALTO (65), PUNTA (62), NAPOLI (57), COTECHINO (54)
+- cold_cuts: 4653 prodotti
+  PROSCIUTTO (1551), CRUDO (548), COTTO (519), BRESAOLA (514), SALAME (415), TACCHINO (298), PANCETTA (280), SPECK (261), WURSTEL (255), MORTADELLA (222), PETTO (214), ARROSTO (200), VALTELLINA (179), SALSICCIA (165), CUBETTI (144), MILANO (132), PICCANTE (131), COPPA (119), PARMA (112), ALTO (95), BOLOGNA (89), TOSCANO (71), PURO (68), PUNTA (62), NAPOLI (57)
 
-- dairy_eggs: 18774 prodotti
-  YOGURT (2943), LATTE (2839), MOZZARELLA (1294), GRANA (1276), UOVA (1138), PADANO (1088), FORMAGGIO (963), INTERO (811), RICOTTA (796), BURRO (709), BIANCO (674), PARMIGIANO (653), PANNA (605), REGGIANO (605), FRESCO (546), BEVANDA (492), BUFALA (457), FRESCHE (456), PARZIALMENTE (406), MAGRO (398), STRACCHINO (370), GRECO (335), FIOR (325), MILK (315), SOIA (309)
+- dairy_eggs: 19193 prodotti
+  YOGURT (2969), LATTE (2902), MOZZARELLA (1294), GRANA (1276), UOVA (1144), PADANO (1088), FORMAGGIO (972), BURRO (875), INTERO (812), RICOTTA (798), BIANCO (686), PANNA (658), PARMIGIANO (653), REGGIANO (605), FRESCO (566), BEVANDA (492), BUFALA (457), FRESCHE (456), PARZIALMENTE (406), MAGRO (398), FRESCA (381), STRACCHINO (370), GRECO (339), FIOR (326), MILK (316)
 
-- bread_pasta_rice: 19429 prodotti
-  RISO (1964), PASTA (1601), PIZZA (921), PANE (915), INTEGRALI (655), MAIS (638), GRISSINI (598), GRANO (590), INTEGRALE (551), FARRO (549), TARALLI (530), GNOCCHI (517), PENNE (502), SPAGHETTI (497), PATATE (491), GALLETTE (452), RAVIOLI (419), PIADINA (397), FUSILLI (381), TORTELLINI (360), FRESCA (359), SEMOLA (348), TARALLINI (333), RIGATE (320), MARGHERITA (312)
+- bread_pasta_rice: 19563 prodotti
+  RISO (2005), PASTA (1616), PIZZA (922), PANE (917), MAIS (661), INTEGRALI (655), GRANO (607), GRISSINI (598), FARRO (561), INTEGRALE (557), TARALLI (530), GNOCCHI (517), PENNE (502), SPAGHETTI (497), PATATE (492), GALLETTE (453), RAVIOLI (419), PIADINA (397), FUSILLI (381), TORTELLINI (360), SEMOLA (349), TARALLINI (333), RIGATE (321), MARGHERITA (317), CARNE (292)
 
-- pantry: 18638 prodotti
-  OLIO (3099), TONNO (1722), FARINA (1180), PESTO (1151), SEMI (904), OLIVE (738), POMODORO (713), EXTRAVERGINE (706), SUGO (647), SALSA (630), MANDORLE (519), CECI (455), PASSATA (415), GENOVESE (412), LENTICCHIE (402), ACETO (399), FAGIOLI (397), ARACHIDI (379), ZUCCHERO (351), MAIONESE (340), ZUPPA (317), NOCI (293), PISELLI (282), ZUCCA (282), VERDURE (275)
+- pantry: 19043 prodotti
+  OLIO (3125), TONNO (1723), FARINA (1272), PESTO (1151), SEMI (926), OLIVE (758), POMODORO (721), EXTRAVERGINE (706), SUGO (650), SALSA (634), MANDORLE (526), CECI (455), ACETO (434), PASSATA (415), GENOVESE (412), MAIONESE (405), LENTICCHIE (403), FAGIOLI (399), ZUCCHERO (381), ARACHIDI (380), ZUPPA (317), NOCI (294), PISELLI (284), ZUCCA (282), VERDURE (275)
 
-- breakfast_sweets: 34648 prodotti
-  CIOCCOLATO (2210), EXTRA (1999), MIELE (1857), CREMA (1449), PANETTONE (1445), CONFETTURA (1175), BISCOTTI (979), FROLLINI (776), COLOMBA (734), CAFFE (704), CACAO (693), UOVO (670), MINI (633), FONDENTE (597), FETTE (586), GUSTO (575), FRUTTA (567), CEREALI (565), LIMONE (559), PISTACCHIO (539), AVENA (495), CLASSICO (491), CROISSANT (458), MARMELLATA (455), GRAN (425)
+- breakfast_sweets: 34964 prodotti
+  CIOCCOLATO (2215), EXTRA (2005), MIELE (1862), CREMA (1467), PANETTONE (1445), CONFETTURA (1180), BISCOTTI (980), FROLLINI (777), COLOMBA (734), CAFFE (706), CACAO (698), UOVO (675), MINI (634), FONDENTE (597), FETTE (588), GUSTO (580), FRUTTA (567), CEREALI (566), LIMONE (564), PISTACCHIO (551), CLASSICO (499), AVENA (499), CROISSANT (460), MARMELLATA (456), GRAN (427)
 
-- frozen: 6142 prodotti
-  GELATO (1089), MERLUZZO (246), BURGER (242), SPINACI (181), SORBETTO (145), CREAM (135), MELANGE (93), AMARENA (86), GAMBERI (85), CUORI (79), CONO (73), FINISSIMI (69), CONI (67), ZUCCHINE (67), STECCO (65), LEGUMES (64), BROCCOLI (61), GHIACCIOLI (60), FROZEN (60), VARIEGATO (55), TRIS (54), AFFOGATO (48), BRANZINO (48), CONTORNO (48), ORATA (46)
+- frozen: 6177 prodotti
+  GELATO (1110), MERLUZZO (246), BURGER (244), SPINACI (181), SORBETTO (146), CREAM (137), MELANGE (93), GAMBERI (91), AMARENA (86), CUORI (79), CONO (73), FINISSIMI (71), CONI (67), ZUCCHINE (67), STECCO (65), LEGUMES (64), GHIACCIOLI (62), FROZEN (62), BROCCOLI (61), VARIEGATO (55), TRIS (55), AFFOGATO (48), BRANZINO (48), CONTORNO (48), ORATA (46)
 
-- water_soft_drinks: 4979 prodotti
-  ACQUA (783), SUCCO (732), MELA (393), POLPA (388), MINERALE (347), ARANCIA (320), ZERO (281), SCIROPPO (280), ORZO (243), NETTARE (217), MIRTILLO (200), ANANAS (199), MENTA (182), COLA (160), PERA (143), BOISSON (123), ENERGY (109), SOLUBILE (104), ORANGE (99), ALOE (96), ROSSA (86), LEMON (78), SPREMUTA (78), VERA (73), FRIZZANTE (72)
+- water_soft_drinks: 5015 prodotti
+  ACQUA (783), SUCCO (733), MELA (395), POLPA (388), MINERALE (347), ARANCIA (320), ZERO (283), SCIROPPO (283), ORZO (275), NETTARE (230), MIRTILLO (205), ANANAS (202), MENTA (182), COLA (160), PERA (143), BOISSON (123), SOLUBILE (116), ENERGY (109), ORANGE (99), ALOE (96), ROSSA (86), LEMON (79), SPREMUTA (78), VERA (73), FRIZZANTE (73)
 
-- alcohol: 4606 prodotti
-  VINO (958), ROSSO (359), BIRRA (348), PROSECCO (231), GRAPPA (90), LAMBRUSCO (84), PREMIUM (79), SPUMANTE (77), ABRUZZO (76), SARDEGNA (71), LIMONCELLO (69), PINOT (65), BARBERA (61), ROSE (61), CHIANTI (60), MERLOT (60), TERRE (58), CABERNET (58), LIQUORE (54), MONTEPULCIANO (53), MOSCATO (52), ALBA (51), BIERE (51), PUGLIA (50), VALPOLICELLA (49)
+- alcohol: 4730 prodotti
+  VINO (1026), ROSSO (363), BIRRA (348), PROSECCO (231), GRAPPA (90), LAMBRUSCO (85), SPUMANTE (82), PREMIUM (80), ABRUZZO (79), SARDEGNA (72), LIMONCELLO (69), PINOT (68), MERLOT (64), CHIANTI (61), BARBERA (61), ROSE (61), CABERNET (61), TERRE (59), MONTEPULCIANO (58), LIQUORE (54), VALPOLICELLA (52), MOSCATO (52), SANGIOVESE (51), ALBA (51), BIERE (51)
 
 - household: 110 prodotti
   PIATTI (10), LAVASTOVIGLIE (7), LIQUIDE (6), TAGLIA (5), PORTA (5)
@@ -51,7 +51,7 @@ Voci nella tabella: 7268
   SHAMPOO (71), SAPONE (54), DETERGENTE (33), LIQUIDO (25), ULTRA (24), DENTIFRICIO (24), CAPELLI (22), SOLARE (22), INTIMO (21), BALSAMO (21), MANI (21), BAGNODOCCIA (20), BAGNO (20), VISO (20), CARE (20), DEODORANTE (18), DOCCIA (17), SCHIUMA (16), CORPO (15), BUCATO (15), DEODORANT (14), NEUTRO (13), HAND (13), NIVEA (12), IDRATANTE (12)
 
 - pets: 1097 prodotti
-  ALIMENT (239), COMPLET (205), COMPANINO (156), VITALIVE (120), CROCCANTINI (78), NATURAL (73), CROCCHETTE (55), GATTO (47), COMPLEMENTAIRE (45), MIGLIOR (35), CANE (35), CIBO (32), GATTI (32), EXPERT (29), CANI (24), FOOD (21), COMPLETE (20), ROYAL (20), PURINA (20), SIMPL (20), ALIMENTO (17), NATURALLY (15), TERRINE (15), AMICI (14), SUPREM (14)
+  ALIMENT (239), COMPLET (206), COMPANINO (156), VITALIVE (120), CROCCANTINI (78), NATURAL (73), CROCCHETTE (55), GATTO (47), COMPLEMENTAIRE (45), MIGLIOR (35), CANE (35), CIBO (32), GATTI (32), EXPERT (29), CANI (24), FOOD (21), COMPLETE (20), ROYAL (20), PURINA (20), SIMPL (20), ALIMENTO (17), NATURALLY (15), TERRINE (15), AMICI (14), SUPREM (14)
 
 - other: 99 prodotti
   TABACCO (11), LIBRO (7), MARLBORO (5), SIGARETTE (5)
@@ -59,48 +59,49 @@ Voci nella tabella: 7268
 ## Categorie delle fonti senza regola (le più frequenti)
 
 - Open Food Facts:
-  - en:plant-based-foods-and-beverages (6295)
-  - en:plant-based-foods (5019)
-  - en:meals (1423)
+  - en:plant-based-foods-and-beverages (6299)
+  - en:plant-based-foods (5023)
+  - en:meals (1499)
   - en:dietary-supplements (1059)
   - en:bodybuilding-supplements (609)
-  - en:meat-alternatives (578)
-  - en:sandwiches (513)
-  - en:baby-foods (494)
+  - en:meat-alternatives (582)
+  - en:sandwiches (515)
+  - en:baby-foods (502)
   - en:specific-products (359)
   - en:products-for-specific-diets (358)
-  - en:meat-analogues (291)
+  - en:meat-analogues (295)
   - en:protein-powders (263)
   - en:cereals-and-potatoes (245)
-  - en:spreads (214)
-  - en:food-additives (197)
+  - en:spreads (232)
+  - en:food-additives (208)
+  - en:prepared-salads (194)
   - en:vegetarian-patties (179)
-  - en:prepared-salads (168)
-  - en:pasta-dishes (150)
+  - en:pasta-dishes (151)
   - en:rice-dishes (143)
   - en:products-without-gluten (128)
   - en:protein-bars (120)
   - en:club-sandwiches (101)
-  - en:meals-with-fish (96)
+  - en:meals-with-fish (98)
   - en:plant-based-spreads (87)
   - en:risottos (85)
   - en:olive-tree-products (85)
   - en:cereal-based-dishes (84)
+  - en:focaccia (84)
   - en:crepes-and-pancakes (84)
   - en:festive-foods (79)
-  - en:prepared-lasagne (75)
-  - en:meals-with-meat (70)
+  - en:prepared-lasagne (76)
+  - en:salted-spreads (73)
+  - en:dried-products (72)
+  - en:meals-with-meat (71)
+  - en:fish-and-meat-and-eggs (67)
   - en:skewers (65)
-  - en:dried-products (64)
-  - en:fish-and-meat-and-eggs (64)
   - en:vegetarian-balls (63)
   - en:microwave-meals (59)
   - en:dried-products-to-be-rehydrated (55)
-  - en:salted-spreads (55)
+  - en:sushi-and-maki (55)
+  - en:pizzas-pies-and-quiches (54)
   - it:tagliolini (54)
-  - en:sushi-and-maki (54)
   - en:purees (53)
-  - en:pizzas-pies-and-quiches (52)
   - en:fish-eggs (52)
   - en:yeast (52)
   - en:vegan-products (49)
@@ -110,15 +111,14 @@ Voci nella tabella: 7268
   - en:meat-lasagnas (43)
   - en:sushis (43)
   - en:pancakes (42)
-  - en:focaccia (40)
+  - en:bee-products (41)
   - en:potato-preparations (40)
   - en:bolognese-lasagne (40)
   - en:fish-sandwiches (39)
+  - en:beverages-and-beverages-preparations (38)
+  - en:baby-milks (38)
+  - en:beverage-preparations (38)
   - en:hamburgers (38)
-  - es:ensalada-rusa (38)
-  - en:beverages-and-beverages-preparations (37)
-  - en:vegan-patties (37)
-  - en:beverage-preparations (37)
 
 - Open Products Facts:
   - en:animals-pet-supplies (12)
@@ -214,127 +214,127 @@ Righe: 46. Da assegnare: 1 senza tabella, 1 con la tabella.
 
 ## Modello delle categorie
 
-Righe di addestramento: 608035 (da 121607 prodotti, di cui 5010 non alimentari inventati da non-food-products.txt). File: 1022 KB.
+Righe di addestramento: 616565 (da 123313 prodotti, di cui 5010 non alimentari inventati da non-food-products.txt). File: 1052 KB.
 
-Prova su 10530 righe abbreviate di prodotti mai visti:
+Prova su 10616 righe abbreviate di prodotti mai visti:
 
 | Soglia | Righe con risposta | Giuste tra quelle |
 |---|---|---|
 | 0.5 | 91% | 85% |
-| 0.6 | 85% | 88% |
-| 0.7 | 79% | 90% |
-| 0.8 | 70% | 92% |
+| 0.6 | 84% | 88% |
+| 0.7 | 78% | 90% |
+| 0.8 | 69% | 92% |
 | 0.9 | 59% | 95% |
 
 Esempi (riga abbreviata: categoria vera -> modello):
 
-- MAM CASATELLA DI R: dairy_eggs -> dairy_eggs (78%)
-- MANBELLI CASATE. DI RO: dairy_eggs -> dairy_eggs (51%)
-- CONO ALLA PANN: frozen -> frozen (99%)
-- CONO ALLA PAN.: frozen -> frozen (99%)
-- GENTILIMI GENTI. PCR CON FARIN: breakfast_sweets -> breakfast_sweets (80%)
-- GENTILINI GENTII PIA: breakfast_sweets -> breakfast_sweets (71%)
-- BUITONI PIZZA RICCA: frozen -> frozen (86%)
-- PIZZ. RICC. VERDUR. GR: frozen -> frozen (76%)
-- CRACK. SALATI SFO: breakfast_sweets -> breakfast_sweets (90%)
-- CRA. SALATI SFOGL. D: breakfast_sweets -> breakfast_sweets (87%)
-- CRACKER MI5UR IPOSAL C: breakfast_sweets -> breakfast_sweets (51%)
-- CRACKE MISURA IPOSALE CON RISO: breakfast_sweets -> bread_pasta_rice (92%)
-- BIAGLUT BIAGLU FTT: bread_pasta_rice -> bread_pasta_rice (53%)
-- BIAGL BIAGLUT, FETTE T: bread_pasta_rice -> bread_pasta_rice (82%)
-- SCHAR SAVOIARDI: breakfast_sweets -> breakfast_sweets (97%)
-- SCH. SAVO: breakfast_sweets -> breakfast_sweets (85%)
-- MUL BIAN PAN BAUL.: bread_pasta_rice -> bread_pasta_rice (58%)
-- MULINO BNC, PAN BAU. A: bread_pasta_rice -> bread_pasta_rice (74%)
-- PER. GND: breakfast_sweets -> alcohol (33%)
-- PFRNIGOTTI GIANDUIA: breakfast_sweets -> breakfast_sweets (99%)
-- GRAN COLOMBA: breakfast_sweets -> breakfast_sweets (99%)
-- GRAN COLOMB: breakfast_sweets -> breakfast_sweets (98%)
-- WURS DT PETT DI TAC. P: cold_cuts -> cold_cuts (96%)
-- WURSTEL DI PTT DI TCCHN: cold_cuts -> cold_cuts (98%)
-- TOFU BIO AL NATURA.: pantry -> pantry (99%)
-- TOFU BIO AL NTRL: pantry -> pantry (99%)
-- NUS5MIX: pantry -> breakfast_sweets (52%)
-- NUSSMIX ALESTO: pantry -> pantry (79%)
-- ALESTO PNNKRN NTRBLS: pantry -> pantry (40%)
-- PINICNKERNE NATU. AL: pantry -> breakfast_sweets (43%)
-- MEDJOO. DAT. DEL: pantry -> fruit_vegetables (99%)
-- MEDJOOL DAT.: pantry -> fruit_vegetables (96%)
-- LATTE PARZIALMENTE SCREM. UHT: dairy_eggs -> dairy_eggs (99%)
-- LIDL LATTE PRZLMN SCRE.: dairy_eggs -> dairy_eggs (99%)
-- PIZ ARRABBIATA: frozen -> bread_pasta_rice (72%)
-- PIZZA ARRABBIATA ITALIAMO: frozen -> bread_pasta_rice (83%)
-- HAZELNUTS CHPPD ROA. BEL: pantry -> breakfast_sweets (51%)
-- HAZELN. CHOPPED ROASTED BLBK: pantry -> breakfast_sweets (95%)
-- SKYR AUF FRVCHT HEIDF.: dairy_eggs -> dairy_eggs (93%)
-- SKYR AUF FRUCHT HE: dairy_eggs -> dairy_eggs (90%)
-- ALESTO MIXE FRUI. AND NUT: breakfast_sweets -> breakfast_sweets (95%)
-- ALESTO MIXED FRT A: breakfast_sweets -> breakfast_sweets (71%)
-- CERT. PAM BLTT: bread_pasta_rice -> bread_pasta_rice (93%)
-- CFRTOSSA PAN BAULE: bread_pasta_rice -> bread_pasta_rice (99%)
-- NESCAF GDLD CAPP. CA: breakfast_sweets -> breakfast_sweets (99%)
-- NESCAFE, GOLD CAP.: breakfast_sweets -> breakfast_sweets (99%)
-- LIN. EXCELLENCE A: breakfast_sweets -> pets (41%)
-- LIND. EXCELL. A TOUCH OF: breakfast_sweets -> breakfast_sweets (70%)
-- BONBQNS GLFS CRO H: breakfast_sweets -> breakfast_sweets (93%)
-- HAR. BONBON. GELIF CRO: breakfast_sweets -> frozen (81%)
-- CERE EXTR. PEPI. CHOC.: breakfast_sweets -> breakfast_sweets (99%)
-- KELLOGG S CERFALES EXTR: breakfast_sweets -> breakfast_sweets (96%)
-- NAVETTES DE PROVEN.: breakfast_sweets -> pantry (31%)
-- MAVETTES DE PROVEN.: breakfast_sweets -> pantry (53%)
-- GALETTES BRTNNS SPEC: breakfast_sweets -> cold_cuts (59%)
-- GALETTES BRTNNS SPCL: breakfast_sweets -> bread_pasta_rice (69%)
-- CARREFOUR PL DE LE: frozen -> frozen (74%)
-- POELEE DE LGMS GRL: frozen -> frozen (99%)
-- PIEL DE MARA CONFI. NG: breakfast_sweets -> breakfast_sweets (73%)
-- PIEL DE NAR CON. NEG: breakfast_sweets -> alcohol (73%)
+- MAMBELLI CASATELLA D: dairy_eggs -> dairy_eggs (99%)
+- MAMBELLI CAS. DI ROM: dairy_eggs -> dairy_eggs (97%)
+- CONO ALLA PANNA ESSELUNGA: frozen -> frozen (99%)
+- ESSELUNGA CONO ALLA PAN.: frozen -> frozen (99%)
+- GEN. PIA. CON FARINA I: breakfast_sweets -> bread_pasta_rice (79%)
+- GENTILI PIACERE CO: breakfast_sweets -> breakfast_sweets (92%)
+- PIZZ. RICC VERDU. GR: frozen -> frozen (68%)
+- PIZZA RCC VERDURE GR1GLI. SURG: frozen -> frozen (99%)
+- CRACKERS 5ALATI SFQG: breakfast_sweets -> breakfast_sweets (55%)
+- CRACK SAL SFOGLIA DI G: breakfast_sweets -> breakfast_sweets (96%)
+- CRACK. MISURA IPOSAL: breakfast_sweets -> breakfast_sweets (59%)
+- CRAC MISUR. IPSL CON R: breakfast_sweets -> breakfast_sweets (81%)
+- BIAGLUT BIAGLUT, FET: bread_pasta_rice -> bread_pasta_rice (49%)
+- BIAGLUT, FETTE TOS: bread_pasta_rice -> bread_pasta_rice (62%)
+- SCHAR SAVOIARDI: breakfast_sweets -> breakfast_sweets (89%)
+- SCHAR SAVDIARDI: breakfast_sweets -> alcohol (74%)
+- NUL. BIA PAN BAULE: bread_pasta_rice -> bread_pasta_rice (89%)
+- MUIINO BIAN. PAN BLTT: bread_pasta_rice -> bread_pasta_rice (81%)
+- PERNIGOTTI GIAND.: breakfast_sweets -> breakfast_sweets (99%)
+- PERNIGOTTI GIAND.: breakfast_sweets -> breakfast_sweets (99%)
+- GRAN COL: breakfast_sweets -> breakfast_sweets (59%)
+- GRAN CLMB: breakfast_sweets -> breakfast_sweets (96%)
+- WURSTEL DI PTT DI TACC: cold_cuts -> cold_cuts (95%)
+- WURSTEL DI PET. DI TAC: cold_cuts -> cold_cuts (95%)
+- TOFU BIO AL NATURALE: pantry -> pantry (99%)
+- VEMONDO LIDL TOFU: pantry -> pantry (97%)
+- NUS. ALESTO: pantry -> pantry (53%)
+- NUSSMIX: pantry -> breakfast_sweets (48%)
+- PINI. NAT.: pantry -> bread_pasta_rice (24%)
+- PINIENKERNE NATURB: pantry -> breakfast_sweets (66%)
+- MEDJ DATES DELUXE: pantry -> fruit_vegetables (99%)
+- MEDJOOL DTS DLX: pantry -> fruit_vegetables (87%)
+- LIDL LAT PARZIA. SCREMATO UHT: dairy_eggs -> dairy_eggs (99%)
+- LATTE PARZIALMENTC SCREM: dairy_eggs -> dairy_eggs (99%)
+- ITALI. PZZ ARRABBIAT: frozen -> pantry (67%)
+- PIZZA ARRABBIATA: frozen -> bread_pasta_rice (46%)
+- HAZELNUTS CHOPPE ROASTED: pantry -> pantry (85%)
+- HAZELNUTS CHOP ROAST: pantry -> breakfast_sweets (75%)
+- SKYR AUF FRUCH. HD: dairy_eggs -> dairy_eggs (94%)
+- SKYR AVF FRUCHT HEIDELBE: dairy_eggs -> breakfast_sweets (80%)
+- MIXED FRUIT AND NU: breakfast_sweets -> bread_pasta_rice (45%)
+- ALESTD MIXED FRU1 AND NU: breakfast_sweets -> breakfast_sweets (93%)
+- CERTOSSA PAN BAUL: bread_pasta_rice -> bread_pasta_rice (99%)
+- CERTOSSA PAN 8AULET.: bread_pasta_rice -> bread_pasta_rice (99%)
+- NESCAFE, GOLD CAPPUC C: breakfast_sweets -> breakfast_sweets (99%)
+- NESCAFE, GOLD CPPCCN CAPPUCCIN: breakfast_sweets -> breakfast_sweets (99%)
+- LIN. EXCLLM A TOUC.: breakfast_sweets -> pets (72%)
+- LIND EXCELLENCE A: breakfast_sweets -> breakfast_sweets (86%)
+- HAR BONBONS GLFS CRO: breakfast_sweets -> breakfast_sweets (98%)
+- BONBONS GELI. CRCD HAR: breakfast_sweets -> frozen (99%)
+- CERE EXTRA PPTS CHOCOLAT: breakfast_sweets -> breakfast_sweets (97%)
+- KELLOGG S CEREALES E: breakfast_sweets -> breakfast_sweets (86%)
+- NAVETTES DE PROVEM.: breakfast_sweets -> cold_cuts (49%)
+- NAVCTTES DE PROV.: breakfast_sweets -> cold_cuts (80%)
+- GALETTES BRETONNES: breakfast_sweets -> breakfast_sweets (61%)
+- GALETTES BRETON. S: breakfast_sweets -> breakfast_sweets (66%)
+- POE. DE LEGUMES GRI: frozen -> frozen (98%)
+- CARREFOUR POEL. DE LEGU. GRILL: frozen -> frozen (99%)
+- PIEL DE NRNJ CONFITA: breakfast_sweets -> breakfast_sweets (40%)
+- PIEL DE NARANJA CONFIT. NEGRO: breakfast_sweets -> alcohol (60%)
 
 Scontrini di prova (core/src/test/resources/corpus):
 
 - ACQUA NATURALE 1,5L: water_soft_drinks (99%)
 - RISO CARNAROLI 1KG: bread_pasta_rice (99%)
-- PETTO DI POLLO FETT.: meat (88%)
+- PETTO DI POLLO FETT.: meat (96%)
 - YOGURT BIANCO X2: dairy_eggs (99%)
-- LATTE PS UHT 1L: dairy_eggs (95%)
+- LATTE PS UHT 1L: dairy_eggs (94%)
 - MELE GOLDEN IT: fruit_vegetables (99%)
 - INSALATA ICEBERG: fruit_vegetables (99%)
-- NS SACCHETTO COMPOST: other (94%)
+- NS SACCHETTO COMPOST: other (92%)
 - BANANE BIO EC: fruit_vegetables (99%)
-- PASSATA POMODORO 700: pantry (84%)
-- SPAGHETTI N.5: bread_pasta_rice (92%)
-- TONNO OLIO OLIVA X3: pantry (91%)
-- CAFFE MACINATO 250G: breakfast_sweets (96%)
-- FAGIOLI BORLOTTI: pantry (93%)
+- PASSATA POMODORO 700: pantry (69%)
+- SPAGHETTI N.5: bread_pasta_rice (97%)
+- TONNO OLIO OLIVA X3: pantry (81%)
+- CAFFE MACINATO 250G: breakfast_sweets (94%)
+- FAGIOLI BORLOTTI: pantry (97%)
 - DETERSIVO PIATTI: household (99%)
 - OFF.CARTA CUCINA X2: household (99%)
 - FORMAGG1O SPALM ES: dairy_eggs (99%)
-- Off.0L10 EXTRAV. 1L: pantry (84%)
+- Off.0L10 EXTRAV. 1L: pantry (92%)
 - ZUCCHER0 SEMOLATO 1KG: pantry (99%)
-- BISCOTTI SECCHI 500G: breakfast_sweets (99%)
+- BISCOTTI SECCHI 500G: breakfast_sweets (97%)
 - DFF.SAPONE LIQ.MANI: personal_care (99%)
 - SHAMP0 NUTRIENTE: personal_care (99%)
 - BISCOTTI FROLLINI: breakfast_sweets (99%)
-- FILONE INTEGRALE: bread_pasta_rice (99%)
+- FILONE INTEGRALE: bread_pasta_rice (98%)
 - SPUGNE CUCINA 3PZ-1234567: household (99%)
-- R CACCIAVITE SET RIC-7654321: other (84%)
+- R CACCIAVITE SET RIC-7654321: other (94%)
 - R ESEMPIO FARINA 00 1KG: pantry (99%)
-- R MACINATO MISTO 500G: meat (68%)
-- R ESEMPIO BISCOTTI MAIS: breakfast_sweets (52%)
-- R PROSCIUTTO COTTO FETT: cold_cuts (99%)
+- R MACINATO MISTO 500G: meat (74%)
+- R ESEMPIO BISCOTTI MAIS: breakfast_sweets (78%)
+- R PROSCIUTTO COTTO FETT: cold_cuts (96%)
 - R MOZZARELLA FDL 125G: dairy_eggs (99%)
-- R ESEMPIO LATTE P.S. 1L: dairy_eggs (58%)
-- R ZUCCHINE VASCHETTA: frozen (78%)
-- R FAGIOLINI SURG 450G: frozen (99%)
-- R PISELLI FINISS1MI: frozen (74%)
-- R PISELLI FINISSIMI: frozen (74%)
+- R ESEMPIO LATTE P.S. 1L: dairy_eggs (54%)
+- R ZUCCHINE VASCHETTA: frozen (69%)
+- R FAGIOLINI SURG 450G: frozen (96%)
+- R PISELLI FINISS1MI: frozen (77%)
+- R PISELLI FINISSIMI: frozen (77%)
 - R OLIVE VERDI DENOCC: pantry (99%)
-- R PANE CASERECCIO: bread_pasta_rice (90%)
+- R PANE CASERECCIO: bread_pasta_rice (94%)
 
 ## Nomi leggibili (espansore di parole)
 
-Parole: 7470, coppie di parole: 11497. File: 91 KB.
+Parole: 7517, coppie di parole: 11594. File: 92 KB.
 
-Prova su 3239 righe abbreviate di prodotti mai visti: nome proposto per 93%, con le parole giuste in 43% di quelli.
+Prova su 3255 righe abbreviate di prodotti mai visti: nome proposto per 93%, con le parole giuste in 42% di quelli.
 
 Esempi (riga abbreviata -> nome proposto; nome vero):
 
@@ -442,7 +442,7 @@ Scontrini di prova (core/src/test/resources/corpus):
 
 ## Esempi per addestrare il modello dei nomi
 
-323143 righe da 117875 prodotti con nome italiano e 5010 non alimentari inventati. File: 4288 KB.
+326604 righe da 119604 prodotti con nome italiano e 5010 non alimentari inventati. File: 4339 KB.
 
 - WONDE. PIS. -> Wonderful Pistachios
 - WOND PIST. -> Wonderful Pistachios
@@ -474,3 +474,91 @@ Scontrini di prova (core/src/test/resources/corpus):
 - R MELOGRANO E ARA.S. PO -> Melograno E Arancia Sparkling Pomegranate
 - MELOGR E ARAMCI S.PO -> Melograno E Arancia Sparkling Pomegranate
 - RMELOGRANO E ARANCI S -> Melograno E Arancia Sparkling
+
+## Catalogo dei prodotti (nomi riconosciuti)
+
+Prodotti: 96032. File: 995 KB.
+
+Prova su 2996 righe abbreviate di prodotti del catalogo: un prodotto per 90% (giusto in 82%), sicuro per 39% (giusto in 97%).
+
+- PENNY TON ALL OLIO DI -> Penny Tonno all'olio di oliva; Penny Tonno all'olio di
+- OFF.BENN. MAXI BIG GEL.A -> Bennet Maxi big Gelato alla vaniglia (sicuro); Bennet Maxi big Gelato alla
+- R CONAD PACCHERI PAS. -> Conad Paccheri Pasta di Gragnano (sicuro); Conad Paccheri Pasta
+- OFF.RANA SFGLVL PECORINO -> Rana Sfogliavelo pecorino e prosciutto (sicuro); Rana Sfogliavelo pecorino
+- TARTUFO BIA. ALLA PAN -> Tartufo bianco alla panna e caffè (sicuro); Tartufo bianco alla panna
+- HEINZ TOMATO KETCHUP -> Heinz Tomato Ketchup; Heinz Tomato Ketchup
+- EUROSPIN CONF. DI ALB -> Eurospin Confettura di albicocca; Eurospin Confettura di albicocca
+- R RANC -> Ranchos; Ranchos
+- R CIOCCOLATO AL LTT FR -> Cioccolato al latte Fragola (sicuro); Cioccolato al latte Fragola
+- COLOM.CLA5S. -> Colomba classica; Colomba classica
+- R JOYA SOYA VANIL DRIN -> Joya soya vanille drink (sicuro); Joya soya vanille drink
+- BRIOCHE -> La brioche; Brioche
+- FILETTA DI LAM. -> Filetta di Lamole (sicuro); Filetta di Lamole
+- RAVI ALIA RICOTTA E -> Ravioli con ricotta; Ravioli alla ricotta e
+- R SEMOLA RMCN DI GRAN -> Semola rimacinata di grano duro; Semola rimacinata di grano
+- R SCIACCIATINE CLA5SI P -> Sciacciatine classiche Prodotto (sicuro); Sciacciatine classiche Prodotto
+- GRI. -> Grissini; Grissini
+- GRANA PAD. A CUBETT -> Grana Padano Cubetti; Grana padano a cubetti
+- R CON.EXRA DI UVA FRAGO -> Confettura exra di uva fragola (sicuro); Confettura exra di uva fragola
+- NS ZAFF IN PLVR -> Zafferano in polvere (sicuro); Zafferano in polvere
+- R U BISCOTTI C/RISO -> Biscotti Con Riso; U Biscotti Con Riso
+- R MOZZA. BUFALA -> Mozzarella di bufala campana; Mozzarella bufala
+- TOVAGLIOLI -> Tovaglioli (sicuro); Tovaglioli
+- R PICOLI. -> Picolit (sicuro); Picolit
+- YOGU BFDS -> Yogurt bifidus; Yogurt bifidus
+- ACET BIANCO DI ALCL G -> Aceto bianco di alcol; Aceto bianco di alcol Gustomanno
+- GRANAROLO YOGUR CRESC -> Granarolo Yogurt crescita (sicuro); Granarolo Yogurt crescita
+- R FORNO MIOTT.CROSTATA -> Forno Miotti Crostata Nocciola (sicuro); Forno Miotti Crostata
+- EURO. RIGATO. -> Eurospin Rigatoni; Eurospin Rigatoni
+- YOGURT BNC BYO -> Yogurt bianco Byo+ (sicuro); Yogurt bianco Byo
+- R BIRRA SENZA GLVT. -> Birra senza glutine; Birra senza glutine
+- BROWN RICE CHI.KTCHP -> Brown Rice Chips Ketchup (sicuro); Brown Rice Chips Ketchup
+- R ECO 10 PIATTI -> ECO 10 piatti (sicuro); ECO 10 piatti
+- TONNO AL NATURALE -> Tonno al naturale; Tonno al naturale
+- R LIB TER. ZUPPA DI LEN -> Zuppa di lenticchie Terra e vita; Libera Terra zuppa di lenticchie
+- SALSA PRONTA PIZZUTEL -> Salsa pronta Pizzutello; Salsa Pronta Pizzutello
+- R WHISKAS PRA. -> Whiskas pranzetti; Whiskas pranzetti
+- ORZO TSTT SOLUB. -> Orzo tostato solubile; Orzo tostato solubile
+- FRESELIE MLTCRL LA C -> -; Freselle multicereali La casa
+- GRAN BVRGER P. -> -; Gran burger pollo
+
+Scontrini di prova (core/src/test/resources/corpus):
+
+- ACQUA NATURALE 1,5L -> Acqua naturale
+- RISO CARNAROLI 1KG -> Riso Carnaroli
+- PETTO DI POLLO FETT. -> Petto di pollo a fette
+- YOGURT BIANCO X2 -> Yogurt bianco
+- LATTE PS UHT 1L -> Latte uht
+- MELE GOLDEN IT -> Mele golden naturama
+- INSALATA ICEBERG -> Insalata Iceberg (sicuro)
+- NS SACCHETTO COMPOST -> Sacchetto compostabile (sicuro)
+- BANANE BIO EC -> Banane bio
+- PASSATA POMODORO 700 -> Passata di pomodoro
+- SPAGHETTI N.5 -> Spaghetti (sicuro)
+- TONNO OLIO OLIVA X3 -> Tonno Olio di Oliva
+- CAFFE MACINATO 250G -> Caffè macinato
+- FAGIOLI BORLOTTI -> Fagioli borlotti
+- DETERSIVO PIATTI -> Detersivo piatti (sicuro)
+- OFF.CARTA CUCINA X2 -> Carta cucina (sicuro)
+- FORMAGG1O SPALM ES -> Formaggio fresco spalmabile Esselunga
+- Off.0L10 EXTRAV. 1L -> Extravirgin
+- ZUCCHER0 SEMOLATO 1KG -> Zucchero semolato
+- BISCOTTI SECCHI 500G -> Biscotti secchi Petit
+- DFF.SAPONE LIQ.MANI -> -
+- SHAMP0 NUTRIENTE -> Shampoo nutriente (sicuro)
+- BISCOTTI FROLLINI -> Biscotti frollini
+- FILONE INTEGRALE -> Filone integrale
+- SPUGNE CUCINA 3PZ-1234567 -> -
+- R CACCIAVITE SET RIC-7654321 -> -
+- R ESEMPIO FARINA 00 1KG -> -
+- R MACINATO MISTO 500G -> Macinato misto
+- R ESEMPIO BISCOTTI MAIS -> Biscotti al mais e cioccolato
+- R PROSCIUTTO COTTO FETT -> Prosciutto Cotto Fette Sublimi
+- R MOZZARELLA FDL 125G -> -
+- R ESEMPIO LATTE P.S. 1L -> -
+- R ZUCCHINE VASCHETTA -> -
+- R FAGIOLINI SURG 450G -> Fagiolini Surgelati (sicuro)
+- R PISELLI FINISS1MI -> Piselli Finissimi
+- R PISELLI FINISSIMI -> Piselli Finissimi
+- R OLIVE VERDI DENOCC -> Olive verdi denocciolate
+- R PANE CASERECCIO -> Pane casereccio
