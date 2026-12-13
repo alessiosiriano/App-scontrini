@@ -479,7 +479,7 @@ Scontrini di prova (core/src/test/resources/corpus):
 
 Prodotti: 96032. File: 995 KB.
 
-Prova su 2996 righe abbreviate di prodotti del catalogo: un prodotto per 82% (giusto in 84%), sicuro per 46% (giusto in 97%).
+Prova su 2996 righe abbreviate di prodotti del catalogo: un prodotto per 84% (giusto in 84%), sicuro per 46% (giusto in 97%).
 
 - PENNY TON ALL OLIO DI -> Penny tonno all'olio di oliva; Penny Tonno all'olio di
 - OFF.BENN. MAXI BIG GEL.A -> Bennet maxi big gelato alla vaniglia (sicuro); Bennet Maxi big Gelato alla
@@ -534,7 +534,7 @@ Scontrini di prova (core/src/test/resources/corpus):
 - NS SACCHETTO COMPOST -> Sacchetto compostabile (sicuro)
 - BANANE BIO EC -> Banane bio
 - PASSATA POMODORO 700 -> Passata di pomodoro
-- SPAGHETTI N.5 -> Spaghetti n
+- SPAGHETTI N.5 -> Spaghetti
 - TONNO OLIO OLIVA X3 -> Tonno olio di oliva
 - CAFFE MACINATO 250G -> Caffè macinato
 - FAGIOLI BORLOTTI -> Fagioli borlotti (sicuro)
