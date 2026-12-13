@@ -785,4 +785,5 @@ quelle tecniche del coordinatore.
   prodotto si avvicina. `ProductScorer` contiene il punteggio.
 - **Nel laboratorio:** il nome lo dà il catalogo quando trova un prodotto; altrimenti il modello dei nomi (se scelto),
   poi l'espansore. Se il classificatore non è sicuro, la categoria di un prodotto sicuro del catalogo.
-- Il file è già nelle risorse di core ma l'app non lo usa ancora: l'APK cresce di circa 1 MB.
+- Il file è già nelle risorse di core ma l'app non lo usa ancora: l'APK cresce di circa 1 MB. Caricato occupa circa
+  60 MB di memoria e un secondo: prima di usarlo nell'app va reso più leggero (o caricato solo quando serve).

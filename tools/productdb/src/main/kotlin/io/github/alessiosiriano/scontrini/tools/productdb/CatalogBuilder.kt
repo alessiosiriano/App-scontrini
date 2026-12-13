@@ -44,7 +44,7 @@ fun buildCatalog(
                     .eachCount()
                     .maxBy { it.value }
                     .key
-            ProductCatalog.Entry(group.size, category, firstBrand(group.first().brands), name)
+            ProductCatalog.Entry(group.size, category, clean(firstBrand(group.first().brands)), clean(name))
         } + nonFoodTypes()
     val sorted = entries.sortedWith(compareByDescending<ProductCatalog.Entry> { it.count }.thenBy { it.name })
     val catalog = ProductCatalog.of(sorted)
@@ -107,6 +107,9 @@ private fun nonFoodTypes(): List<ProductCatalog.Entry> =
     }
 
 private fun firstBrand(brands: String): String = brands.substringBefore(',').trim()
+
+/** Tabs and line breaks would break the catalog's lines. */
+private fun clean(text: String): String = text.replace(Regex("[\\t\\r\\n]+"), " ").trim()
 
 private fun key(
     brand: String,

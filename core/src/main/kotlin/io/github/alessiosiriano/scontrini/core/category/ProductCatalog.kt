@@ -118,10 +118,10 @@ class ProductCatalog internal constructor(
     /** The products that hold a word fitting most of [tokens], the likeliest first. */
     private fun candidates(tokens: List<String>): List<Int> {
         val hits = HashMap<Int, Int>()
-        tokens.forEachIndexed { position, token ->
-            if (token.length < MIN_LONG_TOKEN) return@forEachIndexed
+        tokens.forEach { token ->
+            if (token.length < MIN_LONG_TOKEN) return@forEach
             val holders = HashSet<Int>()
-            words(token, last = position == tokens.lastIndex).forEach { word -> postings[word].forEach(holders::add) }
+            words(token).forEach { word -> postings[word].forEach(holders::add) }
             holders.forEach { hits.merge(it, 1, Int::plus) }
         }
         // Two-letter words are often what is left of a cut word ("RIUTIL.NI"): they need not be found.
@@ -136,19 +136,11 @@ class ProductCatalog internal constructor(
     }
 
     /** The words of the vocabulary that [token] may stand for: itself, a word it starts, or whose consonants it is. */
-    private fun words(
-        token: String,
-        last: Boolean,
-    ): List<Int> {
+    private fun words(token: String): List<Int> {
         val found = mutableListOf<Int>()
+        // Any word it starts: receipts cut words anywhere.
         var index = vocabulary.binarySearch(token).let { if (it < 0) -it - 1 else it }
-        while (index < vocabulary.size && vocabulary[index].startsWith(token)) {
-            // Any word it starts: receipts cut words anywhere, the last one most of all.
-            if (last || vocabulary[index].length - token.length <= MAX_CUT_LETTERS || token.length >= MIN_LONG_TOKEN) {
-                found += index
-            }
-            index++
-        }
+        while (index < vocabulary.size && vocabulary[index].startsWith(token)) found += index++
         if (token.length >= MIN_SKELETON && token.none { it in VOWELS }) {
             byConsonants[token.take(INDEX_LETTERS)].orEmpty().filterTo(found) {
                 consonants(vocabulary[it]).startsWith(token) && vocabulary[it].first() == token.first()
@@ -167,8 +159,8 @@ class ProductCatalog internal constructor(
     companion object {
         private const val RESOURCE = "/scontrini-product-names.bin"
         private const val INDEX_LETTERS = 2
-        private const val MAX_CUT_LETTERS = 12
         private const val MAX_BRAND_WORDS = 3
+        private val WORD = Regex("[\\p{L}0-9]+")
         private const val MAX_SCORED = 400
         private const val CUT_LENGTH = 18
         private const val SURE_SCORE = 0.9
@@ -199,7 +191,7 @@ class ProductCatalog internal constructor(
         private const val NAME_FIELD = 3
 
         internal fun pieces(text: String): List<Piece> =
-            Regex("[\\p{L}0-9]+")
+            WORD
                 .findAll(text)
                 .map {
                     Piece(

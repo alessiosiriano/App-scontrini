@@ -51,6 +51,9 @@ internal class ProductScorer(
         var firstName = -1
         var lastName = -1
         var longest = 0
+
+        /** The brand word the previous token was put on, or -1: a brand printed whole spans several tokens. */
+        var lastBrand = -1
     }
 
     /**
@@ -122,18 +125,31 @@ internal class ProductScorer(
     ): Boolean {
         val text = token.text
         val loose = token.shortened || last
+        val next = at.lastBrand + 1
         val brand =
-            if (at.brandUsed || text.length == 1) {
-                -1
-            } else {
-                entry.brandWords.indexOfFirst { it.plain == text || (loose && fits(text, it.plain)) }
+            when {
+                // "MULINO BIANCO": the next word of the brand already begun.
+                at.lastBrand >= 0 -> {
+                    next.takeIf { next < entry.brandWords.size && entry.brandWords[next].plain == text }
+                }
+
+                at.brandUsed || text.length == 1 -> {
+                    null
+                }
+
+                else -> {
+                    entry.brandWords
+                        .indexOfFirst { it.plain == text || (loose && fits(text, it.plain)) }
+                        .takeIf { it >= 0 }
+                }
             }
-        if (brand >= 0) {
+        if (brand != null) {
+            if (!at.brandUsed) at.brandFirst = at.nameMatched == 0
             at.brandUsed = true
-            at.brandFirst = at.nameMatched == 0
+            at.lastBrand = brand
             if (entry.brandWords[brand].plain == text) at.exact++
         }
-        return brand >= 0
+        return brand != null
     }
 
     /** Whether [token], which fits no word of the product, may stay out of it: a short leftover or an unknown brand. */
@@ -197,7 +213,7 @@ internal class ProductScorer(
         at: Alignment,
         moreWords: Int,
     ): String {
-        val end = endOfName(entry, at.lastName, moreWords)
+        val end = endOfName(entry, at.firstName, at.lastName, moreWords)
         val name =
             entry.name
                 .substring(entry.nameWords[at.firstName].start, entry.nameWords[end].end)
@@ -220,6 +236,7 @@ internal class ProductScorer(
     /** The last word to show: small joining words and [moreWords] more the receipt had no room for, up to a weight. */
     private fun endOfName(
         entry: ProductCatalog.Entry,
+        firstName: Int,
         lastName: Int,
         moreWords: Int,
     ): Int {
@@ -234,6 +251,8 @@ internal class ProductScorer(
             end++
         }
         while (end > lastName && entry.nameWords[end].plain in JOINING) end--
+        // Nor a single letter left before a number ("Spaghetti n.5" -> "Spaghetti").
+        while (end > firstName && entry.nameWords[end].plain.length == 1) end--
         return end
     }
 }
