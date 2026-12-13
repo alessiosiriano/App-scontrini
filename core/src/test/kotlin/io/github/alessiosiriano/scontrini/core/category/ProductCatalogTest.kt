@@ -57,9 +57,45 @@ class ProductCatalogTest {
     }
 
     @Test
-    fun `an unknown brand opening the line is kept, a known word fitting nothing is not`() {
+    fun `an unknown brand opening the line is kept, a word naming many products and fitting nothing is not`() {
+        val breads = (1..300).map { entry("Pane tipo $it", category = DefaultCategory.BREAD_PASTA_RICE) }
+        val withBread = ProductCatalog.of(breads + entry("Lenticchie giganti", category = DefaultCategory.PANTRY))
+
         assertEquals("Consilia prosciutto crudo disossato", catalog.match("R CONSILIA PROSC.CRUDO DISOSSA")?.name)
-        assertNull(catalog.match("LENTICCHIE PANE GIGANTI"))
+        assertNull(withBread.match("LENTICCHIE PANE GIGANTI"))
+    }
+
+    @Test
+    fun `one word the product's name leaves out is allowed, but the match is not sure`() {
+        val wines = ProductCatalog.of(listOf(entry("Prosecco superiore", "Valdo", category = DefaultCategory.ALCOHOL)))
+        val match = checkNotNull(wines.match("VALDO PROSECCO SUPER MARCA"))
+
+        assertEquals("Valdo prosecco superiore", match.name)
+        assertFalse(match.sure)
+        // Not the start of another word, though: "SUPERFI" may be what tells two products apart.
+        val rice = ProductCatalog.of(listOf(entry("Riso carnaroli", "Consilia"), entry("Riso superfino arborio")))
+        assertEquals("Consilia riso superfino arborio", rice.match("R CONSILIA RISO SUPERFI")?.name)
+    }
+
+    @Test
+    fun `letters the reader confuses are put right`() {
+        assertEquals("Frosta filetti di platessa", catalog.match("R EROSTA FILEITI PLATESS")?.name)
+        assertFalse(checkNotNull(catalog.match("R EROSTA FILEITI PLATESS")).sure)
+    }
+
+    @Test
+    fun `odd capitals and misspellings of the databases are tidied`() {
+        val odd =
+            ProductCatalog.of(
+                listOf(
+                    entry("Cuori di filetti", "FRoSTA", category = DefaultCategory.FROZEN),
+                    entry("Pollo grigliatp"),
+                ) +
+                    (1..20).map { entry("Tacchino grigliato $it") },
+            )
+
+        assertEquals("Frosta cuori di filetti", odd.match("FROSTA CUORI FILETTI")?.name)
+        assertEquals("Pollo grigliato", odd.match("POLLO GRIGLIATP")?.name)
     }
 
     @Test

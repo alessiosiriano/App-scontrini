@@ -35,6 +35,15 @@ class NameExpander internal constructor(
     private val byConsonants: Map<String, List<Candidate>> =
         all.groupBy { word -> word.plain.filter { it !in VOWELS }.take(INDEX_LETTERS) }
 
+    /** How many product names hold [word], however written: "bio" many, "pat" (a cut word) few. */
+    fun namesWith(word: String): Int = countsByPlain[plain(word)] ?: 0
+
+    private val countsByPlain: Map<String, Int> by lazy {
+        HashMap<String, Int>().also { counts ->
+            words.forEach { (word, count) -> counts.merge(plain(word), count, Int::plus) }
+        }
+    }
+
     private class Candidate(
         val written: String,
         val plain: String,
@@ -178,6 +187,15 @@ class NameExpander internal constructor(
             pairs: Map<String, Int>,
         ): NameExpander = NameExpander(words, pairs)
 
+        /** "0L10" is "OLIO" read badly: letters and only digits that look like letters, long enough to be a word. */
+        private fun misreadWord(raw: String): Boolean {
+            val text = raw.trimEnd('.')
+            return text.length >= MIN_SKELETON + 1 && text.any(Char::isLetter) &&
+                text.all { it.isLetter() || it in LETTER_LIKE_DIGITS }
+        }
+
+        private const val LETTER_LIKE_DIGITS = "0158"
+
         /** Upper case without accents, as the receipt prints it. */
         fun plain(word: String): String =
             Normalizer
@@ -199,8 +217,10 @@ class NameExpander internal constructor(
                 .findAll(plainLine)
                 .map { it.value }
                 // "125G" and "1KG" are weights, "0LIO" is "OLIO" read badly.
-                .filter { raw -> raw.count(Char::isLetter) > raw.count(Char::isDigit) && !QUANTITY.matches(raw) }
-                .map { raw ->
+                .filter { raw ->
+                    (raw.count(Char::isLetter) > raw.count(Char::isDigit) || misreadWord(raw)) &&
+                        !QUANTITY.matches(raw)
+                }.map { raw ->
                     val text = OcrText.words(raw).joinToString("")
                     Token(text, raw.endsWith('.') || (text.length >= MIN_SKELETON && text.none { it in VOWELS }))
                 }.filter { (it.text.length >= MIN_WORD || (initials && it.shortened)) && it.text !in NOT_NAMES }

@@ -787,3 +787,29 @@ quelle tecniche del coordinatore.
   poi l'espansore. Se il classificatore non è sicuro, la categoria di un prodotto sicuro del catalogo.
 - Il file è già nelle risorse di core ma l'app non lo usa ancora: l'APK cresce di circa 1 MB. Caricato occupa circa
   60 MB di memoria e un secondo: prima di usarlo nell'app va reso più leggero (o caricato solo quando serve).
+
+## 2026-12-13 Riconoscimento solo con i dati, misurato su un metro fisso (laboratorio 9)
+
+- **Perché:** Alessio vuole sapere fin dove arrivano le soluzioni basate sui dati, riducendo al minimo l'IA, prima di
+  portare il catalogo nell'app (scelta B del piano `piani/piano-dati-al-massimo.md`).
+- **Metro:** nell'archivio privato (`MetroTest`, `metro/righe-attese.tsv`) 120 righe vere con le parole che il nome
+  giusto deve contenere, un nome d'esempio, la categoria e l'IVA stampata. Ogni modifica si misura lì; il test fallisce
+  solo se un nome segnato "sicuro" è sbagliato.
+- **Catalogo più tollerante:** una parola della riga che il nome del prodotto non ha è ammessa (costa molto, toglie il
+  "sicuro") se è una parola piccola di unione, una parola intera rara nei nomi ("MARCA", "UHT") o una parola che il
+  catalogo non conosce; mai l'inizio di una parola nota ("SUPERFI" distingue due risi). Lettere che il lettore confonde
+  (le coppie di `SimilarText`, al massimo due per parola) e cifre al posto di lettere ("0L10") vengono corrette quando la
+  parola così com'è non esiste. Le maiuscole strane delle marche ("FRoSTA") e le parole dei database scritte male (rare,
+  a una lettera da una molto più comune: "grigliatp") vengono sistemate nel nome mostrato.
+- **Sicuro:** punteggio di almeno 0,75, nessuna parola saltata, nessuna parola lasciata fuori o corretta, e nessun altro
+  prodotto vicino che si legga diversamente (prodotti che aggiungono solo parole in fondo dicono la stessa cosa).
+- **`LineRecognizer` (core):** unico punto che mette insieme catalogo, classificatore ed espansore, usato dal metro e
+  dal laboratorio (poi dall'app). Categoria: prodotto sicuro del catalogo, poi prodotto del catalogo con cui il
+  classificatore concorda, poi classificatore da solo sopra 0,8. Il nome dell'espansore perde l'ultimo pezzo di una o
+  due lettere (o di tre, se raro nei nomi): è quanto resta di una parola tagliata ("Divella ditalini pat").
+- **Misura (metro, 120 righe):** catalogo da 56 a 73 righe trovate (3 sbagliate), sicure da 21 a 33 (0 sbagliate);
+  nomi con le parole giuste da 98 a 104, puliti da 70 a 79; categorie da 79 giuste / 9 sbagliate / 32 "non so" a
+  85 / 12 / 23 (gli sbagli in più sono quasi tutti pesce/surgelati, da confermare con Alessio).
+- **Scartato: aliquota IVA della riga.** Misurata con pesi "morbidi" (22% poco probabile per alimenti freschi, 4% per
+  non alimentari): sulle righe vere non migliora (gli errori rimasti sono tra categorie con la stessa IVA) e i dati sono
+  rumorosi (albume al 22%, guanti al 5%). Non aggiunta al parser.

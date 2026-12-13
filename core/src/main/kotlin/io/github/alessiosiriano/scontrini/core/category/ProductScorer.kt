@@ -18,16 +18,30 @@ private const val TAIL_COST = 0.03
 private const val MAX_TAIL = 10
 private const val POPULARITY = 0.05
 private const val MORE_WORDS = 1
+private const val EXTRA_COST = 1.5
+private const val LOOSE_COST = 0.3
+
+/** A word of a name held by at most this many names, next to a far more common spelling, is a typo ("grigliatp"). */
+private const val RARE_SPELLING = 2
+private const val COMMON_SPELLING = 20
+private const val MIN_RESPELL = 5
+private const val JOINING_EXTRA_COST = 0.1
+private const val MAX_EXTRA = 1
+
+/** A word printed on the line but missing from a product's name may be left out only if names seldom hold it. */
+private const val EXTRA_MAX_IN_NAMES = 300
 private val QUANTITY = Regex("[0-9]+(?:G|GR|KG|ML|CL|L|LT|PZ|X)")
 private val JOINING =
     setOf("DI", "DA", "DEL", "DELLA", "DELLE", "DEI", "AL", "ALLA", "ALLE", "AI", "A", "E", "CON", "IN", "IL", "LA")
 
 /** A product that fits a line: its readable name, its category, its score, and whether printed words are missing. */
-internal class Scored(
+internal data class Scored(
     val name: String,
     val category: DefaultCategory?,
     val score: Double,
     val gaps: Boolean,
+    /** A word of the line was left out of the product. */
+    val extra: Boolean = false,
 )
 
 /**
@@ -37,6 +51,8 @@ internal class Scored(
 internal class ProductScorer(
     private val nameCounts: Map<String, Int>,
     private val brandCounts: Map<String, Int>,
+    /** Whether no word of the catalog is, or starts with, a token: a word it cannot read at all. */
+    private val unknown: (String) -> Boolean = { false },
 ) {
     /** How the words of a line fall on the words of a product. */
     private class Alignment {
@@ -45,15 +61,41 @@ internal class ProductScorer(
         var brandFirst = false
         var lineBrand: String? = null
         var nameMatched = 0
+        var joiningMatched = 0
         var shortUnmatched = 0
         var skipped = 0
         var exact = 0
+
+        /** Words read with one letter wrong ("FILETTO" for "filetti"): a whole word fitting is better. */
+        var loose = 0
         var firstName = -1
         var lastName = -1
         var longest = 0
 
+        /** Words of the line in no word of the product: small joining words, or one word names seldom hold. */
+        var extra = 0
+        var joiningExtra = 0
+
         /** The brand word the previous token was put on, or -1: a brand printed whole spans several tokens. */
         var lastBrand = -1
+
+        /**
+         * Whether enough of the line fits: two words of the name, or one with a joining word read in place ("FIOR DI"
+         * cut before "latte"), or one strong word alone.
+         */
+        fun enough(): Boolean {
+            val words = nameMatched - joiningMatched
+            return words >= 2 || (words == 1 && extra == 0 && (joiningMatched > 0 || (lineBrand == null && strong())))
+        }
+
+        /** One word of the name is enough only when it is whole, a long start ("PAGNOTT"), or comes with the brand. */
+        private fun strong(): Boolean = exact > 0 || longest >= LONG_SINGLE || brandUsed
+
+        /** Words placed, less what the way they were placed costs. */
+        fun points(): Double =
+            nameMatched + (if (brandUsed) 1 else 0) - (if (lineBrand != null) UNMATCHED_COST else 0.0) -
+                SHORT_UNMATCHED_COST * shortUnmatched - SKIP_COST * skipped + EXACT_BONUS * exact -
+                EXTRA_COST * extra - JOINING_EXTRA_COST * joiningExtra - LOOSE_COST * loose
     }
 
     /**
@@ -80,16 +122,11 @@ internal class ProductScorer(
                 if (at.lastBrand == brandBefore) at.lastBrand = -1
                 placed
             }
-        val enough = at.nameMatched >= 2 || (at.nameMatched == 1 && at.lineBrand == null && strongSingle(at))
-        if (!fitted || !enough || at.shortUnmatched * 2 >= tokens.size) return null
+        if (!fitted || !at.enough() || at.shortUnmatched * 2 >= tokens.size) return null
         val tail = entry.nameWords.size - at.lastName - 1
-        val matched = at.nameMatched + (if (at.brandUsed) 1 else 0)
-        val score =
-            matched - (if (at.lineBrand != null) UNMATCHED_COST else 0.0) - SHORT_UNMATCHED_COST * at.shortUnmatched -
-                SKIP_COST * at.skipped + EXACT_BONUS * at.exact - TAIL_COST * minOf(tail, MAX_TAIL) +
-                POPULARITY * ln(entry.count.toDouble())
+        val score = at.points() - TAIL_COST * minOf(tail, MAX_TAIL) + POPULARITY * ln(entry.count.toDouble())
         val name = readable(entry, at, if (cut) MORE_WORDS else 0)
-        return Scored(name, entry.category, score / tokens.size, at.skipped > 0)
+        return Scored(name, entry.category, score / tokens.size, at.skipped > 0, at.extra > 0)
     }
 
     /**
@@ -105,6 +142,8 @@ internal class ProductScorer(
         if (ahead != null) {
             at.skipped += (at.position until ahead).count { entry.nameWords[it].plain !in JOINING }
             if (entry.nameWords[ahead].plain == text) at.exact++
+            if (!fits(text, entry.nameWords[ahead].plain)) at.loose++
+            if (text in JOINING) at.joiningMatched++
             if (at.firstName < 0) at.firstName = ahead
             at.lastName = ahead
             at.position = ahead + 1
@@ -155,7 +194,10 @@ internal class ProductScorer(
         return continues
     }
 
-    /** Whether [token], which fits no word of the product, may stay out of it: a short leftover or an unknown brand. */
+    /**
+     * Whether [token], which fits no word of the product, may stay out of it: a short leftover, an unknown brand, a
+     * joining word, or one word that names seldom hold.
+     */
     private fun unplaced(
         token: NameExpander.Token,
         first: Boolean,
@@ -172,19 +214,38 @@ internal class ProductScorer(
                 true
             }
 
+            // "SALE FINO IODATO CON": a joining word the name does not have.
+            token.text in JOINING -> {
+                at.joiningExtra++
+                true
+            }
+
+            // "VALDO PROSECCO MARCA": a word the product's name leaves out, but not one that names another
+            // product ("LENTICCHIE PANE GIGANTI" is not lentils).
+            !first && at.extra < MAX_EXTRA && mayLeaveOut(token.text) -> {
+                at.extra++
+                true
+            }
+
             else -> {
                 false
             }
         }
+
+    /**
+     * A whole word that names seldom hold ("MARCA", "UHT"), or a word the catalog cannot read at all. Not the start
+     * of a known word ("SUPERFI" may be what tells "superfino" from "carnaroli").
+     */
+    private fun mayLeaveOut(text: String): Boolean {
+        val inNames = nameCounts[text]
+        return if (inNames != null) inNames < EXTRA_MAX_IN_NAMES else text !in brandCounts && unknown(text)
+    }
 
     /** A word seldom in names, or as often in brands: "CONSILIA" may be a brand, "PANE" is not. */
     private fun looksLikeBrand(text: String): Boolean {
         val inNames = nameCounts[text] ?: 0
         return inNames < RARE_IN_NAMES || (brandCounts[text] ?: 0) * 2 >= inNames
     }
-
-    /** One word of the name is enough only when it is whole, a long start ("PAGNOTT"), or comes with the brand. */
-    private fun strongSingle(at: Alignment): Boolean = at.exact > 0 || at.longest >= LONG_SINGLE || at.brandUsed
 
     /**
      * The first word of the name from [position] on that [token] stands for, skipping at most [MAX_SKIP] words that
@@ -220,11 +281,12 @@ internal class ProductScorer(
         val name =
             entry.name
                 .substring(entry.nameWords[at.firstName].start, entry.nameWords[end].end)
-                .let(::lowerIfShouting)
+                .let(::tidyCase)
+                .let { respelled(it, nameCounts) }
                 .let(::sentenceCase)
         val brand =
             when {
-                at.brandUsed -> lowerIfShouting(entry.brand.substringBefore(',').trim())
+                at.brandUsed -> tidyCase(entry.brand.substringBefore(',').trim())
                 else -> at.lineBrand.orEmpty().lowercase()
             }
         val joined =
@@ -307,9 +369,64 @@ private fun oneEdit(
     }
 }
 
+/** [text] with words the databases misspelled put right: "grigliatp" -> "grigliato". */
+internal fun respelled(
+    text: String,
+    nameCounts: Map<String, Int>,
+): String =
+    WORD_IN_TEXT.replace(text) { found ->
+        val word = found.value
+        val plain = NameExpander.plain(word)
+        val own = nameCounts[plain] ?: 0
+        val better =
+            if (word.length >= MIN_RESPELL && own <= RARE_SPELLING) {
+                oneEditAway(plain).maxByOrNull { nameCounts[it] ?: 0 }?.takeIf {
+                    (nameCounts[it] ?: 0) >= maxOf(COMMON_SPELLING, COMMON_SPELLING * own)
+                }
+            } else {
+                null
+            }
+        when {
+            better == null -> word
+            word.first().isUpperCase() -> better.lowercase().replaceFirstChar { it.uppercase() }
+            else -> better.lowercase()
+        }
+    }
+
+/** Every word one letter changed, added or taken away from [plain] (capitals without accents). */
+private fun oneEditAway(plain: String): Sequence<String> =
+    sequence {
+        for (i in plain.indices) yield(plain.removeRange(i, i + 1))
+        for (i in 0..plain.length) {
+            for (letter in 'A'..'Z') {
+                yield(plain.substring(0, i) + letter + plain.substring(i))
+                if (i < plain.length && plain[i] != letter) {
+                    yield(plain.substring(0, i) + letter + plain.substring(i + 1))
+                }
+            }
+        }
+    }
+
 internal fun consonants(word: String): String = word.filter { it !in VOWELS }
 
-private fun lowerIfShouting(text: String): String = if (text.none { it.isLowerCase() }) text.lowercase() else text
+/**
+ * Lower case for a name written all in capitals; "FRoSTA" (capitals with a stray small letter, as some brands write
+ * themselves) becomes "Frosta". "McVitie's" and "UHT" stay.
+ */
+private fun tidyCase(text: String): String =
+    if (text.none { it.isLowerCase() }) {
+        text.lowercase()
+    } else {
+        WORD_IN_TEXT.replace(text) { found ->
+            val word = found.value
+            val shouting =
+                word.length > 2 && word.count { it.isUpperCase() } > word.count { it.isLowerCase() } &&
+                    word.any { it.isLowerCase() }
+            if (shouting) word.lowercase().replaceFirstChar { it.uppercase() } else word
+        }
+    }
+
+private val WORD_IN_TEXT = Regex("\\p{L}+")
 
 /** "Pane Bianco a Fette" -> "Pane bianco a fette": words in title case after the first; "UHT" stays. */
 private fun sentenceCase(text: String): String =
