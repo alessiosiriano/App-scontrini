@@ -6,7 +6,7 @@ package io.github.alessiosiriano.scontrini.core.category
  * model. Measured on the real lines of the private archive (see DECISIONI.md, 2026-12-13).
  *
  * The category, first that applies:
- * 1. the category of a product the catalog is sure of;
+ * 1. the category of a product the catalog is sure of, with no product of another category close;
  * 2. the category of a product the catalog found, when the classifier's first guess is the same (two independent
  *    readings agreeing);
  * 3. the classifier's guess, when it is at least [CLASSIFIER_SURE] likely;
@@ -23,12 +23,32 @@ class LineRecognizer(
         val agreeing = product?.category?.takeIf { it == guess?.category }
         val category =
             when {
-                product?.sure == true && product.category != null -> product.category to CategorySource.CATALOG_SURE
-                agreeing != null -> agreeing to CategorySource.AGREEMENT
-                guess != null && guess.probability >= CLASSIFIER_SURE -> guess.category to CategorySource.CLASSIFIER
-                else -> null
+                product?.categorySure == true && product.category != null -> {
+                    product.category to
+                        CategorySource.CATALOG_SURE
+                }
+
+                agreeing != null -> {
+                    agreeing to CategorySource.AGREEMENT
+                }
+
+                guess != null && guess.probability >= CLASSIFIER_SURE -> {
+                    guess.category to CategorySource.CLASSIFIER
+                }
+
+                else -> {
+                    null
+                }
             }
-        val expanded by lazy { expander?.expand(printed)?.let(::withoutCutTail) }
+        // Only a line as long as the receipt's name field may end with a cut word.
+        val cut = printed.trim().length >= CUT_LENGTH
+        val expanded by lazy {
+            expander
+                ?.expand(
+                    printed,
+                )?.let { if (cut) withoutCutTail(it) else it }
+                ?.ifBlank { null }
+        }
         val name =
             when {
                 product != null -> product.name to (if (product.sure) NameSource.CATALOG_SURE else NameSource.CATALOG)
@@ -47,7 +67,8 @@ class LineRecognizer(
 
     /**
      * Without a last word of two letters, or of three that names seldom hold: what remains of a word the receipt cut
-     * ("Divella ditalini pat", "Pomodorini ff"). "Uova bio" keeps "bio"; a name of one word keeps it.
+     * ("Divella ditalini pat", "Pomodorini ff") on a line that fills the receipt's name field. "Uova bio" keeps
+     * "bio"; a name of one word keeps it.
      */
     private fun withoutCutTail(name: String): String {
         val words = name.split(' ')
@@ -63,6 +84,7 @@ class LineRecognizer(
         const val CLASSIFIER_SURE = 0.8f
         private const val MAX_CUT_TAIL = 3
         private const val COMMON_TAIL = 50
+        private const val CUT_LENGTH = 18
     }
 }
 

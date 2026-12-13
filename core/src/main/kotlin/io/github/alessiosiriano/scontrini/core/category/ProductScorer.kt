@@ -31,18 +31,23 @@ private const val MAX_EXTRA = 1
 /** A word printed on the line but missing from a product's name may be left out only if names seldom hold it. */
 private const val EXTRA_MAX_IN_NAMES = 300
 private val QUANTITY = Regex("[0-9]+(?:G|GR|KG|ML|CL|L|LT|PZ|X)")
-private val JOINING =
+internal val JOINING =
     setOf("DI", "DA", "DEL", "DELLA", "DELLE", "DEI", "AL", "ALLA", "ALLE", "AI", "A", "E", "CON", "IN", "IL", "LA")
 
-/** A product that fits a line: its readable name, its category, its score, and whether printed words are missing. */
-internal data class Scored(
-    val name: String,
+/**
+ * A product that fits a line: its readable name (worked out only when asked), its category, its score, and whether
+ * printed words are missing.
+ */
+internal class Scored(
+    private val readableName: Lazy<String>,
     val category: DefaultCategory?,
     val score: Double,
     val gaps: Boolean,
     /** A word of the line was left out of the product. */
     val extra: Boolean = false,
-)
+) {
+    val name: String by readableName
+}
 
 /**
  * Scores how well a product of [ProductCatalog] fits the words of a receipt line. [nameCounts] and [brandCounts] say
@@ -51,8 +56,6 @@ internal data class Scored(
 internal class ProductScorer(
     private val nameCounts: Map<String, Int>,
     private val brandCounts: Map<String, Int>,
-    /** Whether no word of the catalog is, or starts with, a token: a word it cannot read at all. */
-    private val unknown: (String) -> Boolean = { false },
 ) {
     /** How the words of a line fall on the words of a product. */
     private class Alignment {
@@ -108,6 +111,7 @@ internal class ProductScorer(
         entry: ProductCatalog.Entry,
         tokens: List<NameExpander.Token>,
         cut: Boolean,
+        unknown: Set<String> = emptySet(),
     ): Scored? {
         val at = Alignment()
         val fitted =
@@ -117,7 +121,7 @@ internal class ProductScorer(
                     continuesBrand(entry, token.text, at) ||
                         onName(entry, token.text, at) ||
                         onBrand(entry, token, last = index == tokens.lastIndex, at) ||
-                        unplaced(token, first = index == 0, at)
+                        unplaced(token, first = index == 0, token.text in unknown, at)
                 // A brand printed whole stays together: any other word ends it.
                 if (at.lastBrand == brandBefore) at.lastBrand = -1
                 placed
@@ -125,7 +129,7 @@ internal class ProductScorer(
         if (!fitted || !at.enough() || at.shortUnmatched * 2 >= tokens.size) return null
         val tail = entry.nameWords.size - at.lastName - 1
         val score = at.points() - TAIL_COST * minOf(tail, MAX_TAIL) + POPULARITY * ln(entry.count.toDouble())
-        val name = readable(entry, at, if (cut) MORE_WORDS else 0)
+        val name = lazy { readable(entry, at, if (cut) MORE_WORDS else 0) }
         return Scored(name, entry.category, score / tokens.size, at.skipped > 0, at.extra > 0)
     }
 
@@ -201,6 +205,7 @@ internal class ProductScorer(
     private fun unplaced(
         token: NameExpander.Token,
         first: Boolean,
+        unknown: Boolean,
         at: Alignment,
     ): Boolean =
         when {
@@ -222,7 +227,7 @@ internal class ProductScorer(
 
             // "VALDO PROSECCO MARCA": a word the product's name leaves out, but not one that names another
             // product ("LENTICCHIE PANE GIGANTI" is not lentils).
-            !first && at.extra < MAX_EXTRA && mayLeaveOut(token.text) -> {
+            !first && at.extra < MAX_EXTRA && mayLeaveOut(token.text, unknown) -> {
                 at.extra++
                 true
             }
@@ -236,9 +241,12 @@ internal class ProductScorer(
      * A whole word that names seldom hold ("MARCA", "UHT"), or a word the catalog cannot read at all. Not the start
      * of a known word ("SUPERFI" may be what tells "superfino" from "carnaroli").
      */
-    private fun mayLeaveOut(text: String): Boolean {
+    private fun mayLeaveOut(
+        text: String,
+        unknown: Boolean,
+    ): Boolean {
         val inNames = nameCounts[text]
-        return if (inNames != null) inNames < EXTRA_MAX_IN_NAMES else text !in brandCounts && unknown(text)
+        return if (inNames != null) inNames < EXTRA_MAX_IN_NAMES else text !in brandCounts && unknown
     }
 
     /** A word seldom in names, or as often in brands: "CONSILIA" may be a brand, "PANE" is not. */

@@ -802,14 +802,16 @@ quelle tecniche del coordinatore.
   parola così com'è non esiste. Le maiuscole strane delle marche ("FRoSTA") e le parole dei database scritte male (rare,
   a una lettera da una molto più comune: "grigliatp") vengono sistemate nel nome mostrato.
 - **Sicuro:** punteggio di almeno 0,75, nessuna parola saltata, nessuna parola lasciata fuori o corretta, e nessun altro
-  prodotto vicino che si legga diversamente (prodotti che aggiungono solo parole in fondo dicono la stessa cosa).
+  prodotto vicino che si legga diversamente (prodotti che aggiungono solo parole in fondo dicono la stessa cosa). La
+  categoria è sicura solo se anche nessun prodotto vicino ha un'altra categoria. Due lettere corrette solo in parole di
+  almeno 6 lettere.
 - **`LineRecognizer` (core):** unico punto che mette insieme catalogo, classificatore ed espansore, usato dal metro e
   dal laboratorio (poi dall'app). Categoria: prodotto sicuro del catalogo, poi prodotto del catalogo con cui il
   classificatore concorda, poi classificatore da solo sopra 0,8. Il nome dell'espansore perde l'ultimo pezzo di una o
   due lettere (o di tre, se raro nei nomi): è quanto resta di una parola tagliata ("Divella ditalini pat").
-- **Misura (metro, 120 righe):** catalogo da 56 a 73 righe trovate (3 sbagliate), sicure da 21 a 33 (0 sbagliate);
+- **Misura (metro, 120 righe):** catalogo da 56 a 74 righe trovate (4 sbagliate), sicure da 21 a 33 (0 sbagliate);
   nomi con le parole giuste da 98 a 104, puliti da 70 a 79; categorie da 79 giuste / 9 sbagliate / 32 "non so" a
-  85 / 12 / 23 (gli sbagli in più sono quasi tutti pesce/surgelati, da confermare con Alessio).
+  84 / 13 / 23 (gli sbagli in più sono quasi tutti pesce/surgelati, da confermare con Alessio).
 - **Scartato: aliquota IVA della riga.** Misurata con pesi "morbidi" (22% poco probabile per alimenti freschi, 4% per
   non alimentari): sulle righe vere non migliora (gli errori rimasti sono tra categorie con la stessa IVA) e i dati sono
   rumorosi (albume al 22%, guanti al 5%). Non aggiunta al parser.

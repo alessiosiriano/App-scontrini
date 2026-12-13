@@ -29,13 +29,15 @@ class ProductCatalog internal constructor(
 
     /**
      * The recognised product: its readable [name], its [category], and whether it is [sure], meaning that it fits
-     * well and no other product fits nearly as well.
+     * well and no product read differently fits nearly as well; [categorySure] when also no product of another
+     * category does.
      */
     class Match(
         val name: String,
         val category: DefaultCategory?,
         val sure: Boolean,
         val score: Double,
+        val categorySure: Boolean = sure,
     )
 
     /** A word of a name, as plain capitals, and where it stands in the name. */
@@ -79,7 +81,7 @@ class ProductCatalog internal constructor(
             vocabulary.indices.groupBy { index -> consonants(vocabulary[index]).take(INDEX_LETTERS) }
     }
 
-    private val scorer = ProductScorer(nameCounts, brandCounts) { words(it).isEmpty() }
+    private val scorer = ProductScorer(nameCounts, brandCounts)
 
     val size: Int get() = products.size
 
@@ -88,13 +90,14 @@ class ProductCatalog internal constructor(
         // A scale row ("1,130 kg × 1,00 €/kg") has no name to read.
         val read =
             if (WeighedRows.isRowName(printed)) emptyList() else withoutGluedMark(NameExpander.tokens(printed, true))
-        var misread = 0
+        val fixes = read.map { token -> if (words(token.text).isEmpty()) reread(token.text) else null }
         val tokens =
-            read.map { token ->
-                val fixed = if (words(token.text).isEmpty()) reread(token.text) else null
-                if (fixed != null) misread += fixed.second
-                fixed?.let { NameExpander.Token(it.first, token.shortened) } ?: token
+            read.zip(fixes) { token, fix ->
+                fix?.let { NameExpander.Token(it.first, token.shortened) } ?: token
             }
+        val misread = fixes.sumOf { it?.second ?: 0 }
+        // Words no product holds even after a second reading: one of them may be left out of a product.
+        val unknown = tokens.filter { words(it.text).isEmpty() }.mapTo(HashSet()) { it.text }
         val ranked =
             if (tokens.none { it.text.length >= MIN_LONG_TOKEN }) {
                 emptyList()
@@ -102,17 +105,26 @@ class ProductCatalog internal constructor(
                 // Only a line as long as the receipt's name field may have lost words at the end.
                 val cut = printed.trim().length >= CUT_LENGTH
                 candidates(tokens.map { it.text })
-                    .mapNotNull { index -> scorer.score(products[index], tokens, cut) }
-                    .map { it.copy(score = it.score - MISREAD_COST * misread / tokens.size) }
+                    .mapNotNull { index -> scorer.score(products[index], tokens, cut, unknown) }
                     .sortedByDescending { it.score }
             }
-        return ranked.firstOrNull()?.let { best ->
-            // A product whose name only adds words to the best one's, or lacks some at the end, says the same.
-            val runnerUp = ranked.firstOrNull { !sameReading(it.name, best.name) }
-            val alone = runnerUp == null || best.score - runnerUp.score >= SURE_MARGIN
-            val sure = best.score >= SURE_SCORE && !best.gaps && !best.extra && misread == 0 && alone
-            Match(best.name, best.category, sure, best.score)
-        }
+        return verdict(ranked, misread)
+    }
+
+    /** The best of [ranked], and how sure it is. [misread] letters of the line were put right to find it. */
+    private fun verdict(
+        ranked: List<Scored>,
+        misread: Int,
+    ): Match? {
+        val best = ranked.firstOrNull() ?: return null
+        // A product whose name only adds words to the best one's, or lacks some at the end, says the same; for the
+        // category, only if it has the same one.
+        val runnerUp = ranked.firstOrNull { !sameReading(it.name, best.name) }
+        val otherCategory = ranked.firstOrNull { it.category != best.category }
+        val fits = best.score >= SURE_SCORE && !best.gaps && !best.extra && misread == 0
+        val sure = fits && (runnerUp == null || best.score - runnerUp.score >= SURE_MARGIN)
+        val categorySure = sure && (otherCategory == null || best.score - otherCategory.score >= SURE_MARGIN)
+        return Match(best.name, best.category, sure, best.score, categorySure)
     }
 
     /** "RFROSTA" is "R FROSTA" read without the space: the mark of a store's own products glued to an unknown word. */
@@ -132,7 +144,8 @@ class ProductCatalog internal constructor(
         if (token.length < MIN_REREAD) {
             null
         } else {
-            (1..MAX_MISREAD).firstNotNullOfOrNull { allowed ->
+            // Two letters wrong only in a long word: a short one would too easily become the start of another.
+            (1..(if (token.length >= MIN_TWICE_REREAD) MAX_MISREAD else 1)).firstNotNullOfOrNull { allowed ->
                 reread(StringBuilder(token), 0, allowed)?.let { it to allowed }
             }
         }
@@ -221,7 +234,7 @@ class ProductCatalog internal constructor(
         private const val SURE_MARGIN = 0.1
         private const val MIN_REREAD = 3
         private const val MAX_MISREAD = 2
-        private const val MISREAD_COST = 0.3
+        private const val MIN_TWICE_REREAD = 6
 
         /** Letters a receipt printer and the reader mix up, as in [SimilarText]. */
         private val CONFUSED: Map<Char, List<Char>> =
@@ -276,6 +289,4 @@ private fun sameReading(
 }
 
 private fun readingWords(name: String): List<String> =
-    ProductCatalog.pieces(name).map { it.plain }.filter { it !in READING_JOINING }
-
-private val READING_JOINING = setOf("DI", "DA", "DEL", "DELLA", "AL", "ALLA", "A", "E", "CON", "IN")
+    ProductCatalog.pieces(name).map { it.plain }.filter { it !in JOINING }
