@@ -138,7 +138,7 @@ class NameExpander internal constructor(
         }
     }
 
-    private class Token(
+    internal class Token(
         val text: String,
         val shortened: Boolean,
     )
@@ -189,7 +189,7 @@ class NameExpander internal constructor(
          * The words of a receipt line worth naming. Single letters ("R" for a store's own brand) and numbers (weights,
          * VAT) are left out. A word is shortened when a dot follows it or it has no vowels.
          */
-        private fun tokens(printed: String): List<Token> {
+        internal fun tokens(printed: String): List<Token> {
             val plainLine = plain(printed)
             return Regex("[A-Z0-9]+\\.?")
                 .findAll(plainLine)
