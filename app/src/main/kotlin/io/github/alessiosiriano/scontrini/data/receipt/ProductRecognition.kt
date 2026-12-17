@@ -16,7 +16,11 @@ internal object ProductRecognition {
 
     /** Blocks for the whole load: call it off the main thread. */
     fun load() {
-        ShippedRecognizer.warmUp()
-        loaded.value = true
+        try {
+            ShippedRecognizer.warmUp()
+            loaded.value = true
+        } catch (_: OutOfMemoryError) {
+            // A phone short of memory keeps working as before, without the catalog.
+        }
     }
 }

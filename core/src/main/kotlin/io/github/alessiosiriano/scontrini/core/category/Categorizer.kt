@@ -26,8 +26,11 @@ class Categorizer(
     private val byKey: Map<ProductKey, List<ProductRule>> = rules.groupBy { it.key }
     private val history = WordHistory(rules)
 
-    /** Receipts repeat the same products: each one is compared with every correction only once. */
-    private val cache = HashMap<Pair<ProductKey, String?>, Classification>()
+    /**
+     * Receipts repeat the same products: each one is compared with every correction only once. With [recognize] the
+     * printed text is part of the key, since the catalog reads dots and digits that [ProductKey] drops.
+     */
+    private val cache = HashMap<Triple<ProductKey, String?, String?>, Classification>()
 
     fun classify(
         description: String,
@@ -38,9 +41,8 @@ class Categorizer(
         if (WeighedRows.isRowName(description)) {
             return Classification(key, null, CategoryChoice.Suggested(DefaultCategory.FRUIT_VEGETABLES))
         }
-        return synchronized(
-            cache,
-        ) { cache.getOrPut(key to store?.lowercase()) { classifyKey(key, store, description) } }
+        val cacheKey = Triple(key, store?.lowercase(), description.takeIf { recognize != null })
+        return synchronized(cache) { cache.getOrPut(cacheKey) { classifyKey(key, store, description) } }
     }
 
     private fun classifyKey(

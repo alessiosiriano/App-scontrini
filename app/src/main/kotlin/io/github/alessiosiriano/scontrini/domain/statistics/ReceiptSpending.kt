@@ -31,7 +31,7 @@ fun Receipt.toSpending(zone: ZoneId): SpendingReceipt {
 
 private fun ReceiptLine.toSpendingItem(): SpendingItem =
     SpendingItem(
-        name = name,
+        name = stableName,
         category = category?.let { CategoryRef(it.id, it.name) },
         paid = item.paid,
         pieces = (item.quantity as? Quantity.Pieces)?.count?.takeIf { it > 0 } ?: 1,

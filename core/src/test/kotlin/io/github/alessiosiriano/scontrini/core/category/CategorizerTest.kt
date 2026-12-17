@@ -279,4 +279,39 @@ class CategorizerTest {
         assertNull(result.suggestedName)
         assertEquals(false, asked)
     }
+
+    @Test
+    fun `a scale row is never recognised`() {
+        val categorizer =
+            Categorizer(emptyList(), ProductWordTable.empty) { error("scale rows have no product to recognise") }
+
+        val result = categorizer.classify("1,130 kg × 1,00 €/kg", null)
+
+        assertEquals(CategoryChoice.Suggested(DefaultCategory.FRUIT_VEGETABLES), result.category)
+        assertNull(result.suggestedName)
+    }
+
+    @Test
+    fun `a name the user gave keeps the catalog's name away but not its category`() {
+        val categorizer =
+            Categorizer(
+                listOf(rule("CUKI VASCHETTA S/COP.", name = "Vaschette Cuki")),
+                ProductWordTable.empty,
+                recognized("Cuki vaschetta coppa", DefaultCategory.HOUSEHOLD),
+            )
+
+        val result = categorizer.classify("CUKI VASCHETTA S/COP.", null)
+
+        assertEquals("Vaschette Cuki", result.name)
+        assertNull(result.suggestedName)
+        assertEquals(CategoryChoice.Suggested(DefaultCategory.HOUSEHOLD), result.category)
+    }
+
+    @Test
+    fun `lines that differ only in dots are recognised each on its own text`() {
+        val categorizer = Categorizer(emptyList(), ProductWordTable.empty) { recognized(it, null)(it) }
+
+        assertEquals("MOZZ.FDL", categorizer.classify("MOZZ.FDL", null).suggestedName)
+        assertEquals("MOZZ FDL", categorizer.classify("MOZZ FDL", null).suggestedName)
+    }
 }

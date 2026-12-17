@@ -62,8 +62,17 @@ internal class CategoryContext(
                 suggested != null -> suggested to CategorySource.SUGGESTED
                 else -> null to null
             }
-        val name = ownName ?: classification.name ?: classification.suggestedName ?: item.description
-        return ReceiptLine(item, name, category, source, ownName)
+        val known = ownName ?: classification.name
+        val name = known ?: classification.suggestedName ?: item.description
+        return ReceiptLine(
+            item,
+            name,
+            category,
+            source,
+            ownName,
+            nameSuggested =
+                known == null && name != item.description,
+        )
     }
 
     companion object {

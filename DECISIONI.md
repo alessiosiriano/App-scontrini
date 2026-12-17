@@ -830,3 +830,7 @@ quelle tecniche del coordinatore.
   costruiscono senza, poi si ricostruiscono. Non blocca l'elenco al primo avvio (nel laboratorio 9 il primo
   caricamento sul telefono sembrava un blocco). Parole del catalogo condivise (`intern`): memoria da 58 a 39 MB.
 
+- Revisione (altro agente): le statistiche raggruppano per nome dato dall'utente o testo stampato (`stableName`), mai
+  per il nome proposto, che può cambiare con il catalogo; riscrivere il testo stampato sopra un nome proposto lo
+  rifiuta (diventa il nome della riga e viene imparato); la cache del `Categorizer` include il testo stampato quando
+  c'è il riconoscimento; senza memoria a sufficienza (`OutOfMemoryError`) l'app continua senza catalogo.

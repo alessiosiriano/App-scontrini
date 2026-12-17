@@ -64,4 +64,27 @@ class ItemDraftTest {
         assertNull(learn)
         assertNull(draft(name = "  ").correctionOf(null))
     }
+
+    @Test
+    fun `a suggested name left alone is not learned`() {
+        val suggested = line.copy(name = "Mozzarella fior di latte", nameSuggested = true)
+
+        val (edit, learn) =
+            checkNotNull(
+                draft(name = "Mozzarella fior di latte", price = EuroAmount(105)).correctionOf(suggested),
+            )
+
+        assertNull(edit.name)
+        assertNull(learn)
+    }
+
+    @Test
+    fun `typing the printed text over a suggested name rejects the suggestion`() {
+        val suggested = line.copy(name = "Mozzarella fior di latte", nameSuggested = true)
+
+        val (edit, learn) = checkNotNull(draft(name = "MOZZ FDL").correctionOf(suggested))
+
+        assertEquals("MOZZ FDL", edit.name)
+        assertEquals(LearnedCorrection("MOZZ FDL", null), learn)
+    }
 }
