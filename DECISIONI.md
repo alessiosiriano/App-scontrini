@@ -821,7 +821,7 @@ quelle tecniche del coordinatore.
 - `Categorizer` riceve il `LineRecognizer` (catalogo, classificatore, espansore) tramite `ShippedRecognizer`, con una
   cache per testo condivisa tra le ricostruzioni degli scontrini. Ordine della categoria: correzioni > dizionario e
   abitudini > parole dei database (`ProductWordTable`) > catalogo/classificatore. Sul metro privato (120 righe) con
-  la catena completa: categorie giuste da 84 a 94, sbagliate da 13 a 17 (le nuove sbagliate sono quasi tutte righe
+  la catena completa: categorie giuste da 84 a 94, sbagliate da 13 a 17 (95 e 18 con i dati Open Food Facts rigenerati il 2026-12-17; le nuove sbagliate sono quasi tutte righe
   di reparto o dubbie: MACELLERIA, GASTRONOMIA, GRANDE IMPERO, piselli surgelati). Mettere il catalogo prima della
   tabella parole peggiorava (91/20): la tabella resta prima.
 - Nomi: scelta di Alessio (2026-12-17) "tutti i nomi proposti": nome dal catalogo anche non sicuro, altrimenti
