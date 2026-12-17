@@ -815,3 +815,18 @@ quelle tecniche del coordinatore.
 - **Scartato: aliquota IVA della riga.** Misurata con pesi "morbidi" (22% poco probabile per alimenti freschi, 4% per
   non alimentari): sulle righe vere non migliora (gli errori rimasti sono tra categorie con la stessa IVA) e i dati sono
   rumorosi (albume al 22%, guanti al 5%). Non aggiunta al parser.
+
+## 2026-12-17 Riconoscimento con i dati nell'app (v0.10.0)
+
+- `Categorizer` riceve il `LineRecognizer` (catalogo, classificatore, espansore) tramite `ShippedRecognizer`, con una
+  cache per testo condivisa tra le ricostruzioni degli scontrini. Ordine della categoria: correzioni > dizionario e
+  abitudini > parole dei database (`ProductWordTable`) > catalogo/classificatore. Sul metro privato (120 righe) con
+  la catena completa: categorie giuste da 84 a 94, sbagliate da 13 a 17 (le nuove sbagliate sono quasi tutte righe
+  di reparto o dubbie: MACELLERIA, GASTRONOMIA, GRANDE IMPERO, piselli surgelati). Mettere il catalogo prima della
+  tabella parole peggiorava (91/20): la tabella resta prima.
+- Nomi: scelta di Alessio (2026-12-17) "tutti i nomi proposti": nome dal catalogo anche non sicuro, altrimenti
+  dall'espansore; mai al posto di un nome dato dall'utente.
+- Il catalogo si carica in sottofondo all'avvio (`ProductRecognition`); finché non è pronto gli scontrini si
+  costruiscono senza, poi si ricostruiscono. Non blocca l'elenco al primo avvio (nel laboratorio 9 il primo
+  caricamento sul telefono sembrava un blocco). Parole del catalogo condivise (`intern`): memoria da 58 a 39 MB.
+

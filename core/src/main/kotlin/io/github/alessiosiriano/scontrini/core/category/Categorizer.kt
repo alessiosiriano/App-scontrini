@@ -12,12 +12,16 @@ import io.github.alessiosiriano.scontrini.core.receipt.WeighedRows
  * and the newest wins among equals. Name and category are looked up separately, so fixing only the name of a
  * product keeps its learned category.
  *
- * Products never corrected get a guess: the dictionary, the user's habits, and last the words of real Italian
- * products from the open product databases ([ProductWordTable]).
+ * Products never corrected get a guess: the dictionary, the user's habits, the words of real Italian products from the
+ * open product databases ([ProductWordTable]), and last what the catalog of those products and the classifier say
+ * about the whole line ([recognize], see [LineRecognizer]; measured on the private yardstick, 2026-12-17). The
+ * name found by the catalog or the word expander is offered as [Classification.suggestedName].
  */
 class Categorizer(
     rules: List<ProductRule>,
     private val productWords: ProductWordTable = ProductWordTable.shipped,
+    /** Catalog and classifier on the printed line; `null` to leave them out. */
+    private val recognize: ((String) -> Recognition)? = null,
 ) {
     private val byKey: Map<ProductKey, List<ProductRule>> = rules.groupBy { it.key }
     private val history = WordHistory(rules)
@@ -34,29 +38,38 @@ class Categorizer(
         if (WeighedRows.isRowName(description)) {
             return Classification(key, null, CategoryChoice.Suggested(DefaultCategory.FRUIT_VEGETABLES))
         }
-        return synchronized(cache) { cache.getOrPut(key to store?.lowercase()) { classifyKey(key, store) } }
+        return synchronized(
+            cache,
+        ) { cache.getOrPut(key to store?.lowercase()) { classifyKey(key, store, description) } }
     }
 
     private fun classifyKey(
         key: ProductKey,
         store: String?,
+        description: String,
     ): Classification {
         // A line with no letters ("-2,47") says nothing about the product: no correction can match it.
-        val candidates = if (key.value.isEmpty()) emptyList() else candidatesFor(key, store)
+        if (key.value.isEmpty()) return Classification(key, null, CategoryChoice.Unassigned)
+        val candidates = candidatesFor(key, store)
         val name = candidates.firstNotNullOfOrNull { it.name }
         val learned = candidates.firstNotNullOfOrNull { it.categoryId }
-        val category = learned?.let(CategoryChoice::Learned) ?: guessed(key, name)
-        return Classification(key, name, category)
+        val recognition by lazy { recognize?.invoke(description) }
+        val category = learned?.let(CategoryChoice::Learned) ?: guessed(key, name) { recognition?.category }
+        // Every name found is offered, also when not sure (scelta di Alessio, 2026-12-17): the user corrects it.
+        val suggested = if (name == null) recognition?.name else null
+        return Classification(key, name, category, suggested)
     }
 
     /**
      * A product never corrected: a product word of the dictionary ("BISCOTTI") wins; then the user's habits, when a
      * word always went to the same category at least twice; then a brand of the dictionary ("LAVAZZA"); then a habit
-     * seen once; then the words of real products from the open product databases.
+     * seen once; then the words of real products from the open product databases; then the catalog and the
+     * classifier, when sure enough ([LineRecognizer]).
      */
     private fun guessed(
         key: ProductKey,
         name: String?,
+        recognized: () -> DefaultCategory?,
     ): CategoryChoice {
         // A corrected name is usually clearer than the receipt's abbreviation ("MOZZ.FDL").
         val words = name?.let(ProductKey::of)?.takeIf { it.value.isNotEmpty() } ?: key
@@ -64,11 +77,26 @@ class Categorizer(
         val habit = history.guess(key)
         val brand = CategoryDictionary.categoryOf(words) ?: CategoryDictionary.categoryOf(key)
         return when {
-            product != null -> CategoryChoice.Suggested(product)
-            habit != null && habit.strong -> CategoryChoice.FromHistory(habit.categoryId)
-            brand != null -> CategoryChoice.Suggested(brand)
-            habit != null -> CategoryChoice.FromHistory(habit.categoryId)
-            else -> openDatabaseGuess(words, key)?.let(CategoryChoice::Suggested) ?: CategoryChoice.Unassigned
+            product != null -> {
+                CategoryChoice.Suggested(product)
+            }
+
+            habit != null && habit.strong -> {
+                CategoryChoice.FromHistory(habit.categoryId)
+            }
+
+            brand != null -> {
+                CategoryChoice.Suggested(brand)
+            }
+
+            habit != null -> {
+                CategoryChoice.FromHistory(habit.categoryId)
+            }
+
+            else -> {
+                (openDatabaseGuess(words, key) ?: recognized())?.let(CategoryChoice::Suggested)
+                    ?: CategoryChoice.Unassigned
+            }
         }
     }
 
@@ -121,6 +149,8 @@ data class Classification(
     /** The name the user gave this product, or `null` to show the receipt's text. */
     val name: String?,
     val category: CategoryChoice,
+    /** For a product the user never named: the name of the real product the catalog found, or the expanded words. */
+    val suggestedName: String? = null,
 )
 
 sealed interface CategoryChoice {

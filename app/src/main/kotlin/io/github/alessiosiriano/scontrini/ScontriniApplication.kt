@@ -1,8 +1,10 @@
 package io.github.alessiosiriano.scontrini
 
 import android.app.Application
+import io.github.alessiosiriano.scontrini.data.receipt.ProductRecognition
 import io.github.alessiosiriano.scontrini.di.AppContainer
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class ScontriniApplication : Application() {
@@ -11,6 +13,8 @@ class ScontriniApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container.applicationScope.launch { cleanUp() }
+        // The product catalog takes a while to load on a phone: receipts are shown meanwhile, then rebuilt with it.
+        container.applicationScope.launch(Dispatchers.Default) { ignoringErrors { ProductRecognition.load() } }
     }
 
     /** Housekeeping only: if it fails it is simply tried again at the next start. */

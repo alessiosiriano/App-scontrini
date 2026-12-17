@@ -1,5 +1,6 @@
 package io.github.alessiosiriano.scontrini.data.receipt
 
+import io.github.alessiosiriano.scontrini.core.category.ShippedRecognizer
 import io.github.alessiosiriano.scontrini.data.db.CategoryDao
 import io.github.alessiosiriano.scontrini.data.db.ReadingStatus
 import io.github.alessiosiriano.scontrini.data.db.ReceiptDao
@@ -37,8 +38,10 @@ class RoomReceiptRepository(
             categoryDao.observeCategories(),
             categoryDao.observeDefaults(),
             categoryDao.observeRules(),
-            ::CategoryContext,
-        )
+            ProductRecognition.ready,
+        ) { categories, defaults, rules, ready ->
+            CategoryContext(categories, defaults, rules, ShippedRecognizer::recognize.takeIf { ready })
+        }
 
     override fun observeReceipts(): Flow<List<Receipt>> =
         combine(
