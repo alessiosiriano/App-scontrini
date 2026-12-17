@@ -4,6 +4,7 @@ import io.github.alessiosiriano.scontrini.core.category.Categorizer
 import io.github.alessiosiriano.scontrini.core.category.CategoryChoice
 import io.github.alessiosiriano.scontrini.core.category.ProductKey
 import io.github.alessiosiriano.scontrini.core.category.ProductRule
+import io.github.alessiosiriano.scontrini.core.category.Recognition
 import io.github.alessiosiriano.scontrini.core.receipt.ParsedItem
 import io.github.alessiosiriano.scontrini.data.db.CategoryDefaultEntity
 import io.github.alessiosiriano.scontrini.data.db.CategoryEntity
@@ -17,6 +18,8 @@ internal class CategoryContext(
     categories: List<CategoryEntity>,
     defaults: List<CategoryDefaultEntity>,
     rules: List<ProductRuleEntity>,
+    /** Catalog and classifier on the printed line ([ProductRecognition]), `null` while they are not loaded. */
+    recognize: ((String) -> Recognition)? = null,
 ) {
     val categories: List<Category> = categories.map { Category(it.id, it.name, it.position) }
     private val byId = this.categories.associateBy { it.id }
@@ -33,6 +36,7 @@ internal class CategoryContext(
                     it.updatedAtEpochMs,
                 )
             },
+            recognize = recognize,
         )
 
     /** Name and category of one item. A category that no longer exists counts as not chosen. */
@@ -58,8 +62,17 @@ internal class CategoryContext(
                 suggested != null -> suggested to CategorySource.SUGGESTED
                 else -> null to null
             }
-        val name = ownName ?: classification.name ?: item.description
-        return ReceiptLine(item, name, category, source, ownName)
+        val known = ownName ?: classification.name
+        val name = known ?: classification.suggestedName ?: item.description
+        return ReceiptLine(
+            item,
+            name,
+            category,
+            source,
+            ownName,
+            nameSuggested =
+                known == null && name != item.description,
+        )
     }
 
     companion object {

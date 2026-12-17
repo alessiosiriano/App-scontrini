@@ -268,8 +268,9 @@ class ProductCatalog internal constructor(
             WORD
                 .findAll(text)
                 .map {
+                    // The same few thousand words repeat across 96 thousand names: one copy of each saves memory.
                     Piece(
-                        NameExpander.plain(it.value),
+                        NameExpander.plain(it.value).intern(),
                         it.range.first,
                         it.range.last + 1,
                     )

@@ -33,7 +33,15 @@ data class ReceiptLine(
     val categorySource: CategorySource?,
     /** The name the user gave this very line, if any: it is kept when the product is renamed elsewhere. */
     val ownName: String? = null,
-)
+    /** [name] was found in the catalog of real products, or by the word expander: the user never gave it. */
+    val nameSuggested: Boolean = false,
+) {
+    /**
+     * The name statistics group this product by: the user's, or the printed text. A suggested name may change with
+     * the catalog (and is not there at all until the catalog is loaded), so it would split or merge products.
+     */
+    val stableName: String get() = if (nameSuggested) item.description else name
+}
 
 enum class CategorySource {
     /** Chosen by the user on this very line. */

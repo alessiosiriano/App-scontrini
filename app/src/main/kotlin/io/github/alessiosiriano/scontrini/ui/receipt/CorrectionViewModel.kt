@@ -99,7 +99,9 @@ internal fun ItemDraft.correctionOf(line: ReceiptLine?): Pair<ItemEdit, LearnedC
     val typed = name.trim()
     val printed = line?.item?.description ?: typed
     if (printed.isEmpty()) return null
-    val newName = typed.takeIf { it.isNotEmpty() && it != printed && it != line?.name }
+    // Typing the printed text back over a suggested name rejects the suggestion: it is kept and learned as the name.
+    val rejectsSuggestion = line?.nameSuggested == true && typed == printed
+    val newName = typed.takeIf { it.isNotEmpty() && (it != printed || rejectsSuggestion) && it != line?.name }
     val newCategory = categoryId?.takeIf { it != line?.category?.id }
     val keptCategory = line?.category?.id?.takeIf { line.categorySource == CategorySource.OWN }
     val edit =

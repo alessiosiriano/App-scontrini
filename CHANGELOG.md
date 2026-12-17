@@ -2,6 +2,21 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## v0.10.0 — 2026-12-17
+
+Non modifica il database.
+
+- **Nomi e categorie dai prodotti veri**: per le righe che non hai mai corretto l'app cerca il prodotto tra circa
+  96.000 prodotti venduti in Italia (Open Food Facts) e chiede al classificatore addestrato, gli stessi del
+  laboratorio 9. Se lo trova, mostra il nome per esteso ("Consilia tonno al naturale" invece di "R CONSILIA TONNO NAT.
+  2") anche quando non è sicuro; altrimenti scioglie le abbreviazioni parola per parola. La categoria arriva da qui
+  solo quando dizionario, tue abitudini e parole dei database non bastano. Nei dettagli della riga resta il testo
+  stampato. Le tue correzioni vincono sempre. Tutto sul telefono, niente internet.
+- **Vale anche per gli scontrini già salvati**: nomi e categorie proposti si calcolano quando apri l'app; nel database
+  non cambia niente e le righe sistemate da te restano come sono.
+- Il catalogo si prepara da solo all'avvio (qualche secondo, di più la prima volta dopo l'installazione): nel
+  frattempo gli scontrini si vedono come prima e si aggiornano appena è pronto.
+
 ## v0.9.0 — 2026-12-09
 
 Non modifica il database.

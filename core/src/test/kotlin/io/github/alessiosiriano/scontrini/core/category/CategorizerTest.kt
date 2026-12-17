@@ -206,4 +206,112 @@ class CategorizerTest {
         )
         assertEquals(CategoryChoice.FromHistory(9), categorizer.classify("QWERTY STERILGARDA", null).category)
     }
+
+    private fun recognized(
+        name: String?,
+        category: DefaultCategory?,
+    ): (String) -> Recognition =
+        {
+            Recognition(
+                name,
+                name?.let { NameSource.CATALOG },
+                category,
+                category?.let { CategorySource.CLASSIFIER },
+                null,
+                null,
+            )
+        }
+
+    @Test
+    fun `a product nothing else knows gets name and category from the catalog and the classifier`() {
+        val categorizer =
+            Categorizer(
+                emptyList(),
+                ProductWordTable.empty,
+                recognized("Consilia polenta istantanea", DefaultCategory.BREAD_PASTA_RICE),
+            )
+
+        val result = categorizer.classify("R CONSILIA POLENTA ISTA", "Pewex")
+
+        assertNull(result.name)
+        assertEquals("Consilia polenta istantanea", result.suggestedName)
+        assertEquals(CategoryChoice.Suggested(DefaultCategory.BREAD_PASTA_RICE), result.category)
+    }
+
+    @Test
+    fun `the user's correction wins over the catalog`() {
+        val categorizer =
+            Categorizer(
+                listOf(rule("CAS.S.MARIA POMPEA PR", name = "Caciotta Pompea", categoryId = 3)),
+                ProductWordTable.empty,
+                recognized("Castagno maria pompea prosciutto", DefaultCategory.COLD_CUTS),
+            )
+
+        val result = categorizer.classify("CAS.S.MARIA POMPEA PR", "Pewex")
+
+        assertEquals("Caciotta Pompea", result.name)
+        assertNull(result.suggestedName)
+        assertEquals(CategoryChoice.Learned(3), result.category)
+    }
+
+    @Test
+    fun `the dictionary wins over the classifier`() {
+        val categorizer = Categorizer(emptyList(), ProductWordTable.empty, recognized(null, DefaultCategory.ALCOHOL))
+
+        assertEquals(
+            CategoryChoice.Suggested(DefaultCategory.DAIRY_EGGS),
+            categorizer.classify("LATTE ESL BIO INT1L", "Coop").category,
+        )
+    }
+
+    @Test
+    fun `a line with no letters is never recognised`() {
+        var asked = false
+        val categorizer =
+            Categorizer(emptyList(), ProductWordTable.empty) {
+                asked = true
+                recognized("Pane", DefaultCategory.BREAD_PASTA_RICE)(it)
+            }
+
+        val result = categorizer.classify("-2,47", null)
+
+        assertEquals(CategoryChoice.Unassigned, result.category)
+        assertNull(result.suggestedName)
+        assertEquals(false, asked)
+    }
+
+    @Test
+    fun `a scale row is never recognised`() {
+        val categorizer =
+            Categorizer(emptyList(), ProductWordTable.empty) { error("scale rows have no product to recognise") }
+
+        val result = categorizer.classify("1,130 kg × 1,00 €/kg", null)
+
+        assertEquals(CategoryChoice.Suggested(DefaultCategory.FRUIT_VEGETABLES), result.category)
+        assertNull(result.suggestedName)
+    }
+
+    @Test
+    fun `a name the user gave keeps the catalog's name away but not its category`() {
+        val categorizer =
+            Categorizer(
+                listOf(rule("CUKI VASCHETTA S/COP.", name = "Vaschette Cuki")),
+                ProductWordTable.empty,
+                recognized("Cuki vaschetta coppa", DefaultCategory.HOUSEHOLD),
+            )
+
+        val result = categorizer.classify("CUKI VASCHETTA S/COP.", null)
+
+        assertEquals("Vaschette Cuki", result.name)
+        assertNull(result.suggestedName)
+        assertEquals(CategoryChoice.Suggested(DefaultCategory.HOUSEHOLD), result.category)
+    }
+
+    @Test
+    fun `lines that differ only in dots are recognised each on its own text`() {
+        val categorizer = Categorizer(emptyList(), ProductWordTable.empty) { recognized(it, null)(it) }
+
+        assertEquals("MOZZ.FDL", categorizer.classify("MOZZ.FDL", null).suggestedName)
+        assertEquals("MOZZ FDL", categorizer.classify("MOZZ FDL", null).suggestedName)
+    }
 }
