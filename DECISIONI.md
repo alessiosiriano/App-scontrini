@@ -834,3 +834,23 @@ quelle tecniche del coordinatore.
   per il nome proposto, che può cambiare con il catalogo; riscrivere il testo stampato sopra un nome proposto lo
   rifiuta (diventa il nome della riga e viene imparato); la cache del `Categorizer` include il testo stampato quando
   c'è il riconoscimento; senza memoria a sufficienza (`OutOfMemoryError`) l'app continua senza catalogo.
+
+## 2026-12-20 Migliorie verso la 1.0: elenco e statistiche (v0.11.0)
+
+Scelte di Alessio del 2026-12-20 (piano con opzioni, tutte le consigliate).
+
+- **A1, statistiche con il nome mostrato.** `SpendingItem.name` è ora `ReceiptLine.name` (nome dell'utente, imparato,
+  proposto dal catalogo o testo stampato); `stableName` è stato tolto. Accettato il rischio, spiegato ad Alessio, che
+  un aggiornamento del catalogo sposti un prodotto di gruppo (i totali non cambiano). Finché il catalogo non è pronto
+  all'avvio le statistiche usano i nomi senza catalogo e si ricalcolano appena è pronto.
+- **B1, correzione dalle Statistiche.** `CorrectionRepository.saveProduct` riceve le righe del prodotto
+  (`ProductLine`: scontrino, posizione, testo stampato) come le conta la statistica (chiave `productKeyOf` del nome
+  mostrato) e, in una transazione: impara nome/categoria per ogni testo stampato e negozio (come una correzione dallo
+  scontrino) e sostituisce nome/categoria scelti a mano su quelle righe, altrimenti la correzione non si vedrebbe.
+  Una riga la cui posizione non corrisponde più al testo stampato è lasciata stare. Un `ProductCorrectionViewModel`
+  separato dalle statistiche; dopo un cambio di nome la pagina aperta segue il prodotto con il nome nuovo.
+  Scartato: aprire il modulo completo della riga (prezzo, sconto e pezzi non hanno senso per tutte le righe insieme).
+- **C1, ordine per data.** `observeReceipts` ordina per data d'acquisto (`purchaseDate`: data dello scontrino, mai dopo
+  il giorno di salvataggio, altrimenti il giorno di salvataggio, la stessa delle statistiche), poi per salvataggio.
+  Ordinamento in memoria (pochi scontrini, la data letta non è una colonna del database): niente migrazione. Il
+  titolo della riga in Home e Gestione scontrini mostra la data d'acquisto, perché l'ordine si capisca.

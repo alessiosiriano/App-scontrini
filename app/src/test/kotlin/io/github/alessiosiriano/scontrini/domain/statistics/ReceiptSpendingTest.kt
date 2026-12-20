@@ -60,6 +60,15 @@ class ReceiptSpendingTest {
     }
 
     @Test
+    fun `a suggested name is the name counted, as shown on the receipt`() {
+        val suggested = ReceiptLine(yogurt, "Yogurt greco", null, null, nameSuggested = true)
+        val receipt = receipt(parsed(null, null))
+        val details = checkNotNull(receipt.details)
+        val spending = receipt.copy(details = details.copy(lines = listOf(suggested))).toSpending(rome)
+        assertEquals(listOf("Yogurt greco"), spending.items.map { it.name })
+    }
+
+    @Test
     fun `a receipt not read has no amount and is to check`() {
         val spending = Receipt(5, savedAt, null, ReceiptReading.NothingFound).toSpending(rome)
         assertNull(spending.amount)

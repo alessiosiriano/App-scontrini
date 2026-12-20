@@ -240,7 +240,7 @@ fun RereadCorrectedDialog(
 }
 
 @Composable
-private fun CategoryField(
+internal fun CategoryField(
     categories: List<Category>,
     selectedId: Long?,
     choosing: Boolean,

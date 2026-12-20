@@ -1,6 +1,6 @@
 # Roadmap
 
-Stato aggiornato al 2026-12-09.
+Stato aggiornato al 2026-12-20.
 
 | Tappa | Contenuto | Stato |
 | --- | --- | --- |
@@ -91,6 +91,14 @@ Stato aggiornato al 2026-12-09.
 - [ ] Laboratorio 2 (scelta A di Alessio, 2026-12-09): il modello sceglie la categoria tra le sue e il nome tra i
   prodotti simili già salvati, e solo se nessuno va scrive un nome controllato; prova sui dati del suo backup con
   punteggio automatico, motore LiteRT-LM, Gemma 3 1B contro Gemma 4 E2B
+
+## Verso la 1.0 (scelte di Alessio del 2026-12-20)
+
+- [ ] v0.11.0: nomi comodi nelle Statistiche, correggere nome e categoria dalle Statistiche, scontrini in ordine di
+  data.
+- [ ] v0.12.0: spazio occupato dalle foto con avviso sopra 300 MB, "Elimina foto" in blocco con scelte rapide, "Salva
+  in galleria" dal visore, guida al primo avvio.
+- [ ] 2-3 settimane d'uso, poi una versione di sola sistemazione = 1.0. Esportazione Excel dopo la 1.0.
 
 ## Prossimi passi (scelte di Alessio del 2026-11-26)
 

@@ -12,12 +12,14 @@ import io.github.alessiosiriano.scontrini.domain.receipt.PhotoFrame
 import io.github.alessiosiriano.scontrini.domain.receipt.Receipt
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptReading
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptRepository
+import io.github.alessiosiriano.scontrini.domain.receipt.byPurchaseDate
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
+import java.time.ZoneId
 
 // One function for each operation of ReceiptRepository; storage, clock and transactions are passed in for tests.
 @Suppress("TooManyFunctions", "LongParameterList")
@@ -31,6 +33,8 @@ class RoomReceiptRepository(
     private val nowEpochMs: () -> Long = System::currentTimeMillis,
     /** Runs a block in one database transaction: pieces are rewritten all together or not at all. */
     private val inTransaction: suspend (suspend () -> Unit) -> Unit = { it() },
+    /** The phone's time zone, which turns the moment of saving into a day for receipts without a date. */
+    private val zone: () -> ZoneId = ZoneId::systemDefault,
 ) : ReceiptRepository {
     /** Categories and corrections change rarely; every receipt is rebuilt with the latest ones. */
     private val categoryContext: Flow<CategoryContext> =
@@ -52,9 +56,11 @@ class RoomReceiptRepository(
         ) { rows, items, pieces, context ->
             val itemsByReceipt = items.groupBy { it.receiptId }
             val piecesByReceipt = pieces.groupBy { it.receiptId }
-            rows.map {
-                it.toReceipt(itemsByReceipt[it.id].orEmpty(), context, piecesByReceipt[it.id].orEmpty(), photos::uriOf)
-            }
+            rows
+                .map { row ->
+                    val items = itemsByReceipt[row.id].orEmpty()
+                    row.toReceipt(items, context, piecesByReceipt[row.id].orEmpty(), photos::uriOf)
+                }.byPurchaseDate(zone())
         }.flowOn(ioDispatcher)
 
     override fun observeReceipt(id: Long): Flow<Receipt?> =

@@ -2,6 +2,21 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## v0.11.0 — 2026-12-20
+
+Non modifica il database.
+
+- **Nomi comodi nelle Statistiche**: prodotti e "Prezzo nel tempo" usano il nome che vedi nello scontrino, non più il
+  testo stampato. Lo stesso prodotto comprato in negozi diversi finisce in un'unica riga. Dopo un aggiornamento
+  qualche nome proposto può cambiare e il prodotto spostarsi di riga; i totali restano sempre gli stessi, e un nome
+  dato da te non cambia mai.
+- **Correggere un prodotto dalle Statistiche**: nella pagina di un prodotto c'è "Correggi nome e categoria". La
+  modifica vale per tutti gli scontrini dove compare (anche dove l'avevi scelta a mano) e per quelli futuri, come una
+  correzione fatta nello scontrino.
+- **Scontrini in ordine di data**: in Home e in Gestione scontrini il più recente sta in alto secondo la data stampata
+  (o quella che hai scritto). Il titolo di ogni scontrino è quella data; se la data non è stata letta restano giorno e
+  ora in cui hai salvato la foto, che decidono anche la posizione.
+
 ## v0.10.0 — 2026-12-17
 
 Non modifica il database.

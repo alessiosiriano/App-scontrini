@@ -7,6 +7,7 @@ import io.github.alessiosiriano.scontrini.core.statistics.SpendingItem
 import io.github.alessiosiriano.scontrini.core.statistics.SpendingReceipt
 import io.github.alessiosiriano.scontrini.domain.receipt.Receipt
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptLine
+import io.github.alessiosiriano.scontrini.domain.receipt.purchaseDate
 import java.time.ZoneId
 
 /**
@@ -15,12 +16,11 @@ import java.time.ZoneId
  * the day of saving is used. A receipt whose text could not be read counts as "to check", with no amount.
  */
 fun Receipt.toSpending(zone: ZoneId): SpendingReceipt {
-    val saved = createdAt.atZone(zone).toLocalDate()
-    val details = details ?: return SpendingReceipt(id, saved, null, null, emptyList(), needsReview = true)
+    val details = details ?: return SpendingReceipt(id, purchaseDate(zone), null, null, emptyList(), needsReview = true)
     val content = details.content
     return SpendingReceipt(
         id = id,
-        date = content.date?.takeUnless { it.isAfter(saved) } ?: saved,
+        date = purchaseDate(zone),
         store = content.store,
         amount = content.total ?: content.itemsSum.takeIf { content.items.isNotEmpty() },
         items = details.lines.map { it.toSpendingItem() },
@@ -31,7 +31,10 @@ fun Receipt.toSpending(zone: ZoneId): SpendingReceipt {
 
 private fun ReceiptLine.toSpendingItem(): SpendingItem =
     SpendingItem(
-        name = stableName,
+        // The name the user sees on the receipt, suggested or not (scelta A1, v0.11.0): the same product bought at
+        // different stores is counted once. A suggested name can change with an update of the catalog; the totals
+        // never do, and a name the user gives stays fixed.
+        name = name,
         category = category?.let { CategoryRef(it.id, it.name) },
         paid = item.paid,
         pieces = (item.quantity as? Quantity.Pieces)?.count?.takeIf { it > 0 } ?: 1,

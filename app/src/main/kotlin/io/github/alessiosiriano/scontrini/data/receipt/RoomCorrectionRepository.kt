@@ -13,6 +13,7 @@ import io.github.alessiosiriano.scontrini.data.db.ReceiptPieceDao
 import io.github.alessiosiriano.scontrini.domain.receipt.CorrectionRepository
 import io.github.alessiosiriano.scontrini.domain.receipt.ItemEdit
 import io.github.alessiosiriano.scontrini.domain.receipt.LearnedCorrection
+import io.github.alessiosiriano.scontrini.domain.receipt.ProductLine
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -41,6 +42,40 @@ class RoomCorrectionRepository(
             val row = edit.toEntity(id, existing?.id ?: 0, position ?: items.size)
             if (existing == null) dao.insertItems(listOf(row)) else dao.updateItem(row)
             if (learn != null) remember(receipt, edit.item.description, learn)
+        }
+    }
+
+    override suspend fun saveProduct(
+        lines: List<ProductLine>,
+        learn: LearnedCorrection,
+    ) = withContext(ioDispatcher) {
+        if (learn.name == null && learn.categoryId == null) return@withContext
+        inTransaction {
+            lines.groupBy { it.receiptId }.forEach { (receiptId, onReceipt) ->
+                val receipt = dao.receipt(receiptId) ?: return@forEach
+                onReceipt.map { it.printedText }.distinct().forEach { remember(receipt, it, learn) }
+                // Without corrections the lines follow the learned rule; corrected lines may hold their own choice.
+                if (receipt.itemsEdited) overrideOwnChoices(receiptId, onReceipt, learn)
+            }
+        }
+    }
+
+    /** A name or category chosen by hand on one of [lines] would hide the new one: it is replaced. */
+    private suspend fun overrideOwnChoices(
+        receiptId: Long,
+        lines: List<ProductLine>,
+        learn: LearnedCorrection,
+    ) {
+        val rows = dao.items(receiptId)
+        lines.forEach { line ->
+            // The screen counted positions from 0 over the stored rows; a row that no longer matches is left alone.
+            val row = rows.getOrNull(line.position)?.takeIf { it.printedText == line.printedText } ?: return@forEach
+            val updated =
+                row.copy(
+                    name = learn.name?.takeIf { row.name != null } ?: row.name,
+                    categoryId = learn.categoryId?.takeIf { row.categoryId != null } ?: row.categoryId,
+                )
+            if (updated != row) dao.updateItem(updated)
         }
     }
 
