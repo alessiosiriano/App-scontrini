@@ -34,6 +34,9 @@ class ProductCorrectionTest {
         val edit = receipts.productEdit(mozzarella)
 
         assertEquals(dairy.id, edit?.categoryId)
+        assertEquals(true, edit?.mixedCategories)
+        // Choosing the latest category again moves the older lines too.
+        assertEquals(LearnedCorrection(null, dairy.id), edit?.correctionOf("Mozzarella", dairy.id))
         assertEquals(listOf(ProductLine(2, 0, "MOZZ.FDL"), ProductLine(1, 1, "MOZZ FDL")), edit?.lines)
     }
 

@@ -31,7 +31,10 @@ data class ReceiptLine(
     /** null: "Da assegnare". */
     val category: Category?,
     val categorySource: CategorySource?,
-    /** The name the user gave this very line, if any: it is kept when the product is renamed elsewhere. */
+    /**
+     * The name the user gave this very line, if any: it is kept when the product is renamed from another receipt,
+     * but not when it is renamed from the statistics, which change every line of the product.
+     */
     val ownName: String? = null,
     /** [name] was found in the catalog of real products, or by the word expander: the user never gave it. */
     val nameSuggested: Boolean = false,

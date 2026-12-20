@@ -14,7 +14,7 @@ Non modifica il database.
   modifica vale per tutti gli scontrini dove compare (anche dove l'avevi scelta a mano) e per quelli futuri, come una
   correzione fatta nello scontrino.
 - **Scontrini in ordine di data**: in Home e in Gestione scontrini il più recente sta in alto secondo la data stampata
-  (o quella che hai scritto). Il titolo di ogni scontrino è quella data; se la data non è stata letta restano giorno e
+  (o quella che hai scritto). Il titolo di ogni scontrino è quella data (con l'ora, se letta); se la data non è stata letta restano giorno e
   ora in cui hai salvato la foto, che decidono anche la posizione.
 
 ## v0.10.0 — 2026-12-17

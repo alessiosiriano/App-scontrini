@@ -55,20 +55,11 @@ fun StatisticsScreen(
     val detail = state?.detail
     BackHandler(enabled = detail != null) { viewModel.closeDetail() }
     val snackbarHostState = productCorrectionMessages(productCorrection, viewModel)
+    val goBack = { if (detail != null) viewModel.closeDetail() else onBack() }
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = {
-            StatsTopBar(detail?.detail, onBack = {
-                if (detail !=
-                    null
-                ) {
-                    viewModel.closeDetail()
-                } else {
-                    onBack()
-                }
-            })
-        },
+        topBar = { StatsTopBar(detail?.detail, onBack = goBack) },
     ) { innerPadding ->
         // The charts keep their own scroll position while a detail is open; each detail starts from the top.
         val chartsList = rememberLazyListState()

@@ -854,3 +854,7 @@ Scelte di Alessio del 2026-12-20 (piano con opzioni, tutte le consigliate).
   il giorno di salvataggio, altrimenti il giorno di salvataggio, la stessa delle statistiche), poi per salvataggio.
   Ordinamento in memoria (pochi scontrini, la data letta non è una colonna del database): niente migrazione. Il
   titolo della riga in Home e Gestione scontrini mostra la data d'acquisto, perché l'ordine si capisca.
+- Revisione (altro agente): righe senza lettere (bilancia) non si possono imparare, quindi da Statistiche ricevono nome
+  e categoria come scelta propria della riga (lo scontrino viene "congelato" come alla prima correzione); scegliere
+  di nuovo la categoria dell'ultimo acquisto sposta anche le righe vecchie in altre categorie; il titolo della riga
+  mostra anche l'ora stampata, se letta.

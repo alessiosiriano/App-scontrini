@@ -27,6 +27,8 @@ data class ProductEdit(
     val categoryId: Long?,
     /** Every line, on every receipt, counted under this product. */
     val lines: List<ProductLine>,
+    /** Some lines are in another category than [categoryId]: choosing [categoryId] again moves them too. */
+    val mixedCategories: Boolean = false,
 )
 
 /**
@@ -36,10 +38,10 @@ data class ProductEdit(
 class ProductCorrectionViewModel(
     private val receipts: ReceiptRepository,
     private val corrections: CorrectionRepository,
-    categories: CategoryRepository,
+    categoryRepository: CategoryRepository,
 ) : ViewModel() {
     val categories: StateFlow<List<Category>> =
-        categories.observeCategories().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+        categoryRepository.observeCategories().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     private val _editing = MutableStateFlow<ProductEdit?>(null)
 
@@ -95,7 +97,7 @@ internal fun ProductEdit.correctionOf(
     categoryId: Long?,
 ): LearnedCorrection? {
     val name = typedName.trim().takeIf { it.isNotEmpty() && it != product.name }
-    val category = categoryId?.takeIf { it != this.categoryId }
+    val category = categoryId?.takeIf { it != this.categoryId || mixedCategories }
     return LearnedCorrection(name, category).takeIf { name != null || category != null }
 }
 
@@ -118,5 +120,12 @@ internal fun List<Receipt>.productEdit(product: Product): ProductEdit? {
         product = product,
         categoryId = latest.category?.id,
         lines = found.map { (receiptId, line) -> ProductLine(receiptId, line.index, line.value.item.description) },
+        mixedCategories =
+            found
+                .map {
+                    it.second.value.category
+                        ?.id
+                }.distinct()
+                .size > 1,
     )
 }

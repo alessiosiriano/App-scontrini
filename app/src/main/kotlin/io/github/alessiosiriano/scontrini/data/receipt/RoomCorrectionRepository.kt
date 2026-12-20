@@ -54,26 +54,38 @@ class RoomCorrectionRepository(
             lines.groupBy { it.receiptId }.forEach { (receiptId, onReceipt) ->
                 val receipt = dao.receipt(receiptId) ?: return@forEach
                 onReceipt.map { it.printedText }.distinct().forEach { remember(receipt, it, learn) }
-                // Without corrections the lines follow the learned rule; corrected lines may hold their own choice.
-                if (receipt.itemsEdited) overrideOwnChoices(receiptId, onReceipt, learn)
+                // A line without letters (a weighed row) cannot be learned: it keeps the choice as its own.
+                val unnamed = onReceipt.filter { ProductKey.of(it.printedText).value.isEmpty() }
+                if (unnamed.isNotEmpty()) frozenItems(receipt)
+                // Otherwise the lines follow the learned rule; corrected lines may hold their own choice.
+                if (receipt.itemsEdited ||
+                    unnamed.isNotEmpty()
+                ) {
+                    overrideOwnChoices(receiptId, onReceipt, learn, unnamed)
+                }
             }
         }
     }
 
-    /** A name or category chosen by hand on one of [lines] would hide the new one: it is replaced. */
+    /**
+     * A name or category chosen by hand on one of [lines] would hide the new one: it is replaced. Lines in [always]
+     * take it even without a choice of their own.
+     */
     private suspend fun overrideOwnChoices(
         receiptId: Long,
         lines: List<ProductLine>,
         learn: LearnedCorrection,
+        always: List<ProductLine>,
     ) {
         val rows = dao.items(receiptId)
         lines.forEach { line ->
             // The screen counted positions from 0 over the stored rows; a row that no longer matches is left alone.
             val row = rows.getOrNull(line.position)?.takeIf { it.printedText == line.printedText } ?: return@forEach
+            val own = line in always
             val updated =
                 row.copy(
-                    name = learn.name?.takeIf { row.name != null } ?: row.name,
-                    categoryId = learn.categoryId?.takeIf { row.categoryId != null } ?: row.categoryId,
+                    name = learn.name?.takeIf { own || row.name != null } ?: row.name,
+                    categoryId = learn.categoryId?.takeIf { own || row.categoryId != null } ?: row.categoryId,
                 )
             if (updated != row) dao.updateItem(updated)
         }

@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 class HomeViewModel(
     private val repository: ReceiptRepository,
 ) : ViewModel() {
-    /** Saved receipts, newest first; null while they are being loaded. */
+    /** Saved receipts, most recent purchase first; null while they are being loaded. */
     val receipts: StateFlow<List<Receipt>?> =
         repository.observeReceipts().stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), null)
 
