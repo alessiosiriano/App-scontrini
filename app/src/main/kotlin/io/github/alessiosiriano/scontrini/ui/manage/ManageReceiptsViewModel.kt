@@ -23,7 +23,7 @@ class ManageReceiptsViewModel(
     private val receipts: ReceiptRepository,
     private val photos: PhotoSpaceRepository,
 ) : ViewModel() {
-    /** All receipts, newest first as in Home; null while loading. */
+    /** All receipts, most recent purchase first as in Home; null while loading. */
     val list: StateFlow<List<Receipt>?> =
         receipts.observeReceipts().stateIn(viewModelScope, SharingStarted.Eagerly, null)
 

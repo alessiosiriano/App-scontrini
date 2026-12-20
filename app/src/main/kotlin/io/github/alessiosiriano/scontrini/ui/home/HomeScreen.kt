@@ -46,7 +46,6 @@ import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptDetails
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptReading
 import io.github.alessiosiriano.scontrini.ui.common.ImportState
 import io.github.alessiosiriano.scontrini.ui.common.euro
-import io.github.alessiosiriano.scontrini.ui.common.toDisplayDateTime
 import io.github.alessiosiriano.scontrini.ui.photo.PhotoSpaceViewModel
 import io.github.alessiosiriano.scontrini.ui.theme.ScontriniTheme
 import java.time.Instant
@@ -263,7 +262,7 @@ private fun ReceiptRow(
                 .padding(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(text = receipt.createdAt.toDisplayDateTime(), style = MaterialTheme.typography.titleSmall)
+        Text(text = receipt.rowTitle(), style = MaterialTheme.typography.titleSmall)
         Text(
             text = receipt.summary(),
             style = MaterialTheme.typography.bodyMedium,

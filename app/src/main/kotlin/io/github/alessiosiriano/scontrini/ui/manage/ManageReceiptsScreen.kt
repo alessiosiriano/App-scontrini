@@ -45,7 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.alessiosiriano.scontrini.R
 import io.github.alessiosiriano.scontrini.domain.receipt.Receipt
-import io.github.alessiosiriano.scontrini.ui.common.toDisplayDateTime
+import io.github.alessiosiriano.scontrini.ui.home.rowTitle
 import io.github.alessiosiriano.scontrini.ui.home.summary
 
 /** Which confirmation is open. */
@@ -236,7 +236,7 @@ private fun SelectableRow(
         // The whole row toggles: the box only shows the state.
         Checkbox(checked = checked, onCheckedChange = null)
         Column(modifier = Modifier.padding(start = 12.dp).weight(1f)) {
-            Text(text = receipt.createdAt.toDisplayDateTime(), style = MaterialTheme.typography.titleSmall)
+            Text(text = receipt.rowTitle(), style = MaterialTheme.typography.titleSmall)
             Text(
                 text = receipt.summary(),
                 style = MaterialTheme.typography.bodyMedium,

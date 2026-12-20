@@ -18,6 +18,16 @@ interface CorrectionRepository {
         learn: LearnedCorrection?,
     )
 
+    /**
+     * Renames or moves a product from the statistics (scelta B1, v0.11.0): every one of its [lines] takes the name and
+     * category in [learn], also where the user had chosen them by hand on that line, and they are remembered for
+     * the same product on future receipts. Prices and the other items are not touched.
+     */
+    suspend fun saveProduct(
+        lines: List<ProductLine>,
+        learn: LearnedCorrection,
+    )
+
     /** Deletes the item at [position]. */
     suspend fun deleteItem(
         id: Long,
@@ -50,6 +60,13 @@ data class ItemEdit(
     val name: String?,
     /** Category of this line only, or null to follow corrections and the dictionary. */
     val categoryId: Long?,
+)
+
+/** Where a product appears: the line at [position] of receipt [receiptId], printed as [printedText]. */
+data class ProductLine(
+    val receiptId: Long,
+    val position: Int,
+    val printedText: String,
 )
 
 /** What to remember for the product: null fields are left as they were. */

@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.Flow
 /** The saved receipts. Every change is written to the phone's storage before the call returns. */
 @Suppress("TooManyFunctions") // The one way receipts are stored: a piece is part of its receipt, not a separate thing.
 interface ReceiptRepository {
-    /** All receipts, newest first, updated whenever one changes. */
+    /** All receipts, most recent purchase first ([byPurchaseDate]), updated whenever one changes. */
     fun observeReceipts(): Flow<List<Receipt>>
 
     /** One receipt, updated whenever it changes; null if it does not exist. */

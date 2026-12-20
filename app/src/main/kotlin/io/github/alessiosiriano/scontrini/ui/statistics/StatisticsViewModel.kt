@@ -124,6 +124,19 @@ class StatisticsViewModel(
         details.value += open
     }
 
+    /** After a product was renamed, its open page follows it under the new name. */
+    fun productRenamed(
+        old: Product,
+        renamed: Product,
+    ) {
+        val renamedPage = StatsDetail.OfProduct(renamed)
+        details.value =
+            details.value.map { open ->
+                val sameProduct = open is StatsDetail.OfProduct && open.product.key == old.key
+                if (sameProduct) renamedPage else open
+            }
+    }
+
     /** Goes back to the previous detail, or to the charts. */
     fun closeDetail() {
         details.value = details.value.dropLast(1)

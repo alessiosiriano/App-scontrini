@@ -19,6 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -45,6 +46,7 @@ import io.github.alessiosiriano.scontrini.ui.common.euro
 @Composable
 fun StatisticsScreen(
     viewModel: StatisticsViewModel,
+    productCorrection: ProductCorrectionViewModel,
     onBack: () -> Unit,
     onOpenReceipt: (Long) -> Unit,
 ) {
@@ -52,21 +54,12 @@ fun StatisticsScreen(
     val period by viewModel.period.collectAsStateWithLifecycle()
     val detail = state?.detail
     BackHandler(enabled = detail != null) { viewModel.closeDetail() }
+    val snackbarHostState = productCorrectionMessages(productCorrection, viewModel)
+    val goBack = { if (detail != null) viewModel.closeDetail() else onBack() }
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        topBar = {
-            TopAppBar(
-                title = { Text(detail?.detail?.title() ?: stringResource(R.string.stats_title)) },
-                navigationIcon = {
-                    IconButton(onClick = { if (detail != null) viewModel.closeDetail() else onBack() }) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_arrow_back),
-                            contentDescription = stringResource(R.string.action_back),
-                        )
-                    }
-                },
-            )
-        },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = { StatsTopBar(detail?.detail, onBack = goBack) },
     ) { innerPadding ->
         // The charts keep their own scroll position while a detail is open; each detail starts from the top.
         val chartsList = rememberLazyListState()
@@ -89,6 +82,7 @@ fun StatisticsScreen(
                         period = period,
                         onOpenReceipt = onOpenReceipt,
                         onOpenProduct = { viewModel.openDetail(StatsDetail.OfProduct(it)) },
+                        onEditProduct = productCorrection::open,
                     )
                 }
 
@@ -106,6 +100,26 @@ fun StatisticsScreen(
             }
         }
     }
+}
+
+/** The title of the open detail, or of the charts, with the back arrow. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun StatsTopBar(
+    detail: StatsDetail?,
+    onBack: () -> Unit,
+) {
+    TopAppBar(
+        title = { Text(detail?.title() ?: stringResource(R.string.stats_title)) },
+        navigationIcon = {
+            IconButton(onClick = onBack) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_arrow_back),
+                    contentDescription = stringResource(R.string.action_back),
+                )
+            }
+        },
+    )
 }
 
 private fun LazyListScope.summaryItems(

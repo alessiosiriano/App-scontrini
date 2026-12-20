@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -32,6 +33,7 @@ fun LazyListScope.detailItems(
     period: StatsPeriod,
     onOpenReceipt: (Long) -> Unit,
     onOpenProduct: (Product) -> Unit,
+    onEditProduct: (Product) -> Unit,
 ) {
     when (content) {
         is DetailContent.Products -> {
@@ -57,6 +59,13 @@ fun LazyListScope.detailItems(
         }
 
         is DetailContent.Prices -> {
+            (content.detail as? StatsDetail.OfProduct)?.let { open ->
+                item {
+                    OutlinedButton(onClick = { onEditProduct(open.product) }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.stats_product_edit))
+                    }
+                }
+            }
             priceItems(history = content.history, onOpenReceipt = onOpenReceipt)
         }
     }

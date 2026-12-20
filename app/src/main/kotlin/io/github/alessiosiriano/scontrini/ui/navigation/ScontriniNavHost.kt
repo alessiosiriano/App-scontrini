@@ -31,6 +31,7 @@ import io.github.alessiosiriano.scontrini.ui.photo.PhotoViewModel
 import io.github.alessiosiriano.scontrini.ui.receipt.CorrectionViewModel
 import io.github.alessiosiriano.scontrini.ui.receipt.ReceiptScreen
 import io.github.alessiosiriano.scontrini.ui.receipt.ReceiptViewModel
+import io.github.alessiosiriano.scontrini.ui.statistics.ProductCorrectionViewModel
 import io.github.alessiosiriano.scontrini.ui.statistics.StatisticsScreen
 import io.github.alessiosiriano.scontrini.ui.statistics.StatisticsViewModel
 
@@ -90,8 +91,17 @@ fun ScontriniNavHost(
         }
         composable(STATISTICS_ROUTE) {
             val viewModel: StatisticsViewModel = containerViewModel { StatisticsViewModel(container.receiptRepository) }
+            val productCorrection: ProductCorrectionViewModel =
+                containerViewModel {
+                    ProductCorrectionViewModel(
+                        container.receiptRepository,
+                        container.correctionRepository,
+                        container.categoryRepository,
+                    )
+                }
             StatisticsScreen(
                 viewModel = viewModel,
+                productCorrection = productCorrection,
                 onBack = { navController.popBackStack() },
                 onOpenReceipt = { id -> navController.navigate(receiptRoute(id)) },
             )

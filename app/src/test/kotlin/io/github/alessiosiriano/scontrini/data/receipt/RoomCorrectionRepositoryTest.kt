@@ -12,6 +12,7 @@ import io.github.alessiosiriano.scontrini.data.photo.PhotoStore
 import io.github.alessiosiriano.scontrini.domain.receipt.CategorySource
 import io.github.alessiosiriano.scontrini.domain.receipt.ItemEdit
 import io.github.alessiosiriano.scontrini.domain.receipt.LearnedCorrection
+import io.github.alessiosiriano.scontrini.domain.receipt.ProductLine
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptDetails
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -130,6 +131,62 @@ class RoomCorrectionRepositoryTest {
             corrections.saveItem(second, 0, ItemEdit(conad, null, other), LearnedCorrection(null, other))
             assertEquals(dairy, details(first).lines[1].category?.id)
             assertEquals(CategorySource.OWN, details(first).lines[1].categorySource)
+        }
+
+    @Test
+    fun `a product corrected from the statistics changes every receipt, also lines chosen by hand`() =
+        runBlocking {
+            val dairy = categoryId("dairy_eggs")
+            val other = categoryId("other")
+            val first = save(lidl)
+            val second = save("CONAD\nDESCRIZIONE\nMOZZ.FDL 1,05\nTOTALE 1,05")
+            val mozz = details(first).lines[1].item
+            corrections.saveItem(first, 1, ItemEdit(mozz, "Mozzarella", other), learn = null)
+            val milk = details(first).lines[0]
+
+            corrections.saveProduct(
+                listOf(ProductLine(first, 1, "MOZZ FDL"), ProductLine(second, 0, "MOZZ.FDL")),
+                LearnedCorrection("Mozzarella fior di latte", dairy),
+            )
+
+            val handChosen = details(first).lines[1]
+            assertEquals("Mozzarella fior di latte", handChosen.name)
+            assertEquals(dairy, handChosen.category?.id)
+            assertEquals(EuroAmount(99), handChosen.item.price)
+            assertEquals(milk, details(first).lines[0])
+            val learned = details(second).lines.single()
+            assertEquals("Mozzarella fior di latte", learned.name)
+            assertEquals(dairy, learned.category?.id)
+            // Future receipts of the same store learn it too.
+            val third = save("CONAD\nDESCRIZIONE\nMOZZ.FDL 1,10\nTOTALE 1,10")
+            assertEquals("Mozzarella fior di latte", details(third).lines.single().name)
+        }
+
+    @Test
+    fun `a line without letters takes the product correction as its own`() =
+        runBlocking {
+            val fruit = categoryId("fruit_vegetables")
+            val id = save(lidl)
+            corrections.saveItem(id, null, ItemEdit(ParsedItem("0,512", EuroAmount(153)), null, null), null)
+
+            corrections.saveProduct(listOf(ProductLine(id, 2, "0,512")), LearnedCorrection("Mele", fruit))
+
+            assertEquals("Mele", details(id).lines[2].name)
+            assertEquals(fruit, details(id).lines[2].category?.id)
+        }
+
+    @Test
+    fun `a product correction with only a category keeps the names`() =
+        runBlocking {
+            val dairy = categoryId("dairy_eggs")
+            val id = save(lidl)
+            val mozz = details(id).lines[1].item
+            corrections.saveItem(id, 1, ItemEdit(mozz, "Mozzarella", null), learn = null)
+
+            corrections.saveProduct(listOf(ProductLine(id, 1, "MOZZ FDL")), LearnedCorrection(null, dairy))
+
+            assertEquals("Mozzarella", details(id).lines[1].name)
+            assertEquals(dairy, details(id).lines[1].category?.id)
         }
 
     @Test

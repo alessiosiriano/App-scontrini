@@ -149,6 +149,8 @@
     <string name="edit_item_discount">Sconto (€)</string>
     <string name="edit_item_pieces">Pezzi</string>
     <string name="edit_item_learning_hint">Nome e categoria verranno usati anche per questo prodotto negli altri scontrini. Prezzo, sconto e pezzi valgono solo per questo scontrino.</string>
+    <string name="stats_product_edit">Correggi nome e categoria</string>
+    <string name="stats_product_edit_hint">Il nome e la categoria cambiano in tutti gli scontrini dove compare questo prodotto, anche dove li avevi scelti a mano, e verranno usati per quelli futuri. Prezzi e quantità non cambiano.</string>
     <string name="edit_item_delete">Elimina prodotto</string>
     <string name="edit_amount_invalid">Scrivi un importo, per esempio 1,29</string>
     <string name="edit_header_action">Correggi negozio, data o totale</string>
