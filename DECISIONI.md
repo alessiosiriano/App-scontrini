@@ -919,3 +919,4 @@ Home (scelta 1, mese in fascia scura), "Aggiungi foto" sotto la foto.
 - **Nome mostrato non è nome scritto.** Correggendo data o totale, il negozio trovato da solo resta automatico.
 - **Intestazione senza titoli delle colonne.** Prima risultava vuota e il negozio si perdeva; ora finisce al primo
   prezzo. Oltre la quarta riga si accettano solo nomi esatti ("TODI" non è Todis) e "SOC. COOP." non è la Coop.
+  Due errori si accettano solo per Italmark, Esselunga e Carrefour: con Eurospar anche "VIALE EUROPA" lo diventava.

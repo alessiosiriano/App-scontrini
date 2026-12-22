@@ -444,5 +444,15 @@ class ReceiptParserTest {
         )
         assertNull(storeOf("FORNO ROSSI", "ESEMPIO SOC. COOP. A R.L.", "DESCRIZIONE", "PANE 1,20"))
         assertEquals("Coop", storeOf("COOP", "ESEMPIO SOC. COOP.", "DESCRIZIONE", "PANE 1,20"))
+        assertEquals("Coop", storeOf("UNICOOP ESEMPIO SOC. COOP.", "DESCRIZIONE", "PANE 1,20"))
+        assertEquals("Coop", storeOf("SUPERCOOP", "DESCRIZIONE", "PANE 1,20"))
+    }
+
+    @Test
+    fun `a similar word is not a store`() {
+        listOf("VIALE EUROPA 12", "EUROPAM SRL", "EUROSPORT", "INTERSPORT ITALIA").forEach {
+            assertNull(storeOf("FORNO ROSSI", it, "DESCRIZIONE", "PANE 1,20"), it)
+        }
+        assertNull(storeOf("FORNO ROSSI", "A", "B", "D", "C.C. IPER", "DESCRIZIONE", "PANE 1,20"))
     }
 }

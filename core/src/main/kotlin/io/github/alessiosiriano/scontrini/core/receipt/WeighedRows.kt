@@ -38,7 +38,7 @@ internal object WeighedRows {
         val items = lines.subList(first, totalAt).mapNotNull { row(it) ?: named(it) }
         val (date, time) = DateFinder.find(lines) ?: (null to null)
         return ParsedReceipt(
-            store = StoreFinder.find(lines),
+            store = StoreFinder.find(ReceiptParser.headerLines(lines)),
             date = date,
             time = time,
             total = lines.getOrNull(totalAt)?.let { PricedLine.of(joined(it)).price },

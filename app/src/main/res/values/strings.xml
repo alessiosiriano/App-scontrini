@@ -199,7 +199,7 @@
     <string name="edit_header_store">Negozio</string>
     <string name="edit_header_date">Data (gg/mm/aaaa)</string>
     <string name="edit_header_total">Totale (€)</string>
-    <string name="edit_header_hint">Lascia un campo vuoto per usare quello letto dallo scontrino.</string>
+    <string name="edit_header_hint">Lascia un campo vuoto per usare quello trovato dall\'app.</string>
     <string name="check_checked_action">Segna come controllato</string>
     <string name="check_uncheck_action">Togli controllato</string>
     <string name="reread_corrected_title">Rileggere lo scontrino?</string>

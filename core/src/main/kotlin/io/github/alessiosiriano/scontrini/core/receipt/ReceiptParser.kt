@@ -23,7 +23,7 @@ object ReceiptParser {
     }
 
     /** The lines above the column titles or, when those could not be read, above the first price. */
-    private fun headerLines(lines: List<String>): List<String> {
+    internal fun headerLines(lines: List<String>): List<String> {
         val end =
             lines.indexOfFirst(LineKind::isItemsHeader).takeIf { it >= 0 }
                 ?: lines.indexOfFirst { PRICE.containsMatchIn(it) }.takeIf { it >= 0 }
@@ -31,7 +31,8 @@ object ReceiptParser {
         return lines.take(minOf(end, MAX_HEADER_LINES))
     }
 
-    private val PRICE = Regex("""\d\s?[.,]\s?\d{2}(?!\d)""")
+    /** "1,20", not part of a date or a phone number ("20.12.2026"). */
+    private val PRICE = Regex("""(?<![\d.,])\d{1,4}\s?[.,]\s?\d{2}(?![\d.,/-])""")
     private const val MAX_HEADER_LINES = 15
 
     private fun parseItemized(lines: List<String>): ParsedReceipt {

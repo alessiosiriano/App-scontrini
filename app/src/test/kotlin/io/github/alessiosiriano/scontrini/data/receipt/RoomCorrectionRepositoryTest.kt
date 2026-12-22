@@ -276,4 +276,16 @@ class RoomCorrectionRepositoryTest {
 
             assertEquals("Latte fresco", database.categoryDao().findRule("LATTE", "Pewex")?.name)
         }
+
+    @Test
+    fun `a product corrected from the statistics is remembered for the learned store`() =
+        runBlocking {
+            save("PEWEX\n$unreadableShop")
+            val ids = List(2) { save(unreadableShop) }
+
+            corrections.saveProduct(ids.map { ProductLine(it, 0, "LATTE") }, LearnedCorrection("Latte fresco", null))
+
+            assertEquals("Latte fresco", database.categoryDao().findRule("LATTE", "Pewex")?.name)
+            assertEquals(null, database.categoryDao().findRule("LATTE", null))
+        }
 }

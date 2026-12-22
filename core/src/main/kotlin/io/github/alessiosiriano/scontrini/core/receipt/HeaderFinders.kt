@@ -41,7 +41,10 @@ internal object StoreFinder {
             "Pewex",
         )
 
-    private val KEYS = BRANDS.map { it to OcrText.words(it).joinToString("") }
+    /** Names of the same chain. */
+    private val ALIASES = listOf("Coop" to "UNICOOP", "Coop" to "SUPERCOOP")
+
+    private val KEYS = BRANDS.map { it to OcrText.words(it).joinToString("") } + ALIASES
 
     /** The first lines name the store; below them are company names, addresses and numbers. */
     private const val NAME_LINES = 4
@@ -49,12 +52,19 @@ internal object StoreFinder {
     /** Further down, where a logo or stray text pushed the name, only an exact brand counts ("TODI" is a town). */
     private const val HEADER_LINES = 8
 
-    /** Brands this long can have two letters wrong. */
-    private const val LONG_BRAND = 8
+    /** Long and unlike other words: two letters can be wrong. Not Eurospar, or "VIALE EUROPA" would be one. */
+    private val TWO_MISTAKES = setOf("ITALMARK", "ESSELUNGA", "CARREFOUR")
+
+    /** An address inside a shopping centre, which can have a supermarket's name. */
+    private val SHOPPING_CENTRE = Regex("""\bC\s?\.\s?C\b|\bCENTRO\s+COMM""", RegexOption.IGNORE_CASE)
 
     fun find(header: List<String>): String? =
         header.take(HEADER_LINES).withIndex().firstNotNullOfOrNull { (index, line) ->
-            brandIn(line, exactOnly = index >= NAME_LINES)
+            if (index < NAME_LINES) {
+                brandIn(line, exactOnly = false)
+            } else {
+                line.takeUnless(SHOPPING_CENTRE::containsMatchIn)?.let { brandIn(it, exactOnly = true) }
+            }
         }
 
     /** The brand closest to a word of [line]. */
@@ -76,7 +86,7 @@ internal object StoreFinder {
 
     private fun allowedMistakes(key: String): Int =
         when {
-            key.length >= LONG_BRAND -> 2
+            key in TWO_MISTAKES -> 2
             key.length >= OcrText.FUZZY_MIN_LENGTH -> 1
             else -> 0
         }

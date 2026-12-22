@@ -40,6 +40,11 @@ class StoreDirectoryTest {
     }
 
     @Test
+    fun `a date above the VAT number does not end the header`() {
+        assertEquals(SHOP, vatOf("NEGOZIO", "20.12.2026 18:42", "TEL 06.12.34", "P.IVA $SHOP", "PANE 1,20"))
+    }
+
+    @Test
     fun `a right number wins over a misread one`() {
         assertEquals(SHOP, vatOf("P.IVA $MISREAD", "P.IVA $SHOP", "DESCRIZIONE"))
         assertEquals(MISREAD, vatOf("P.IVA $MISREAD", "DESCRIZIONE"))
