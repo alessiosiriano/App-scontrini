@@ -21,7 +21,7 @@ internal class CategoryContext(
     /** Catalog and classifier on the printed line ([ProductRecognition]), `null` while they are not loaded. */
     recognize: ((String) -> Recognition)? = null,
 ) {
-    val categories: List<Category> = categories.map { Category(it.id, it.name, it.position) }
+    val categories: List<Category> = categories.map { it.toCategory() }
     private val byId = this.categories.associateBy { it.id }
     private val byDefaultKey = defaults.associate { it.defaultKey to it.categoryId }
     private val categorizer =

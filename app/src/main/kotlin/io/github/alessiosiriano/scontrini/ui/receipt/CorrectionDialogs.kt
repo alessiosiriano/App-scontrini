@@ -35,6 +35,7 @@ import io.github.alessiosiriano.scontrini.core.receipt.ParsedReceipt
 import io.github.alessiosiriano.scontrini.core.receipt.Quantity
 import io.github.alessiosiriano.scontrini.domain.category.Category
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptLine
+import io.github.alessiosiriano.scontrini.ui.category.CategoryTile
 import io.github.alessiosiriano.scontrini.ui.common.UserInput
 import java.time.LocalDate
 
@@ -62,7 +63,7 @@ fun ItemEditDialog(
                 ItemFormFields(form, line, categories)
                 if (onDelete != null) {
                     OutlinedButton(onClick = onDelete, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.edit_item_delete))
+                        Text(stringResource(R.string.edit_item_delete), color = MaterialTheme.colorScheme.error)
                     }
                 }
             }
@@ -249,11 +250,13 @@ internal fun CategoryField(
 ) {
     val selected = categories.firstOrNull { it.id == selectedId }
     OutlinedButton(onClick = onToggle, modifier = Modifier.fillMaxWidth()) {
+        CategoryTile(selected?.style, size = 28.dp)
         Text(
             stringResource(
                 R.string.edit_item_category,
                 selected?.name ?: stringResource(R.string.item_category_unassigned),
             ),
+            modifier = Modifier.padding(start = 8.dp),
         )
     }
     if (choosing) {
@@ -271,6 +274,7 @@ internal fun CategoryField(
                             ).padding(vertical = 4.dp),
                 ) {
                     RadioButton(selected = category.id == selectedId, onClick = null)
+                    CategoryTile(category.style, modifier = Modifier.padding(start = 8.dp), size = 32.dp)
                     Text(text = category.name, modifier = Modifier.padding(start = 8.dp))
                 }
             }

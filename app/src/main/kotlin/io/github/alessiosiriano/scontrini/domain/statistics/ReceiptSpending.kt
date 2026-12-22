@@ -22,11 +22,17 @@ fun Receipt.toSpending(zone: ZoneId): SpendingReceipt {
         id = id,
         date = purchaseDate(zone),
         store = content.store,
-        amount = content.total ?: content.itemsSum.takeIf { content.items.isNotEmpty() },
+        amount = spentAmount(),
         items = details.lines.map { it.toSpendingItem() },
         receiptDiscounts = content.receiptDiscounts.fold(EuroAmount.ZERO, EuroAmount::plus),
         needsReview = details.needsReview,
     )
+}
+
+/** What a receipt counts for: its total or, when that was not read, the sum of its items. */
+fun Receipt.spentAmount(): EuroAmount? {
+    val content = details?.content ?: return null
+    return content.total ?: content.itemsSum.takeIf { content.items.isNotEmpty() }
 }
 
 private fun ReceiptLine.toSpendingItem(): SpendingItem =

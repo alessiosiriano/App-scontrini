@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -30,7 +31,12 @@ import androidx.compose.ui.unit.dp
 import io.github.alessiosiriano.scontrini.R
 import io.github.alessiosiriano.scontrini.core.EuroAmount
 import io.github.alessiosiriano.scontrini.core.statistics.Bar
+import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
+import io.github.alessiosiriano.scontrini.ui.category.CategoryTile
+import io.github.alessiosiriano.scontrini.ui.category.colors
+import io.github.alessiosiriano.scontrini.ui.category.toColor
 import io.github.alessiosiriano.scontrini.ui.common.euro
+import io.github.alessiosiriano.scontrini.ui.theme.LocalStateColors
 import java.time.Month
 import java.time.YearMonth
 
@@ -48,7 +54,15 @@ fun HorizontalBar(
     onClickLabel: String,
     /** What the bar's length follows, when not [amount] (e.g. pieces bought). */
     barAmount: EuroAmount = amount,
+    look: BarLook = BarLook.Plain,
 ) {
+    val style = (look as? BarLook.OfCategory)?.style
+    val color =
+        when {
+            look == BarLook.Plain -> MaterialTheme.colorScheme.primary
+            style == null -> LocalStateColors.current.warningDot
+            else -> style.colors().bar.toColor()
+        }
     Column(
         modifier =
             Modifier
@@ -58,6 +72,7 @@ fun HorizontalBar(
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (look is BarLook.OfCategory) CategoryTile(style, size = 32.dp)
             Text(
                 text = label,
                 style = MaterialTheme.typography.bodyLarge,
@@ -67,13 +82,26 @@ fun HorizontalBar(
             )
             Text(text = euro(amount), style = MaterialTheme.typography.titleSmall)
         }
-        BarTrack(fraction = fractionOf(barAmount, largest))
+        BarTrack(fraction = fractionOf(barAmount, largest), color = color)
         Text(text = detail, style = MaterialTheme.typography.bodySmall)
     }
 }
 
+/** The look of a horizontal bar: neutral, or with the emoji and the colour of a category. */
+sealed interface BarLook {
+    data object Plain : BarLook
+
+    data class OfCategory(
+        /** null: "Da assegnare". */
+        val style: CategoryStyle?,
+    ) : BarLook
+}
+
 @Composable
-private fun BarTrack(fraction: Float) {
+private fun BarTrack(
+    fraction: Float,
+    color: Color,
+) {
     Box(
         modifier =
             Modifier
@@ -89,7 +117,7 @@ private fun BarTrack(fraction: Float) {
                         .fillMaxWidth(fraction)
                         .fillMaxHeight()
                         .clip(RoundedCornerShape(BAR_RADIUS))
-                        .background(MaterialTheme.colorScheme.primary),
+                        .background(color),
             )
         }
     }
@@ -116,6 +144,7 @@ fun MonthChart(
                 bar = bar,
                 fraction = fractionOf(bar.amount, largest),
                 showYear = index == 0 || bar.key.month == Month.JANUARY,
+                latest = index == months.lastIndex,
                 onClick = { onSelect(bar.key) },
             )
         }
@@ -127,6 +156,8 @@ private fun MonthBar(
     bar: Bar<YearMonth>,
     fraction: Float,
     showYear: Boolean,
+    /** The last month stands out; the others are grey. */
+    latest: Boolean,
     onClick: () -> Unit,
 ) {
     val locale = LocalConfiguration.current.locales[0]
@@ -153,7 +184,9 @@ private fun MonthBar(
                         .width(MONTH_BAR_WIDTH)
                         .height(MONTH_CHART_HEIGHT * fraction)
                         .clip(RoundedCornerShape(topStart = BAR_RADIUS, topEnd = BAR_RADIUS))
-                        .background(MaterialTheme.colorScheme.primary),
+                        .background(
+                            if (latest) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                        ),
             )
         }
         Text(text = bar.key.toShortMonthLabel(locale), style = MaterialTheme.typography.labelMedium, maxLines = 1)

@@ -24,8 +24,8 @@ import java.io.File
 import java.io.IOException
 
 /**
- * Takes a receipt photo with the in-app camera and saves it as a new receipt, or as a further piece of the long
- * receipt [pieceOf] (scelta L1).
+ * Takes a receipt photo with the in-app camera, or one from the gallery, and saves it as a new receipt or as a
+ * further piece of the long receipt [pieceOf] (scelta L1).
  */
 class CameraViewModel(
     private val repository: ReceiptRepository,
@@ -72,6 +72,16 @@ class CameraViewModel(
                     null
                 }
             if (path == null) _state.value = ImportState.Failed() else takePicture(path)
+        }
+    }
+
+    /** Saves the photo the user picked from the gallery: whole, because no frame was drawn on it. */
+    fun importFromGallery(uri: String) {
+        if (_state.value == ImportState.Importing) return
+        _state.value = ImportState.Importing
+        viewModelScope.launch {
+            val saved = save(uri, crop = null)
+            _state.value = if (saved == null) ImportState.Failed() else ImportState.Imported(saved)
         }
     }
 

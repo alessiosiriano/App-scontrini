@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import io.github.alessiosiriano.scontrini.core.category.DefaultCategory
 import io.github.alessiosiriano.scontrini.data.db.ProductRuleEntity
 import io.github.alessiosiriano.scontrini.data.db.ScontriniDatabase
+import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -37,6 +38,8 @@ class RoomCategoryRepositoryTest {
         context.deleteDatabase(fileName)
     }
 
+    private val style = CategoryStyle("🧸", 0x123456)
+
     private suspend fun names() = repository.observeCategories().first().map { it.name }
 
     private suspend fun id(name: String) =
@@ -49,14 +52,26 @@ class RoomCategoryRepositoryTest {
     @Test
     fun `add, rename and move`() =
         runBlocking {
-            repository.add("  Bimbi ")
-            repository.add("   ")
-            repository.rename(id("Bimbi"), "Bambini")
+            repository.add("  Bimbi ", style)
+            repository.add("   ", style)
+            repository.update(id("Bimbi"), "Bambini", style)
             repository.move(id("Bambini"), -1)
 
             val names = names()
             assertEquals(DefaultCategory.entries.size + 1, names.size)
             assertEquals(listOf("Bambini", "other"), names.takeLast(2))
+        }
+
+    @Test
+    fun `the emoji and the colour chosen are saved`() =
+        runBlocking {
+            repository.add("Bimbi", style)
+            repository.update(id("fish"), "fish", CategoryStyle("🦐", 0xFFFFFF))
+
+            val styles = repository.observeCategories().first().associate { it.name to it.style }
+            assertEquals(style, styles["Bimbi"])
+            assertEquals(CategoryStyle("🦐", 0xFFFFFF), styles["fish"])
+            assertEquals(CategoryStyle.of(DefaultCategory.MEAT), styles["meat"])
         }
 
     @Test
@@ -102,7 +117,7 @@ class RoomCategoryRepositoryTest {
     fun `a starting category created again takes back the dictionary's guesses`() =
         runBlocking {
             repository.delete(id("fish"), moveTo = id("meat"))
-            repository.add("fish")
+            repository.add("fish", style)
 
             val defaults =
                 database
@@ -118,8 +133,8 @@ class RoomCategoryRepositoryTest {
     fun `a starting category renamed on purpose keeps the dictionary's guesses`() =
         runBlocking {
             val meat = id("meat")
-            repository.rename(meat, "Macelleria")
-            repository.add("meat")
+            repository.update(meat, "Macelleria", style)
+            repository.add("meat", style)
 
             val defaults =
                 database

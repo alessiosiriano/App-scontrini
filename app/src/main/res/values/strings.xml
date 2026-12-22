@@ -3,16 +3,18 @@
     <string name="app_name">Scontrini</string>
     <string name="home_title">App scontrini</string>
     <string name="home_version">Versione %1$s</string>
-    <string name="home_description">Fotografa uno scontrino o sceglilo dalla galleria: l\'app salva la foto sul telefono e ne legge il testo.</string>
-    <string name="home_offline">L\'app funziona senza internet: nessun dato esce dal telefono.</string>
-    <string name="home_take_photo">Fotografa scontrino</string>
-    <string name="home_pick_from_gallery">Scegli dalla galleria</string>
-    <string name="home_importing">Salvataggio della foto…</string>
-    <string name="home_import_failed">Non sono riuscito a salvare la foto. Riprova o scegline un\'altra.</string>
-    <string name="home_empty">Nessuno scontrino salvato.</string>
-    <string name="home_saved_receipts">Scontrini salvati</string>
+    <string name="home_description">Tocca Aggiungi per fotografare uno scontrino o sceglierne uno dalla galleria: l\'app salva la foto sul telefono e ne legge il testo.</string>
+    <string name="home_offline">Funziona senza internet: nessun dato esce dal telefono.</string>
+    <string name="home_empty">Nessuno scontrino salvato</string>
+    <string name="home_receipts">Scontrini</string>
+    <string name="home_add">Aggiungi</string>
+    <string name="home_menu">Menù</string>
+    <string name="home_menu_warning">Menù: le foto occupano molto spazio</string>
+    <string name="home_photos_space">Foto: %1$s</string>
+    <string name="home_date_without_photo">%1$s · foto eliminata</string>
 
     <string name="receipt_title">Scontrino</string>
+    <string name="receipt_menu">Altre azioni</string>
     <string name="receipt_missing">Questo scontrino non esiste più.</string>
     <string name="receipt_summary_pending">Testo da leggere</string>
     <string name="receipt_summary_nothing_found">Nessun testo trovato</string>
@@ -36,25 +38,25 @@
     <string name="loading">Caricamento…</string>
 
     <string name="reading_in_progress">Sto leggendo lo scontrino…</string>
-    <string name="reading_done_hint">Ecco il testo letto, una riga per ogni riga stampata. Puoi selezionarlo o condividerlo.</string>
     <string name="reading_share">Condividi testo</string>
     <string name="reading_show_text">Mostra il testo letto</string>
-    <string name="reading_hide_text">Nascondi il testo letto</string>
+    <string name="reading_text_title">Testo letto</string>
     <string name="reading_share_chooser">Condividi il testo dello scontrino</string>
     <string name="reading_nothing_found">Non ho trovato testo nella foto. Prova con una foto più nitida, con lo scontrino ben illuminato e dritto.</string>
     <string name="reading_error_image">Non riesco ad aprire la foto salvata. Puoi eliminarla e aggiungere di nuovo lo scontrino.</string>
     <string name="reading_error_engine">La lettura del testo non è riuscita. Prova a rileggere il testo dalla foto.</string>
 
-    <string name="camera_title">Fotografa scontrino</string>
+    <string name="camera_title">Aggiungi scontrino</string>
     <string name="camera_hint">Inquadra tutto lo scontrino dentro la cornice, dritto e ben illuminato: l\'app legge solo quello che c\'è dentro.</string>
     <string name="camera_shutter">Scatta</string>
+    <string name="camera_gallery">Galleria</string>
     <string name="camera_saving">Salvataggio della foto…</string>
-    <string name="camera_missing">Questo telefono non ha una fotocamera: aggiungi gli scontrini dalla galleria.</string>
+    <string name="camera_missing">Questo telefono non ha una fotocamera: scegli le foto degli scontrini dalla galleria.</string>
     <string name="camera_preview_description">Anteprima della fotocamera con la cornice per lo scontrino</string>
     <string name="camera_shot_failed">La fotocamera non è riuscita a scattare (errore %1$s). Riprova.</string>
     <string name="camera_not_ready">La fotocamera non è ancora pronta. Aspetta un attimo e riprova.</string>
-    <string name="camera_capture_failed">Non sono riuscito a salvare la foto. Riprova.</string>
-    <string name="camera_permission_needed">Per fotografare gli scontrini l\'app ha bisogno della fotocamera. Le foto restano solo sul telefono.</string>
+    <string name="camera_capture_failed">Non sono riuscito a salvare la foto. Riprova o scegline un\'altra.</string>
+    <string name="camera_permission_needed">Per fotografare gli scontrini l\'app ha bisogno della fotocamera. Le foto restano solo sul telefono. Senza permesso puoi comunque scegliere una foto dalla galleria.</string>
     <string name="camera_permission_ask">Consenti la fotocamera</string>
     <string name="camera_permission_settings">Apri le impostazioni dell\'app</string>
 
@@ -69,8 +71,7 @@
         <item quantity="many">%1$d prodotti</item>
         <item quantity="other">%1$d prodotti</item>
     </plurals>
-    <string name="check_ok_title">La somma torna</string>
-    <string name="check_ok_message">I prezzi delle righe sommati danno esattamente il totale.</string>
+    <string name="check_ok_title">I conti tornano</string>
     <string name="check_to_review_title">Da controllare</string>
     <string name="check_missing_amount">Le righe sommano %1$s: rispetto al totale mancano %2$s.</string>
     <string name="check_extra_amount">Le righe sommano %1$s: rispetto al totale ci sono %2$s in più.</string>
@@ -98,6 +99,7 @@
     <string name="action_cancel">Annulla</string>
     <string name="action_save">Salva</string>
     <string name="action_ok">OK</string>
+    <string name="action_close">Chiudi</string>
 
     <string name="photo_open">Apri la foto (ingrandisci, ruota, ritaglia)</string>
     <string name="photo_title">Foto dello scontrino</string>
@@ -110,7 +112,7 @@
     <string name="photo_gallery_failed">Non sono riuscito a salvare la foto in galleria. Controlla lo spazio libero e riprova.</string>
     <string name="photo_zoom_hint">Con due dita ingrandisci e ti sposti; tocca due volte per tornare alla misura intera.</string>
     <string name="photo_cropped_hint">Vedi solo la parte ritagliata. La foto intera resta salvata: con Ritaglia e poi Tutta la foto torni a vederla tutta.</string>
-    <string name="photo_crop_hint">Trascina gli angoli, o il riquadro intero, sulla parte da tenere. Per leggere solo questa parte, dopo il salvataggio torna allo scontrino e tocca Rileggi.</string>
+    <string name="photo_crop_hint">Trascina gli angoli, o il riquadro intero, sulla parte da tenere. Per leggere solo questa parte, dopo il salvataggio torna allo scontrino e tocca Rileggi nel menù in alto a destra.</string>
     <string name="photo_framed_hint">La foto è ruotata o ritagliata: Rileggi legge solo la parte che vedi.</string>
 
     <string name="backup_open">Backup e ripristino</string>
@@ -133,13 +135,49 @@
 
     <string name="categories_title">Categorie</string>
     <string name="categories_open">Categorie</string>
-    <string name="categories_hint">Le categorie servono per le statistiche. Puoi aggiungerle, rinominarle, spostarle o eliminarle.</string>
+    <string name="categories_hint">Tocca una categoria per cambiarne nome, emoji e colore, o per eliminarla.</string>
     <string name="categories_open_data_credit">Le categorie proposte per i prodotti mai corretti usano anche dati di Open Food Facts, Open Beauty Facts, Open Pet Food Facts e Open Products Facts (openfoodfacts.org), disponibili con licenza Open Database License (ODbL). I dati sono dentro l\'app: niente viene scaricato dal telefono.</string>
     <string name="categories_add">Aggiungi categoria</string>
-    <string name="categories_rename">Rinomina</string>
+    <string name="categories_edit">Modifica categoria</string>
+    <string name="categories_reorder">Riordina</string>
+    <string name="categories_reordered">Fatto</string>
+    <string name="category_emoji_change">Cambia emoji</string>
+    <string name="category_emoji_title">Scegli l\'emoji</string>
+    <string name="category_emoji_keyboard">Usa la tastiera delle emoji</string>
+    <string name="category_emoji_keyboard_hint">Per un\'emoji che non trovi qui sotto: tocca qui e scrivila.</string>
+    <string name="category_color_title">Colore</string>
+    <string name="category_color_other">Altro colore</string>
+    <string name="category_color_hint">Scegli il colore sulla barra, poi quanto è intenso e chiaro nel riquadro.</string>
+    <string name="category_color_shades">Intensità e luminosità</string>
+    <string name="category_color_hues">Colore</string>
+    <string name="category_color_readable">Se il colore è troppo chiaro o troppo scuro, l\'app lo aggiusta quanto basta perché le scritte si leggano.</string>
+    <string name="category_color_use">Usa questo colore</string>
+    <string-array name="category_palette">
+        <item>Rosso</item>
+        <item>Rosa</item>
+        <item>Viola</item>
+        <item>Indaco</item>
+        <item>Blu</item>
+        <item>Verde acqua</item>
+        <item>Verde</item>
+        <item>Oliva</item>
+        <item>Ocra</item>
+        <item>Arancione</item>
+        <item>Marrone</item>
+        <item>Grigio</item>
+    </string-array>
+    <string name="category_preview_light">Chiaro</string>
+    <string name="category_preview_dark">Scuro</string>
+    <string name="emoji_food">Cibo</string>
+    <string name="emoji_sweets">Colazione e dolci</string>
+    <string name="emoji_drinks">Bevande</string>
+    <string name="emoji_home">Casa</string>
+    <string name="emoji_care">Cura e salute</string>
+    <string name="emoji_animals">Animali</string>
+    <string name="emoji_other">Altro</string>
     <string name="categories_delete">Elimina</string>
-    <string name="categories_up">Su</string>
-    <string name="categories_down">Giù</string>
+    <string name="categories_up">Sposta su %1$s</string>
+    <string name="categories_down">Sposta giù %1$s</string>
     <string name="categories_delete_title">Eliminare \"%1$s\"?</string>
     <string name="categories_delete_message">Scegli in quale categoria spostare i prodotti che ci sono dentro, compresi quelli che l\'app ci mette da sola.</string>
 
@@ -197,23 +235,22 @@
     </plurals>
     <string name="space_title">Spazio delle foto</string>
     <string name="space_used">Le foto occupano %1$s.</string>
-    <string name="space_warning_intro">Avvisami in Home quando le foto superano:</string>
+    <string name="space_warning_intro">Avvisami nel menù quando le foto superano:</string>
     <string name="space_megabytes">%1$d MB</string>
     <string name="space_months_intro">Le foto degli scontrini in ordine (non \"Da controllare\") possono essere rimpicciolite dopo:</string>
     <string name="space_nothing_to_reduce">Nessuna foto da rimpicciolire</string>
     <string name="space_confirm_title">Rimpicciolire le foto vecchie?</string>
     <string name="space_confirm_message">Le foto restano leggibili ma occupano molto meno spazio. Non si può tornare indietro: se vuoi conservare gli originali, fai prima un backup con le foto.</string>
     <string name="space_confirm">Rimpicciolisci</string>
-    <string name="home_space_over">Le foto occupano %1$s, più della soglia che hai scelto. Puoi rimpicciolirle: prima conviene fare un backup con le foto.</string>
-    <string name="home_space_over_all_reduced">Le foto occupano %1$s, più della soglia che hai scelto, e quelle degli scontrini in ordine sono già piccole. Puoi eliminare le foto che non ti servono in Gestione scontrini, o alzare la soglia in Backup e ripristino.</string>
-    <string name="home_space_reducing">Sto rimpicciolendo le foto…</string>
-    <string name="home_space_confirm_message">Vengono rimpicciolite le foto degli scontrini in ordine, anche recenti; quelle \"Da controllare\" restano intere. Le foto restano leggibili ma con meno dettagli. Non si può tornare indietro: se vuoi conservare gli originali, fai prima un backup con le foto.</string>
-    <plurals name="home_space_confirm_title">
+    <string name="space_over">Le foto occupano %1$s, più della soglia che hai scelto. Puoi rimpicciolirle: prima conviene fare un backup con le foto.</string>
+    <string name="space_over_all_reduced">Le foto occupano %1$s, più della soglia che hai scelto, e quelle degli scontrini in ordine sono già piccole. Puoi eliminare le foto che non ti servono in Gestione scontrini, o alzare la soglia qui sotto.</string>
+    <string name="space_reducing">Sto rimpicciolendo le foto…</string>
+    <string name="space_over_confirm_message">Vengono rimpicciolite le foto degli scontrini in ordine, anche recenti; quelle \"Da controllare\" restano intere. Le foto restano leggibili ma con meno dettagli. Non si può tornare indietro: se vuoi conservare gli originali, fai prima un backup con le foto.</string>
+    <plurals name="space_over_confirm_title">
         <item quantity="one">Ridurre %1$d foto?</item>
         <item quantity="many">Ridurre %1$d foto?</item>
         <item quantity="other">Ridurre %1$d foto?</item>
     </plurals>
-    <string name="home_reduce_open">Vai a Backup e ripristino</string>
     <plurals name="space_months">
         <item quantity="one">%1$d mese</item>
         <item quantity="many">%1$d mesi</item>
@@ -228,11 +265,6 @@
         <item quantity="one">%1$d foto rimpicciolita.</item>
         <item quantity="many">%1$d foto rimpicciolite.</item>
         <item quantity="other">%1$d foto rimpicciolite.</item>
-    </plurals>
-    <plurals name="home_reduce_notice">
-        <item quantity="one">%1$d foto vecchia si può rimpicciolire per liberare spazio. Prima conviene fare un backup con le foto.</item>
-        <item quantity="many">%1$d foto vecchie si possono rimpicciolire per liberare spazio. Prima conviene fare un backup con le foto.</item>
-        <item quantity="other">%1$d foto vecchie si possono rimpicciolire per liberare spazio. Prima conviene fare un backup con le foto.</item>
     </plurals>
 
     <!-- Correction management (M6, scelta C1). -->
@@ -351,7 +383,7 @@
     <string name="pieces_hint">Scontrino in %1$d pezzi, dall\'alto in basso. Se l\'ordine è sbagliato, sposta i pezzi con Su e Giù.</string>
     <string name="piece_title">Pezzo %1$d di %2$d</string>
     <string name="piece_photo_description">Foto del pezzo %1$d</string>
-    <string name="piece_items_edited_hint">Hai corretto le righe a mano: i pezzi aggiunti, spostati o tolti dopo non cambiano più le righe. Per rifarle dal testo di tutti i pezzi tocca \"Rileggi il testo dalla foto\".</string>
+    <string name="piece_items_edited_hint">Hai corretto le righe a mano: i pezzi aggiunti, spostati o tolti dopo non cambiano più le righe. Per rifarle dal testo di tutti i pezzi tocca \"Rileggi il testo dalla foto\" nel menù in alto a destra.</string>
     <string name="piece_up">Su</string>
     <string name="piece_down">Giù</string>
     <string name="piece_remove">Togli</string>
@@ -438,13 +470,13 @@
     <string name="guide_start">Inizia</string>
     <string name="guide_position">%1$d di %2$d</string>
     <string name="guide_photo_title">Fotografa lo scontrino</string>
-    <string name="guide_photo_text">Stendilo su un piano scuro, con buona luce, e tieni i bordi dentro la cornice. Se è lungo, fotografalo in più pezzi. Va bene anche una foto già in galleria.</string>
+    <string name="guide_photo_text">Tocca Aggiungi: si apre la fotocamera, e da lì anche la galleria. Stendi lo scontrino su un piano scuro, con buona luce, dentro la cornice. Se è lungo, aprilo e dal menù in alto a destra tocca \"Aggiungi un pezzo\".</string>
     <string name="guide_check_title">Controlla la somma</string>
     <string name="guide_check_text">L\'app legge prodotti, prezzi e totale, e verifica che la somma torni. Se non torna, lo scontrino è segnato \"Da controllare\": aprilo e guarda cosa manca.</string>
     <string name="guide_correct_title">Correggi una volta sola</string>
     <string name="guide_correct_text">Tocca un prodotto per cambiare nome, categoria o prezzo. L\'app ricorda nome e categoria e li usa anche negli altri scontrini.</string>
     <string name="guide_statistics_title">Guarda quanto spendi</string>
-    <string name="guide_statistics_text">In Statistiche vedi la spesa per mese, categoria, negozio e prodotto, e come cambia un prezzo nel tempo.</string>
+    <string name="guide_statistics_text">Nel menù in alto a sinistra, in Statistiche, vedi la spesa per mese, categoria, negozio e prodotto, e come cambia un prezzo nel tempo.</string>
     <string name="guide_backup_title">Fai un backup ogni tanto</string>
-    <string name="guide_backup_text">I dati restano solo su questo telefono, senza internet. Se lo perdi o disinstalli l\'app spariscono: da Backup e ripristino salva una copia e conservala altrove.</string>
+    <string name="guide_backup_text">I dati restano solo su questo telefono, senza internet. Se lo perdi o disinstalli l\'app spariscono: dal menù, in Backup e ripristino, salva una copia e conservala altrove.</string>
 </resources>

@@ -2,6 +2,29 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## v0.13.0 — 2026-12-22
+
+**Modifica il database**: aggiunge a ogni categoria l'emoji e il colore. Scontrini, prodotti, correzioni e categorie
+restano come sono. Prima di installarla fai un backup con le foto. I backup vecchi si ripristinano in questa versione;
+quelli fatti con questa versione non si aprono con le versioni precedenti.
+
+- **Colori nuovi**: sfondo neutro, chiaro o scuro come il telefono; i colori sono quelli delle categorie. Ambra vuol
+  dire "Da controllare", rosso solo eliminare. L'app non prende più i colori dallo sfondo del telefono.
+- **Menù laterale**: il pulsante in alto a sinistra apre Statistiche, Categorie, Gestione correzioni, Gestione scontrini,
+  Backup e ripristino e Guida. In Home restano solo gli scontrini e il pulsante Aggiungi.
+- **Home più leggibile**: ogni scontrino ha il suo riquadro, con negozio e importo grandi; gli scontrini sono divisi per
+  mese, con il totale del mese.
+- **Aggiungi apre subito la fotocamera**; accanto allo scatto c'è Galleria.
+- **Emoji e colore per ogni categoria**: quelle iniziali li hanno già. In Categorie, toccandone una, cambi nome, emoji
+  (da un elenco o dalla tastiera) e colore (12 pronti o uno qualsiasi). Se un colore si legge male, l'app lo aggiusta.
+  Emoji e colori si vedono negli scontrini, nelle Statistiche e quando scegli una categoria.
+- **Scontrino più ordinato**: le azioni che servono di rado (correggere negozio, data o totale, aggiungere un pezzo,
+  rileggere, vedere il testo letto, eliminare) sono nel menù in alto a destra. Anche toccare il negozio apre la
+  correzione. La foto si apre dall'icona in alto o toccandola in fondo.
+- **Spazio delle foto**: l'avviso ora compare nel menù, con un segnalino sul pulsante, e si apre da Backup e ripristino.
+  La soglia iniziale è 100 MB invece di 300; se l'avevi già scelta tu, resta la tua. Il promemoria in Home sulle foto
+  vecchie da rimpicciolire non c'è più: il pulsante per farlo è sempre in Backup e ripristino.
+
 ## v0.12.0 — 2026-12-22
 
 Non modifica il database.

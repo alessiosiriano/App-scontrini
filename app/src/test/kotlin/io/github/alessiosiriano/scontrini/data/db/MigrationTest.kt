@@ -8,6 +8,7 @@ import androidx.sqlite.db.SupportSQLiteOpenHelper
 import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import androidx.test.core.app.ApplicationProvider
 import io.github.alessiosiriano.scontrini.core.category.DefaultCategory
+import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -18,6 +19,7 @@ import org.robolectric.annotation.Config
 import java.io.File
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -242,6 +244,90 @@ class MigrationTest {
             )
             assertTrue(database.receiptPieceDao().getPieces(7).isEmpty())
         }
+
+    @Test
+    fun `version 4 categories keep names and order and get their look in version 5`() =
+        runBlocking {
+            createVersion4 { db ->
+                db.execSQL("UPDATE category SET name = 'Macelleria', position = 20 WHERE id = 2")
+                db.execSQL("INSERT INTO category (id, name, position) VALUES (30, 'Bimbi', 15)")
+                db.execSQL(
+                    "INSERT INTO product_rule (product_key, name, category_id, updated_at_epoch_ms) " +
+                        "VALUES ('PANNOLINI', 'Pannolini', 30, 1)",
+                )
+            }
+
+            val database = openCurrent()
+            val rows = database.categoryDao().observeCategories().first()
+
+            assertEquals(DefaultCategory.entries.size + 1, rows.size)
+            assertEquals(listOf("Bimbi", "Macelleria"), rows.takeLast(2).map { it.name })
+            assertEquals(CategoryStyle.of(DefaultCategory.entries[1]), rows.last().toCategory().style)
+            val first = rows.first().toCategory()
+            assertEquals("Nome ${DefaultCategory.entries.first().key}", first.name)
+            assertEquals(CategoryStyle.of(DefaultCategory.entries.first()), first.style)
+            // One of the user's own has no look saved: the app picks a fixed one.
+            val own = rows.first { it.name == "Bimbi" }
+            assertNull(own.emoji)
+            assertEquals(CategoryStyle.fallback(30), own.toCategory().style)
+            assertEquals(1, countRows(database, "product_rule WHERE category_id = 30"))
+        }
+
+    @Test
+    fun `starting categories deleted, merged or created again get the right look in version 5`() =
+        runBlocking {
+            val (kept, merged, recreated) = DefaultCategory.entries.take(3)
+            createVersion4 { db ->
+                // The second was deleted into the first; the third was deleted and created again with another id.
+                db.execSQL("UPDATE category_default SET category_id = 1 WHERE default_key = '${merged.key}'")
+                db.execSQL("DELETE FROM category WHERE id = 2")
+                db.execSQL("INSERT INTO category (id, name, position) VALUES (40, 'Di nuovo', 40)")
+                db.execSQL("UPDATE category_default SET category_id = 40 WHERE default_key = '${recreated.key}'")
+                db.execSQL("DELETE FROM category WHERE id = 3")
+            }
+
+            val styles =
+                openCurrent()
+                    .categoryDao()
+                    .observeCategories()
+                    .first()
+                    .associate { it.id to it.toCategory().style }
+
+            assertEquals(CategoryStyle.of(kept), styles[1])
+            assertEquals(CategoryStyle.of(recreated), styles[40])
+        }
+
+    @Test
+    fun `a new install gives the starting categories their look`() =
+        runBlocking {
+            val styles =
+                openCurrent()
+                    .categoryDao()
+                    .observeCategories()
+                    .first()
+                    .map { it.toCategory().style }
+
+            assertEquals(DefaultCategory.entries.map { CategoryStyle.of(it) }, styles)
+        }
+
+    private fun countRows(
+        database: ScontriniDatabase,
+        from: String,
+    ): Int =
+        database.openHelper.readableDatabase.query("SELECT COUNT(*) FROM $from").use { cursor ->
+            cursor.moveToFirst()
+            cursor.getInt(0)
+        }
+
+    /** Version 4 exactly as v0.6.0 to v0.12.0 left it: version 3 converted by the tested 3 to 4 migration. */
+    private fun createVersion4(fill: (SupportSQLiteDatabase) -> Unit) {
+        createVersion3 { db ->
+            Migration3To4.migrate(db)
+            db.execSQL("UPDATE room_master_table SET identity_hash = 'f0c21a658b2f289699c2c22ce3a40e44' WHERE id = 42")
+            db.version = 4
+            fill(db)
+        }
+    }
 
     /** Version 3 exactly as v0.4.1 to v0.5.1 left it: version 2 converted by the tested 2 to 3 migration. */
     private fun createVersion3(fill: (SupportSQLiteDatabase) -> Unit) {

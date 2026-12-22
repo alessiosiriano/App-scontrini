@@ -37,7 +37,7 @@ abstract class ScontriniDatabase : RoomDatabase() {
     abstract fun categoryEditDao(): CategoryEditDao
 
     companion object {
-        const val VERSION = 4
+        const val VERSION = 5
         private const val FILE_NAME = "scontrini.db"
 
         /**
@@ -81,11 +81,12 @@ abstract class ScontriniDatabase : RoomDatabase() {
         ): Builder<ScontriniDatabase> =
             Room
                 .databaseBuilder(context, ScontriniDatabase::class.java, fileName)
-                .addMigrations(Migration1To2(categoryName), Migration2To3, Migration3To4)
+                .addMigrations(Migration1To2(categoryName), Migration2To3, Migration3To4, Migration4To5)
                 .addCallback(
                     object : Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
                             CategorySeed.insert(db, categoryName)
+                            CategorySeed.fillStyles(db)
                         }
                     },
                 )

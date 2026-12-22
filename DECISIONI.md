@@ -880,3 +880,26 @@ Scelte di Alessio del 2026-12-20 (D1, E1, F1).
 - **F1, guida.** Schermata a pagine con disegni vettoriali propri, nessuna libreria nuova. "Già vista" è una preferenza
   fuori dal backup. È la schermata iniziale finché non viene finita o saltata. Scartati i suggerimenti sopra le
   schermate vere (F2): fragili a ogni cambio di schermata.
+
+## 2026-12-22 Nuovo look prima della 1.0 (v0.13.0, database versione 5)
+
+Scelte di Alessio del 2026-12-22 su bozze (B2 e B3): colori neutri, colore = categoria, menù laterale, Home con solo
+elenco e Aggiungi, avviso sullo spazio nel menù con soglia iniziale 100 MB, emoji e colore per ogni categoria.
+
+- **Tema.** Schemi chiaro e scuro fissi al posto dei colori dinamici. I colori con un significato che Material non ha
+  (ambra, verde) stanno in `LocalStateColors`. Il rosso (`error`) resta per eliminare e per gli errori.
+- **Database 4 -> 5.** Due colonne nulle in `category` (`emoji`, `color`), solo `ALTER TABLE ADD COLUMN`. Le categorie
+  iniziali ricevono emoji e colore nella migrazione, trovate dalla chiave del dizionario (quindi anche rinominate o
+  ricreate); se una fusione ha lasciato più chiavi sulla stessa categoria vince la sua. Una categoria di Alessio resta
+  nulla e l'app le dà sempre lo stesso aspetto (`CategoryStyle.fallback`), senza scriverlo.
+- **Emoji del telefono**, non quelle di WhatsApp (disegni suoi, non utilizzabili). L'elenco è scritto a mano, adatto alla
+  spesa; per le altre c'è la tastiera. `lastEmoji` riconosce un'emoji dai blocchi Unicode, senza librerie.
+- **Colori leggibili.** L'utente può scegliere qualsiasi colore: `categoryColors` lo scurisce o schiarisce solo quanto
+  serve (contrasto 4,5 per i testi, 3 per le barre, regole WCAG), provato su 216 colori nei due temi. Nel database resta
+  il colore scelto.
+- **Selettore di colore** scritto con Canvas (riquadro intensità/luminosità e barra delle tinte), niente librerie.
+- **Menù laterale** aperto solo dal pulsante: il gesto dal bordo è l'"indietro" di Android.
+- **Galleria nella fotocamera**, disponibile anche senza permesso o senza fotocamera. La foto scelta non viene
+  ritagliata: nessuna cornice le è stata disegnata sopra.
+- **Test delle schermate** con Compose e Robolectric (solo variante debug): disegnano davvero Home, scontrino e
+  categorie. `ui-test-manifest` è `debugImplementation`, non entra nell'app pubblicata.

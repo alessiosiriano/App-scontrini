@@ -191,6 +191,7 @@ private val OLDER_SCHEMAS =
         1 to "e4e17dbf8b649064d9c730e818dd58b9",
         2 to "460fd71d8e28dafdaa9887a1d1581b97",
         3 to "a136db3155c25b7735accdf9220f35d6",
+        4 to "f0c21a658b2f289699c2c22ce3a40e44",
     )
 
 /** Where a restore is unpacked and where the data it replaces is kept. */

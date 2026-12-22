@@ -22,7 +22,7 @@ class RoomCorrectionRuleRepository(
 ) : CorrectionRuleRepository {
     override fun observeRules(): Flow<List<CorrectionRule>> =
         combine(dao.observeRules(), dao.observeCategories()) { rules, categories ->
-            val byId = categories.associate { it.id to Category(it.id, it.name, it.position) }
+            val byId = categories.associate { it.id to it.toCategory() }
             rules
                 .groupBy { it.productKey }
                 .mapNotNull { (printed, sameText) -> sameText.toRule(printed, byId) }

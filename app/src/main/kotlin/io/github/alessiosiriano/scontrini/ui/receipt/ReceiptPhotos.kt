@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -129,11 +131,10 @@ private fun PieceCard(
     }
 }
 
-/** "Aggiungi un pezzo": the next part of a long receipt, from the camera or from the gallery (scelta L1). */
+/** "Aggiungi un pezzo" under the pieces of a long receipt; for the others it is in the menu. */
 @Composable
 fun AddPieceButton(
     enabled: Boolean,
-    /** The items were corrected by hand: they no longer follow the pieces. */
     itemsEdited: Boolean,
     callbacks: PieceCallbacks,
 ) {
@@ -141,30 +142,45 @@ fun AddPieceButton(
     OutlinedButton(onClick = { choosing = true }, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.piece_add))
     }
-    Text(stringResource(R.string.piece_add_hint), style = MaterialTheme.typography.bodySmall)
     if (itemsEdited) {
         Text(stringResource(R.string.piece_items_edited_hint), style = MaterialTheme.typography.bodySmall)
     }
-    if (choosing) {
-        AlertDialog(
-            onDismissRequest = { choosing = false },
-            title = { Text(stringResource(R.string.piece_add)) },
-            text = { Text(stringResource(R.string.piece_add_hint)) },
-            confirmButton = {
-                Column(horizontalAlignment = Alignment.End) {
-                    TextButton(onClick = {
-                        choosing = false
-                        callbacks.onTakePiece()
-                    }) { Text(stringResource(R.string.piece_add_camera)) }
-                    TextButton(onClick = {
-                        choosing = false
-                        callbacks.onPickPiece()
-                    }) { Text(stringResource(R.string.piece_add_gallery)) }
-                    TextButton(onClick = { choosing = false }) { Text(stringResource(R.string.action_cancel)) }
-                }
-            },
-        )
-    }
+    if (choosing) AddPieceDialog(itemsEdited, callbacks, onDismiss = { choosing = false })
+}
+
+/** How to photograph the next part of a long receipt, then the camera or the gallery (scelta L1). */
+@Composable
+internal fun AddPieceDialog(
+    itemsEdited: Boolean,
+    callbacks: PieceCallbacks,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.piece_add)) },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(stringResource(R.string.piece_add_hint))
+                if (itemsEdited) Text(stringResource(R.string.piece_items_edited_hint))
+            }
+        },
+        confirmButton = {
+            Column(horizontalAlignment = Alignment.End) {
+                TextButton(onClick = {
+                    onDismiss()
+                    callbacks.onTakePiece()
+                }) { Text(stringResource(R.string.piece_add_camera)) }
+                TextButton(onClick = {
+                    onDismiss()
+                    callbacks.onPickPiece()
+                }) { Text(stringResource(R.string.piece_add_gallery)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            }
+        },
+    )
 }
 
 private fun ReceiptReading.statusRes(): Int =
@@ -207,9 +223,6 @@ fun SinglePhoto(
         Text(text = stringResource(R.string.receipt_photo_deleted), style = MaterialTheme.typography.bodyMedium)
         return
     }
-    OutlinedButton(onClick = { onOpenPhoto(0) }, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.photo_open))
-    }
     if (!receipt.photoFrame.isNone) {
         Text(stringResource(R.string.photo_framed_hint), style = MaterialTheme.typography.bodySmall)
     }
@@ -223,40 +236,4 @@ fun SinglePhoto(
                 .heightIn(max = 600.dp)
                 .clickable(onClickLabel = stringResource(R.string.photo_open), onClick = { onOpenPhoto(0) }),
     )
-}
-
-@Composable
-fun PhotoActions(
-    canReread: Boolean,
-    canDeletePhoto: Boolean,
-    onReread: () -> Unit,
-    onDeletePhoto: () -> Unit,
-) {
-    var confirmingDelete by rememberSaveable { mutableStateOf(false) }
-    OutlinedButton(onClick = onReread, enabled = canReread, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.receipt_reread))
-    }
-    OutlinedButton(
-        onClick = { confirmingDelete = true },
-        enabled = canDeletePhoto,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Text(stringResource(R.string.receipt_delete_photo))
-    }
-    if (confirmingDelete) {
-        AlertDialog(
-            onDismissRequest = { confirmingDelete = false },
-            title = { Text(stringResource(R.string.receipt_delete_photo_title)) },
-            text = { Text(stringResource(R.string.receipt_delete_photo_message)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmingDelete = false
-                    onDeletePhoto()
-                }) { Text(stringResource(R.string.receipt_delete_photo_confirm)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { confirmingDelete = false }) { Text(stringResource(R.string.action_cancel)) }
-            },
-        )
-    }
 }

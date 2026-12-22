@@ -1,7 +1,5 @@
 package io.github.alessiosiriano.scontrini.ui.receipt
 
-import android.content.Context
-import android.content.Intent
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,39 +7,28 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -185,9 +172,8 @@ private const val NEW_ITEM = -2
 private const val HEADER = -3
 private const val REREAD = -4
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ReceiptContent(
+internal fun ReceiptContent(
     state: ReceiptUiState,
     snackbarHostState: SnackbarHostState,
     onBack: () -> Unit,
@@ -198,17 +184,7 @@ private fun ReceiptContent(
         modifier = Modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.receipt_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_arrow_back),
-                            contentDescription = stringResource(R.string.action_back),
-                        )
-                    }
-                },
-            )
+            ReceiptTopBar(state, onBack, photo, actions)
         },
     ) { innerPadding ->
         Column(
@@ -217,7 +193,7 @@ private fun ReceiptContent(
                     .fillMaxSize()
                     .padding(innerPadding)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp, vertical = 16.dp),
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             when (state) {
@@ -236,17 +212,12 @@ private fun LoadedReceipt(
     actions: CorrectionActions,
 ) {
     val receipt = state.receipt
-    Text(text = receipt.createdAt.toDisplayDateTime(), style = MaterialTheme.typography.titleMedium)
-    if (state.rereading) ReadingInProgress()
-    ReadingStatus(state, actions)
-    if (receipt.hasPhoto) {
-        PhotoActions(
-            canReread = state.canReread,
-            canDeletePhoto = state.canDeletePhoto,
-            onReread = photo.onReread,
-            onDeletePhoto = photo.onDeletePhoto,
-        )
+    // The day it was saved, unless the date of the purchase is known: that one is shown with the store.
+    if (receipt.details?.content?.date == null) {
+        Text(text = receipt.createdAt.toDisplayDateTime(), style = MaterialTheme.typography.titleMedium)
     }
+    if (state.rereading) ReadingInProgress()
+    ReadingStatus(state, photo, actions)
     // Without photos a long receipt looks like a short one (Alessio, after v0.6.0).
     if (receipt.morePieces.isEmpty() || !receipt.hasPhoto) {
         SinglePhoto(receipt, photo.onOpenPhoto)
@@ -257,15 +228,19 @@ private fun LoadedReceipt(
             onOpenPhoto = photo.onOpenPhoto,
             callbacks = photo.pieces,
         )
+        AddPieceButton(
+            enabled = state.canChangePieces,
+            itemsEdited = receipt.itemsStayAsEdited,
+            callbacks = photo.pieces,
+        )
     }
-    AddPieceButton(
-        enabled = state.canChangePieces,
-        // "Rileggi" rebuilds the items only while there is a photo to read.
-        itemsEdited = receipt.details?.itemsEdited == true && receipt.hasPhoto,
-        callbacks = photo.pieces,
-    )
-    DeleteReceiptButton(enabled = !state.busy, onDelete = photo.onDeleteReceipt)
 }
+
+/**
+ * The items were corrected by hand: they no longer follow the pieces, until "Rileggi" rebuilds them. That needs a
+ * photo to read.
+ */
+internal val Receipt.itemsStayAsEdited: Boolean get() = details?.itemsEdited == true && hasPhoto
 
 /**
  * The text read from all pieces, joined (scelta M1). While a piece is being read the text read so far stays
@@ -274,16 +249,22 @@ private fun LoadedReceipt(
 @Composable
 private fun ReadingStatus(
     state: ReceiptUiState.Loaded,
+    photo: PhotoCallbacks,
     actions: CorrectionActions,
 ) {
     val receipt = state.receipt
     if (receipt.hasPendingPiece) {
-        if (state.unsavedReading) Problem(R.string.receipt_save_failed) else ReadingInProgress()
+        if (state.unsavedReading) {
+            Problem(R.string.receipt_save_failed)
+            RereadButton(state, photo.onReread)
+        } else {
+            ReadingInProgress()
+        }
     }
     val first = receipt.reading
     when {
         receipt.pieces.any { it.reading is ReceiptReading.Read } -> {
-            ReadText(receipt.textLines.joinToString("\n"), receipt.details, actions)
+            receipt.details?.let { ReceiptDetailsSection(it, actions) }
         }
 
         receipt.hasPendingPiece -> {
@@ -292,10 +273,12 @@ private fun ReadingStatus(
 
         first is ReceiptReading.Failed && (receipt.morePieces.isEmpty() || !receipt.hasPhoto) -> {
             Problem(first.reason.messageRes())
+            RereadButton(state, photo.onReread)
         }
 
         else -> {
             Problem(R.string.reading_nothing_found)
+            RereadButton(state, photo.onReread)
         }
     }
 }
@@ -312,29 +295,15 @@ private fun ReadingInProgress() {
     }
 }
 
+/** Also in the menu; here because after a reading that failed it is the next thing to try. */
 @Composable
-private fun ReadText(
-    text: String,
-    details: ReceiptDetails?,
-    actions: CorrectionActions,
+private fun RereadButton(
+    state: ReceiptUiState.Loaded,
+    onReread: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val chooserTitle = stringResource(R.string.reading_share_chooser)
-    var showText by rememberSaveable { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        details?.let { ReceiptDetailsSection(it, actions) }
-    }
-    HorizontalDivider()
-    OutlinedButton(onClick = { showText = !showText }, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(if (showText) R.string.reading_hide_text else R.string.reading_show_text))
-    }
-    if (showText) {
-        Text(text = stringResource(R.string.reading_done_hint), style = MaterialTheme.typography.bodyMedium)
-        Button(onClick = { context.shareText(text, chooserTitle) }) {
-            Text(stringResource(R.string.reading_share))
-        }
-        SelectionContainer {
-            Text(text = text, style = MaterialTheme.typography.bodyLarge, fontFamily = FontFamily.Monospace)
+    if (state.receipt.hasPhoto) {
+        OutlinedButton(onClick = onReread, enabled = state.canReread, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.receipt_reread))
         }
     }
 }
@@ -348,19 +317,6 @@ private fun Problem(
         style = MaterialTheme.typography.bodyLarge,
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
-}
-
-/** Opens the Android share sheet (no network needed: the user picks where the text goes). */
-private fun Context.shareText(
-    text: String,
-    chooserTitle: String,
-) {
-    val send =
-        Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(Intent.EXTRA_TEXT, text)
-        }
-    startActivity(Intent.createChooser(send, chooserTitle))
 }
 
 @Preview(showBackground = true)

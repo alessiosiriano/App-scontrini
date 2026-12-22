@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.alessiosiriano.scontrini.domain.category.Category
 import io.github.alessiosiriano.scontrini.domain.category.CategoryRepository
+import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -14,7 +15,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-/** The list of categories, which the user can add to, rename, reorder and delete from (scelta A3). */
+/** The list of categories, which the user can add to, change, reorder and delete from (scelta A3). */
 class CategoriesViewModel(
     private val repository: CategoryRepository,
 ) : ViewModel() {
@@ -27,12 +28,16 @@ class CategoriesViewModel(
 
     private val lock = Mutex()
 
-    fun add(name: String) = write { repository.add(name) }
+    fun add(
+        name: String,
+        style: CategoryStyle,
+    ) = write { repository.add(name, style) }
 
-    fun rename(
+    fun update(
         id: Long,
         name: String,
-    ) = write { repository.rename(id, name) }
+        style: CategoryStyle,
+    ) = write { repository.update(id, name, style) }
 
     fun moveUp(id: Long) = write { repository.move(id, -1) }
 

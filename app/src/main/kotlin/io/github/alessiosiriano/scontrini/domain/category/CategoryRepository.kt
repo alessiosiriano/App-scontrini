@@ -8,12 +8,16 @@ interface CategoryRepository {
     fun observeCategories(): Flow<List<Category>>
 
     /** Adds a category at the end of the list. Blank names are ignored. */
-    suspend fun add(name: String)
+    suspend fun add(
+        name: String,
+        style: CategoryStyle,
+    )
 
-    /** Blank names are ignored. */
-    suspend fun rename(
+    /** Changes the name and the look of a category. Blank names are ignored. */
+    suspend fun update(
         id: Long,
         name: String,
+        style: CategoryStyle,
     )
 
     /** Moves a category one place up ([offset] -1) or down (+1) in the list. */
