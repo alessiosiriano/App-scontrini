@@ -76,6 +76,7 @@ fun PhotoScreen(
             viewModel.saveFailedShown()
         }
     }
+    GalleryMessage(viewModel, snackbarHostState)
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -100,6 +101,27 @@ fun PhotoScreen(
                 is PhotoState.Ready -> ReadyPhoto(current, viewModel)
             }
         }
+    }
+}
+
+/** Says whether the photo reached the gallery. */
+@Composable
+private fun GalleryMessage(
+    viewModel: PhotoViewModel,
+    snackbarHostState: SnackbarHostState,
+) {
+    val gallerySave by viewModel.gallerySave.collectAsStateWithLifecycle()
+    val savedText = stringResource(R.string.photo_gallery_saved)
+    val failedText = stringResource(R.string.photo_gallery_failed)
+    LaunchedEffect(gallerySave) {
+        val text =
+            when (gallerySave) {
+                GallerySave.SAVED -> savedText
+                GallerySave.FAILED -> failedText
+                GallerySave.RUNNING, null -> return@LaunchedEffect
+            }
+        snackbarHostState.showSnackbar(text)
+        viewModel.gallerySaveShown()
     }
 }
 
@@ -153,6 +175,7 @@ private fun ReadyPhoto(
                     crop = state.frame.crop,
                     onTurn = viewModel::turnClockwise,
                     onCrop = { cropping = true },
+                    galleryButton = { GalleryButton(viewModel) },
                 )
             }
         }
@@ -179,11 +202,22 @@ private inline fun <T> runCatchingMemory(block: () -> T): T? =
     }
 
 @Composable
+private fun GalleryButton(viewModel: PhotoViewModel) {
+    val gallerySave by viewModel.gallerySave.collectAsStateWithLifecycle()
+    OutlinedButton(
+        onClick = viewModel::saveToGallery,
+        enabled = gallerySave != GallerySave.RUNNING,
+        modifier = Modifier.fillMaxWidth(),
+    ) { Text(stringResource(R.string.photo_gallery_save)) }
+}
+
+@Composable
 private fun FramedView(
     turned: ImageBitmap,
     crop: Crop?,
     onTurn: () -> Unit,
     onCrop: () -> Unit,
+    galleryButton: @Composable () -> Unit,
 ) {
     val shown by produceState(initialValue = turned, turned, crop) {
         value =
@@ -214,6 +248,7 @@ private fun FramedView(
                     Text(stringResource(R.string.photo_crop))
                 }
             }
+            galleryButton()
         }
     }
 }

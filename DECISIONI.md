@@ -858,3 +858,23 @@ Scelte di Alessio del 2026-12-20 (piano con opzioni, tutte le consigliate).
   e categoria come scelta propria della riga (lo scontrino viene "congelato" come alla prima correzione); scegliere
   di nuovo la categoria dell'ultimo acquisto sposta anche le righe vecchie in altre categorie; il titolo della riga
   mostra anche l'ora stampata, se letta.
+
+## 2026-12-22 Migliorie verso la 1.0: foto, spazio e guida (v0.12.0)
+
+Scelte di Alessio del 2026-12-20 (D1, E1, F1).
+
+- **D1, avviso sullo spazio.** Soglia in MB decimali (come li mostra Android) nelle preferenze di `PhotoSpaceRepository`,
+  non nel database. Dall'avviso si riducono le foto di tutti gli scontrini in ordine, senza guardare l'età
+  (`reduceInOrder`): con il solo limite dei mesi l'avviso potrebbe restare senza rimedio. Se non resta niente da
+  ridurre, l'avviso rimanda a Gestione scontrini. In Home compare un solo avviso alla volta. `reducing` sta nel
+  repository, così il backup aspetta anche una riduzione partita da un'altra schermata.
+- **E1, foto in blocco.** Si riusa `deletePhoto`. Uno scontrino con una foto non ancora letta (o con lettura fallita) e
+  senza righe scritte a mano viene saltato e contato: la foto è l'unica copia dei suoi dati. Per gli scontrini "Da
+  controllare" la conferma avverte. "Scelta rapida" sostituisce la selezione; i criteri valgono insieme.
+- **E1, galleria.** `MediaStore` in Pictures/Scontrini, senza permessi (un'app può aggiungere le proprie immagini). Foto
+  non ruotata né ritagliata: copia identica del file; altrimenti JPEG qualità 95 di quello che si vede. L'immagine resta
+  nascosta finché non è completa e viene tolta se qualcosa va storto. Scartato il menu "Condividi": manderebbe la foto
+  ad altre app, non richiesto.
+- **F1, guida.** Schermata a pagine con disegni vettoriali propri, nessuna libreria nuova. "Già vista" è una preferenza
+  fuori dal backup. È la schermata iniziale finché non viene finita o saltata. Scartati i suggerimenti sopra le
+  schermate vere (F2): fragili a ogni cambio di schermata.

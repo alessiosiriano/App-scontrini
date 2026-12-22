@@ -11,9 +11,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 
 /**
  * "Gestione scontrini" (richiesta di Alessio del 2026-11-30): several receipts chosen at once and deleted, or their
@@ -22,6 +26,8 @@ import kotlinx.coroutines.withContext
 class ManageReceiptsViewModel(
     private val receipts: ReceiptRepository,
     private val photos: PhotoSpaceRepository,
+    private val now: () -> Instant = Instant::now,
+    val zone: () -> ZoneId = ZoneId::systemDefault,
 ) : ViewModel() {
     /** All receipts, most recent purchase first as in Home; null while loading. */
     val list: StateFlow<List<Receipt>?> =
@@ -65,6 +71,34 @@ class ManageReceiptsViewModel(
 
     fun reducePhotosOfSelected() = act { ids, _ -> ManageOutcome.Reduced(photos.reduceReceipts(ids)) }
 
+    /**
+     * Deletes the photos of the chosen receipts and keeps their data (scelta E1). A receipt whose text was not read
+     * yet has nothing but its photo: it is left alone and counted, never emptied.
+     */
+    fun deletePhotosOfSelected() =
+        act { ids, done ->
+            val withPhoto =
+                receipts.observeReceipts().first().filter { it.id in ids && it.hasPhoto }
+            val (readable, onlyPhoto) = withPhoto.partition { it.keepsDataWithoutPhoto() }
+            readable.forEach {
+                receipts.deletePhoto(it.id)
+                done += it.id
+            }
+            ManageOutcome.PhotosDeleted(readable.size, onlyPhoto.size)
+        }
+
+    /** Chooses the receipts that match [choice], in place of those chosen before. */
+    fun select(choice: QuickChoice) {
+        _selected.value =
+            list.value
+                .orEmpty()
+                .matching(choice, today(), zone())
+                .map { it.id }
+                .toSet()
+    }
+
+    fun today(): LocalDate = LocalDate.ofInstant(now(), zone())
+
     fun outcomeShown() {
         _outcome.value = null
     }
@@ -103,6 +137,12 @@ sealed interface ManageOutcome {
 
     data class Reduced(
         val photos: Int,
+    ) : ManageOutcome
+
+    data class PhotosDeleted(
+        val receipts: Int,
+        /** Receipts not touched because nothing was read from their photo yet. */
+        val skipped: Int,
     ) : ManageOutcome
 
     data object Failed : ManageOutcome

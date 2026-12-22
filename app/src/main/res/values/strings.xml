@@ -105,6 +105,9 @@
     <string name="photo_crop">Ritaglia</string>
     <string name="photo_crop_whole">Tutta la foto</string>
     <string name="photo_crop_save">Salva ritaglio</string>
+    <string name="photo_gallery_save">Salva in galleria</string>
+    <string name="photo_gallery_saved">Foto salvata in galleria, nell\'album Scontrini.</string>
+    <string name="photo_gallery_failed">Non sono riuscito a salvare la foto in galleria. Controlla lo spazio libero e riprova.</string>
     <string name="photo_zoom_hint">Con due dita ingrandisci e ti sposti; tocca due volte per tornare alla misura intera.</string>
     <string name="photo_cropped_hint">Vedi solo la parte ritagliata. La foto intera resta salvata: con Ritaglia e poi Tutta la foto torni a vederla tutta.</string>
     <string name="photo_crop_hint">Trascina gli angoli, o il riquadro intero, sulla parte da tenere. Per leggere solo questa parte, dopo il salvataggio torna allo scontrino e tocca Rileggi.</string>
@@ -194,11 +197,22 @@
     </plurals>
     <string name="space_title">Spazio delle foto</string>
     <string name="space_used">Le foto occupano %1$s.</string>
+    <string name="space_warning_intro">Avvisami in Home quando le foto superano:</string>
+    <string name="space_megabytes">%1$d MB</string>
     <string name="space_months_intro">Le foto degli scontrini in ordine (non \"Da controllare\") possono essere rimpicciolite dopo:</string>
     <string name="space_nothing_to_reduce">Nessuna foto da rimpicciolire</string>
     <string name="space_confirm_title">Rimpicciolire le foto vecchie?</string>
     <string name="space_confirm_message">Le foto restano leggibili ma occupano molto meno spazio. Non si può tornare indietro: se vuoi conservare gli originali, fai prima un backup con le foto.</string>
     <string name="space_confirm">Rimpicciolisci</string>
+    <string name="home_space_over">Le foto occupano %1$s, più della soglia che hai scelto. Puoi rimpicciolirle: prima conviene fare un backup con le foto.</string>
+    <string name="home_space_over_all_reduced">Le foto occupano %1$s, più della soglia che hai scelto, e quelle degli scontrini in ordine sono già piccole. Puoi eliminare le foto che non ti servono in Gestione scontrini, o alzare la soglia in Backup e ripristino.</string>
+    <string name="home_space_reducing">Sto rimpicciolendo le foto…</string>
+    <string name="home_space_confirm_message">Vengono rimpicciolite le foto degli scontrini in ordine, anche recenti; quelle "Da controllare" restano intere. Le foto restano leggibili ma con meno dettagli. Non si può tornare indietro: se vuoi conservare gli originali, fai prima un backup con le foto.</string>
+    <plurals name="home_space_confirm_title">
+        <item quantity="one">Ridurre %1$d foto?</item>
+        <item quantity="many">Ridurre %1$d foto?</item>
+        <item quantity="other">Ridurre %1$d foto?</item>
+    </plurals>
     <string name="home_reduce_open">Vai a Backup e ripristino</string>
     <plurals name="space_months">
         <item quantity="one">%1$d mese</item>
@@ -350,15 +364,47 @@
     <string name="piece_status_failed">Lettura non riuscita: prova Rileggi</string>
     <string name="manage_open">Gestione scontrini</string>
     <string name="manage_title">Gestione scontrini</string>
-    <string name="manage_hint">Tocca gli scontrini per sceglierli, poi eliminali o riduci subito le loro foto. Le correzioni imparate e le categorie restano.</string>
+    <string name="manage_hint">Tocca gli scontrini per sceglierli, poi riduci o elimina le loro foto, o elimina gli scontrini interi. Le correzioni imparate e le categorie restano.</string>
     <string name="manage_failed">Non sono riuscito a finire: controlla lo spazio libero e riprova. Gli scontrini non ancora fatti restano scelti.</string>
     <string name="manage_empty">Nessuno scontrino salvato.</string>
     <string name="manage_select_all">Seleziona tutti</string>
     <string name="manage_select_none">Deseleziona</string>
-    <string name="manage_delete">Elimina</string>
+    <string name="manage_delete">Elimina scontrini</string>
     <string name="manage_reduce">Riduci foto</string>
     <string name="manage_delete_message">Gli scontrini scelti, le loro foto e i loro prodotti vengono cancellati e non si possono recuperare, se non da un backup. I nomi e le categorie che l\'app ha imparato dalle tue correzioni restano.</string>
     <string name="manage_reduce_message">Le foto degli scontrini scelti diventano copie più piccole, come succede da sole dopo i mesi scelti in Backup e ripristino. Testo, prodotti e importi non cambiano; la foto resta leggibile ma con meno dettagli, e non si può tornare alla foto intera.</string>
+    <string name="manage_photos_message">Le foto vengono cancellate dal telefono e non si possono recuperare, se non da un backup con le foto. Prodotti, prezzi e statistiche restano, ma quegli scontrini non si potranno più rileggere.</string>
+    <string name="manage_quick">Scelta rapida</string>
+    <string name="manage_quick_age">Più vecchi di</string>
+    <string name="manage_quick_any_age">Qualsiasi data</string>
+    <string name="manage_quick_store">Negozio</string>
+    <string name="manage_quick_any_store">Tutti</string>
+    <string name="manage_quick_in_order">Solo quelli a posto (non "Da controllare")</string>
+    <plurals name="manage_quick_choose">
+        <item quantity="one">Scegli %1$d scontrino</item>
+        <item quantity="many">Scegli %1$d scontrini</item>
+        <item quantity="other">Scegli %1$d scontrini</item>
+    </plurals>
+    <plurals name="manage_photos_title">
+        <item quantity="one">Eliminare le foto di %1$d scontrino?</item>
+        <item quantity="many">Eliminare le foto di %1$d scontrini?</item>
+        <item quantity="other">Eliminare le foto di %1$d scontrini?</item>
+    </plurals>
+    <plurals name="manage_photos_to_check">
+        <item quantity="one">Attenzione: %1$d è "Da controllare", e senza foto non potrai più confrontarlo.</item>
+        <item quantity="many">Attenzione: %1$d sono "Da controllare", e senza foto non potrai più confrontarli.</item>
+        <item quantity="other">Attenzione: %1$d sono "Da controllare", e senza foto non potrai più confrontarli.</item>
+    </plurals>
+    <plurals name="manage_photos_deleted">
+        <item quantity="one">Foto eliminate da %1$d scontrino.</item>
+        <item quantity="many">Foto eliminate da %1$d scontrini.</item>
+        <item quantity="other">Foto eliminate da %1$d scontrini.</item>
+    </plurals>
+    <plurals name="manage_photos_skipped">
+        <item quantity="one">%1$d non toccato: il testo non è ancora stato letto.</item>
+        <item quantity="many">%1$d non toccati: il testo non è ancora stato letto.</item>
+        <item quantity="other">%1$d non toccati: il testo non è ancora stato letto.</item>
+    </plurals>
     <plurals name="manage_selected">
         <item quantity="one">%1$d scontrino scelto</item>
         <item quantity="many">%1$d scontrini scelti</item>
@@ -384,4 +430,21 @@
         <item quantity="many">%1$d foto ridotte.</item>
         <item quantity="other">%1$d foto ridotte.</item>
     </plurals>
+
+    <!-- Guide (v0.12.0, scelta F1). -->
+    <string name="guide_open">Guida</string>
+    <string name="guide_skip">Salta</string>
+    <string name="guide_next">Avanti</string>
+    <string name="guide_start">Inizia</string>
+    <string name="guide_position">%1$d di %2$d</string>
+    <string name="guide_photo_title">Fotografa lo scontrino</string>
+    <string name="guide_photo_text">Stendilo su un piano scuro, con buona luce, e tieni i bordi dentro la cornice. Se è lungo, fotografalo in più pezzi. Va bene anche una foto già in galleria.</string>
+    <string name="guide_check_title">Controlla la somma</string>
+    <string name="guide_check_text">L\'app legge prodotti, prezzi e totale, e verifica che la somma torni. Se non torna, lo scontrino è segnato "Da controllare": aprilo e guarda cosa manca.</string>
+    <string name="guide_correct_title">Correggi una volta sola</string>
+    <string name="guide_correct_text">Tocca un prodotto per cambiare nome, categoria o prezzo. L\'app ricorda nome e categoria e li usa anche negli altri scontrini.</string>
+    <string name="guide_statistics_title">Guarda quanto spendi</string>
+    <string name="guide_statistics_text">In Statistiche vedi la spesa per mese, categoria, negozio e prodotto, e come cambia un prezzo nel tempo.</string>
+    <string name="guide_backup_title">Fai un backup ogni tanto</string>
+    <string name="guide_backup_text">I dati restano solo su questo telefono, senza internet. Se lo perdi o disinstalli l\'app spariscono: da Backup e ripristino salva una copia e conservala altrove.</string>
 </resources>

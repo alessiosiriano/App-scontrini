@@ -1,6 +1,7 @@
 package io.github.alessiosiriano.scontrini.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -21,6 +22,7 @@ import io.github.alessiosiriano.scontrini.ui.category.CategoriesScreen
 import io.github.alessiosiriano.scontrini.ui.category.CategoriesViewModel
 import io.github.alessiosiriano.scontrini.ui.correction.CorrectionRulesScreen
 import io.github.alessiosiriano.scontrini.ui.correction.CorrectionRulesViewModel
+import io.github.alessiosiriano.scontrini.ui.guide.GuideScreen
 import io.github.alessiosiriano.scontrini.ui.home.HomeScreen
 import io.github.alessiosiriano.scontrini.ui.home.HomeViewModel
 import io.github.alessiosiriano.scontrini.ui.manage.ManageReceiptsScreen
@@ -48,6 +50,8 @@ private const val RECEIPT_ROUTE = "$RECEIPT_ROUTE_PREFIX/{$RECEIPT_ID_ARG}"
 
 private fun receiptRoute(id: Long) = "$RECEIPT_ROUTE_PREFIX/$id"
 
+private const val GUIDE_ROUTE = "guide"
+
 private const val PIECE_ARG = "piece"
 private const val PHOTO_ROUTE_PREFIX = "photo"
 private const val PHOTO_ROUTE = "$PHOTO_ROUTE_PREFIX/{$RECEIPT_ID_ARG}/{$PIECE_ARG}"
@@ -71,7 +75,9 @@ fun ScontriniNavHost(
     onRestart: () -> Unit,
 ) {
     val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = HOME_ROUTE) {
+    // Decided once: the first time the app is opened it starts from the guide (scelta F1).
+    val start = rememberSaveable { if (container.guideState.seen) HOME_ROUTE else GUIDE_ROUTE }
+    NavHost(navController = navController, startDestination = start) {
         composable(HOME_ROUTE) {
             val viewModel: HomeViewModel =
                 containerViewModel { HomeViewModel(container.receiptRepository) }
@@ -87,8 +93,10 @@ fun ScontriniNavHost(
                 onOpenManage = { navController.navigate(MANAGE_ROUTE) },
                 onOpenBackup = { navController.navigate(BACKUP_ROUTE) },
                 onOpenStatistics = { navController.navigate(STATISTICS_ROUTE) },
+                onOpenGuide = { navController.navigate(GUIDE_ROUTE) },
             )
         }
+        guideDestination(container, navController)
         composable(STATISTICS_ROUTE) {
             val viewModel: StatisticsViewModel = containerViewModel { StatisticsViewModel(container.receiptRepository) }
             val productCorrection: ProductCorrectionViewModel =
@@ -120,6 +128,31 @@ fun ScontriniNavHost(
             )
         }
         receiptDestination(container, navController)
+    }
+}
+
+private fun NavGraphBuilder.guideDestination(
+    container: AppContainer,
+    navController: NavController,
+) {
+    composable(GUIDE_ROUTE) {
+        GuideScreen(
+            onDone = {
+                container.guideState.markSeen()
+                navController.leaveGuide()
+            },
+        )
+    }
+}
+
+/** Back to Home if the guide was opened from there; on the first start Home takes the place of the guide. */
+private fun NavController.leaveGuide() {
+    // A second tap while the guide is already closing must not close Home too.
+    if (currentDestination?.route != GUIDE_ROUTE) return
+    if (previousBackStackEntry != null) {
+        popBackStack()
+    } else {
+        navigate(HOME_ROUTE) { popUpTo(GUIDE_ROUTE) { inclusive = true } }
     }
 }
 
@@ -194,6 +227,14 @@ private fun NavGraphBuilder.receiptDestination(
             onTakePiece = { navController.navigate(pieceCameraRoute(id)) },
         )
     }
+    photoDestinations(container, navController)
+}
+
+/** The photos of a receipt: one at full screen, and the camera for a further piece. */
+private fun NavGraphBuilder.photoDestinations(
+    container: AppContainer,
+    navController: NavController,
+) {
     composable(
         route = PHOTO_ROUTE,
         arguments =
@@ -204,7 +245,10 @@ private fun NavGraphBuilder.receiptDestination(
     ) { entry ->
         val id = requireNotNull(entry.arguments?.getLong(RECEIPT_ID_ARG))
         val piece = requireNotNull(entry.arguments?.getInt(PIECE_ARG))
-        val viewModel: PhotoViewModel = containerViewModel { PhotoViewModel(id, container.receiptRepository, piece) }
+        val viewModel: PhotoViewModel =
+            containerViewModel {
+                PhotoViewModel(id, container.receiptRepository, container.photoGallery, piece)
+            }
         PhotoScreen(viewModel = viewModel, onBack = { navController.popBackStack() })
     }
     composable(

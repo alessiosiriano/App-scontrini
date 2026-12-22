@@ -16,7 +16,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +30,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -63,13 +61,14 @@ fun HomeScreen(
     onOpenManage: () -> Unit,
     onOpenBackup: () -> Unit,
     onOpenStatistics: () -> Unit,
+    onOpenGuide: () -> Unit,
 ) {
     val receipts by viewModel.receipts.collectAsStateWithLifecycle()
     val importState by viewModel.importState.collectAsStateWithLifecycle()
-    val photoSpace by space.space.collectAsStateWithLifecycle()
     // Measured again whenever the list changes and whenever Home comes back on screen.
     LaunchedEffect(receipts) { space.refresh() }
     val snackbarHostState = remember { SnackbarHostState() }
+    ReducedMessage(space, snackbarHostState)
     val importFailedMessage = stringResource(R.string.home_import_failed)
 
     LaunchedEffect(importState) {
@@ -100,7 +99,7 @@ fun HomeScreen(
     HomeContent(
         receipts = receipts,
         importing = importState == ImportState.Importing,
-        reducible = photoSpace?.reducible ?: 0,
+        notice = { SpaceNotice(space, onOpenBackup = onOpenBackup, onOpenManage = onOpenManage) },
         versionName = versionName,
         snackbarHostState = snackbarHostState,
         onOpenCamera = onOpenCamera,
@@ -113,6 +112,7 @@ fun HomeScreen(
         onOpenManage = onOpenManage,
         onOpenBackup = onOpenBackup,
         onOpenStatistics = onOpenStatistics,
+        onOpenGuide = onOpenGuide,
     )
 }
 
@@ -120,7 +120,7 @@ fun HomeScreen(
 private fun HomeContent(
     receipts: List<Receipt>?,
     importing: Boolean,
-    reducible: Int,
+    notice: @Composable () -> Unit,
     versionName: String,
     snackbarHostState: SnackbarHostState,
     onOpenCamera: () -> Unit,
@@ -131,6 +131,7 @@ private fun HomeContent(
     onOpenManage: () -> Unit,
     onOpenBackup: () -> Unit,
     onOpenStatistics: () -> Unit,
+    onOpenGuide: () -> Unit,
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -152,12 +153,11 @@ private fun HomeContent(
                         R.string.corrections_open to onOpenCorrections,
                         R.string.manage_open to onOpenManage,
                         R.string.backup_open to onOpenBackup,
+                        R.string.guide_open to onOpenGuide,
                     ),
                 )
             }
-            if (reducible > 0) {
-                item { ReduceNotice(reducible = reducible, onOpenBackup = onOpenBackup) }
-            }
+            item { notice() }
             when {
                 receipts == null -> {
                     item { Loading() }
@@ -211,23 +211,6 @@ private fun Header(
         }
         OutlinedButton(onClick = onPickFromGallery, enabled = !importing, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(if (importing) R.string.home_importing else R.string.home_pick_from_gallery))
-        }
-    }
-}
-
-/** Old photos can be made smaller: suggests a backup first, in "Backup e ripristino". */
-@Composable
-private fun ReduceNotice(
-    reducible: Int,
-    onOpenBackup: () -> Unit,
-) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                pluralStringResource(R.plurals.home_reduce_notice, reducible, reducible),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            TextButton(onClick = onOpenBackup) { Text(stringResource(R.string.home_reduce_open)) }
         }
     }
 }
@@ -332,7 +315,7 @@ private fun HomeScreenPreview() {
                     Receipt(2, Instant.parse("2026-11-22T10:00:00Z"), null, ReceiptReading.NothingFound),
                 ),
             importing = false,
-            reducible = 3,
+            notice = {},
             versionName = "0.2.0",
             snackbarHostState = remember { SnackbarHostState() },
             onOpenCamera = {},
@@ -343,6 +326,7 @@ private fun HomeScreenPreview() {
             onOpenManage = {},
             onOpenBackup = {},
             onOpenStatistics = {},
+            onOpenGuide = {},
         )
     }
 }

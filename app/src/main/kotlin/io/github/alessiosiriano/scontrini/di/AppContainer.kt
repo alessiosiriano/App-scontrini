@@ -8,16 +8,20 @@ import io.github.alessiosiriano.scontrini.data.category.RoomCategoryRepository
 import io.github.alessiosiriano.scontrini.data.category.RoomCorrectionRuleRepository
 import io.github.alessiosiriano.scontrini.data.db.ScontriniDatabase
 import io.github.alessiosiriano.scontrini.data.db.nameRes
+import io.github.alessiosiriano.scontrini.data.guide.PreferencesGuideState
 import io.github.alessiosiriano.scontrini.data.ocr.MlKitReceiptTextRecognizer
 import io.github.alessiosiriano.scontrini.data.photo.AndroidPhotoSpaceRepository
 import io.github.alessiosiriano.scontrini.data.photo.CacheCaptureStorage
+import io.github.alessiosiriano.scontrini.data.photo.MediaStorePhotoGallery
 import io.github.alessiosiriano.scontrini.data.photo.PhotoStore
 import io.github.alessiosiriano.scontrini.data.receipt.RoomCorrectionRepository
 import io.github.alessiosiriano.scontrini.data.receipt.RoomReceiptRepository
 import io.github.alessiosiriano.scontrini.domain.backup.BackupRepository
 import io.github.alessiosiriano.scontrini.domain.category.CategoryRepository
 import io.github.alessiosiriano.scontrini.domain.category.CorrectionRuleRepository
+import io.github.alessiosiriano.scontrini.domain.guide.GuideState
 import io.github.alessiosiriano.scontrini.domain.ocr.ReceiptTextRecognizer
+import io.github.alessiosiriano.scontrini.domain.photo.PhotoGallery
 import io.github.alessiosiriano.scontrini.domain.photo.PhotoSpaceRepository
 import io.github.alessiosiriano.scontrini.domain.receipt.CaptureStorage
 import io.github.alessiosiriano.scontrini.domain.receipt.CorrectionRepository
@@ -78,6 +82,10 @@ class AppContainer(
     val photoSpaceRepository: PhotoSpaceRepository by lazy {
         AndroidPhotoSpaceRepository(appContext, receiptRepository, Dispatchers.IO)
     }
+
+    val photoGallery: PhotoGallery by lazy { MediaStorePhotoGallery(appContext, Dispatchers.IO) }
+
+    val guideState: GuideState by lazy { PreferencesGuideState(appContext) }
 
     val correctionRuleRepository: CorrectionRuleRepository by lazy {
         RoomCorrectionRuleRepository(

@@ -7,6 +7,8 @@ import android.graphics.ImageDecoder
 import androidx.core.content.edit
 import io.github.alessiosiriano.scontrini.domain.photo.PhotoSpace
 import io.github.alessiosiriano.scontrini.domain.photo.PhotoSpaceRepository
+import io.github.alessiosiriano.scontrini.domain.photo.exceedsWarning
+import io.github.alessiosiriano.scontrini.domain.photo.mayReducePhotos
 import io.github.alessiosiriano.scontrini.domain.receipt.Receipt
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptRepository
 import kotlinx.coroutines.CancellationException
@@ -33,6 +35,7 @@ import kotlin.math.roundToInt
  * its crop (fractions of the photo) stay valid. The new file is written aside and renamed over the old one, so a
  * photo is never left half written.
  */
+@Suppress("TooManyFunctions") // One for each operation of PhotoSpaceRepository, and the steps they share.
 class AndroidPhotoSpaceRepository(
     context: Context,
     private val receipts: ReceiptRepository,
@@ -62,6 +65,24 @@ class AndroidPhotoSpaceRepository(
         this.months.value = months
     }
 
+    private val warning =
+        MutableStateFlow(
+            preferences
+                .getInt(KEY_WARNING_MB, PhotoSpaceRepository.DEFAULT_WARNING_MB)
+                .takeIf { it in PhotoSpaceRepository.WARNING_MB_CHOICES }
+                ?: PhotoSpaceRepository.DEFAULT_WARNING_MB,
+        )
+    override val warningMb: StateFlow<Int> = warning.asStateFlow()
+
+    override fun setWarningMb(megabytes: Int) {
+        if (megabytes !in PhotoSpaceRepository.WARNING_MB_CHOICES) return
+        preferences.edit { putInt(KEY_WARNING_MB, megabytes) }
+        warning.value = megabytes
+    }
+
+    private val _reducing = MutableStateFlow(false)
+    override val reducing: StateFlow<Boolean> = _reducing.asStateFlow()
+
     override suspend fun status(): PhotoSpace =
         withContext(ioDispatcher) {
             val used =
@@ -70,56 +91,59 @@ class AndroidPhotoSpaceRepository(
                     .orEmpty()
                     .filter { it.isFile }
                     .sumOf { it.length() }
-            PhotoSpace(used, duePhotos().size)
+            val overLimit = exceedsWarning(used, warning.value)
+            PhotoSpace(
+                usedBytes = used,
+                reducible = photosToReduce(dueBefore()).size,
+                overLimit = overLimit,
+                reducibleInOrder = if (overLimit) photosToReduce(before = null).size else 0,
+            )
         }
 
-    override suspend fun reduceDue(): Int =
+    override suspend fun reduceDue(): Int = whileReducing { reduceAll(photosToReduce(dueBefore())) }
+
+    override suspend fun reduceInOrder(): Int = whileReducing { reduceAll(photosToReduce(before = null)) }
+
+    override suspend fun reduceReceipts(ids: Set<Long>): Int =
+        whileReducing {
+            receipts
+                .observeReceipts()
+                .first()
+                .filter { it.id in ids }
+                .flatMap { it.photoFiles() }
+                .filter { it.isFile && longSide(it) > ARCHIVE_SIDE_PX }
+                .count { reduce(it) }
+        }
+
+    /** One reduction at a time, off the main thread, with [reducing] telling the other screens. */
+    private suspend fun whileReducing(block: suspend () -> Int): Int =
         withContext(ioDispatcher) {
             lock.withLock {
-                duePhotos().count { file ->
-                    reduce(file).also { done -> if (!done) failed += file.name }
+                _reducing.value = true
+                try {
+                    block()
+                } finally {
+                    _reducing.value = false
                 }
             }
         }
 
-    override suspend fun reduceReceipts(ids: Set<Long>): Int =
-        withContext(ioDispatcher) {
-            lock.withLock {
-                receipts
-                    .observeReceipts()
-                    .first()
-                    .filter { it.id in ids }
-                    .flatMap { it.photoFiles() }
-                    .filter { it.isFile && longSide(it) > ARCHIVE_SIDE_PX }
-                    .count { reduce(it) }
-            }
-        }
+    private suspend fun reduceAll(files: List<File>): Int =
+        files.count { file -> reduce(file).also { done -> if (!done) failed += file.name } }
 
-    /** Photos of receipts in order, older than the chosen months, and not reduced yet. */
-    private suspend fun duePhotos(): List<File> {
+    /** Purchases made before this day are older than the months chosen by the user. */
+    private fun dueBefore(): LocalDate =
+        now().atZone(ZoneId.systemDefault()).minusMonths(months.value.toLong()).toLocalDate()
+
+    /** Photos of receipts in order (made before [before], if given) and not reduced yet. */
+    private suspend fun photosToReduce(before: LocalDate?): List<File> {
         val zone = ZoneId.systemDefault()
-        val limit = now().atZone(zone).minusMonths(months.value.toLong()).toLocalDate()
         return receipts
             .observeReceipts()
             .first()
-            .filter { it.isInOrder() && it.day(zone).isBefore(limit) }
+            .filter { it.mayReducePhotos(before, zone) }
             .flatMap { it.photoFiles() }
             .filter { it.name !in failed && it.isFile && longSide(it) > ARCHIVE_SIDE_PX }
-    }
-
-    /**
-     * The date printed on the receipt (or the corrected one), but never later than the day it was saved; so a year
-     * misread as 2016 does not make a photo taken today look old.
-     */
-    private fun Receipt.day(zone: ZoneId): LocalDate {
-        val saved = createdAt.atZone(zone).toLocalDate()
-        val printed = details?.content?.date ?: return saved
-        return if (printed.isAfter(saved)) saved else printed
-    }
-
-    private fun Receipt.isInOrder(): Boolean {
-        val details = details ?: return false
-        return !details.needsReview
     }
 
     /** The photos of every piece of a receipt (a long receipt has several). */
@@ -177,6 +201,7 @@ class AndroidPhotoSpaceRepository(
     private companion object {
         const val PREFERENCES = "photo_space"
         const val KEY_MONTHS = "archive_months"
+        const val KEY_WARNING_MB = "warning_mb"
 
         // Same folder as PhotoStore.
         const val PHOTO_FOLDER = "receipt_photos"
