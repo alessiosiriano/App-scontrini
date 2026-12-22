@@ -92,8 +92,11 @@ class PhotoSpaceViewModelTest {
         runTest {
             val repository = FakePhotoSpace().apply { usedBytes = 250_000_000L }
             val viewModel = PhotoSpaceViewModel(repository)
-            assertEquals(false, viewModel.space.value?.overLimit)
+            // 100 MB until the user chooses.
+            assertEquals(true, viewModel.space.value?.overLimit)
 
+            viewModel.setWarningMb(300)
+            assertEquals(false, viewModel.space.value?.overLimit)
             viewModel.setWarningMb(200)
             assertEquals(true, viewModel.space.value?.overLimit)
 

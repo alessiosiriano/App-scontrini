@@ -30,7 +30,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -46,9 +45,12 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.dp
 import io.github.alessiosiriano.scontrini.R
 import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
@@ -124,19 +126,7 @@ internal fun ColorPicker(
             drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black)))
             drawHandle(Offset(size.width * saturation, size.height * (1f - brightness)), color.toColor())
         }
-        val hues = stringResource(R.string.category_color_hues)
-        Canvas(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(48.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .semantics { contentDescription = hues }
-                    .onDragPosition { x, _ -> hue = x * MAX_HUE },
-        ) {
-            drawRect(Brush.horizontalGradient(HUES))
-            drawHandle(Offset(size.width * hue / MAX_HUE, center.y), Color.hsv(hue, 1f, 1f))
-        }
+        HueBar(hue = hue, onHue = { hue = it })
         val shown = CategoryStyle(initial.emoji, color)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             listOf(false, true).forEach { dark -> StylePreview(name, shown, dark, Modifier.weight(1f)) }
@@ -149,6 +139,33 @@ internal fun ColorPicker(
         Button(onClick = { onSelect(color) }, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.category_color_use))
         }
+    }
+}
+
+@Composable
+private fun HueBar(
+    hue: Float,
+    onHue: (Float) -> Unit,
+) {
+    val hues = stringResource(R.string.category_color_hues)
+    Canvas(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .semantics {
+                    contentDescription = hues
+                    // A screen reader moves it like any slider.
+                    progressBarRangeInfo = ProgressBarRangeInfo(hue, 0f..MAX_HUE)
+                    setProgress { target ->
+                        onHue(target.coerceIn(0f, MAX_HUE))
+                        true
+                    }
+                }.onDragPosition { x, _ -> onHue(x * MAX_HUE) },
+    ) {
+        drawRect(Brush.horizontalGradient(HUES))
+        drawHandle(Offset(size.width * hue / MAX_HUE, center.y), Color.hsv(hue, 1f, 1f))
     }
 }
 
@@ -188,13 +205,12 @@ private fun StylePreview(
 
 /**
  * Reports where the finger is, from 0 to 1 on each axis, from the first touch. The page does not scroll meanwhile.
+ * [onPosition] is kept from the first composition: it may only write to remembered state.
  */
-@Composable
-private fun Modifier.onDragPosition(onPosition: (x: Float, y: Float) -> Unit): Modifier {
-    val current by rememberUpdatedState(onPosition)
-    return pointerInput(Unit) {
+private fun Modifier.onDragPosition(onPosition: (x: Float, y: Float) -> Unit): Modifier =
+    pointerInput(Unit) {
         val report = { at: Offset ->
-            current((at.x / size.width).coerceIn(0f, 1f), (at.y / size.height).coerceIn(0f, 1f))
+            onPosition((at.x / size.width).coerceIn(0f, 1f), (at.y / size.height).coerceIn(0f, 1f))
         }
         awaitEachGesture {
             val down = awaitFirstDown()
@@ -206,7 +222,6 @@ private fun Modifier.onDragPosition(onPosition: (x: Float, y: Float) -> Unit): M
             }
         }
     }
-}
 
 private fun DrawScope.drawHandle(
     center: Offset,

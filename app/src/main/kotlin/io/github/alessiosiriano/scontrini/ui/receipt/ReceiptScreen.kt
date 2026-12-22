@@ -212,8 +212,8 @@ private fun LoadedReceipt(
     actions: CorrectionActions,
 ) {
     val receipt = state.receipt
-    // With details, the date of the purchase is shown instead.
-    if (receipt.details == null) {
+    // The day it was saved, unless the date of the purchase is known: that one is shown with the store.
+    if (receipt.details?.content?.date == null) {
         Text(text = receipt.createdAt.toDisplayDateTime(), style = MaterialTheme.typography.titleMedium)
     }
     if (state.rereading) ReadingInProgress()
@@ -254,7 +254,12 @@ private fun ReadingStatus(
 ) {
     val receipt = state.receipt
     if (receipt.hasPendingPiece) {
-        if (state.unsavedReading) Problem(R.string.receipt_save_failed) else ReadingInProgress()
+        if (state.unsavedReading) {
+            Problem(R.string.receipt_save_failed)
+            RereadButton(state, photo.onReread)
+        } else {
+            ReadingInProgress()
+        }
     }
     val first = receipt.reading
     when {

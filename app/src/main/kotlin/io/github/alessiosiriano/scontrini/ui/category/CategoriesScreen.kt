@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
@@ -67,6 +69,8 @@ fun CategoriesScreen(
     // The category being changed, NO_CATEGORY, or ADDING for a new one.
     var editing by rememberSaveable { mutableLongStateOf(NO_CATEGORY) }
     var deleting by rememberSaveable { mutableLongStateOf(NO_CATEGORY) }
+    // Kept while the editor covers the list, to come back to the same place.
+    val listState = rememberLazyListState()
     val list = categories.orEmpty()
     val category = list.firstOrNull { it.id == editing }
     if (editing == ADDING || category != null) {
@@ -83,6 +87,7 @@ fun CategoriesScreen(
     } else {
         CategoriesContent(
             categories = categories,
+            listState = listState,
             snackbarHostState = snackbarHostState,
             onBack = onBack,
             onAdd = { editing = ADDING },
@@ -111,6 +116,7 @@ private const val ADDING = -2L
 @Composable
 private fun CategoriesContent(
     categories: List<Category>?,
+    listState: LazyListState,
     snackbarHostState: SnackbarHostState,
     onBack: () -> Unit,
     onAdd: () -> Unit,
@@ -149,6 +155,7 @@ private fun CategoriesContent(
             return@Scaffold
         }
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize().padding(innerPadding),
             contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),

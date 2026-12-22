@@ -54,6 +54,8 @@ import io.github.alessiosiriano.scontrini.ui.common.ImportState
 @Composable
 fun CameraScreen(
     viewModel: CameraViewModel,
+    /** Says whether a new receipt or a further piece is being added. */
+    @StringRes title: Int,
     onBack: () -> Unit,
     onReceiptSaved: (Long) -> Unit,
 ) {
@@ -74,7 +76,7 @@ fun CameraScreen(
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = { CameraTopBar(backEnabled = !busy, onBack = onBack) },
+        topBar = { CameraTopBar(title, backEnabled = !busy, onBack = onBack) },
     ) { innerPadding ->
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             when {
@@ -220,11 +222,12 @@ private fun HandleCaptureResult(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CameraTopBar(
+    @StringRes title: Int,
     backEnabled: Boolean,
     onBack: () -> Unit,
 ) {
     TopAppBar(
-        title = { Text(stringResource(R.string.camera_title)) },
+        title = { Text(stringResource(title)) },
         navigationIcon = {
             IconButton(onClick = onBack, enabled = backEnabled) {
                 Icon(

@@ -13,6 +13,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import io.github.alessiosiriano.scontrini.R
 import io.github.alessiosiriano.scontrini.di.AppContainer
 import io.github.alessiosiriano.scontrini.ui.backup.BackupScreen
 import io.github.alessiosiriano.scontrini.ui.backup.BackupViewModel
@@ -127,6 +128,7 @@ fun ScontriniNavHost(
                 containerViewModel { CameraViewModel(container.receiptRepository, container.captureStorage) }
             CameraScreen(
                 viewModel = viewModel,
+                title = R.string.camera_title,
                 onBack = { navController.popBackStack() },
                 onReceiptSaved = { id ->
                     // Going back from the new receipt leads to the list, not to the camera again.
@@ -269,6 +271,7 @@ private fun NavGraphBuilder.photoDestinations(
         // Back to the receipt, which reads the new piece at once.
         CameraScreen(
             viewModel = viewModel,
+            title = R.string.piece_add,
             onBack = { navController.popBackStack() },
             onReceiptSaved = { navController.popBackStack() },
         )

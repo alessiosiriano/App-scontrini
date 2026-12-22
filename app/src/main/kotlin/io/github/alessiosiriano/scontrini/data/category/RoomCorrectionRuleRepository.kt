@@ -3,6 +3,7 @@ package io.github.alessiosiriano.scontrini.data.category
 import io.github.alessiosiriano.scontrini.data.db.CategoryDao
 import io.github.alessiosiriano.scontrini.data.db.CategoryEditDao
 import io.github.alessiosiriano.scontrini.data.db.ProductRuleEntity
+import io.github.alessiosiriano.scontrini.domain.category.Category
 import io.github.alessiosiriano.scontrini.domain.category.CorrectionRule
 import io.github.alessiosiriano.scontrini.domain.category.CorrectionRuleRepository
 import kotlinx.coroutines.CoroutineDispatcher
