@@ -76,6 +76,7 @@ android {
         unitTests.isIncludeAndroidResources = true
         // The whole message of a failed test in the CI log, which is where it is read.
         unitTests.all { test ->
+            test.testLogging.showStandardStreams = true
             test.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
         }
     }
