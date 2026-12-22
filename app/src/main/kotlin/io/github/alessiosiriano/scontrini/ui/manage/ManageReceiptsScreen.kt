@@ -62,20 +62,16 @@ fun ManageReceiptsScreen(
     val list by viewModel.list.collectAsStateWithLifecycle()
     val selected by viewModel.selected.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
-    val outcome by viewModel.outcome.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val resources = LocalResources.current
-    LaunchedEffect(outcome) {
-        val done = outcome ?: return@LaunchedEffect
-        snackbarHostState.showSnackbar(done.message(resources))
-        viewModel.outcomeShown()
-    }
+    OutcomeMessage(viewModel, snackbarHostState)
     // Not saved: after the app is closed by the system the selection is gone, so the question would be too.
     var pending by remember { mutableStateOf(Pending.NONE) }
     var choosing by rememberSaveable { mutableStateOf(false) }
+    val withPhoto = list.orEmpty().filter { it.id in selected && it.hasPhoto }
     ManageContent(
         list = list,
         selected = selected,
+        withPhoto = withPhoto.size,
         busy = busy,
         snackbarHostState = snackbarHostState,
         actions =
@@ -92,8 +88,8 @@ fun ManageReceiptsScreen(
     )
     ConfirmDialog(
         pending = pending,
-        count = selected.size,
-        toCheck = list.orEmpty().count { it.id in selected && it.hasPhoto && it.details?.needsReview == true },
+        count = if (pending == Pending.DELETE) selected.size else withPhoto.size,
+        toCheck = withPhoto.count { it.details?.needsReview == true },
         onConfirm = {
             when (pending) {
                 Pending.DELETE -> viewModel.deleteSelected()
@@ -116,6 +112,21 @@ fun ManageReceiptsScreen(
             },
             onDismiss = { choosing = false },
         )
+    }
+}
+
+/** Says what the last action did. */
+@Composable
+private fun OutcomeMessage(
+    viewModel: ManageReceiptsViewModel,
+    snackbarHostState: SnackbarHostState,
+) {
+    val outcome by viewModel.outcome.collectAsStateWithLifecycle()
+    val resources = LocalResources.current
+    LaunchedEffect(outcome) {
+        val done = outcome ?: return@LaunchedEffect
+        snackbarHostState.showSnackbar(done.message(resources))
+        viewModel.outcomeShown()
     }
 }
 
@@ -206,6 +217,7 @@ private fun ConfirmDialog(
 private fun ManageContent(
     list: List<Receipt>?,
     selected: Set<Long>,
+    withPhoto: Int,
     busy: Boolean,
     snackbarHostState: SnackbarHostState,
     actions: ManageActions,
@@ -226,7 +238,7 @@ private fun ManageContent(
                 },
             )
         },
-        bottomBar = { ActionsBar(count = selected.size, busy = busy, actions = actions) },
+        bottomBar = { ActionsBar(count = selected.size, withPhoto = withPhoto, busy = busy, actions = actions) },
     ) { innerPadding ->
         if (list == null) {
             CircularProgressIndicator(modifier = Modifier.padding(innerPadding).padding(24.dp))
@@ -316,19 +328,25 @@ private fun SelectableRow(
 @Composable
 private fun ActionsBar(
     count: Int,
+    withPhoto: Int,
     busy: Boolean,
     actions: ManageActions,
 ) {
     val enabled = count > 0 && !busy
+    val photosEnabled = withPhoto > 0 && !busy
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
         Column(
             modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = actions.onReduce, enabled = enabled, modifier = Modifier.weight(1f)) {
+                OutlinedButton(onClick = actions.onReduce, enabled = photosEnabled, modifier = Modifier.weight(1f)) {
                     Text(stringResource(R.string.manage_reduce))
                 }
-                OutlinedButton(onClick = actions.onDeletePhotos, enabled = enabled, modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = actions.onDeletePhotos,
+                    enabled = photosEnabled,
+                    modifier = Modifier.weight(1f),
+                ) {
                     Text(stringResource(R.string.receipt_delete_photo))
                 }
             }

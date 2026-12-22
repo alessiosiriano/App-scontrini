@@ -10,7 +10,7 @@ Non modifica il database.
   quelle degli scontrini in ordine, anche recenti. Quelle "Da controllare" restano intere. La soglia si cambia in Backup
   e ripristino (da 100 a 1000 MB). La riduzione non si può annullare: l'avviso propone prima un backup.
 - **Elimina foto in blocco**: in Gestione scontrini puoi eliminare le foto di più scontrini tenendo prodotti, prezzi e
-  statistiche. Se il testo di uno scontrino non è ancora stato letto, la sua foto non viene toccata.
+  statistiche. Se il testo di uno scontrino non è stato letto tutto, la sua foto non viene toccata.
 - **Scelta rapida**: in Gestione scontrini scegli in un colpo gli scontrini più vecchi di 3, 6 o 12 mesi, di un negozio,
   o solo quelli a posto; i criteri si possono combinare.
 - **Salva in galleria**: aprendo la foto di uno scontrino puoi copiarla nella galleria (album Scontrini), ruotata e

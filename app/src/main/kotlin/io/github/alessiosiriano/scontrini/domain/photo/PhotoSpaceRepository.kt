@@ -1,6 +1,7 @@
 package io.github.alessiosiriano.scontrini.domain.photo
 
 import io.github.alessiosiriano.scontrini.domain.receipt.Receipt
+import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptReading
 import io.github.alessiosiriano.scontrini.domain.receipt.purchaseDate
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
@@ -69,11 +70,15 @@ fun exceedsWarning(
 
 /**
  * Photos are reduced without the user choosing the receipt only when it is in order: one "Da controllare" or not
- * read keeps its photo whole. With [before], only purchases made before that day.
+ * fully read yet keeps its photos whole. With [before], only purchases made before that day.
  */
 fun Receipt.mayReducePhotos(
     before: LocalDate?,
     zone: ZoneId,
-): Boolean = details?.needsReview == false && (before == null || purchaseDate(zone).isBefore(before))
+): Boolean {
+    val inOrder = details?.needsReview == false
+    val unread = pieces.any { it.reading == ReceiptReading.Pending || it.reading is ReceiptReading.Failed }
+    return inOrder && !unread && (before == null || purchaseDate(zone).isBefore(before))
+}
 
 private const val BYTES_PER_MB = 1_000_000L

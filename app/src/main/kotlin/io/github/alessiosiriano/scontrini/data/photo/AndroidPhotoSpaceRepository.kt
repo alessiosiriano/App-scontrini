@@ -40,12 +40,13 @@ class AndroidPhotoSpaceRepository(
     context: Context,
     private val receipts: ReceiptRepository,
     private val ioDispatcher: CoroutineDispatcher,
+    /** Shared with the backup: a reduction waits until a backup being written is complete. */
+    private val photoFiles: Mutex,
     private val now: () -> Instant = Instant::now,
 ) : PhotoSpaceRepository {
     private val appContext = context.applicationContext
     private val preferences = appContext.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
     private val photoFolder get() = File(appContext.filesDir, PHOTO_FOLDER)
-    private val lock = Mutex()
 
     /** Photos that could not be reduced since the app started: not offered again, or the notice would never go. */
     private val failed: MutableSet<String> = ConcurrentHashMap.newKeySet()
@@ -118,7 +119,7 @@ class AndroidPhotoSpaceRepository(
     /** One reduction at a time, off the main thread, with [reducing] telling the other screens. */
     private suspend fun whileReducing(block: suspend () -> Int): Int =
         withContext(ioDispatcher) {
-            lock.withLock {
+            photoFiles.withLock {
                 _reducing.value = true
                 try {
                     block()

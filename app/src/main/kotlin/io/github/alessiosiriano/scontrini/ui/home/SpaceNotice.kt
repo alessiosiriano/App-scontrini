@@ -30,31 +30,43 @@ import io.github.alessiosiriano.scontrini.ui.photo.PhotoSpaceViewModel
 
 /**
  * One notice about the photos at most: too much space used (scelta D1), or else old photos that can be made smaller.
- * Both suggest a backup first; nothing at all is shown when there is nothing to say.
+ * Both suggest a backup first; null when there is nothing to say.
  */
 @Composable
-internal fun SpaceNotice(
+internal fun spaceNotice(
     viewModel: PhotoSpaceViewModel,
     onOpenBackup: () -> Unit,
     onOpenManage: () -> Unit,
-) {
+): (@Composable () -> Unit)? {
     val space by viewModel.space.collectAsStateWithLifecycle()
     val reducing by viewModel.reducing.collectAsStateWithLifecycle()
-    val current = space ?: return
-    when {
+    val current = space ?: return null
+    return when {
         reducing -> {
-            NoticeCard(stringResource(R.string.home_space_reducing))
+            { NoticeCard(stringResource(R.string.home_space_reducing)) }
         }
 
         current.overLimit -> {
-            OverLimitNotice(current, viewModel::reduceInOrder, onOpenBackup, onOpenManage)
+            { OverLimitNotice(current, viewModel::reduceInOrder, onOpenBackup, onOpenManage) }
         }
 
         current.reducible > 0 -> {
-            NoticeCard(pluralStringResource(R.plurals.home_reduce_notice, current.reducible, current.reducible)) {
-                TextButton(onClick = onOpenBackup) { Text(stringResource(R.string.home_reduce_open)) }
-            }
+            { OldPhotosNotice(current.reducible, onOpenBackup) }
         }
+
+        else -> {
+            null
+        }
+    }
+}
+
+@Composable
+private fun OldPhotosNotice(
+    count: Int,
+    onOpenBackup: () -> Unit,
+) {
+    NoticeCard(pluralStringResource(R.plurals.home_reduce_notice, count, count)) {
+        TextButton(onClick = onOpenBackup) { Text(stringResource(R.string.home_reduce_open)) }
     }
 }
 

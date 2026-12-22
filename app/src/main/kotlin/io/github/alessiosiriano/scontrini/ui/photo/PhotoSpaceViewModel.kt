@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -42,6 +43,8 @@ class PhotoSpaceViewModel(
 
     init {
         refresh()
+        // A reduction started on another screen changes the space too.
+        viewModelScope.launch { repository.reducing.drop(1).collect { running -> if (!running) refresh() } }
     }
 
     /** Measures again; a measurement still running is dropped, so an older one never shows over a newer one. */
@@ -68,7 +71,7 @@ class PhotoSpaceViewModel(
 
     @Suppress("TooGenericExceptionCaught") // A failure leaves the photos as they were; it must not crash.
     private fun reduce(block: suspend () -> Int) {
-        if (reducing.value) return
+        if (startedHere.value || repository.reducing.value) return
         startedHere.value = true
         viewModelScope.launch {
             try {

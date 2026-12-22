@@ -1,6 +1,7 @@
 package io.github.alessiosiriano.scontrini.ui.manage
 
 import io.github.alessiosiriano.scontrini.domain.receipt.Receipt
+import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptDetails
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptReading
 import io.github.alessiosiriano.scontrini.domain.receipt.purchaseDate
 import java.time.LocalDate
@@ -38,11 +39,12 @@ internal fun List<Receipt>.stores(): List<String> =
     mapNotNull { it.details?.content?.store }.distinct().sortedBy { it.lowercase() }
 
 /**
- * Whether everything the photo can give is already saved: every piece was read, or the user typed the items. Without
- * this the photo is the only copy of the receipt.
+ * Whether everything the photos can give is already saved; without this they are the only copy of the receipt. In a
+ * long receipt every piece must have been read: correcting one product freezes the items of the pieces read until
+ * then, so [ReceiptDetails.itemsEdited] says nothing about a piece added later.
  */
 internal fun Receipt.keepsDataWithoutPhoto(): Boolean {
     val saved = details ?: return false
-    val unread = pieces.any { it.reading == ReceiptReading.Pending || it.reading is ReceiptReading.Failed }
-    return saved.itemsEdited || !unread
+    val typedSinglePhoto = morePieces.isEmpty() && saved.itemsEdited
+    return typedSinglePhoto || pieces.all { it.reading is ReceiptReading.Read }
 }

@@ -111,6 +111,10 @@ class PhotoSpaceViewModelTest {
             viewModel.reduceInOrder()
 
             assertNull(viewModel.reduced.value)
+            // When the other one ends, the space is measured again.
+            repository.usedBytes = 500L
+            repository.reducing.value = false
+            assertEquals(500L, viewModel.space.value?.usedBytes)
         }
 
     @Test

@@ -51,15 +51,20 @@ class QuickChoiceTest {
     }
 
     @Test
-    fun `a photo is needed while any piece is unread, unless the items were typed`() {
+    fun `photos are needed while any piece is unread, even after a correction`() {
         val read = receipts.first()
         assertTrue(read.keepsDataWithoutPhoto())
         assertFalse(receipts.last().keepsDataWithoutPhoto())
         val unread = ReceiptPiece("file:///b", PhotoFrame.NONE, ReceiptReading.Failed(OcrFailure.entries.first()))
         val withUnreadPiece = read.copy(morePieces = listOf(unread))
         assertFalse(withUnreadPiece.keepsDataWithoutPhoto())
-        val typed = withUnreadPiece.copy(details = read.details?.copy(itemsEdited = true))
-        assertTrue(typed.keepsDataWithoutPhoto())
+        // One corrected product does not mean that the unread piece was typed too.
+        val corrected = withUnreadPiece.copy(details = read.details?.copy(itemsEdited = true))
+        assertFalse(corrected.keepsDataWithoutPhoto())
+        val nothingFound = ReceiptPiece("file:///b", PhotoFrame.NONE, ReceiptReading.NothingFound)
+        assertFalse(read.copy(morePieces = listOf(nothingFound)).keepsDataWithoutPhoto())
+        // A single photo that could not be read, with the products typed by hand.
+        assertTrue(corrected.copy(reading = unread.reading, morePieces = emptyList()).keepsDataWithoutPhoto())
     }
 
     @Test
@@ -68,6 +73,9 @@ class QuickChoiceTest {
         assertEquals(listOf(1L, 2L, 3L, 4L), reducible.map { it.id })
         val old = receipts.filter { it.mayReducePhotos(LocalDate.of(2026, 9, 22), ZoneOffset.UTC) }
         assertEquals(listOf(2L, 4L), old.map { it.id })
+        val pending = ReceiptPiece("file:///b", PhotoFrame.NONE, ReceiptReading.Pending)
+        val halfRead = receipts.first().copy(morePieces = listOf(pending))
+        assertFalse(halfRead.mayReducePhotos(before = null, ZoneOffset.UTC))
     }
 
     @Test

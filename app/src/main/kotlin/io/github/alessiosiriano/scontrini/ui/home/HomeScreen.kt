@@ -99,7 +99,7 @@ fun HomeScreen(
     HomeContent(
         receipts = receipts,
         importing = importState == ImportState.Importing,
-        notice = { SpaceNotice(space, onOpenBackup = onOpenBackup, onOpenManage = onOpenManage) },
+        notice = spaceNotice(space, onOpenBackup = onOpenBackup, onOpenManage = onOpenManage),
         versionName = versionName,
         snackbarHostState = snackbarHostState,
         onOpenCamera = onOpenCamera,
@@ -120,7 +120,7 @@ fun HomeScreen(
 private fun HomeContent(
     receipts: List<Receipt>?,
     importing: Boolean,
-    notice: @Composable () -> Unit,
+    notice: (@Composable () -> Unit)?,
     versionName: String,
     snackbarHostState: SnackbarHostState,
     onOpenCamera: () -> Unit,
@@ -157,7 +157,7 @@ private fun HomeContent(
                     ),
                 )
             }
-            item { notice() }
+            if (notice != null) item { notice() }
             when {
                 receipts == null -> {
                     item { Loading() }
@@ -315,7 +315,7 @@ private fun HomeScreenPreview() {
                     Receipt(2, Instant.parse("2026-11-22T10:00:00Z"), null, ReceiptReading.NothingFound),
                 ),
             importing = false,
-            notice = {},
+            notice = null,
             versionName = "0.2.0",
             snackbarHostState = remember { SnackbarHostState() },
             onOpenCamera = {},

@@ -11,6 +11,8 @@ import io.github.alessiosiriano.scontrini.domain.backup.BackupRepository
 import io.github.alessiosiriano.scontrini.domain.backup.RestoreCheck
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.Instant
@@ -19,53 +21,58 @@ import java.time.Instant
  * Backups through files the user picks with the system file picker (no storage permission, nothing sent). The
  * database is copied with `VACUUM INTO`, which gives one consistent file even while the app is running.
  */
+@Suppress("TooManyFunctions") // The steps of a backup and of a restore, each small.
 class AndroidBackupRepository(
     context: Context,
     private val database: () -> ScontriniDatabase,
     private val pendingRestore: PendingRestoreFiles,
     private val ioDispatcher: CoroutineDispatcher,
+    /** Held while photo files are read or reduced, so that a backup never holds photos reduced halfway through it. */
+    private val photoFiles: Mutex,
     private val nowEpochMs: () -> Long = System::currentTimeMillis,
 ) : BackupRepository {
     private val appContext = context.applicationContext
 
-    @Suppress("TooGenericExceptionCaught") // Any failure means "not saved": the user is told and can retry.
     override suspend fun export(
         targetUri: String,
         includePhotos: Boolean,
-    ): Boolean =
-        withContext(ioDispatcher) {
-            val snapshot = File(appContext.cacheDir, "backup-snapshot.db")
-            try {
-                snapshot.delete()
-                database().openHelper.writableDatabase.execSQL("VACUUM INTO ?", arrayOf(snapshot.path))
-                val photos =
-                    if (includePhotos) {
-                        pendingRestore.photoFolder
-                            .listFiles()
-                            .orEmpty()
-                            // Copies still being written (".part") are not photos yet.
-                            .filterNot { it.name.endsWith(PARTIAL_SUFFIX) }
-                    } else {
-                        emptyList()
-                    }
-                val info =
-                    BackupArchive.Info(
-                        BackupArchive.FORMAT,
-                        ScontriniDatabase.VERSION,
-                        Instant.ofEpochMilli(nowEpochMs()),
-                    )
-                val output = checkNotNull(appContext.contentResolver.openOutputStream(targetUri.toUri(), "wt"))
-                val details = readingDetails()
-                output.use { BackupArchive.write(it, snapshot, photos.filter(File::isFile), info, details) }
-                true
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                false
-            } finally {
-                snapshot.delete()
-            }
+    ): Boolean = withContext(ioDispatcher) { photoFiles.withLock { write(targetUri, includePhotos) } }
+
+    @Suppress("TooGenericExceptionCaught") // Any failure means "not saved": the user is told and can retry.
+    private fun write(
+        targetUri: String,
+        includePhotos: Boolean,
+    ): Boolean {
+        val snapshot = File(appContext.cacheDir, "backup-snapshot.db")
+        return try {
+            snapshot.delete()
+            database().openHelper.writableDatabase.execSQL("VACUUM INTO ?", arrayOf(snapshot.path))
+            val photos =
+                if (includePhotos) {
+                    pendingRestore.photoFolder
+                        .listFiles()
+                        .orEmpty()
+                        // Copies still being written (".part") are not photos yet.
+                        .filterNot { it.name.endsWith(PARTIAL_SUFFIX) }
+                } else {
+                    emptyList()
+                }
+            val info =
+                BackupArchive.Info(
+                    BackupArchive.FORMAT,
+                    ScontriniDatabase.VERSION,
+                    Instant.ofEpochMilli(nowEpochMs()),
+                )
+            val output = checkNotNull(appContext.contentResolver.openOutputStream(targetUri.toUri(), "wt"))
+            val details = readingDetails()
+            output.use { BackupArchive.write(it, snapshot, photos.filter(File::isFile), info, details) }
+            true
+        } catch (_: Exception) {
+            false
+        } finally {
+            snapshot.delete()
         }
+    }
 
     /**
      * The details of the readings, always included, also without photos: small, and what lets a bad reading be

@@ -29,6 +29,7 @@ import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.sync.Mutex
 import java.io.File
 
 /**
@@ -45,6 +46,9 @@ class AppContainer(
 
     private val pendingRestore = PendingRestoreFiles(appContext)
 
+    /** One at a time between writing a backup and reducing photos. */
+    private val photoFiles = Mutex()
+
     private val database by lazy {
         ScontriniDatabase.create(
             context = appContext,
@@ -54,7 +58,7 @@ class AppContainer(
     }
 
     val backupRepository: BackupRepository by lazy {
-        AndroidBackupRepository(appContext, { database }, pendingRestore, Dispatchers.IO)
+        AndroidBackupRepository(appContext, { database }, pendingRestore, Dispatchers.IO, photoFiles)
     }
 
     val receiptTextRecognizer: ReceiptTextRecognizer by lazy {
@@ -80,7 +84,7 @@ class AppContainer(
     }
 
     val photoSpaceRepository: PhotoSpaceRepository by lazy {
-        AndroidPhotoSpaceRepository(appContext, receiptRepository, Dispatchers.IO)
+        AndroidPhotoSpaceRepository(appContext, receiptRepository, Dispatchers.IO, photoFiles)
     }
 
     val photoGallery: PhotoGallery by lazy { MediaStorePhotoGallery(appContext, Dispatchers.IO) }
