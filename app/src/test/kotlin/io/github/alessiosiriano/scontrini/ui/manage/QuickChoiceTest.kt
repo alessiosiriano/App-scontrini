@@ -63,8 +63,8 @@ class QuickChoiceTest {
         assertFalse(corrected.keepsDataWithoutPhoto())
         val nothingFound = ReceiptPiece("file:///b", PhotoFrame.NONE, ReceiptReading.NothingFound)
         assertFalse(read.copy(morePieces = listOf(nothingFound)).keepsDataWithoutPhoto())
-        // A single photo that could not be read, with the products typed by hand.
-        assertTrue(corrected.copy(reading = unread.reading, morePieces = emptyList()).keepsDataWithoutPhoto())
+        // Nor when the piece that was read has been removed and only the unread one is left.
+        assertFalse(corrected.copy(reading = unread.reading, morePieces = emptyList()).keepsDataWithoutPhoto())
     }
 
     @Test

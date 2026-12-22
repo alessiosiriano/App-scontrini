@@ -870,8 +870,8 @@ Scelte di Alessio del 2026-12-20 (D1, E1, F1).
   repository, così il backup aspetta anche una riduzione partita da un'altra schermata; un `Mutex` condiviso fa
   aspettare anche una riduzione chiesta mentre un backup è in scrittura (revisione).
 - **E1, foto in blocco.** Si riusa `deletePhoto`. Uno scontrino con una foto non letta viene saltato e contato: è
-  l'unica copia dei suoi dati. Righe corrette a mano bastano solo se la foto è una: in uno scontrino lungo un pezzo
-  aggiunto dopo la prima correzione non entra nelle righe (trovato in revisione). Per gli scontrini "Da
+  l'unica copia dei suoi dati. Vale anche se le righe sono state
+  corrette a mano: possono venire solo dai pezzi letti prima (trovato in revisione). Per gli scontrini "Da
   controllare" la conferma avverte. "Scelta rapida" sostituisce la selezione; i criteri valgono insieme.
 - **E1, galleria.** `MediaStore` in Pictures/Scontrini, senza permessi (un'app può aggiungere le proprie immagini). Foto
   non ruotata né ritagliata: copia identica del file; altrimenti JPEG qualità 95 di quello che si vede. L'immagine resta
