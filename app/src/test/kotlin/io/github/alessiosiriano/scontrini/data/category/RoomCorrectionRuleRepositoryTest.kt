@@ -18,7 +18,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [35, 36])
 class RoomCorrectionRuleRepositoryTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val fileName = "correction-rules-test.db"

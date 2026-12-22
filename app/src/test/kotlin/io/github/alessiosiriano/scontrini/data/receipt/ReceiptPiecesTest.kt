@@ -28,7 +28,7 @@ import kotlin.test.assertTrue
 
 /** Long receipts in pieces against a real database: adding, reading, moving and removing never loses a photo. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [35, 36])
 class ReceiptPiecesTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val fileName = "pieces-test.db"

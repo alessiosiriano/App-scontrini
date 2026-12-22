@@ -28,7 +28,7 @@ import kotlin.test.assertTrue
  * rows. A failing test here blocks the release.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [35, 36])
 class MigrationTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val fileName = "migration-test.db"

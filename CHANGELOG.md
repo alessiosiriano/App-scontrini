@@ -2,6 +2,12 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## v0.13.2 — 2026-12-22
+
+Non modifica il database.
+
+- **Si installa anche su Android 15**: prima serviva Android 16. Per il resto è uguale alla v0.13.1.
+
 ## v0.13.1 — 2026-12-22
 
 Non modifica il database.

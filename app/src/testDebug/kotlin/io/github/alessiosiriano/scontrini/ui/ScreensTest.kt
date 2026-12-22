@@ -48,7 +48,7 @@ import kotlin.test.assertEquals
 
 /** The main screens are really drawn, in both themes, and lead where they say. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36], qualifiers = "it-w411dp-h891dp")
+@Config(sdk = [35, 36], qualifiers = "it-w411dp-h891dp")
 class ScreensTest {
     @get:Rule
     val compose = createComposeRule()

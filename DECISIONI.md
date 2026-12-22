@@ -5,6 +5,8 @@ quelle tecniche del coordinatore.
 
 ## 2026-11-23 — Versione minima: Android 16 (API 36) *(prodotto, Alessio)*
 
+*Sostituita il 2026-12-22: ora Android 15, vedi in fondo.*
+
 - **Cosa:** `minSdk = 36` (Android 16), `targetSdk = 37` e `compileSdk` = 37.1 (Android 17, aggiornamento trimestrale richiesto da Compose 1.13).
 - **Perché:** Alessio ha chiesto "la versione precedente all'ultima disponibile". Oggi l'ultima stabile è
   Android 17 (uscita il 16 giugno 2026, API 37), quindi il minimo è Android 16.
@@ -920,3 +922,13 @@ Home (scelta 1, mese in fascia scura), "Aggiungi foto" sotto la foto.
 - **Intestazione senza titoli delle colonne.** Prima risultava vuota e il negozio si perdeva; ora finisce al primo
   prezzo. Oltre la quarta riga si accettano solo nomi esatti ("TODI" non è Todis) e "SOC. COOP." non è la Coop.
   Due errori si accettano solo per Italmark, Esselunga e Carrefour: con Eurospar anche "VIALE EUROPA" lo diventava.
+
+## 2026-12-22 Versione minima: Android 15 (API 35) *(prodotto, Alessio)*
+
+Sostituisce la scelta del 2026-11-23 (Android 16): anche il padre di Alessio userà l'app, su un telefono con Android 15.
+
+- `minSdk = 35` solo nell'app; il laboratorio resta ad Android 16. `targetSdk` e `compileSdk` non cambiano.
+- Il codice non usa funzioni nate con Android 16: lo controlla Android lint a ogni modifica (regola `NewApi`, che blocca
+  la CI).
+- I test con Robolectric (database, migrazioni, correzioni, schermate) girano su Android 15 e 16.
+- Un solo APK per tutti: stesso file, stessa chiave, stessi backup.

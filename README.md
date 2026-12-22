@@ -20,7 +20,7 @@ Novità di ogni versione: [CHANGELOG.md](CHANGELOG.md).
 3. Apri il file sul telefono e conferma l'installazione. La prima volta Android chiede di permettere
    l'installazione di app da questa fonte (il browser o l'app File).
 
-Serve **Android 16 o successivo**. Per tornare a una versione precedente, disinstalla l'app e installa l'APK
+Serve **Android 15 o successivo**. Per tornare a una versione precedente, disinstalla l'app e installa l'APK
 di quella versione. Attenzione: disinstallando si perdono i dati. Prima fai un backup ("Backup e ripristino" nella
 schermata iniziale, dalla v0.4.0) e salvalo fuori dall'app; dopo la reinstallazione lo ripristini dalla stessa
 schermata. Un backup si può ripristinare solo su una versione uguale o più nuova di quella che l'ha fatto, e le

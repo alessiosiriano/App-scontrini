@@ -18,7 +18,7 @@ import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [35, 36])
 class RoomCategoryRepositoryTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val fileName = "categories-test.db"
