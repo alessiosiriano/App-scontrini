@@ -26,8 +26,8 @@ android {
 
     defaultConfig {
         applicationId = "io.github.alessiosiriano.scontrini"
-        // Android 16. Chosen by the product owner: see DECISIONI.md.
-        minSdk = 36
+        // Android 15. Chosen by the product owner: see DECISIONI.md.
+        minSdk = 35
         targetSdk = 37
         versionCode = appVersionCode
         versionName = appVersionName

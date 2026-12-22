@@ -29,7 +29,7 @@ import kotlin.test.assertTrue
 
 /** Corrections against a real database: what the user fixes is saved, remembered and never lost. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [35, 36])
 class RoomCorrectionRepositoryTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val fileName = "corrections-test.db"
