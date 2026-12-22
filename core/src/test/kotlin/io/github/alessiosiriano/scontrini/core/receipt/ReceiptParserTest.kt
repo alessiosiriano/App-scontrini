@@ -450,7 +450,7 @@ class ReceiptParserTest {
 
     @Test
     fun `a similar word is not a store`() {
-        listOf("VIALE EUROPA 12", "EUROPAM SRL", "EUROSPORT", "INTERSPORT ITALIA").forEach {
+        listOf("VIALE EUROPA 12", "EUROPAM SRL", "EUROSPORT", "INTERSPORT ITALIA", "ITALCAR SRL").forEach {
             assertNull(storeOf("FORNO ROSSI", it, "DESCRIZIONE", "PANE 1,20"), it)
         }
         assertNull(storeOf("FORNO ROSSI", "A", "B", "D", "C.C. IPER", "DESCRIZIONE", "PANE 1,20"))

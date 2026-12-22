@@ -42,7 +42,7 @@ internal object StoreFinder {
         )
 
     /** Names of the same chain. */
-    private val ALIASES = listOf("Coop" to "UNICOOP", "Coop" to "SUPERCOOP")
+    private val ALIASES = listOf("Coop" to "UNICOOP", "Coop" to "NOVACOOP", "Coop" to "SUPERCOOP")
 
     private val KEYS = BRANDS.map { it to OcrText.words(it).joinToString("") } + ALIASES
 
@@ -78,10 +78,19 @@ internal object StoreFinder {
         return KEYS
             .mapNotNull { (brand, key) ->
                 val split = key.length >= MIN_SPLIT_BRAND && key in joined
-                val mistakes = if (split) 0 else words.minOfOrNull { OcrText.editDistance(it, key) }
+                val mistakes = if (split) 0 else words.minOfOrNull { mistakes(it, key) }
                 mistakes?.takeIf { it <= if (exactOnly) 0 else allowedMistakes(key) }?.let { brand to it }
             }.minByOrNull { it.second }
             ?.first
+    }
+
+    /** Between [word] and [key]; two only with the same last letter, or "ITALCAR" would be Italmark. */
+    private fun mistakes(
+        word: String,
+        key: String,
+    ): Int {
+        val distance = OcrText.editDistance(word, key)
+        return if (distance == 2 && word.last() != key.last()) distance + 1 else distance
     }
 
     private fun allowedMistakes(key: String): Int =
