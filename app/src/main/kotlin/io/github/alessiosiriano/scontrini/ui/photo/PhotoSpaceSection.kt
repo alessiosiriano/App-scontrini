@@ -3,12 +3,14 @@ package io.github.alessiosiriano.scontrini.ui.photo
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
@@ -56,6 +58,7 @@ fun PhotoSpaceSection(
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
+        WarningChoice(viewModel)
         Text(stringResource(R.string.space_months_intro), style = MaterialTheme.typography.bodyMedium)
         MonthsChoice(months = months, onChoose = viewModel::setArchiveMonths)
         val reducible = space?.reducible ?: 0
@@ -88,6 +91,22 @@ fun PhotoSpaceSection(
             },
             onDismiss = { confirming = false },
         )
+    }
+}
+
+/** Above how much space Home shows a warning (scelta D1). */
+@Composable
+private fun WarningChoice(viewModel: PhotoSpaceViewModel) {
+    val warningMb by viewModel.warningMb.collectAsStateWithLifecycle()
+    Text(stringResource(R.string.space_warning_intro), style = MaterialTheme.typography.bodyMedium)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.selectableGroup()) {
+        PhotoSpaceRepository.WARNING_MB_CHOICES.forEach { choice ->
+            FilterChip(
+                selected = choice == warningMb,
+                onClick = { viewModel.setWarningMb(choice) },
+                label = { Text(stringResource(R.string.space_megabytes, choice)) },
+            )
+        }
     }
 }
 

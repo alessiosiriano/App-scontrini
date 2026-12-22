@@ -16,9 +16,15 @@ class ManageReceiptsViewModelTest {
 
     private class FakePhotoSpace : PhotoSpaceRepository {
         override val archiveMonths = MutableStateFlow(PhotoSpaceRepository.DEFAULT_ARCHIVE_MONTHS)
+        override val warningMb = MutableStateFlow(PhotoSpaceRepository.DEFAULT_WARNING_MB)
+        override val reducing = MutableStateFlow(false)
         val reducedReceipts = mutableListOf<Set<Long>>()
 
         override fun setArchiveMonths(months: Int) = Unit
+
+        override fun setWarningMb(megabytes: Int) = Unit
+
+        override suspend fun reduceInOrder() = 0
 
         override suspend fun status() = PhotoSpace(usedBytes = 0L, reducible = 0)
 
@@ -59,6 +65,23 @@ class ManageReceiptsViewModelTest {
             assertEquals(listOf(setOf(1L, 3L)), photos.reducedReceipts)
             assertEquals(ManageOutcome.Reduced(2), viewModel.outcome.value)
             assertEquals(3, receipts.receipts.value.size)
+        }
+
+    @Test
+    fun `deletes the photos of read receipts and keeps the others whole`() =
+        runTest {
+            val read = QuickChoiceTest.receipt(1, "Lidl")
+            val pending = FakeReceiptRepository.receipt(2)
+            val repository = FakeReceiptRepository(listOf(read, pending, QuickChoiceTest.receipt(3, "Coop")))
+            val viewModel = ManageReceiptsViewModel(repository, photos)
+            viewModel.toggle(1)
+            viewModel.toggle(2)
+
+            viewModel.deletePhotosOfSelected()
+
+            assertEquals(ManageOutcome.PhotosDeleted(receipts = 1, skipped = 1), viewModel.outcome.value)
+            assertEquals(listOf(false, true, true), repository.receipts.value.map { it.hasPhoto })
+            assertEquals(3, repository.receipts.value.size)
         }
 
     @Test

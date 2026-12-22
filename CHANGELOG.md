@@ -2,6 +2,22 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## v0.12.0 — 2026-12-22
+
+Non modifica il database.
+
+- **Avviso sullo spazio**: quando le foto superano 300 MB compare un avviso in Home con "Riduci foto", che rimpicciolisce
+  quelle degli scontrini in ordine, anche recenti. Quelle "Da controllare" restano intere. La soglia si cambia in Backup
+  e ripristino (da 100 a 1000 MB). La riduzione non si può annullare: l'avviso propone prima un backup.
+- **Elimina foto in blocco**: in Gestione scontrini puoi eliminare le foto di più scontrini tenendo prodotti, prezzi e
+  statistiche. Se il testo di uno scontrino non è stato letto tutto, la sua foto non viene toccata.
+- **Scelta rapida**: in Gestione scontrini scegli in un colpo gli scontrini più vecchi di 3, 6 o 12 mesi, di un negozio,
+  o solo quelli a posto; i criteri si possono combinare.
+- **Salva in galleria**: aprendo la foto di uno scontrino puoi copiarla nella galleria (album Scontrini), ruotata e
+  ritagliata come la vedi. Le app che leggono la galleria potranno vederla.
+- **Guida**: cinque pagine alla prima apertura (anche dopo questo aggiornamento), che si possono saltare e riaprire dal
+  pulsante "Guida" in Home.
+
 ## v0.11.0 — 2026-12-20
 
 Non modifica il database.

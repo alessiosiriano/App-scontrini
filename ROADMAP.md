@@ -1,6 +1,6 @@
 # Roadmap
 
-Stato aggiornato al 2026-12-20.
+Stato aggiornato al 2026-12-22.
 
 | Tappa | Contenuto | Stato |
 | --- | --- | --- |
@@ -94,9 +94,9 @@ Stato aggiornato al 2026-12-20.
 
 ## Verso la 1.0 (scelte di Alessio del 2026-12-20)
 
-- [ ] v0.11.0: nomi comodi nelle Statistiche, correggere nome e categoria dalle Statistiche, scontrini in ordine di
+- [x] v0.11.0: nomi comodi nelle Statistiche, correggere nome e categoria dalle Statistiche, scontrini in ordine di
   data.
-- [ ] v0.12.0: spazio occupato dalle foto con avviso sopra 300 MB, "Elimina foto" in blocco con scelte rapide, "Salva
+- [x] v0.12.0 (in prova): spazio occupato dalle foto con avviso sopra 300 MB, "Elimina foto" in blocco con scelte rapide, "Salva
   in galleria" dal visore, guida al primo avvio.
 - [ ] 2-3 settimane d'uso, poi una versione di sola sistemazione = 1.0. Esportazione Excel dopo la 1.0.
 

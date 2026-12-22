@@ -1,17 +1,18 @@
 package io.github.alessiosiriano.scontrini.ui.manage
 
+import android.content.res.Resources
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
@@ -24,6 +25,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -32,6 +34,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,7 +52,7 @@ import io.github.alessiosiriano.scontrini.ui.home.rowTitle
 import io.github.alessiosiriano.scontrini.ui.home.summary
 
 /** Which confirmation is open. */
-private enum class Pending { NONE, DELETE, REDUCE }
+private enum class Pending { NONE, DELETE, REDUCE, DELETE_PHOTOS }
 
 @Composable
 fun ManageReceiptsScreen(
@@ -59,38 +62,16 @@ fun ManageReceiptsScreen(
     val list by viewModel.list.collectAsStateWithLifecycle()
     val selected by viewModel.selected.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
-    val outcome by viewModel.outcome.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val resources = LocalResources.current
-    LaunchedEffect(outcome) {
-        val message =
-            when (val done = outcome) {
-                is ManageOutcome.Deleted -> {
-                    resources.getQuantityString(R.plurals.manage_deleted, done.count, done.count)
-                }
-
-                is ManageOutcome.Reduced -> {
-                    resources.getQuantityString(R.plurals.manage_reduced, done.photos, done.photos)
-                }
-
-                ManageOutcome.Failed -> {
-                    resources.getString(R.string.manage_failed)
-                }
-
-                null -> {
-                    null
-                }
-            }
-        if (message != null) {
-            snackbarHostState.showSnackbar(message)
-            viewModel.outcomeShown()
-        }
-    }
+    OutcomeMessage(viewModel, snackbarHostState)
     // Not saved: after the app is closed by the system the selection is gone, so the question would be too.
     var pending by remember { mutableStateOf(Pending.NONE) }
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    val withPhoto = list.orEmpty().filter { it.id in selected && it.hasPhoto }
     ManageContent(
         list = list,
         selected = selected,
+        withPhoto = withPhoto.size,
         busy = busy,
         snackbarHostState = snackbarHostState,
         actions =
@@ -101,19 +82,79 @@ fun ManageReceiptsScreen(
                 onClear = viewModel::clearSelection,
                 onDelete = { pending = Pending.DELETE },
                 onReduce = { pending = Pending.REDUCE },
+                onDeletePhotos = { pending = Pending.DELETE_PHOTOS },
+                onQuickChoice = { choosing = true },
             ),
     )
     ConfirmDialog(
         pending = pending,
-        count = selected.size,
+        count = if (pending == Pending.DELETE) selected.size else withPhoto.size,
+        toCheck = withPhoto.count { it.details?.needsReview == true },
         onConfirm = {
-            if (pending == Pending.DELETE) viewModel.deleteSelected() else viewModel.reducePhotosOfSelected()
+            when (pending) {
+                Pending.DELETE -> viewModel.deleteSelected()
+                Pending.REDUCE -> viewModel.reducePhotosOfSelected()
+                Pending.DELETE_PHOTOS -> viewModel.deletePhotosOfSelected()
+                Pending.NONE -> Unit
+            }
             pending = Pending.NONE
         },
         onDismiss = { pending = Pending.NONE },
     )
+    if (choosing) {
+        QuickChoiceDialog(
+            receipts = list.orEmpty(),
+            today = viewModel.today(),
+            zone = viewModel.zone(),
+            onChoose = {
+                viewModel.select(it)
+                choosing = false
+            },
+            onDismiss = { choosing = false },
+        )
+    }
 }
 
+/** Says what the last action did. */
+@Composable
+private fun OutcomeMessage(
+    viewModel: ManageReceiptsViewModel,
+    snackbarHostState: SnackbarHostState,
+) {
+    val outcome by viewModel.outcome.collectAsStateWithLifecycle()
+    val resources = LocalResources.current
+    LaunchedEffect(outcome) {
+        val done = outcome ?: return@LaunchedEffect
+        snackbarHostState.showSnackbar(done.message(resources))
+        viewModel.outcomeShown()
+    }
+}
+
+private fun ManageOutcome.message(resources: Resources): String =
+    when (this) {
+        is ManageOutcome.Deleted -> {
+            resources.getQuantityString(R.plurals.manage_deleted, count, count)
+        }
+
+        is ManageOutcome.Reduced -> {
+            resources.getQuantityString(R.plurals.manage_reduced, photos, photos)
+        }
+
+        is ManageOutcome.PhotosDeleted -> {
+            val deleted = resources.getQuantityString(R.plurals.manage_photos_deleted, receipts, receipts)
+            if (skipped == 0) {
+                deleted
+            } else {
+                deleted + " " + resources.getQuantityString(R.plurals.manage_photos_skipped, skipped, skipped)
+            }
+        }
+
+        ManageOutcome.Failed -> {
+            resources.getString(R.string.manage_failed)
+        }
+    }
+
+@Suppress("LongParameterList") // One callback for each thing the user can tap.
 private class ManageActions(
     val onBack: () -> Unit,
     val onToggle: (Long) -> Unit,
@@ -121,29 +162,52 @@ private class ManageActions(
     val onClear: () -> Unit,
     val onDelete: () -> Unit,
     val onReduce: () -> Unit,
+    val onDeletePhotos: () -> Unit,
+    val onQuickChoice: () -> Unit,
 )
 
 @Composable
 private fun ConfirmDialog(
     pending: Pending,
     count: Int,
+    toCheck: Int,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    if (pending == Pending.NONE || count == 0) return
-    val delete = pending == Pending.DELETE
+    if (count == 0) return
+    val (title, message, confirm) =
+        when (pending) {
+            Pending.NONE -> {
+                return
+            }
+
+            Pending.DELETE -> {
+                Triple(R.plurals.manage_delete_title, R.string.manage_delete_message, R.string.manage_delete)
+            }
+
+            Pending.REDUCE -> {
+                Triple(R.plurals.manage_reduce_title, R.string.manage_reduce_message, R.string.manage_reduce)
+            }
+
+            Pending.DELETE_PHOTOS -> {
+                Triple(
+                    R.plurals.manage_photos_title,
+                    R.string.manage_photos_message,
+                    R.string.receipt_delete_photo,
+                )
+            }
+        }
+    val warnToCheck = pending == Pending.DELETE_PHOTOS && toCheck > 0
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = {
-            val title = if (delete) R.plurals.manage_delete_title else R.plurals.manage_reduce_title
-            Text(pluralStringResource(title, count, count))
-        },
-        text = { Text(stringResource(if (delete) R.string.manage_delete_message else R.string.manage_reduce_message)) },
-        confirmButton = {
-            TextButton(onClick = onConfirm) {
-                Text(stringResource(if (delete) R.string.manage_delete else R.string.manage_reduce))
+        title = { Text(pluralStringResource(title, count, count)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(message))
+                if (warnToCheck) Text(pluralStringResource(R.plurals.manage_photos_to_check, toCheck, toCheck))
             }
         },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(confirm)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }
@@ -153,6 +217,7 @@ private fun ConfirmDialog(
 private fun ManageContent(
     list: List<Receipt>?,
     selected: Set<Long>,
+    withPhoto: Int,
     busy: Boolean,
     snackbarHostState: SnackbarHostState,
     actions: ManageActions,
@@ -173,7 +238,7 @@ private fun ManageContent(
                 },
             )
         },
-        bottomBar = { ActionsBar(count = selected.size, busy = busy, actions = actions) },
+        bottomBar = { ActionsBar(count = selected.size, withPhoto = withPhoto, busy = busy, actions = actions) },
     ) { innerPadding ->
         if (list == null) {
             CircularProgressIndicator(modifier = Modifier.padding(innerPadding).padding(24.dp))
@@ -203,6 +268,9 @@ private fun SelectionHeader(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(R.string.manage_hint), style = MaterialTheme.typography.bodyMedium)
+        if (total > 0) {
+            OutlinedButton(onClick = actions.onQuickChoice) { Text(stringResource(R.string.manage_quick)) }
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = pluralStringResource(R.plurals.manage_selected, count, count),
@@ -250,6 +318,9 @@ private fun SelectableRow(
                     color = MaterialTheme.colorScheme.error,
                 )
             }
+            if (!receipt.hasPhoto) {
+                Text(stringResource(R.string.receipt_without_photo), style = MaterialTheme.typography.bodySmall)
+            }
         }
     }
 }
@@ -257,24 +328,31 @@ private fun SelectableRow(
 @Composable
 private fun ActionsBar(
     count: Int,
+    withPhoto: Int,
     busy: Boolean,
     actions: ManageActions,
 ) {
-    BottomAppBar {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+    val enabled = count > 0 && !busy
+    val photosEnabled = withPhoto > 0 && !busy
+    Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+        Column(
+            modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
-            OutlinedButton(
-                onClick = actions.onReduce,
-                enabled = count > 0 && !busy,
-                modifier = Modifier.weight(1f),
-            ) { Text(stringResource(R.string.manage_reduce)) }
-            Button(
-                onClick = actions.onDelete,
-                enabled = count > 0 && !busy,
-                modifier = Modifier.weight(1f),
-            ) { Text(stringResource(R.string.manage_delete)) }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = actions.onReduce, enabled = photosEnabled, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.manage_reduce))
+                }
+                OutlinedButton(
+                    onClick = actions.onDeletePhotos,
+                    enabled = photosEnabled,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(stringResource(R.string.receipt_delete_photo))
+                }
+            }
+            Button(onClick = actions.onDelete, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.manage_delete))
+            }
         }
     }
 }
