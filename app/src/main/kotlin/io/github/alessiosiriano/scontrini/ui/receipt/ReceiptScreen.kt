@@ -228,12 +228,15 @@ private fun LoadedReceipt(
             onOpenPhoto = photo.onOpenPhoto,
             callbacks = photo.pieces,
         )
-        AddPieceButton(
-            enabled = state.canChangePieces,
-            itemsEdited = receipt.itemsStayAsEdited,
-            callbacks = photo.pieces,
-        )
+        if (receipt.itemsStayAsEdited) {
+            Text(stringResource(R.string.piece_items_edited_hint), style = MaterialTheme.typography.bodySmall)
+        }
     }
+    AddPieceButton(
+        enabled = state.canChangePieces,
+        itemsEdited = receipt.itemsStayAsEdited,
+        callbacks = photo.pieces,
+    )
 }
 
 /**

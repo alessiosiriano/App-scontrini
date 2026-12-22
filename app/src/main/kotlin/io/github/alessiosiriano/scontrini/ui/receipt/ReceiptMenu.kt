@@ -75,7 +75,7 @@ internal fun ReceiptTopBar(
 }
 
 /** What a choice of the menu opens. */
-private enum class ReceiptDialog { ADD_PIECE, TEXT, DELETE_PHOTO, DELETE_RECEIPT }
+private enum class ReceiptDialog { TEXT, DELETE_PHOTO, DELETE_RECEIPT }
 
 @Composable
 private fun ReceiptMenu(
@@ -122,9 +122,6 @@ private fun EditEntries(
     val receipt = state.receipt
     if (receipt.details != null) {
         Entry(R.string.edit_header_action, R.drawable.ic_edit) { choose(actions.onEditHeader) }
-    }
-    Entry(R.string.piece_add, R.drawable.ic_add, enabled = state.canChangePieces) {
-        choose { onOpen(ReceiptDialog.ADD_PIECE) }
     }
     if (receipt.hasPhoto) {
         Entry(R.string.receipt_reread, R.drawable.ic_camera, enabled = state.canReread) { choose(photo.onReread) }
@@ -177,10 +174,6 @@ private fun OpenDialog(
 ) {
     when (dialog) {
         null -> {}
-
-        ReceiptDialog.ADD_PIECE -> {
-            AddPieceDialog(itemsEdited = state.receipt.itemsStayAsEdited, callbacks = photo.pieces, onDismiss)
-        }
 
         ReceiptDialog.TEXT -> {
             ReadTextDialog(state.receipt.textLines.joinToString("\n"), onDismiss)

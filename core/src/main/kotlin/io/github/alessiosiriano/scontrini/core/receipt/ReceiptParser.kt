@@ -16,6 +16,24 @@ object ReceiptParser {
         return WeighedRows.read(lines) ?: parseItemized(lines)
     }
 
+    /** Only what names the shop: much quicker than [parse], for looking at every saved receipt. */
+    fun header(text: String): ReceiptHeader {
+        val header = headerLines(text.lines().map { it.trim() }.filter { it.isNotEmpty() })
+        return ReceiptHeader(StoreFinder.find(header), VatNumber.find(header))
+    }
+
+    /** The lines above the column titles or, when those could not be read, above the first price. */
+    private fun headerLines(lines: List<String>): List<String> {
+        val end =
+            lines.indexOfFirst(LineKind::isItemsHeader).takeIf { it >= 0 }
+                ?: lines.indexOfFirst { PRICE.containsMatchIn(it) }.takeIf { it >= 0 }
+                ?: lines.size
+        return lines.take(minOf(end, MAX_HEADER_LINES))
+    }
+
+    private val PRICE = Regex("""\d\s?[.,]\s?\d{2}(?!\d)""")
+    private const val MAX_HEADER_LINES = 15
+
     private fun parseItemized(lines: List<String>): ParsedReceipt {
         val itemsStart = lines.indexOfFirst(LineKind::isItemsHeader).let { if (it < 0) 0 else it + 1 }
         val footerStart =
@@ -26,7 +44,7 @@ object ReceiptParser {
         val (date, time) = DateFinder.find(footer + header + lines.subList(itemsStart, footerStart)) ?: (null to null)
         val section = ItemReader().read(lines.subList(itemsStart, footerStart))
         return ParsedReceipt(
-            store = StoreFinder.find(header),
+            store = StoreFinder.find(headerLines(lines)),
             date = date,
             time = time,
             total = findTotal(footer, lines.subList(0, footerStart)),

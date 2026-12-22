@@ -1,6 +1,7 @@
 package io.github.alessiosiriano.scontrini.data.receipt
 
 import io.github.alessiosiriano.scontrini.core.category.ShippedRecognizer
+import io.github.alessiosiriano.scontrini.core.receipt.StoreDirectory
 import io.github.alessiosiriano.scontrini.data.db.CategoryDao
 import io.github.alessiosiriano.scontrini.data.db.ReadingStatus
 import io.github.alessiosiriano.scontrini.data.db.ReceiptDao
@@ -17,6 +18,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import java.time.ZoneId
@@ -47,6 +49,11 @@ class RoomReceiptRepository(
             CategoryContext(categories, defaults, rules, ShippedRecognizer::recognize.takeIf { ready })
         }
 
+    private val learnedStores: Flow<StoreDirectory> =
+        combine(dao.observeAll(), pieceDao.observeAllPieces()) { rows, pieces ->
+            learnedStores(rows, pieces.groupBy { it.receiptId })
+        }.distinctUntilChanged()
+
     override fun observeReceipts(): Flow<List<Receipt>> =
         combine(
             dao.observeAll(),
@@ -56,10 +63,11 @@ class RoomReceiptRepository(
         ) { rows, items, pieces, context ->
             val itemsByReceipt = items.groupBy { it.receiptId }
             val piecesByReceipt = pieces.groupBy { it.receiptId }
+            val stores = learnedStores(rows, piecesByReceipt)
             rows
                 .map { row ->
                     val items = itemsByReceipt[row.id].orEmpty()
-                    row.toReceipt(items, context, piecesByReceipt[row.id].orEmpty(), photos::uriOf)
+                    row.toReceipt(items, context, piecesByReceipt[row.id].orEmpty(), stores, photos::uriOf)
                 }.byPurchaseDate(zone())
         }.flowOn(ioDispatcher)
 
@@ -69,8 +77,9 @@ class RoomReceiptRepository(
             dao.observeItems(id),
             pieceDao.observePieces(id),
             categoryContext,
-        ) { row, items, pieces, c ->
-            row?.toReceipt(items, c, pieces, photos::uriOf)
+            learnedStores,
+        ) { row, items, pieces, c, stores ->
+            row?.toReceipt(items, c, pieces, stores, photos::uriOf)
         }.flowOn(ioDispatcher)
 
     @Suppress("TooGenericExceptionCaught") // Cleans up and rethrows: nothing is swallowed.

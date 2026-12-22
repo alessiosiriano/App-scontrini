@@ -903,3 +903,19 @@ elenco e Aggiungi, avviso sullo spazio nel menù con soglia iniziale 100 MB, emo
   ritagliata: nessuna cornice le è stata disegnata sopra.
 - **Test delle schermate** con Compose e Robolectric (solo variante debug): disegnano davvero Home, scontrino e
   categorie. `ui-test-manifest` è `debugImplementation`, non entra nell'app pubblicata.
+
+## 2026-12-22 Negozio imparato dalla partita IVA e Home più netta (v0.13.1)
+
+Richieste di Alessio dopo aver provato la v0.13.0: Pewex a volte non riconosciuto, scontrini e mesi più evidenti in
+Home (scelta 1, mese in fascia scura), "Aggiungi foto" sotto la foto.
+
+- **Negozio dalla partita IVA.** `StoreDirectory` collega partita IVA e nome guardando gli scontrini salvati: prima i
+  nomi scritti dall'utente, poi quelli letti; tra nomi diversi vince il più frequente, poi il più recente. Si calcola
+  ogni volta e non si salva, come le categorie proposte: niente modifica del database, e correggere un nome aggiorna
+  subito gli altri.
+- **Solo dove il nome manca.** Un nome letto non viene mai sostituito: la stessa società può avere più insegne.
+- **Errori di lettura.** Il numero vale se torna la cifra di controllo e il codice dell'ufficio. Con una cifra sbagliata
+  si accetta solo se assomiglia a un unico negozio noto, e non insegna niente.
+- **Nome mostrato non è nome scritto.** Correggendo data o totale, il negozio trovato da solo resta automatico.
+- **Intestazione senza titoli delle colonne.** Prima risultava vuota e il negozio si perdeva; ora finisce al primo
+  prezzo. Oltre la quarta riga si accettano solo nomi esatti ("TODI" non è Todis) e "SOC. COOP." non è la Coop.

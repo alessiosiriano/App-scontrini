@@ -111,7 +111,22 @@ class RoomCorrectionRepository(
         date: LocalDate?,
         total: EuroAmount?,
     ) = withContext(ioDispatcher) {
-        dao.updateHeader(id, store?.trim()?.ifEmpty { null }, date?.toString(), total?.cents)
+        inTransaction tx@{
+            val receipt = dao.receipt(id) ?: return@tx
+            // The dialog also returns a name it only showed: that one stays automatic, so that it can still improve.
+            val shown = if (receipt.storeOverride == null) automaticStore(receipt) else null
+            val typed = store?.trim()?.ifEmpty { null }?.takeIf { it != shown }
+            dao.updateHeader(id, typed, date?.toString(), total?.cents)
+        }
+    }
+
+    /** The store shown when the user typed none: read from the text, or learned from the other receipts. */
+    private suspend fun automaticStore(receipt: ReceiptEntity): String? {
+        val pieces = pieceDao.getPieces(receipt.id)
+        return receipt.joinedText(pieces)?.let { ReceiptParser.parse(it).store }
+            ?: receipt.shopHeader(pieces)?.vatNumber?.let { vatNumber ->
+                learnedStores(dao.receipts(), pieceDao.getAllPieces().groupBy { it.receiptId }).storeFor(vatNumber)
+            }
     }
 
     override suspend fun resetItems(id: Long) =
@@ -155,8 +170,7 @@ class RoomCorrectionRepository(
     ) {
         val key = ProductKey.of(printedText)
         if (key.value.isEmpty()) return
-        val text = receipt.joinedText(pieceDao.getPieces(receipt.id))
-        val store = receipt.storeOverride ?: text?.let { ReceiptParser.parse(it).store }
+        val store = receipt.storeOverride ?: automaticStore(receipt)
         val existing = categoryDao.findRule(key.value, store)
         val rule =
             ProductRuleEntity(

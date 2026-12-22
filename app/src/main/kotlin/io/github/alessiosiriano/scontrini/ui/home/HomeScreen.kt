@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.CircularProgressIndicator
@@ -21,13 +22,16 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
@@ -101,10 +105,13 @@ private fun HomeContent(
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
+        // Darker than the cards, so that each receipt stands out.
+        containerColor = MaterialTheme.colorScheme.surfaceDim,
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.home_receipts), fontWeight = FontWeight.Bold) },
                 navigationIcon = { MenuButton(warning = photosOverLimit, onClick = onOpenMenu) },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceDim),
             )
         },
         floatingActionButton = {
@@ -151,31 +158,43 @@ private fun LazyListScope.monthItems(
     month: ReceiptMonth,
     onOpenReceipt: (Long) -> Unit,
 ) {
-    item(key = "month-${month.month}") {
-        val locale = LocalConfiguration.current.locales[0]
+    item(key = "month-${month.month}") { MonthBand(month) }
+    items(month.receipts, key = { it.id }) { receipt ->
+        ReceiptCard(receipt = receipt, onClick = { onOpenReceipt(receipt.id) })
+    }
+}
+
+/** Month and what was spent in it, on a band that stands out from the receipts below. */
+@Composable
+private fun MonthBand(month: ReceiptMonth) {
+    val locale = LocalConfiguration.current.locales[0]
+    Surface(
+        color = MaterialTheme.colorScheme.inverseSurface,
+        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+        shape = RoundedCornerShape(14.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp)
+                .semantics(mergeDescendants = true) { heading() },
+    ) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(start = 4.dp, end = 4.dp, top = 8.dp)
-                    .semantics(mergeDescendants = true) { heading() },
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             Text(
                 text = month.month.toMonthYearLabel(locale),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = euro(month.total),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.ExtraBold,
             )
         }
-    }
-    items(month.receipts, key = { it.id }) { receipt ->
-        ReceiptCard(receipt = receipt, onClick = { onOpenReceipt(receipt.id) })
     }
 }
 

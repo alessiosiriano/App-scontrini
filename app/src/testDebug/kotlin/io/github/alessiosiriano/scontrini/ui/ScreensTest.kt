@@ -101,6 +101,8 @@ class ScreensTest {
         compose.onNodeWithText("Frutta").assertIsDisplayed()
         compose.onNodeWithText("Da assegnare").assertIsDisplayed()
         compose.onNodeWithText("Segna come controllato").assertIsDisplayed()
+        // The next part of a long receipt is added from under the photo, not from the menu.
+        compose.onNodeWithText("Aggiungi foto").performScrollTo().assertIsDisplayed()
         compose.onNodeWithContentDescription("Altre azioni").performClick()
         compose.onNodeWithText("Elimina scontrino").performClick()
         assertEquals(0, deleted)

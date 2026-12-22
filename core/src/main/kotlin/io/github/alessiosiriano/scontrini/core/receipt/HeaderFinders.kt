@@ -41,17 +41,50 @@ internal object StoreFinder {
             "Pewex",
         )
 
-    /** Only the first header lines name the store; later ones are addresses and VAT numbers. */
-    private const val HEADER_LINES = 4
+    private val KEYS = BRANDS.map { it to OcrText.words(it).joinToString("") }
+
+    /** The first lines name the store; below them are company names, addresses and numbers. */
+    private const val NAME_LINES = 4
+
+    /** Further down, where a logo or stray text pushed the name, only an exact brand counts ("TODI" is a town). */
+    private const val HEADER_LINES = 8
+
+    /** Brands this long can have two letters wrong. */
+    private const val LONG_BRAND = 8
 
     fun find(header: List<String>): String? =
-        header.take(HEADER_LINES).firstNotNullOfOrNull { line ->
-            val words = OcrText.words(line)
-            BRANDS.firstOrNull { brand ->
-                val key = OcrText.words(brand).joinToString("")
-                words.any { OcrText.looksLike(it, key) }
-            }
+        header.take(HEADER_LINES).withIndex().firstNotNullOfOrNull { (index, line) ->
+            brandIn(line, exactOnly = index >= NAME_LINES)
         }
+
+    /** The brand closest to a word of [line]. */
+    private fun brandIn(
+        line: String,
+        exactOnly: Boolean,
+    ): String? {
+        val words = OcrText.words(line.replace(COOPERATIVE, " ")).map { it.replace("VV", "W") }
+        // "PE WEX": a name split by the OCR.
+        val joined = words.zipWithNext { a, b -> a + b }
+        return KEYS
+            .mapNotNull { (brand, key) ->
+                val split = key.length >= MIN_SPLIT_BRAND && key in joined
+                val mistakes = if (split) 0 else words.minOfOrNull { OcrText.editDistance(it, key) }
+                mistakes?.takeIf { it <= if (exactOnly) 0 else allowedMistakes(key) }?.let { brand to it }
+            }.minByOrNull { it.second }
+            ?.first
+    }
+
+    private fun allowedMistakes(key: String): Int =
+        when {
+            key.length >= LONG_BRAND -> 2
+            key.length >= OcrText.FUZZY_MIN_LENGTH -> 1
+            else -> 0
+        }
+
+    private const val MIN_SPLIT_BRAND = 5
+
+    /** The legal form of many shops of other brands, not the Coop. */
+    private val COOPERATIVE = Regex("""\bSOC(?:IET[AÀ]'?|\.)?\s*COOP\w*""", RegexOption.IGNORE_CASE)
 }
 
 /** Finds the purchase date and time, printed as "02-11-2026 13:18" or "30/05/14 13-27". */

@@ -58,7 +58,25 @@ internal object OcrText {
             editDistanceAtMostOne(word, keyword)
         }
 
-    private const val FUZZY_MIN_LENGTH = 5
+    const val FUZZY_MIN_LENGTH = 5
+
+    /** Inserted, deleted or replaced characters between [a] and [b]. */
+    fun editDistance(
+        a: String,
+        b: String,
+    ): Int {
+        var previous = IntArray(b.length + 1) { it }
+        for (i in a.indices) {
+            val current = IntArray(b.length + 1)
+            current[0] = i + 1
+            for (j in b.indices) {
+                val replaced = previous[j] + if (a[i] == b[j]) 0 else 1
+                current[j + 1] = minOf(replaced, previous[j + 1] + 1, current[j] + 1)
+            }
+            previous = current
+        }
+        return previous[b.length]
+    }
 
     /** True when [a] and [b] differ by at most one inserted, deleted or replaced character. */
     fun editDistanceAtMostOne(

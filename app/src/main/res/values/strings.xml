@@ -375,7 +375,7 @@
     <string name="stats_date_picker_confirm">Mostra</string>
     <string name="stats_date_picker_title">Scegli il primo e l\'ultimo giorno</string>
     <!-- Scontrini lunghi in più foto (v0.6.0) -->
-    <string name="piece_add">Aggiungi un pezzo</string>
+    <string name="piece_add">Aggiungi foto</string>
     <string name="piece_add_hint">Per uno scontrino lungo: fotografa la parte che segue, lasciando 2 o 3 righe in comune con la foto di sopra. Il testo viene unito e le righe ripetute tolte.</string>
     <string name="piece_add_camera">Scatta foto</string>
     <string name="piece_add_gallery">Scegli dalla galleria</string>
@@ -470,7 +470,7 @@
     <string name="guide_start">Inizia</string>
     <string name="guide_position">%1$d di %2$d</string>
     <string name="guide_photo_title">Fotografa lo scontrino</string>
-    <string name="guide_photo_text">Tocca Aggiungi: si apre la fotocamera, e da lì anche la galleria. Stendi lo scontrino su un piano scuro, con buona luce, dentro la cornice. Se è lungo, aprilo e dal menù in alto a destra tocca \"Aggiungi un pezzo\".</string>
+    <string name="guide_photo_text">Tocca Aggiungi: si apre la fotocamera, e da lì anche la galleria. Stendi lo scontrino su un piano scuro, con buona luce, dentro la cornice. Se è lungo, aprilo e sotto la foto tocca \"Aggiungi foto\".</string>
     <string name="guide_check_title">Controlla la somma</string>
     <string name="guide_check_text">L\'app legge prodotti, prezzi e totale, e verifica che la somma torni. Se non torna, lo scontrino è segnato \"Da controllare\": aprilo e guarda cosa manca.</string>
     <string name="guide_correct_title">Correggi una volta sola</string>

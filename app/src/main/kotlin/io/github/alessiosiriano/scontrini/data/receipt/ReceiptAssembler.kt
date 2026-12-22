@@ -5,6 +5,7 @@ import io.github.alessiosiriano.scontrini.core.receipt.ParsedItem
 import io.github.alessiosiriano.scontrini.core.receipt.ParsedReceipt
 import io.github.alessiosiriano.scontrini.core.receipt.Quantity
 import io.github.alessiosiriano.scontrini.core.receipt.ReceiptParser
+import io.github.alessiosiriano.scontrini.core.receipt.StoreDirectory
 import io.github.alessiosiriano.scontrini.data.db.ReceiptEntity
 import io.github.alessiosiriano.scontrini.data.db.ReceiptItemEntity
 import io.github.alessiosiriano.scontrini.data.db.ReceiptPieceEntity
@@ -15,12 +16,13 @@ import java.time.format.DateTimeParseException
 
 /**
  * Builds a receipt from its rows. Items come from the text unless the user corrected them; store, date and total
- * typed by the user replace those read from the text.
+ * typed by the user replace those read from the text. A store that cannot be read is looked up in [stores].
  */
 internal fun ReceiptEntity.toReceipt(
     items: List<ReceiptItemEntity>,
     context: CategoryContext,
     pieces: List<ReceiptPieceEntity> = emptyList(),
+    stores: StoreDirectory = StoreDirectory.EMPTY,
     photoUriOf: (String) -> String,
 ): Receipt {
     val receipt = toReceipt(pieces, photoUriOf)
@@ -30,7 +32,7 @@ internal fun ReceiptEntity.toReceipt(
     val sorted = items.sortedBy { it.position }
     val content =
         base.copy(
-            store = storeOverride ?: base.store,
+            store = storeOverride ?: base.store ?: stores.storeFor(shopHeader(pieces)?.vatNumber),
             date = dateOverride?.toDateOrNull() ?: base.date,
             total = totalOverrideCents?.let(::EuroAmount) ?: base.total,
             items = if (itemsEdited) sorted.map { it.toParsedItem() } else base.items,
