@@ -19,6 +19,9 @@ interface ReceiptPieceDao {
     @Query("SELECT * FROM receipt_piece WHERE receipt_id = :receiptId ORDER BY position")
     suspend fun getPieces(receiptId: Long): List<ReceiptPieceEntity>
 
+    @Query("SELECT * FROM receipt_piece ORDER BY receipt_id, position")
+    suspend fun getAllPieces(): List<ReceiptPieceEntity>
+
     @Insert
     suspend fun insertPiece(piece: ReceiptPieceEntity): Long
 

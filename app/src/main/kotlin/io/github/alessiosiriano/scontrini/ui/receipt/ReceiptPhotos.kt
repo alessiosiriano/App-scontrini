@@ -131,7 +131,7 @@ private fun PieceCard(
     }
 }
 
-/** "Aggiungi un pezzo" under the pieces of a long receipt; for the others it is in the menu. */
+/** "Aggiungi foto" under the photos: the next part of a long receipt. */
 @Composable
 fun AddPieceButton(
     enabled: Boolean,
@@ -142,15 +142,12 @@ fun AddPieceButton(
     OutlinedButton(onClick = { choosing = true }, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.piece_add))
     }
-    if (itemsEdited) {
-        Text(stringResource(R.string.piece_items_edited_hint), style = MaterialTheme.typography.bodySmall)
-    }
     if (choosing) AddPieceDialog(itemsEdited, callbacks, onDismiss = { choosing = false })
 }
 
 /** How to photograph the next part of a long receipt, then the camera or the gallery (scelta L1). */
 @Composable
-internal fun AddPieceDialog(
+private fun AddPieceDialog(
     itemsEdited: Boolean,
     callbacks: PieceCallbacks,
     onDismiss: () -> Unit,

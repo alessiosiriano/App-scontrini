@@ -217,4 +217,75 @@ class RoomCorrectionRepositoryTest {
             assertFalse(details.needsReview)
             assertFalse(details.itemsEdited)
         }
+
+    private val unreadableShop = "SUPERM\nP.IVA 01234560587\nDESCRIZIONE\nLATTE 1,29\nTOTALE 1,29"
+
+    @Test
+    fun `a store typed once names every receipt with the same VAT number`() =
+        runBlocking {
+            val first = save(unreadableShop)
+            val second = save(unreadableShop)
+            val elsewhere = save(unreadableShop.replace("01234560587", "07654320154"))
+            assertEquals(null, details(second).content.store)
+
+            corrections.saveHeader(first, " Pewex ", null, null)
+
+            assertEquals("Pewex", details(second).content.store)
+            assertEquals(null, details(elsewhere).content.store)
+            val listed = receipts.observeReceipts().first().associate { it.id to it.details?.content?.store }
+            assertEquals(mapOf(first to "Pewex", second to "Pewex", elsewhere to null), listed)
+        }
+
+    @Test
+    fun `a store read on one receipt names the others but never replaces a name read or typed`() =
+        runBlocking {
+            save("PEWEX\n$unreadableShop")
+            val unreadable = save(unreadableShop)
+            val read = save("LIDL\n$unreadableShop")
+            val typed = save(unreadableShop)
+            corrections.saveHeader(typed, "Sotto casa", null, null)
+
+            assertEquals("Lidl", details(read).content.store)
+            assertEquals("Sotto casa", details(typed).content.store)
+            // What the user typed wins over what was read elsewhere.
+            assertEquals("Sotto casa", details(unreadable).content.store)
+        }
+
+    @Test
+    fun `saving the date does not turn a store only shown into one typed`() =
+        runBlocking {
+            val typed = save(unreadableShop)
+            val other = save(unreadableShop)
+            corrections.saveHeader(typed, "Pewx", null, null)
+
+            corrections.saveHeader(other, details(other).content.store, LocalDate.of(2026, 12, 20), null)
+            corrections.saveHeader(typed, "Pewex", null, null)
+
+            assertEquals("Pewex", details(other).content.store)
+            assertEquals(LocalDate.of(2026, 12, 20), details(other).content.date)
+        }
+
+    @Test
+    fun `a product corrected where the store was learned is remembered for that store`() =
+        runBlocking {
+            save("PEWEX\n$unreadableShop")
+            val id = save(unreadableShop)
+            val milk = details(id).lines.single().item
+
+            corrections.saveItem(id, 0, ItemEdit(milk, "Latte fresco", null), LearnedCorrection("Latte fresco", null))
+
+            assertEquals("Latte fresco", database.categoryDao().findRule("LATTE", "Pewex")?.name)
+        }
+
+    @Test
+    fun `a product corrected from the statistics is remembered for the learned store`() =
+        runBlocking {
+            save("PEWEX\n$unreadableShop")
+            val ids = List(2) { save(unreadableShop) }
+
+            corrections.saveProduct(ids.map { ProductLine(it, 0, "LATTE") }, LearnedCorrection("Latte fresco", null))
+
+            assertEquals("Latte fresco", database.categoryDao().findRule("LATTE", "Pewex")?.name)
+            assertEquals(null, database.categoryDao().findRule("LATTE", null))
+        }
 }

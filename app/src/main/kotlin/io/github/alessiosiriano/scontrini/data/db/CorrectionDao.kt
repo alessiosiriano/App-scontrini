@@ -6,10 +6,15 @@ import androidx.room.Query
 import androidx.room.Update
 
 /** The user's corrections to receipts. Callers run related writes in one transaction. */
+@Suppress("TooManyFunctions") // One small query for each step of a correction.
 @Dao
 interface CorrectionDao {
     @Query("SELECT * FROM receipt WHERE id = :id")
     suspend fun receipt(id: Long): ReceiptEntity?
+
+    /** Every receipt, newest first. */
+    @Query("SELECT * FROM receipt ORDER BY created_at_epoch_ms DESC, id DESC")
+    suspend fun receipts(): List<ReceiptEntity>
 
     @Query("SELECT * FROM receipt_item WHERE receipt_id = :receiptId ORDER BY position")
     suspend fun items(receiptId: Long): List<ReceiptItemEntity>

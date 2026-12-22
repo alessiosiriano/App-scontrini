@@ -4,6 +4,7 @@ import io.github.alessiosiriano.scontrini.core.EuroAmount
 import io.github.alessiosiriano.scontrini.core.category.ProductKey
 import io.github.alessiosiriano.scontrini.core.receipt.Quantity
 import io.github.alessiosiriano.scontrini.core.receipt.ReceiptParser
+import io.github.alessiosiriano.scontrini.core.receipt.StoreDirectory
 import io.github.alessiosiriano.scontrini.data.db.CategoryDao
 import io.github.alessiosiriano.scontrini.data.db.CorrectionDao
 import io.github.alessiosiriano.scontrini.data.db.ProductRuleEntity
@@ -41,7 +42,13 @@ class RoomCorrectionRepository(
             if (position != null && existing == null) return@tx
             val row = edit.toEntity(id, existing?.id ?: 0, position ?: items.size)
             if (existing == null) dao.insertItems(listOf(row)) else dao.updateItem(row)
-            if (learn != null) remember(receipt, edit.item.description, learn)
+            if (learn != null) {
+                remember(
+                    receipt.storeOverride ?: automaticStore(receipt, LearnedStores()),
+                    edit.item.description,
+                    learn,
+                )
+            }
         }
     }
 
@@ -51,9 +58,11 @@ class RoomCorrectionRepository(
     ) = withContext(ioDispatcher) {
         if (learn.name == null && learn.categoryId == null) return@withContext
         inTransaction {
+            val stores = LearnedStores()
             lines.groupBy { it.receiptId }.forEach { (receiptId, onReceipt) ->
                 val receipt = dao.receipt(receiptId) ?: return@forEach
-                onReceipt.map { it.printedText }.distinct().forEach { remember(receipt, it, learn) }
+                val store = receipt.storeOverride ?: automaticStore(receipt, stores)
+                onReceipt.map { it.printedText }.distinct().forEach { remember(store, it, learn) }
                 // A line without letters (a weighed row) cannot be learned: it keeps the choice as its own.
                 val unnamed = onReceipt.filter { ProductKey.of(it.printedText).value.isEmpty() }
                 if (unnamed.isNotEmpty()) frozenItems(receipt)
@@ -111,7 +120,32 @@ class RoomCorrectionRepository(
         date: LocalDate?,
         total: EuroAmount?,
     ) = withContext(ioDispatcher) {
-        dao.updateHeader(id, store?.trim()?.ifEmpty { null }, date?.toString(), total?.cents)
+        inTransaction tx@{
+            val receipt = dao.receipt(id) ?: return@tx
+            // The dialog also returns a name it only showed: that one stays automatic, so that it can still improve.
+            val shown = if (receipt.storeOverride == null) automaticStore(receipt, LearnedStores()) else null
+            val typed = store?.trim()?.ifEmpty { null }?.takeIf { it != shown }
+            dao.updateHeader(id, typed, date?.toString(), total?.cents)
+        }
+    }
+
+    /** The store shown when the user typed none: read from the text, or learned from the other receipts. */
+    private suspend fun automaticStore(
+        receipt: ReceiptEntity,
+        stores: LearnedStores,
+    ): String? {
+        val pieces = pieceDao.getPieces(receipt.id)
+        return receipt.joinedText(pieces)?.let { ReceiptParser.parse(it).store }
+            ?: receipt.shopHeader(pieces)?.vatNumber?.let { stores.get().storeFor(it) }
+    }
+
+    /** The stores learned from every receipt, read at most once for each correction and only if needed. */
+    private inner class LearnedStores {
+        private var stores: StoreDirectory? = null
+
+        suspend fun get(): StoreDirectory =
+            stores ?: learnedStores(dao.receipts(), pieceDao.getAllPieces().groupBy { it.receiptId })
+                .also { stores = it }
     }
 
     override suspend fun resetItems(id: Long) =
@@ -149,14 +183,12 @@ class RoomCorrectionRepository(
 
     /** Creates or updates the correction for this product at this store; fields not in [learn] are kept. */
     private suspend fun remember(
-        receipt: ReceiptEntity,
+        store: String?,
         printedText: String,
         learn: LearnedCorrection,
     ) {
         val key = ProductKey.of(printedText)
         if (key.value.isEmpty()) return
-        val text = receipt.joinedText(pieceDao.getPieces(receipt.id))
-        val store = receipt.storeOverride ?: text?.let { ReceiptParser.parse(it).store }
         val existing = categoryDao.findRule(key.value, store)
         val rule =
             ProductRuleEntity(

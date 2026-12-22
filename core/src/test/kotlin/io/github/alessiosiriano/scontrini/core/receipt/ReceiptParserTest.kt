@@ -406,4 +406,53 @@ class ReceiptParserTest {
 
         assertEquals(euro("22,40"), receipt.total)
     }
+
+    private fun storeOf(vararg lines: String) = ReceiptParser.parse(lines.joinToString("\n")).store
+
+    @Test
+    fun `the store is found also when the column titles cannot be read`() {
+        assertEquals(
+            "Pewex",
+            storeOf("PEWEX SUPERMERCATI", "ESEMPIO S.R.L.", "0ESCR1Z10N IVA", "PANE 1,20", "TOTALE 1,20"),
+        )
+        // A product with a brand's name is not the store.
+        assertNull(storeOf("PANE 1,20", "SALE COOP 0,50", "TOTALE 1,70"))
+    }
+
+    @Test
+    fun `the store is found below stray lines, split or with more mistakes`() {
+        val stray = arrayOf("DEA", "X", "Y", "Z")
+        assertEquals("Pewex", storeOf(*stray, "PEWEX SUPERMERCATI", "DESCRIZIONE", "PANE 1,20"))
+        assertEquals("Pewex", storeOf("PE WEX SUPERMERCATI", "DESCRIZIONE", "PANE 1,20"))
+        assertEquals("Pewex", storeOf("PEVVEX SUPERMERCATI", "DESCRIZIONE", "PANE 1,20"))
+        assertEquals("Italmark", storeOf("(TALHARK S.P.A.", "DESCRIZIONE", "PANE 1,20"))
+        assertEquals("Eurospar", storeOf("EUROSPAR", "DESCRIZIONE", "PANE 1,20"))
+    }
+
+    @Test
+    fun `a town or a legal form is not a store`() {
+        assertNull(
+            storeOf(
+                "FORNO ROSSI",
+                "ESEMPIO S.R.L.",
+                "VIA ROMA 1",
+                "05100 TERNI",
+                "06059 TODI",
+                "DESCRIZIONE",
+                "PANE 1,20",
+            ),
+        )
+        assertNull(storeOf("FORNO ROSSI", "ESEMPIO SOC. COOP. A R.L.", "DESCRIZIONE", "PANE 1,20"))
+        assertEquals("Coop", storeOf("COOP", "ESEMPIO SOC. COOP.", "DESCRIZIONE", "PANE 1,20"))
+        assertEquals("Coop", storeOf("UNICOOP ESEMPIO SOC. COOP.", "DESCRIZIONE", "PANE 1,20"))
+        assertEquals("Coop", storeOf("SUPERCOOP", "DESCRIZIONE", "PANE 1,20"))
+    }
+
+    @Test
+    fun `a similar word is not a store`() {
+        listOf("VIALE EUROPA 12", "EUROPAM SRL", "EUROSPORT", "INTERSPORT ITALIA", "ITALCAR SRL").forEach {
+            assertNull(storeOf("FORNO ROSSI", it, "DESCRIZIONE", "PANE 1,20"), it)
+        }
+        assertNull(storeOf("FORNO ROSSI", "A", "B", "D", "C.C. IPER", "DESCRIZIONE", "PANE 1,20"))
+    }
 }

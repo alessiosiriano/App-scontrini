@@ -2,6 +2,19 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## v0.13.1 — 2026-12-22
+
+Non modifica il database.
+
+- **Il negozio si impara**: se il nome non si legge, l'app riconosce il negozio dalla partita IVA stampata sullo
+  scontrino. Basta che il nome sia stato letto bene, o scritto da te, su un altro scontrino dello stesso negozio. Vale
+  anche per gli scontrini già salvati. I nomi letti sullo scontrino o scritti da te non vengono mai cambiati.
+- **Nome del negozio cercato meglio**: anche se è più in basso o spezzato, o se
+  la riga dei titoli ("Descrizione, IVA, Prezzo") non si legge.
+- **Home più netta**: fondo grigio con ogni scontrino in un riquadro chiaro con bordo; mese e totale in una fascia a
+  contrasto, più grandi.
+- **Aggiungi foto** (prima "Aggiungi un pezzo") è un pulsante sotto la foto dello scontrino, non più nel menù.
+
 ## v0.13.0 — 2026-12-22
 
 **Modifica il database**: aggiunge a ogni categoria l'emoji e il colore. Scontrini, prodotti, correzioni e categorie
