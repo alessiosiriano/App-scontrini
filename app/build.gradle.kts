@@ -74,6 +74,10 @@ android {
     testOptions {
         // Database tests run on the computer with Robolectric, which needs the app's resources.
         unitTests.isIncludeAndroidResources = true
+        // The whole message of a failed test in the CI log, which is where it is read.
+        unitTests.all { test ->
+            test.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        }
     }
 
     lint {
