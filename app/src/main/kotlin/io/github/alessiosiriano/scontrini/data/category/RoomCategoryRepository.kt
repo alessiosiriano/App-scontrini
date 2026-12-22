@@ -6,6 +6,7 @@ import io.github.alessiosiriano.scontrini.data.db.CategoryEditDao
 import io.github.alessiosiriano.scontrini.data.db.CategoryEntity
 import io.github.alessiosiriano.scontrini.domain.category.Category
 import io.github.alessiosiriano.scontrini.domain.category.CategoryRepository
+import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
@@ -24,29 +25,34 @@ class RoomCategoryRepository(
     override fun observeCategories(): Flow<List<Category>> =
         categoryDao
             .observeCategories()
-            .map { rows -> rows.map { Category(it.id, it.name, it.position) } }
+            .map { rows -> rows.map { it.toCategory() } }
             .flowOn(ioDispatcher)
 
-    override suspend fun add(name: String) =
-        withContext(ioDispatcher) {
-            val clean = name.trim()
-            if (clean.isNotEmpty()) {
-                inTransaction {
-                    val last = dao.categories().maxOfOrNull { it.position } ?: -1
-                    dao.insert(CategoryEntity(name = clean, position = last + 1))
-                    relink()
-                }
-            }
-        }
-
-    override suspend fun rename(
-        id: Long,
+    override suspend fun add(
         name: String,
+        style: CategoryStyle,
     ) = withContext(ioDispatcher) {
         val clean = name.trim()
         if (clean.isNotEmpty()) {
             inTransaction {
-                dao.rename(id, clean)
+                val last = dao.categories().maxOfOrNull { it.position } ?: -1
+                dao.insert(
+                    CategoryEntity(name = clean, position = last + 1, emoji = style.emoji, color = style.color),
+                )
+                relink()
+            }
+        }
+    }
+
+    override suspend fun update(
+        id: Long,
+        name: String,
+        style: CategoryStyle,
+    ) = withContext(ioDispatcher) {
+        val clean = name.trim()
+        if (clean.isNotEmpty()) {
+            inTransaction {
+                dao.update(id, clean, style.emoji, style.color)
                 relink()
             }
         }

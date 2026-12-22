@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -39,7 +40,9 @@ import io.github.alessiosiriano.scontrini.R
 import io.github.alessiosiriano.scontrini.core.EuroAmount
 import io.github.alessiosiriano.scontrini.core.statistics.CategoryRef
 import io.github.alessiosiriano.scontrini.core.statistics.SpendingSummary
+import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
 import io.github.alessiosiriano.scontrini.ui.common.euro
+import io.github.alessiosiriano.scontrini.ui.theme.LocalStateColors
 
 /** Spending by month, category, store and product over a period chosen by the user (M5). */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,7 +98,7 @@ fun StatisticsScreen(
                             onShift = viewModel::shiftPeriod,
                         )
                     }
-                    summaryItems(current.summary, viewModel)
+                    summaryItems(current, viewModel)
                 }
             }
         }
@@ -123,9 +126,10 @@ private fun StatsTopBar(
 }
 
 private fun LazyListScope.summaryItems(
-    summary: SpendingSummary,
+    state: StatisticsState,
     viewModel: StatisticsViewModel,
 ) {
+    val summary = state.summary
     item { TotalCard(summary) }
     if (summary.toCheck.isNotEmpty()) {
         item { ToCheckCard(count = summary.toCheck.size, onOpen = { viewModel.openDetail(StatsDetail.ToCheck) }) }
@@ -139,7 +143,7 @@ private fun LazyListScope.summaryItems(
         item { Text(stringResource(R.string.stats_by_month_hint), style = MaterialTheme.typography.bodySmall) }
         item { MonthChart(months = summary.months, onSelect = viewModel::selectMonth) }
     }
-    categoryItems(summary) { viewModel.openDetail(StatsDetail.OfCategory(it)) }
+    categoryItems(summary, state.styles) { viewModel.openDetail(StatsDetail.OfCategory(it)) }
     storeItems(summary) { viewModel.openDetail(StatsDetail.OfStore(it)) }
     item {
         ProductsSection(summary = summary, onOpen = { viewModel.openDetail(StatsDetail.OfProduct(it)) })
@@ -148,6 +152,7 @@ private fun LazyListScope.summaryItems(
 
 private fun LazyListScope.categoryItems(
     summary: SpendingSummary,
+    styles: Map<Long, CategoryStyle>,
     onOpen: (CategoryRef?) -> Unit,
 ) {
     if (summary.categories.isEmpty()) return
@@ -161,6 +166,7 @@ private fun LazyListScope.categoryItems(
             amount = bar.amount,
             largest = largest,
             detail = stringResource(R.string.stats_bar_detail, lines, share(bar.amount, all)),
+            look = BarLook.OfCategory(bar.key?.let { styles[it.id] ?: CategoryStyle.fallback(it.id) }),
             onClick = { onOpen(bar.key) },
             onClickLabel = stringResource(R.string.stats_open_detail),
         )
@@ -216,17 +222,20 @@ private fun ToCheckCard(
     count: Int,
     onOpen: () -> Unit,
 ) {
+    val colors = LocalStateColors.current
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+        colors = CardDefaults.cardColors(containerColor = colors.warning, contentColor = colors.onWarning),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = pluralStringResource(R.plurals.stats_to_check, count, count),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onErrorContainer,
             )
-            TextButton(onClick = onOpen) { Text(stringResource(R.string.stats_to_check_open)) }
+            TextButton(
+                onClick = onOpen,
+                colors = ButtonDefaults.textButtonColors(contentColor = colors.onWarning),
+            ) { Text(stringResource(R.string.stats_to_check_open)) }
         }
     }
 }

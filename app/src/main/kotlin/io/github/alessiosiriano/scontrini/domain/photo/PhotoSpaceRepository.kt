@@ -18,7 +18,7 @@ interface PhotoSpaceRepository {
 
     fun setArchiveMonths(months: Int)
 
-    /** Above how many megabytes of photos Home shows a warning (scelta D1): one of [WARNING_MB_CHOICES]. */
+    /** Above how many megabytes of photos the menu shows a warning (scelta D1): one of [WARNING_MB_CHOICES]. */
     val warningMb: StateFlow<Int>
 
     fun setWarningMb(megabytes: Int)
@@ -48,7 +48,7 @@ interface PhotoSpaceRepository {
         val ARCHIVE_MONTHS_CHOICES = listOf(3, 6, 12)
         const val DEFAULT_ARCHIVE_MONTHS = 12
         val WARNING_MB_CHOICES = listOf(100, 200, 300, 500, 1000)
-        const val DEFAULT_WARNING_MB = 300
+        const val DEFAULT_WARNING_MB = 100
     }
 }
 

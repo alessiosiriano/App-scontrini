@@ -51,8 +51,8 @@ private enum class GuidePage(
 }
 
 /**
- * How the app works in five pages (scelta F1): shown the first time the app is opened and again from "Guida" in Home.
- * [onDone] is called when it is finished or skipped.
+ * How the app works in five pages (scelta F1): shown the first time the app is opened and again from "Guida" in the
+ * menu. [onDone] is called when it is finished or skipped.
  */
 @Composable
 fun GuideScreen(onDone: () -> Unit) {

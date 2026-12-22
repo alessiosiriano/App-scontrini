@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.camera.view.LifecycleCameraController
@@ -17,6 +18,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -65,6 +68,9 @@ fun CameraScreen(
     // While the photo is being saved, leaving the screen would lose it.
     BackHandler(enabled = busy) { }
 
+    // Asked for here, whatever is shown below: the answer arrives even if Android restarted the app meanwhile.
+    val pickFromGallery = rememberGalleryPicker(viewModel::importFromGallery)
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -73,36 +79,68 @@ fun CameraScreen(
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             when {
                 !hasCamera -> {
-                    Message(R.string.camera_missing)
+                    CameraUnavailable(R.string.camera_missing) {
+                        GalleryButton(!busy, pickFromGallery, Modifier.fillMaxWidth())
+                    }
                 }
 
                 hasPermission.value -> {
-                    val retryPath by viewModel.retryPath.collectAsStateWithLifecycle()
-                    val shoot = { controller: LifecycleCameraController, path: String ->
-                        controller.takePictureTo(
-                            path = path,
-                            context = context,
-                            onSaved = { viewModel.onCaptureSaved(path) },
-                            onError = { code, cause -> viewModel.onCaptureFailed(path, code, cause) },
-                        )
-                    }
-                    CameraWithFrame(
-                        busy = busy,
-                        retryPath = retryPath,
-                        onShutter = { controller -> viewModel.capture { path -> shoot(controller, path) } },
-                        onRetry = { controller, path ->
-                            if (viewModel.onRetryStarted()) shoot(controller, path)
-                        },
-                        onPreviewSized = viewModel::onPreviewSized,
-                    )
+                    CameraWithShot(viewModel, busy, pickFromGallery)
                 }
 
                 else -> {
-                    PermissionMissing(onAsk = hasPermission.ask, onOpenSettings = { context.openAppSettings() })
+                    CameraUnavailable(R.string.camera_permission_needed) {
+                        Button(onClick = hasPermission.ask, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.camera_permission_ask))
+                        }
+                        OutlinedButton(onClick = { context.openAppSettings() }, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.camera_permission_settings))
+                        }
+                        GalleryButton(!busy, pickFromGallery, Modifier.fillMaxWidth())
+                    }
                 }
             }
         }
     }
+}
+
+/** The camera, connected to the ViewModel that saves its photos. */
+@Composable
+private fun CameraWithShot(
+    viewModel: CameraViewModel,
+    busy: Boolean,
+    onPickFromGallery: () -> Unit,
+) {
+    val context = LocalContext.current
+    val retryPath by viewModel.retryPath.collectAsStateWithLifecycle()
+    val shoot = { controller: LifecycleCameraController, path: String ->
+        controller.takePictureTo(
+            path = path,
+            context = context,
+            onSaved = { viewModel.onCaptureSaved(path) },
+            onError = { code, cause -> viewModel.onCaptureFailed(path, code, cause) },
+        )
+    }
+    CameraWithFrame(
+        busy = busy,
+        retryPath = retryPath,
+        onShutter = { controller -> viewModel.capture { path -> shoot(controller, path) } },
+        onPickFromGallery = onPickFromGallery,
+        onRetry = { controller, path ->
+            if (viewModel.onRetryStarted()) shoot(controller, path)
+        },
+        onPreviewSized = viewModel::onPreviewSized,
+    )
+}
+
+/** The system photo picker needs no storage permission: the app only sees the photo the user picks. */
+@Composable
+private fun rememberGalleryPicker(onPicked: (String) -> Unit): () -> Unit {
+    val launcher =
+        rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            if (uri != null) onPicked(uri.toString())
+        }
+    return { launcher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
 }
 
 /** Camera permission: current value and a way to ask again. */
@@ -198,33 +236,18 @@ private fun CameraTopBar(
     )
 }
 
+/** Why the camera cannot be used, and what can be done instead. */
 @Composable
-private fun Message(
+private fun CameraUnavailable(
     @StringRes message: Int,
-) {
-    Text(
-        text = stringResource(message),
-        style = MaterialTheme.typography.bodyLarge,
-        modifier = Modifier.padding(24.dp),
-    )
-}
-
-@Composable
-private fun PermissionMissing(
-    onAsk: () -> Unit,
-    onOpenSettings: () -> Unit,
+    actions: @Composable () -> Unit,
 ) {
     Column(
-        modifier = Modifier.fillMaxSize().padding(24.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(stringResource(R.string.camera_permission_needed), style = MaterialTheme.typography.bodyLarge)
-        Button(onClick = onAsk, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.camera_permission_ask))
-        }
-        OutlinedButton(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.camera_permission_settings))
-        }
+        Text(stringResource(message), style = MaterialTheme.typography.bodyLarge)
+        actions()
     }
 }
 

@@ -48,6 +48,7 @@ import io.github.alessiosiriano.scontrini.domain.backup.RestoreCheck
 import io.github.alessiosiriano.scontrini.ui.common.toDisplayDateTime
 import io.github.alessiosiriano.scontrini.ui.photo.PhotoSpaceSection
 import io.github.alessiosiriano.scontrini.ui.photo.PhotoSpaceViewModel
+import io.github.alessiosiriano.scontrini.ui.photo.SpaceNotice
 import java.time.LocalDate
 
 /** Backup and restore (scelta F2). The file is saved where the user chooses with the system file picker. */
@@ -56,6 +57,7 @@ fun BackupScreen(
     viewModel: BackupViewModel,
     space: PhotoSpaceViewModel,
     onBack: () -> Unit,
+    onOpenManage: () -> Unit,
     onRestart: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -78,6 +80,7 @@ fun BackupScreen(
         onBack = onBack,
         onExport = { createFile.launch("scontrini-backup-${LocalDate.now()}.zip") },
         onRestore = { openFile.launch(arrayOf("application/zip", "application/octet-stream")) },
+        notice = { busy -> SpaceNotice(space, enabled = !busy, onOpenManage = onOpenManage) },
         photoSpace = { busy -> PhotoSpaceSection(space, enabled = !busy) },
     )
     when (val current = state) {
@@ -123,6 +126,7 @@ private fun BackupContent(
     onBack: () -> Unit,
     onExport: () -> Unit,
     onRestore: () -> Unit,
+    notice: @Composable (busy: Boolean) -> Unit,
     photoSpace: @Composable (busy: Boolean) -> Unit,
 ) {
     val working = state == BackupState.Working || state == BackupState.RestartNeeded
@@ -151,6 +155,7 @@ private fun BackupContent(
                     .padding(horizontal = 24.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            notice(working)
             Text(stringResource(R.string.backup_intro), style = MaterialTheme.typography.bodyLarge)
             // A backup must not run while photos are being reduced, or it would not hold the originals.
             ExportSection(includePhotos, onIncludePhotos, onExport, enabled = !working && !reducing)

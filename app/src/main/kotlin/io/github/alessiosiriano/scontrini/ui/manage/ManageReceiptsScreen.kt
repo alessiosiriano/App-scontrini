@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.alessiosiriano.scontrini.R
 import io.github.alessiosiriano.scontrini.domain.receipt.Receipt
+import io.github.alessiosiriano.scontrini.ui.common.ToReviewPill
 import io.github.alessiosiriano.scontrini.ui.home.rowTitle
 import io.github.alessiosiriano.scontrini.ui.home.summary
 
@@ -312,11 +313,7 @@ private fun SelectableRow(
                 overflow = TextOverflow.Ellipsis,
             )
             if (receipt.details?.needsReview == true) {
-                Text(
-                    text = stringResource(R.string.check_to_review_title),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.error,
-                )
+                ToReviewPill()
             }
             if (!receipt.hasPhoto) {
                 Text(stringResource(R.string.receipt_without_photo), style = MaterialTheme.typography.bodySmall)

@@ -94,7 +94,7 @@ fun PhotoSpaceSection(
     }
 }
 
-/** Above how much space Home shows a warning (scelta D1). */
+/** Above how much space the side menu shows a warning (scelta D1). */
 @Composable
 private fun WarningChoice(viewModel: PhotoSpaceViewModel) {
     val warningMb by viewModel.warningMb.collectAsStateWithLifecycle()

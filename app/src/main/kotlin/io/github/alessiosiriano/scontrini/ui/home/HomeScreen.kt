@@ -1,10 +1,5 @@
 package io.github.alessiosiriano.scontrini.ui.home
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -13,216 +8,181 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.Button
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.alessiosiriano.scontrini.R
-import io.github.alessiosiriano.scontrini.domain.receipt.Receipt
-import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptDetails
-import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptReading
-import io.github.alessiosiriano.scontrini.ui.common.ImportState
 import io.github.alessiosiriano.scontrini.ui.common.euro
 import io.github.alessiosiriano.scontrini.ui.photo.PhotoSpaceViewModel
-import io.github.alessiosiriano.scontrini.ui.theme.ScontriniTheme
-import java.time.Instant
+import io.github.alessiosiriano.scontrini.ui.statistics.toMonthYearLabel
+import io.github.alessiosiriano.scontrini.ui.theme.LocalStateColors
+import kotlinx.coroutines.launch
 
-/** Start screen: add a receipt photo and see the saved receipts. */
+/** Start screen: the saved receipts and the button to add one; everything else is in the side menu. */
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,
     space: PhotoSpaceViewModel,
     versionName: String,
-    onOpenCamera: () -> Unit,
+    onAdd: () -> Unit,
     onOpenReceipt: (Long) -> Unit,
-    onOpenCategories: () -> Unit,
-    onOpenCorrections: () -> Unit,
-    onOpenManage: () -> Unit,
-    onOpenBackup: () -> Unit,
-    onOpenStatistics: () -> Unit,
-    onOpenGuide: () -> Unit,
+    onOpenSection: (HomeSection) -> Unit,
 ) {
-    val receipts by viewModel.receipts.collectAsStateWithLifecycle()
-    val importState by viewModel.importState.collectAsStateWithLifecycle()
+    val months by viewModel.months.collectAsStateWithLifecycle()
+    val photoSpace by space.space.collectAsStateWithLifecycle()
     // Measured again whenever the list changes and whenever Home comes back on screen.
-    LaunchedEffect(receipts) { space.refresh() }
-    val snackbarHostState = remember { SnackbarHostState() }
-    ReducedMessage(space, snackbarHostState)
-    val importFailedMessage = stringResource(R.string.home_import_failed)
-
-    LaunchedEffect(importState) {
-        when (val state = importState) {
-            is ImportState.Imported -> {
-                viewModel.importHandled()
-                onOpenReceipt(state.receiptId)
-            }
-
-            is ImportState.Failed -> {
-                // Reset only after the message was shown: resetting first would cancel it at once.
-                snackbarHostState.showSnackbar(importFailedMessage)
-                viewModel.importHandled()
-            }
-
-            ImportState.Idle, ImportState.Importing -> {
-                // Nothing to react to.
-            }
-        }
-    }
-
-    // The system photo picker needs no storage permission: the app only sees the photo the user picks.
-    val pickImage =
-        rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-            if (uri != null) viewModel.importPhoto(uri.toString())
-        }
-
-    HomeContent(
-        receipts = receipts,
-        importing = importState == ImportState.Importing,
-        notice = spaceNotice(space, onOpenBackup = onOpenBackup, onOpenManage = onOpenManage),
-        versionName = versionName,
-        snackbarHostState = snackbarHostState,
-        onOpenCamera = onOpenCamera,
-        onPickFromGallery = {
-            pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    LaunchedEffect(months) { space.refresh() }
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        // Opened by its button only: a swipe from the edge is Android's "back".
+        gesturesEnabled = drawerState.isOpen,
+        drawerContent = {
+            HomeDrawer(
+                drawerState = drawerState,
+                space = photoSpace,
+                versionName = versionName,
+                onOpen = { section ->
+                    scope.launch {
+                        // Closed first, or it would still be open when coming back to Home.
+                        drawerState.close()
+                        section?.let(onOpenSection)
+                    }
+                },
+            )
         },
-        onOpenReceipt = onOpenReceipt,
-        onOpenCategories = onOpenCategories,
-        onOpenCorrections = onOpenCorrections,
-        onOpenManage = onOpenManage,
-        onOpenBackup = onOpenBackup,
-        onOpenStatistics = onOpenStatistics,
-        onOpenGuide = onOpenGuide,
-    )
+    ) {
+        HomeContent(
+            months = months,
+            photosOverLimit = photoSpace?.overLimit == true,
+            onOpenMenu = { scope.launch { drawerState.open() } },
+            onAdd = onAdd,
+            onOpenReceipt = onOpenReceipt,
+        )
+    }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HomeContent(
-    receipts: List<Receipt>?,
-    importing: Boolean,
-    notice: (@Composable () -> Unit)?,
-    versionName: String,
-    snackbarHostState: SnackbarHostState,
-    onOpenCamera: () -> Unit,
-    onPickFromGallery: () -> Unit,
+    months: List<ReceiptMonth>?,
+    photosOverLimit: Boolean,
+    onOpenMenu: () -> Unit,
+    onAdd: () -> Unit,
     onOpenReceipt: (Long) -> Unit,
-    onOpenCategories: () -> Unit,
-    onOpenCorrections: () -> Unit,
-    onOpenManage: () -> Unit,
-    onOpenBackup: () -> Unit,
-    onOpenStatistics: () -> Unit,
-    onOpenGuide: () -> Unit,
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.home_receipts), fontWeight = FontWeight.Bold) },
+                navigationIcon = { MenuButton(warning = photosOverLimit, onClick = onOpenMenu) },
+            )
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                text = { Text(stringResource(R.string.home_add)) },
+                icon = { Icon(painter = painterResource(R.drawable.ic_camera), contentDescription = null) },
+                onClick = onAdd,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+            )
+        },
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
-            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            // The last receipt can scroll above the button.
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            item {
-                Header(importing = importing, onOpenCamera = onOpenCamera, onPickFromGallery = onPickFromGallery)
-            }
-            item {
-                ToolButtons(
-                    listOf(
-                        R.string.stats_open to onOpenStatistics,
-                        R.string.categories_open to onOpenCategories,
-                        R.string.corrections_open to onOpenCorrections,
-                        R.string.manage_open to onOpenManage,
-                        R.string.backup_open to onOpenBackup,
-                        R.string.guide_open to onOpenGuide,
-                    ),
-                )
-            }
-            if (notice != null) item { notice() }
             when {
-                receipts == null -> {
-                    item { Loading() }
-                }
-
-                receipts.isEmpty() -> {
-                    item { Text(stringResource(R.string.home_empty), style = MaterialTheme.typography.bodyLarge) }
-                }
-
-                else -> {
-                    item {
-                        Text(
-                            text = stringResource(R.string.home_saved_receipts),
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.semantics { heading() },
-                        )
-                    }
-                    items(receipts, key = { it.id }) { receipt ->
-                        ReceiptRow(receipt = receipt, onClick = { onOpenReceipt(receipt.id) })
-                        HorizontalDivider()
-                    }
-                }
-            }
-            item {
-                Text(
-                    text =
-                        stringResource(R.string.home_offline) + "\n" +
-                            stringResource(R.string.home_version, versionName),
-                    style = MaterialTheme.typography.bodySmall,
-                )
+                months == null -> item { Loading() }
+                months.isEmpty() -> item { Empty() }
+                else -> months.forEach { month -> monthItems(month, onOpenReceipt) }
             }
         }
     }
 }
 
+/** Opens the side menu; a dot says that a warning waits there. */
 @Composable
-private fun Header(
-    importing: Boolean,
-    onOpenCamera: () -> Unit,
-    onPickFromGallery: () -> Unit,
+private fun MenuButton(
+    warning: Boolean,
+    onClick: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(
-            text = stringResource(R.string.home_title),
-            style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.semantics { heading() },
-        )
-        Text(text = stringResource(R.string.home_description), style = MaterialTheme.typography.bodyLarge)
-        Button(onClick = onOpenCamera, enabled = !importing, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.home_take_photo))
-        }
-        OutlinedButton(onClick = onPickFromGallery, enabled = !importing, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(if (importing) R.string.home_importing else R.string.home_pick_from_gallery))
+    val description = stringResource(if (warning) R.string.home_menu_warning else R.string.home_menu)
+    IconButton(onClick = onClick) {
+        BadgedBox(badge = { if (warning) Badge(containerColor = LocalStateColors.current.warningDot) }) {
+            Icon(painter = painterResource(R.drawable.ic_menu), contentDescription = description)
         }
     }
 }
 
-/** The buttons to the other screens; they scroll sideways when they do not fit (small phone or large font). */
+private fun LazyListScope.monthItems(
+    month: ReceiptMonth,
+    onOpenReceipt: (Long) -> Unit,
+) {
+    item(key = "month-${month.month}") {
+        val locale = LocalConfiguration.current.locales[0]
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = 4.dp, end = 4.dp, top = 8.dp)
+                    .semantics(mergeDescendants = true) { heading() },
+        ) {
+            Text(
+                text = month.month.toMonthYearLabel(locale),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = euro(month.total),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+    items(month.receipts, key = { it.id }) { receipt ->
+        ReceiptCard(receipt = receipt, onClick = { onOpenReceipt(receipt.id) })
+    }
+}
+
 @Composable
-private fun ToolButtons(buttons: List<Pair<Int, () -> Unit>>) {
-    Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        buttons.forEach { (label, onClick) -> TextButton(onClick = onClick) { Text(stringResource(label)) } }
+private fun Empty() {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(horizontal = 8.dp)) {
+        Text(stringResource(R.string.home_empty), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.home_description), style = MaterialTheme.typography.bodyLarge)
     }
 }
 
@@ -230,103 +190,4 @@ private fun ToolButtons(buttons: List<Pair<Int, () -> Unit>>) {
 private fun Loading() {
     val description = stringResource(R.string.loading)
     CircularProgressIndicator(modifier = Modifier.semantics { contentDescription = description })
-}
-
-@Composable
-private fun ReceiptRow(
-    receipt: Receipt,
-    onClick: () -> Unit,
-) {
-    Column(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .clickable(onClickLabel = stringResource(R.string.receipt_open), onClick = onClick)
-                .padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Text(text = receipt.rowTitle(), style = MaterialTheme.typography.titleSmall)
-        Text(
-            text = receipt.summary(),
-            style = MaterialTheme.typography.bodyMedium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-        if (receipt.details?.needsReview == true) {
-            Text(
-                text = stringResource(R.string.check_to_review_title),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.error,
-            )
-        }
-        if (!receipt.hasPhoto) {
-            Text(text = stringResource(R.string.receipt_without_photo), style = MaterialTheme.typography.bodySmall)
-        }
-    }
-}
-
-@Composable
-internal fun Receipt.summary(): String =
-    when {
-        // A long receipt is summed up from all its pieces.
-        pieces.any { it.reading is ReceiptReading.Read } -> {
-            details?.summary() ?: textLines.firstOrNull { it.isNotBlank() }.orEmpty()
-        }
-
-        hasPendingPiece -> {
-            stringResource(R.string.receipt_summary_pending)
-        }
-
-        reading is ReceiptReading.Failed -> {
-            stringResource(R.string.receipt_summary_failed)
-        }
-
-        else -> {
-            stringResource(R.string.receipt_summary_nothing_found)
-        }
-    }
-
-/** "Lidl · 39,95 €" when store and total are known, otherwise null. */
-@Composable
-private fun ReceiptDetails.summary(): String? {
-    val store = content.store
-    val total = content.total?.let { euro(it) }
-    return when {
-        store != null && total != null -> stringResource(R.string.home_summary_store_total, store, total)
-        store != null -> store
-        total != null -> stringResource(R.string.details_total, total)
-        else -> null
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun HomeScreenPreview() {
-    ScontriniTheme {
-        HomeContent(
-            receipts =
-                listOf(
-                    Receipt(
-                        1,
-                        Instant.parse("2026-11-23T18:30:00Z"),
-                        "file:///x",
-                        ReceiptReading.Read(listOf("SUPERMERCATO")),
-                    ),
-                    Receipt(2, Instant.parse("2026-11-22T10:00:00Z"), null, ReceiptReading.NothingFound),
-                ),
-            importing = false,
-            notice = null,
-            versionName = "0.2.0",
-            snackbarHostState = remember { SnackbarHostState() },
-            onOpenCamera = {},
-            onPickFromGallery = {},
-            onOpenReceipt = {},
-            onOpenCategories = {},
-            onOpenCorrections = {},
-            onOpenManage = {},
-            onOpenBackup = {},
-            onOpenStatistics = {},
-            onOpenGuide = {},
-        )
-    }
 }

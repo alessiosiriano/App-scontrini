@@ -13,10 +13,12 @@ interface CategoryEditDao {
     @Insert
     suspend fun insert(category: CategoryEntity): Long
 
-    @Query("UPDATE category SET name = :name WHERE id = :id")
-    suspend fun rename(
+    @Query("UPDATE category SET name = :name, emoji = :emoji, color = :color WHERE id = :id")
+    suspend fun update(
         id: Long,
         name: String,
+        emoji: String,
+        color: Int,
     )
 
     @Query("UPDATE category SET position = :position WHERE id = :id")

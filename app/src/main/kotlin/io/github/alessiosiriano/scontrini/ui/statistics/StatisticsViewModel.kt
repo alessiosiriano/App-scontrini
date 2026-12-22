@@ -10,6 +10,8 @@ import io.github.alessiosiriano.scontrini.core.statistics.ReceiptEntry
 import io.github.alessiosiriano.scontrini.core.statistics.SpendingStatistics
 import io.github.alessiosiriano.scontrini.core.statistics.SpendingSummary
 import io.github.alessiosiriano.scontrini.core.statistics.StatsPeriod
+import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
+import io.github.alessiosiriano.scontrini.domain.receipt.Receipt
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptRepository
 import io.github.alessiosiriano.scontrini.domain.statistics.toSpending
 import kotlinx.coroutines.CoroutineDispatcher
@@ -71,6 +73,8 @@ data class StatisticsState(
     val summary: SpendingSummary,
     /** The detail shown on top of the charts, or null. */
     val detail: DetailContent?,
+    /** How each category that was spent on looks, by its id. */
+    val styles: Map<Long, CategoryStyle> = emptyMap(),
 )
 
 /**
@@ -94,12 +98,13 @@ class StatisticsViewModel(
         combine(
             repository.observeReceipts().map { receipts ->
                 val currentZone = zone()
-                SpendingStatistics(receipts.map { it.toSpending(currentZone) })
+                SpendingStatistics(receipts.map { it.toSpending(currentZone) }) to receipts.categoryStyles()
             },
             _period,
             details,
-        ) { statistics, period, open ->
-            StatisticsState(statistics.summary(period), open.lastOrNull()?.let { statistics.content(period, it) })
+        ) { (statistics, styles), period, open ->
+            val detail = open.lastOrNull()?.let { statistics.content(period, it) }
+            StatisticsState(statistics.summary(period), detail, styles)
         }.flowOn(computeDispatcher)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), null)
 
@@ -141,6 +146,12 @@ class StatisticsViewModel(
     fun closeDetail() {
         details.value = details.value.dropLast(1)
     }
+
+    private fun List<Receipt>.categoryStyles(): Map<Long, CategoryStyle> =
+        asSequence()
+            .flatMap { it.details?.lines.orEmpty() }
+            .mapNotNull { it.category }
+            .associate { it.id to it.style }
 
     private fun SpendingStatistics.content(
         period: StatsPeriod,

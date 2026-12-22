@@ -3,6 +3,7 @@ package io.github.alessiosiriano.scontrini.data.db
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import io.github.alessiosiriano.scontrini.core.category.DefaultCategory
+import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
 
 /**
  * Version 1 to 2 (M3): adds categories, learned corrections and the user's corrections to receipts. Nothing is
@@ -33,6 +34,19 @@ class Migration1To2(
 private const val VERSION_2 = 2
 private const val VERSION_3 = 3
 private const val VERSION_4 = 4
+private const val VERSION_5 = 5
+
+/**
+ * Version 4 to 5 (v0.13.0): the emoji and the colour of each category. Only adds columns; the starting categories get
+ * theirs at once, a category of the user's own keeps null and the app picks a look for it.
+ */
+object Migration4To5 : Migration(VERSION_4, VERSION_5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `category` ADD COLUMN `emoji` TEXT")
+        db.execSQL("ALTER TABLE `category` ADD COLUMN `color` INTEGER")
+        CategorySeed.fillStyles(db)
+    }
+}
 
 /**
  * Version 3 to 4: further photos of a long receipt. Only a new table: every receipt keeps its photo and text as the
@@ -107,6 +121,24 @@ internal object CategorySeed {
             db.execSQL(
                 "INSERT OR IGNORE INTO `category_default` (`default_key`, `category_id`) VALUES (?, ?)",
                 arrayOf<Any>(category.key, id),
+            )
+        }
+    }
+
+    /**
+     * Gives the starting categories their look (schema version 5). A starting category is found by its dictionary key,
+     * so also one that was renamed, or deleted and created again. When a deletion left several keys on one category,
+     * its own key wins: the seed gave it the id position + 1.
+     */
+    fun fillStyles(db: SupportSQLiteDatabase) {
+        val ownFirst = DefaultCategory.entries.map { it to "AND `id` = ${it.ordinal + 1}" }
+        val others = DefaultCategory.entries.map { it to "" }
+        (ownFirst + others).forEach { (category, condition) ->
+            val style = CategoryStyle.of(category)
+            db.execSQL(
+                "UPDATE `category` SET `emoji` = ?, `color` = ? WHERE `emoji` IS NULL $condition AND `id` IN " +
+                    "(SELECT `category_id` FROM `category_default` WHERE `default_key` = ?)",
+                arrayOf<Any>(style.emoji, style.color, category.key),
             )
         }
     }

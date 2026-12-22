@@ -2,6 +2,7 @@ package io.github.alessiosiriano.scontrini.ui.camera
 
 import androidx.camera.core.ImageCapture
 import io.github.alessiosiriano.scontrini.domain.receipt.CaptureStorage
+import io.github.alessiosiriano.scontrini.domain.receipt.PhotoFrame
 import io.github.alessiosiriano.scontrini.domain.receipt.PhotoSize
 import io.github.alessiosiriano.scontrini.testing.FakeReceiptRepository
 import io.github.alessiosiriano.scontrini.testing.MainDispatcherRule
@@ -416,5 +417,50 @@ class CameraViewModelTest {
             viewModel.capture { viewModel.onCaptureSaved(it) }
 
             assertEquals(ImportState.Imported(1), viewModel.state.value)
+        }
+
+    @Test
+    fun `a photo picked from the gallery is saved whole as a new receipt`() =
+        runTest {
+            val repository = FakeReceiptRepository()
+            val viewModel = viewModel(repository)
+            viewModel.onPreviewSized(1000, 2000)
+
+            viewModel.importFromGallery("content://picker/1")
+
+            assertEquals(ImportState.Imported(1), viewModel.state.value)
+            val receipt = repository.receipts.value.single()
+            assertEquals("content://picker/1", receipt.photoUri)
+            assertEquals(PhotoFrame.NONE, receipt.photoFrame)
+        }
+
+    @Test
+    fun `a photo picked for a long receipt is added to it, whole`() =
+        runTest {
+            val repository = FakeReceiptRepository(listOf(FakeReceiptRepository.receipt(5)))
+            val viewModel = CameraViewModel(repository, captures, pieceOf = 5, fileUriOf = { "file://$it" })
+
+            viewModel.importFromGallery("content://picker/1")
+
+            assertEquals(ImportState.Imported(5), viewModel.state.value)
+            val piece =
+                repository.receipts.value
+                    .single()
+                    .morePieces
+                    .single()
+            assertEquals("content://picker/1", piece.photoUri)
+            assertEquals(PhotoFrame.NONE, piece.frame)
+        }
+
+    @Test
+    fun `a gallery photo that cannot be saved is reported, not a crash`() =
+        runTest {
+            listOf<() -> Long?>({ null }, { error("disk full") }).forEach { failure ->
+                val viewModel = viewModel(FakeReceiptRepository().apply { importResult = failure })
+
+                viewModel.importFromGallery("content://picker/1")
+
+                assertEquals(ImportState.Failed(), viewModel.state.value)
+            }
         }
 }

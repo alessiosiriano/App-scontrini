@@ -116,12 +116,16 @@ dependencies {
     // On-device text recognition with the Latin model bundled in the APK (no download, works offline).
     implementation(libs.mlkit.text.recognition)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // An empty activity for the screen tests: only in the debug variant, never in the app that is published.
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.junit4)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
 }
 
 /** Maps "MAJOR.MINOR.PATCH" to a monotonically increasing Android versionCode (e.g. 1.2.3 -> 10203). */

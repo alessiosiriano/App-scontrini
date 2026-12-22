@@ -24,6 +24,7 @@ import io.github.alessiosiriano.scontrini.ui.correction.CorrectionRulesScreen
 import io.github.alessiosiriano.scontrini.ui.correction.CorrectionRulesViewModel
 import io.github.alessiosiriano.scontrini.ui.guide.GuideScreen
 import io.github.alessiosiriano.scontrini.ui.home.HomeScreen
+import io.github.alessiosiriano.scontrini.ui.home.HomeSection
 import io.github.alessiosiriano.scontrini.ui.home.HomeViewModel
 import io.github.alessiosiriano.scontrini.ui.manage.ManageReceiptsScreen
 import io.github.alessiosiriano.scontrini.ui.manage.ManageReceiptsViewModel
@@ -51,6 +52,17 @@ private const val RECEIPT_ROUTE = "$RECEIPT_ROUTE_PREFIX/{$RECEIPT_ID_ARG}"
 private fun receiptRoute(id: Long) = "$RECEIPT_ROUTE_PREFIX/$id"
 
 private const val GUIDE_ROUTE = "guide"
+
+private val HomeSection.route: String
+    get() =
+        when (this) {
+            HomeSection.STATISTICS -> STATISTICS_ROUTE
+            HomeSection.CATEGORIES -> CATEGORIES_ROUTE
+            HomeSection.CORRECTIONS -> CORRECTIONS_ROUTE
+            HomeSection.MANAGE -> MANAGE_ROUTE
+            HomeSection.BACKUP -> BACKUP_ROUTE
+            HomeSection.GUIDE -> GUIDE_ROUTE
+        }
 
 private const val PIECE_ARG = "piece"
 private const val PHOTO_ROUTE_PREFIX = "photo"
@@ -86,14 +98,9 @@ fun ScontriniNavHost(
                 viewModel = viewModel,
                 space = space,
                 versionName = versionName,
-                onOpenCamera = { navController.navigate(CAMERA_ROUTE) },
+                onAdd = { navController.navigate(CAMERA_ROUTE) },
                 onOpenReceipt = { id -> navController.navigate(receiptRoute(id)) },
-                onOpenCategories = { navController.navigate(CATEGORIES_ROUTE) },
-                onOpenCorrections = { navController.navigate(CORRECTIONS_ROUTE) },
-                onOpenManage = { navController.navigate(MANAGE_ROUTE) },
-                onOpenBackup = { navController.navigate(BACKUP_ROUTE) },
-                onOpenStatistics = { navController.navigate(STATISTICS_ROUTE) },
-                onOpenGuide = { navController.navigate(GUIDE_ROUTE) },
+                onOpenSection = { section -> navController.navigate(section.route) },
             )
         }
         guideDestination(container, navController)
@@ -156,7 +163,7 @@ private fun NavController.leaveGuide() {
     }
 }
 
-/** Backup, categories, learned corrections and receipt management: the screens reached from the top of Home. */
+/** Backup, categories, learned corrections and receipt management: the screens reached from the side menu. */
 private fun NavGraphBuilder.settingsDestinations(
     container: AppContainer,
     navController: NavController,
@@ -169,6 +176,7 @@ private fun NavGraphBuilder.settingsDestinations(
             viewModel = viewModel,
             space = space,
             onBack = { navController.popBackStack() },
+            onOpenManage = { navController.navigate(MANAGE_ROUTE) },
             onRestart = onRestart,
         )
     }

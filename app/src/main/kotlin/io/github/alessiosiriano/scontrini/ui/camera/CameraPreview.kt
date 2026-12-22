@@ -12,13 +12,16 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -40,6 +43,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -63,6 +67,7 @@ internal fun CameraWithFrame(
     busy: Boolean,
     retryPath: String?,
     onShutter: (LifecycleCameraController) -> Unit,
+    onPickFromGallery: () -> Unit,
     onRetry: (LifecycleCameraController, path: String) -> Unit,
     onPreviewSized: (width: Int, height: Int) -> Unit,
 ) {
@@ -107,7 +112,12 @@ internal fun CameraWithFrame(
             )
             ReceiptFrame(modifier = Modifier.fillMaxSize())
         }
-        Controls(busy = busy, ready = ready, onShutter = { onShutter(controller) })
+        Controls(
+            busy = busy,
+            ready = ready,
+            onShutter = { onShutter(controller) },
+            onPickFromGallery = onPickFromGallery,
+        )
     }
 }
 
@@ -116,6 +126,7 @@ private fun Controls(
     busy: Boolean,
     ready: Boolean,
     onShutter: () -> Unit,
+    onPickFromGallery: () -> Unit,
 ) {
     val savingDescription = stringResource(R.string.camera_saving)
     Column(
@@ -128,26 +139,46 @@ private fun Controls(
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
         )
-        // The button keeps the same size while saving: a change in the layout resizes the preview, and some
+        // The buttons keep the same size while saving: a change in the layout resizes the preview, and some
         // phones then restart the camera, which cancels the photo being taken.
-        Button(onClick = onShutter, enabled = ready && !busy, modifier = Modifier.fillMaxWidth()) {
-            Box(contentAlignment = Alignment.Center) {
-                Text(
-                    text = stringResource(R.string.camera_shutter),
-                    modifier = Modifier.alpha(if (busy) 0f else 1f),
-                )
-                if (busy) {
-                    CircularProgressIndicator(
-                        strokeWidth = 2.dp,
-                        modifier =
-                            Modifier.size(16.dp).semantics {
-                                contentDescription = savingDescription
-                                liveRegion = LiveRegionMode.Polite
-                            },
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+            GalleryButton(enabled = !busy, onClick = onPickFromGallery)
+            Button(onClick = onShutter, enabled = ready && !busy, modifier = Modifier.weight(1f)) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        text = stringResource(R.string.camera_shutter),
+                        modifier = Modifier.alpha(if (busy) 0f else 1f),
                     )
+                    if (busy) {
+                        CircularProgressIndicator(
+                            strokeWidth = 2.dp,
+                            modifier =
+                                Modifier.size(16.dp).semantics {
+                                    contentDescription = savingDescription
+                                    liveRegion = LiveRegionMode.Polite
+                                },
+                        )
+                    }
                 }
             }
         }
+    }
+}
+
+/** Picks a photo already on the phone instead of taking one; also shown when there is no camera to use. */
+@Composable
+internal fun GalleryButton(
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    OutlinedButton(onClick = onClick, enabled = enabled, modifier = modifier) {
+        Icon(
+            painter = painterResource(R.drawable.ic_gallery),
+            contentDescription = null,
+            modifier = Modifier.size(20.dp),
+        )
+        Text(stringResource(R.string.camera_gallery), modifier = Modifier.padding(start = 8.dp))
     }
 }
 

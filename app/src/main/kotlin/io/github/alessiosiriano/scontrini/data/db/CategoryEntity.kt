@@ -5,6 +5,8 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import io.github.alessiosiriano.scontrini.domain.category.Category
+import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
 
 /** A spending category; the user can add, rename, reorder and delete them (schema version 2). */
 @Entity(tableName = "category")
@@ -14,7 +16,16 @@ data class CategoryEntity(
     val name: String,
     /** Order in lists, from 0. */
     val position: Int,
-)
+    /** The emoji shown next to the name (schema version 5), or null: the app picks one. */
+    val emoji: String? = null,
+    /** The colour as 0xRRGGBB (schema version 5), or null: the app picks one. */
+    val color: Int? = null,
+) {
+    fun toCategory(): Category {
+        val fallback = CategoryStyle.fallback(id)
+        return Category(id, name, position, CategoryStyle(emoji ?: fallback.emoji, color ?: fallback.color))
+    }
+}
 
 /**
  * Which category the dictionary fills for each built-in key (DefaultCategory). A category deleted by the user hands

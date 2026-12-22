@@ -1,5 +1,6 @@
 package io.github.alessiosiriano.scontrini.ui.category
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
@@ -14,13 +16,13 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -45,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.alessiosiriano.scontrini.R
 import io.github.alessiosiriano.scontrini.domain.category.Category
+import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
 
 @Composable
 fun CategoriesScreen(
@@ -61,39 +64,40 @@ fun CategoriesScreen(
             viewModel.saveFailedShown()
         }
     }
-    // The category being renamed or deleted, or NO_CATEGORY; ADDING for a new one.
-    var renaming by rememberSaveable { mutableLongStateOf(NO_CATEGORY) }
+    // The category being changed, NO_CATEGORY, or ADDING for a new one.
+    var editing by rememberSaveable { mutableLongStateOf(NO_CATEGORY) }
     var deleting by rememberSaveable { mutableLongStateOf(NO_CATEGORY) }
-    CategoriesContent(
-        categories = categories,
-        snackbarHostState = snackbarHostState,
-        onBack = onBack,
-        onAdd = { renaming = ADDING },
-        onRename = { renaming = it.id },
-        onDelete = { deleting = it.id },
-        onMoveUp = { viewModel.moveUp(it.id) },
-        onMoveDown = { viewModel.moveDown(it.id) },
-    )
     val list = categories.orEmpty()
-    if (renaming != NO_CATEGORY) {
-        val category = list.firstOrNull { it.id == renaming }
-        NameDialog(
-            initial = category?.name.orEmpty(),
-            title = if (category == null) R.string.categories_add else R.string.categories_rename,
-            onSave = { name ->
-                if (category == null) viewModel.add(name) else viewModel.rename(category.id, name)
-                renaming = NO_CATEGORY
+    val category = list.firstOrNull { it.id == editing }
+    if (editing == ADDING || category != null) {
+        CategoryEditor(
+            initial = category,
+            newStyle = CategoryStyle.forNew(list.map { it.style }),
+            onSave = { name, style ->
+                if (category == null) viewModel.add(name, style) else viewModel.update(category.id, name, style)
+                editing = NO_CATEGORY
             },
-            onDismiss = { renaming = NO_CATEGORY },
+            onDelete = { deleting = editing },
+            onClose = { editing = NO_CATEGORY },
+        )
+    } else {
+        CategoriesContent(
+            categories = categories,
+            snackbarHostState = snackbarHostState,
+            onBack = onBack,
+            onAdd = { editing = ADDING },
+            onEdit = { editing = it.id },
+            onMove = { moved, up -> if (up) viewModel.moveUp(moved.id) else viewModel.moveDown(moved.id) },
         )
     }
-    list.firstOrNull { it.id == deleting }?.let { category ->
+    list.firstOrNull { it.id == deleting }?.let { toDelete ->
         DeleteDialog(
-            category = category,
-            others = list.filter { it.id != category.id },
+            category = toDelete,
+            others = list.filter { it.id != toDelete.id },
             onDelete = { moveTo ->
-                viewModel.delete(category.id, moveTo)
+                viewModel.delete(toDelete.id, moveTo)
                 deleting = NO_CATEGORY
+                editing = NO_CATEGORY
             },
             onDismiss = { deleting = NO_CATEGORY },
         )
@@ -110,11 +114,10 @@ private fun CategoriesContent(
     snackbarHostState: SnackbarHostState,
     onBack: () -> Unit,
     onAdd: () -> Unit,
-    onRename: (Category) -> Unit,
-    onDelete: (Category) -> Unit,
-    onMoveUp: (Category) -> Unit,
-    onMoveDown: (Category) -> Unit,
+    onEdit: (Category) -> Unit,
+    onMove: (Category, up: Boolean) -> Unit,
 ) {
+    var reordering by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -129,6 +132,15 @@ private fun CategoriesContent(
                         )
                     }
                 },
+                actions = {
+                    TextButton(onClick = { reordering = !reordering }) {
+                        Text(
+                            stringResource(
+                                if (reordering) R.string.categories_reordered else R.string.categories_reorder,
+                            ),
+                        )
+                    }
+                },
             )
         },
     ) { innerPadding ->
@@ -138,90 +150,97 @@ private fun CategoriesContent(
         }
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
-            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             item {
                 Text(stringResource(R.string.categories_hint), style = MaterialTheme.typography.bodyMedium)
             }
-            item {
-                Button(onClick = onAdd, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.categories_add))
-                }
-            }
             itemsIndexed(categories, key = { _, category -> category.id }) { index, category ->
-                CategoryRow(
-                    category = category,
-                    canMoveUp = index > 0,
-                    canMoveDown = index < categories.lastIndex,
-                    onRename = { onRename(category) },
-                    onDelete = { onDelete(category) },
-                    onMoveUp = { onMoveUp(category) },
-                    onMoveDown = { onMoveDown(category) },
-                )
+                if (reordering) {
+                    MovableRow(
+                        category = category,
+                        canMoveUp = index > 0,
+                        canMoveDown = index < categories.lastIndex,
+                        onMove = { up -> onMove(category, up) },
+                    )
+                } else {
+                    CategoryRow(category = category, onClick = { onEdit(category) })
+                }
                 HorizontalDivider()
             }
-            item {
-                // Attribution required by the Open Database License of the product databases (DECISIONI.md).
-                Text(
-                    text = stringResource(R.string.categories_open_data_credit),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 16.dp),
-                )
-            }
+            item { AddAndCredit(onAdd) }
         }
+    }
+}
+
+@Composable
+private fun AddAndCredit(onAdd: () -> Unit) {
+    Column(modifier = Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Button(onClick = onAdd, modifier = Modifier.fillMaxWidth()) {
+            Icon(painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(20.dp))
+            Text(stringResource(R.string.categories_add), modifier = Modifier.padding(start = 8.dp))
+        }
+        // Attribution required by the Open Database License of the product databases (DECISIONI.md).
+        Text(
+            text = stringResource(R.string.categories_open_data_credit),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
 @Composable
 private fun CategoryRow(
     category: Category,
-    canMoveUp: Boolean,
-    canMoveDown: Boolean,
-    onRename: () -> Unit,
-    onDelete: () -> Unit,
-    onMoveUp: () -> Unit,
-    onMoveDown: () -> Unit,
+    onClick: () -> Unit,
 ) {
-    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        Text(text = category.name, style = MaterialTheme.typography.bodyLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            TextButton(onClick = onRename) { Text(stringResource(R.string.categories_rename)) }
-            TextButton(onClick = onDelete) { Text(stringResource(R.string.categories_delete)) }
-            TextButton(onClick = onMoveUp, enabled = canMoveUp) { Text(stringResource(R.string.categories_up)) }
-            TextButton(onClick = onMoveDown, enabled = canMoveDown) { Text(stringResource(R.string.categories_down)) }
-        }
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClickLabel = stringResource(R.string.categories_edit), onClick = onClick)
+                .padding(vertical = 8.dp),
+    ) {
+        CategoryTile(category.style)
+        Text(category.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        Icon(
+            painter = painterResource(R.drawable.ic_forward),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
 @Composable
-private fun NameDialog(
-    initial: String,
-    title: Int,
-    onSave: (String) -> Unit,
-    onDismiss: () -> Unit,
+private fun MovableRow(
+    category: Category,
+    canMoveUp: Boolean,
+    canMoveDown: Boolean,
+    onMove: (up: Boolean) -> Unit,
 ) {
-    var name by rememberSaveable { mutableStateOf(initial) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(title)) },
-        text = {
-            OutlinedTextField(
-                value = name,
-                onValueChange = { name = it },
-                label = { Text(stringResource(R.string.edit_item_name)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+    ) {
+        CategoryTile(category.style)
+        Text(category.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        IconButton(onClick = { onMove(true) }, enabled = canMoveUp) {
+            Icon(
+                painter = painterResource(R.drawable.ic_up),
+                contentDescription = stringResource(R.string.categories_up, category.name),
             )
-        },
-        confirmButton = {
-            TextButton(enabled = name.isNotBlank(), onClick = { onSave(name) }) {
-                Text(stringResource(R.string.action_save))
-            }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
-    )
+        }
+        IconButton(onClick = { onMove(false) }, enabled = canMoveDown) {
+            Icon(
+                painter = painterResource(R.drawable.ic_down),
+                contentDescription = stringResource(R.string.categories_down, category.name),
+            )
+        }
+    }
 }
 
 /** Deleting always asks where its products go, so that none is left without a category. */
@@ -252,13 +271,18 @@ private fun DeleteDialog(
                                 ).padding(vertical = 4.dp),
                     ) {
                         RadioButton(selected = other.id == target, onClick = null)
+                        CategoryTile(other.style, modifier = Modifier.padding(start = 8.dp), size = 32.dp)
                         Text(text = other.name, modifier = Modifier.padding(start = 8.dp))
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(enabled = target != NO_CATEGORY, onClick = { onDelete(target) }) {
+            TextButton(
+                enabled = target != NO_CATEGORY,
+                onClick = { onDelete(target) },
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            ) {
                 Text(stringResource(R.string.categories_delete))
             }
         },

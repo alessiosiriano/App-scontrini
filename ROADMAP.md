@@ -96,8 +96,10 @@ Stato aggiornato al 2026-12-22.
 
 - [x] v0.11.0: nomi comodi nelle Statistiche, correggere nome e categoria dalle Statistiche, scontrini in ordine di
   data.
-- [x] v0.12.0 (in prova): spazio occupato dalle foto con avviso sopra 300 MB, "Elimina foto" in blocco con scelte rapide, "Salva
+- [x] v0.12.0: spazio occupato dalle foto con avviso sopra 300 MB, "Elimina foto" in blocco con scelte rapide, "Salva
   in galleria" dal visore, guida al primo avvio.
+- [x] v0.13.0 (in prova): colori neutri con un colore e un'emoji per categoria, menù laterale, Home con solo elenco e
+  Aggiungi, avviso sullo spazio nel menù da 100 MB
 - [ ] 2-3 settimane d'uso, poi una versione di sola sistemazione = 1.0. Esportazione Excel dopo la 1.0.
 
 ## Prossimi passi (scelte di Alessio del 2026-11-26)

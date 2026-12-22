@@ -1,20 +1,25 @@
 package io.github.alessiosiriano.scontrini.ui.receipt
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -32,10 +37,14 @@ import io.github.alessiosiriano.scontrini.core.receipt.SumCheck
 import io.github.alessiosiriano.scontrini.domain.receipt.CategorySource
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptDetails
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptLine
+import io.github.alessiosiriano.scontrini.ui.category.CategoryTile
+import io.github.alessiosiriano.scontrini.ui.category.categoryTextColor
+import io.github.alessiosiriano.scontrini.ui.common.StatusPill
 import io.github.alessiosiriano.scontrini.ui.common.euro
 import io.github.alessiosiriano.scontrini.ui.common.kilos
 import io.github.alessiosiriano.scontrini.ui.common.toDisplayDate
 import io.github.alessiosiriano.scontrini.ui.common.toDisplayDateTime
+import io.github.alessiosiriano.scontrini.ui.theme.LocalStateColors
 import java.time.LocalDateTime
 import kotlin.math.abs
 
@@ -50,29 +59,37 @@ fun ReceiptDetailsSection(
 ) {
     val details = receipt.content
     HeaderBlock(details, actions.onEditHeader)
-    SumCheckCard(details, receipt.checked)
-    if (receipt.sumCheck != SumCheck.Matches) {
-        OutlinedButton(onClick = { actions.onSetChecked(!receipt.checked) }, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(if (receipt.checked) R.string.check_uncheck_action else R.string.check_checked_action))
-        }
-    }
+    SumCheckBlock(details, receipt.checked, actions.onSetChecked)
     ItemsBlock(receipt, actions)
     OutlinedButton(onClick = actions.onAddItem, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.edit_item_add_title))
+        Icon(painter = painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(20.dp))
+        Text(stringResource(R.string.edit_item_add_title), modifier = Modifier.padding(start = 8.dp))
     }
 }
 
+/** Store and total, large; a tap corrects them. */
 @Composable
 private fun HeaderBlock(
     details: ParsedReceipt,
     onEditHeader: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            text = details.store ?: stringResource(R.string.details_store_unknown),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
-        )
+    val large = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold)
+    Column(
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClickLabel = stringResource(R.string.edit_header_action), onClick = onEditHeader)
+                .padding(vertical = 4.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(
+                text = details.store ?: stringResource(R.string.details_store_unknown),
+                style = large,
+                modifier = Modifier.weight(1f).alignByBaseline().semantics { heading() },
+            )
+            details.total?.let { Text(text = euro(it), style = large, modifier = Modifier.alignByBaseline()) }
+        }
         val date = details.date
         Text(
             text =
@@ -82,14 +99,11 @@ private fun HeaderBlock(
                     else -> LocalDateTime.of(date, details.time).toDisplayDateTime()
                 },
             style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Text(
-            text =
-                details.total?.let { stringResource(R.string.details_total, euro(it)) }
-                    ?: stringResource(R.string.details_total_unknown),
-            style = MaterialTheme.typography.titleMedium,
-        )
-        TextButton(onClick = onEditHeader) { Text(stringResource(R.string.edit_header_action)) }
+        if (details.total == null) {
+            Text(stringResource(R.string.details_total_unknown), style = MaterialTheme.typography.bodyLarge)
+        }
     }
 }
 
@@ -134,53 +148,63 @@ private fun ItemsBlock(
     }
 }
 
+/** Small and green when the sum matches; otherwise what is wrong, until the user says it is fine. */
 @Composable
-private fun SumCheckCard(
+private fun SumCheckBlock(
     details: ParsedReceipt,
     checked: Boolean,
+    onSetChecked: (Boolean) -> Unit,
 ) {
-    val check = details.sumCheck
-    val ok = check == SumCheck.Matches
-    val colors =
-        if (ok || checked) {
-            CardDefaults.cardColors()
-        } else {
-            CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.errorContainer,
-                contentColor = MaterialTheme.colorScheme.onErrorContainer,
-            )
+    val colors = LocalStateColors.current
+    // Announced when a reading finishes, instead of the whole receipt.
+    val announced = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+    if (details.sumCheck == SumCheck.Matches) {
+        val text = stringResource(R.string.check_ok_title)
+        StatusPill(text, R.drawable.ic_check, colors.success, colors.onSuccess, announced)
+        return
+    }
+    if (checked) {
+        val text = stringResource(R.string.check_checked_title)
+        StatusPill(text, R.drawable.ic_check, colors.success, colors.onSuccess, announced)
+        SumCheckProblem(details)
+        OutlinedButton(onClick = { onSetChecked(false) }, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.check_uncheck_action))
         }
-    Card(colors = colors, modifier = Modifier.fillMaxWidth()) {
-        // Announced when a reading finishes, instead of the whole receipt.
-        Column(
-            modifier = Modifier.padding(16.dp).semantics { liveRegion = LiveRegionMode.Polite },
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text(
-                text =
-                    stringResource(
-                        when {
-                            ok -> R.string.check_ok_title
-                            checked -> R.string.check_checked_title
-                            else -> R.string.check_to_review_title
-                        },
-                    ),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(text = sumCheckMessage(check, details.itemsSum), style = MaterialTheme.typography.bodyMedium)
-            if (check is SumCheck.Differs && check.unreadableAmounts > 0) {
+        return
+    }
+    Card(
+        colors = CardDefaults.cardColors(containerColor = colors.warning, contentColor = colors.onWarning),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(modifier = announced, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text =
-                        pluralStringResource(
-                            R.plurals.check_unreadable_prices,
-                            check.unreadableAmounts,
-                            check.unreadableAmounts,
-                        ),
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = stringResource(R.string.check_to_review_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                 )
+                SumCheckProblem(details)
             }
+            OutlinedButton(
+                onClick = { onSetChecked(true) },
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onWarning),
+                border = BorderStroke(1.dp, colors.onWarning),
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(stringResource(R.string.check_checked_action)) }
         }
+    }
+}
+
+@Composable
+private fun SumCheckProblem(details: ParsedReceipt) {
+    val check = details.sumCheck
+    Text(text = sumCheckMessage(check, details.itemsSum), style = MaterialTheme.typography.bodyMedium)
+    if (check is SumCheck.Differs && check.unreadableAmounts > 0) {
+        val unreadable = check.unreadableAmounts
+        Text(
+            text = pluralStringResource(R.plurals.check_unreadable_prices, unreadable, unreadable),
+            style = MaterialTheme.typography.bodyMedium,
+        )
     }
 }
 
@@ -191,7 +215,7 @@ private fun sumCheckMessage(
 ): String =
     when (check) {
         SumCheck.Matches -> {
-            stringResource(R.string.check_ok_message)
+            stringResource(R.string.check_ok_title)
         }
 
         is SumCheck.Differs -> {
@@ -218,32 +242,35 @@ private fun ItemRow(
     onClick: () -> Unit,
 ) {
     val item = line.item
-    Column(
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier =
             Modifier
                 .fillMaxWidth()
                 .clickable(onClickLabel = stringResource(R.string.edit_item_title), onClick = onClick)
-                .padding(vertical = 4.dp),
+                .padding(vertical = 6.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.fillMaxWidth()) {
-            Text(text = line.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            Text(
-                text = item.paid?.let { euro(it) } ?: stringResource(R.string.item_price_unknown),
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.End,
-            )
+        CategoryTile(line.category?.style)
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
+            Text(text = line.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+            CategoryLabel(line)
+            if (line.name != item.description) Detail(stringResource(R.string.item_printed_as, item.description))
+            item.quantity?.let { Detail(quantityText(it)) }
+            val price = item.price
+            if (item.discounts.isNotEmpty() && price != null) {
+                Detail(stringResource(R.string.item_full_price, euro(price)))
+            }
+            item.discounts.forEach { Detail(stringResource(R.string.item_discount, euro(it))) }
+            repeat(item.unreadableDiscounts) { Detail(stringResource(R.string.item_discount_unknown)) }
         }
-        if (line.name != item.description) Detail(stringResource(R.string.item_printed_as, item.description))
-        CategoryLabel(line)
-        item.quantity?.let { Detail(quantityText(it)) }
-        val price = item.price
-        if (item.discounts.isNotEmpty() && price != null) {
-            Detail(stringResource(R.string.item_full_price, euro(price)))
-        }
-        item.discounts.forEach { Detail(stringResource(R.string.item_discount, euro(it))) }
-        repeat(item.unreadableDiscounts) { Detail(stringResource(R.string.item_discount_unknown)) }
+        Text(
+            text = item.paid?.let { euro(it) } ?: stringResource(R.string.item_price_unknown),
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.End,
+            // "prezzo non letto" goes on two lines rather than squeezing the name.
+            modifier = Modifier.widthIn(max = 110.dp),
+        )
     }
 }
 
@@ -251,27 +278,15 @@ private fun ItemRow(
 @Composable
 private fun CategoryLabel(line: ReceiptLine) {
     val category = line.category
-    val text =
-        when {
-            category == null -> {
-                stringResource(R.string.item_category_unassigned)
-            }
-
-            line.categorySource == CategorySource.SUGGESTED -> {
-                stringResource(
-                    R.string.item_category_suggested,
-                    category.name,
-                )
-            }
-
-            else -> {
-                category.name
-            }
-        }
     Text(
-        text = text,
+        text =
+            when {
+                category == null -> stringResource(R.string.item_category_unassigned)
+                line.categorySource != CategorySource.SUGGESTED -> category.name
+                else -> stringResource(R.string.item_category_suggested, category.name)
+            },
         style = MaterialTheme.typography.labelLarge,
-        color = if (category == null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+        color = categoryTextColor(category?.style),
     )
 }
 

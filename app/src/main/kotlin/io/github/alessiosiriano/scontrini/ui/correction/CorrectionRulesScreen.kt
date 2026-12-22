@@ -48,7 +48,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.alessiosiriano.scontrini.R
 import io.github.alessiosiriano.scontrini.domain.category.Category
+import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
 import io.github.alessiosiriano.scontrini.domain.category.CorrectionRule
+import io.github.alessiosiriano.scontrini.ui.category.CategoryTile
 
 @Composable
 fun CorrectionRulesScreen(
@@ -179,24 +181,28 @@ private fun RuleRow(
 ) {
     val title = rule.name ?: rule.printed
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        Column(
-            modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            Text(text = title, style = MaterialTheme.typography.bodyLarge)
-            if (rule.name != null) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+            // Without a category the app decides: nothing to show.
+            rule.category?.let { CategoryTile(it.style) }
+            Column(
+                modifier = Modifier.weight(1f).semantics(mergeDescendants = true) {},
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(text = title, style = MaterialTheme.typography.bodyLarge)
+                if (rule.name != null) {
+                    Text(
+                        text = stringResource(R.string.corrections_printed, rule.printed),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
                 Text(
-                    text = stringResource(R.string.corrections_printed, rule.printed),
+                    text =
+                        rule.category?.let { stringResource(R.string.corrections_category, it.name) }
+                            ?: stringResource(R.string.corrections_category_none),
                     style = MaterialTheme.typography.bodySmall,
                 )
+                Text(text = storesText(rule.stores), style = MaterialTheme.typography.bodySmall)
             }
-            Text(
-                text =
-                    rule.category?.let { stringResource(R.string.corrections_category, it.name) }
-                        ?: stringResource(R.string.corrections_category_none),
-                style = MaterialTheme.typography.bodySmall,
-            )
-            Text(text = storesText(rule.stores), style = MaterialTheme.typography.bodySmall)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             val editLabel = stringResource(R.string.corrections_edit_of, title)
@@ -255,6 +261,7 @@ private fun EditDialog(
                     categories.forEach { option ->
                         CategoryOption(
                             label = option.name,
+                            style = option.style,
                             selected = category == option.id,
                             onSelect = { category = option.id },
                         )
@@ -276,6 +283,7 @@ private fun CategoryOption(
     label: String,
     selected: Boolean,
     onSelect: () -> Unit,
+    style: CategoryStyle? = null,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -286,6 +294,7 @@ private fun CategoryOption(
                 .padding(vertical = 4.dp),
     ) {
         RadioButton(selected = selected, onClick = null)
+        style?.let { CategoryTile(it, modifier = Modifier.padding(start = 8.dp), size = 32.dp) }
         Text(text = label, modifier = Modifier.padding(start = 8.dp))
     }
 }
