@@ -68,7 +68,7 @@ class ScreensTest {
         compose.onNodeWithText("Lidl").assertIsDisplayed()
         compose.onNodeWithText("Dicembre 2026").assertIsDisplayed()
         compose.onNodeWithText("Da controllare").assertIsDisplayed()
-        compose.onNodeWithText("Aggiungi").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Aggiungi scontrino").assertIsDisplayed()
         compose.onNodeWithContentDescription("Menù: le foto occupano molto spazio").performClick()
         compose.onNodeWithText("Statistiche").assertIsDisplayed()
         compose.onNodeWithText("Backup e ripristino").performClick()

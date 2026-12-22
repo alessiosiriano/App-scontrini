@@ -19,6 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -68,6 +69,10 @@ internal fun HomeDrawer(
                     icon = { EntryIcon(entry.icon, entry.color) },
                     label = { EntryLabel(entry, space) },
                     selected = false,
+                    colors =
+                        NavigationDrawerItemDefaults.colors(
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurface,
+                        ),
                     onClick = { onOpen(entry) },
                 )
             }

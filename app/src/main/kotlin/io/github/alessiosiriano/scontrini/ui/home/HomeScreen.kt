@@ -110,7 +110,8 @@ private fun HomeContent(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 text = { Text(stringResource(R.string.home_add)) },
-                icon = { Icon(painter = painterResource(R.drawable.ic_camera), contentDescription = null) },
+                // Screen readers skip the text of this button and read its icon.
+                icon = { Icon(painterResource(R.drawable.ic_camera), stringResource(R.string.camera_title)) },
                 onClick = onAdd,
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
