@@ -38,7 +38,7 @@ internal object PieceSeams {
         upper: List<String>,
         lower: List<String>,
     ): List<Seam> =
-        (minOf(MAX_OVERLAP_ROWS, upper.size, lower.size) downTo MIN_ROWS_PAST_SPOILED_EDGES)
+        (minOf(MAX_ROWS_PAST_SPOILED_EDGES, upper.size, lower.size) downTo MIN_ROWS_PAST_SPOILED_EDGES)
             .asSequence()
             .flatMap { rows ->
                 DEEP_CUTS
@@ -189,6 +189,9 @@ internal object PieceSeams {
 
     private const val MAX_SPOILED_EDGE_ROWS = 10
     private const val MIN_ROWS_PAST_SPOILED_EDGES = 3
+
+    /** Tried with every pair of [DEEP_CUTS]: kept low to stay quick; longer overlaps are found from their prices. */
+    private const val MAX_ROWS_PAST_SPOILED_EDGES = 20
     private const val MAX_OVERLAP_ROWS = 60
     private const val MIN_ROWS_WITH_CUT = 2
     private const val FUZZY_MIN_LENGTH = 6

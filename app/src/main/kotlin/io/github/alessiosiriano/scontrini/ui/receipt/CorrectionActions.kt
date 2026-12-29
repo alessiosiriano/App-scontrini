@@ -6,7 +6,7 @@ class CorrectionActions(
     val onAddItem: () -> Unit,
     val onEditHeader: () -> Unit,
     val onSetChecked: (Boolean) -> Unit,
-    /** "Togli le righe doppie": the items there twice where two photos meet. */
+    /** "Togli le righe ripetute": the items there twice where two photos meet. */
     val onRemoveRepeats: () -> Unit,
 ) {
     companion object {

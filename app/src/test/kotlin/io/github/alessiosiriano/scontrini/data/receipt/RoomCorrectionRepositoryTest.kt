@@ -5,6 +5,7 @@ import androidx.room.withTransaction
 import androidx.test.core.app.ApplicationProvider
 import io.github.alessiosiriano.scontrini.core.EuroAmount
 import io.github.alessiosiriano.scontrini.core.receipt.ParsedItem
+import io.github.alessiosiriano.scontrini.core.receipt.SumCheck
 import io.github.alessiosiriano.scontrini.data.db.ReceiptEntity
 import io.github.alessiosiriano.scontrini.data.db.ReceiptPieceEntity
 import io.github.alessiosiriano.scontrini.data.db.ScontriniDatabase
@@ -118,6 +119,21 @@ class RoomCorrectionRepositoryTest {
             // A second tap changes nothing.
             corrections.removeRepeats(id)
             assertEquals(4, details(id).lines.size)
+        }
+
+    @Test
+    fun `typing the total keeps the question until the items add up`() =
+        runBlocking {
+            val id = saveDoubtful("LAIIF 1,29\nNEIF 2,10\nUVA 3,00")
+
+            corrections.saveHeader(id, null, null, EuroAmount(729))
+            assertEquals(EuroAmount(729), details(id).sumWithoutRepeats)
+            corrections.removeRepeats(id)
+            assertEquals(SumCheck.Matches, details(id).sumCheck)
+
+            val bought = saveDoubtful("LAIIF 1,29\nNEIF 2,10\nUVA 3,00")
+            corrections.saveHeader(bought, null, null, EuroAmount(1068))
+            assertEquals(null, details(bought).sumWithoutRepeats)
         }
 
     @Test

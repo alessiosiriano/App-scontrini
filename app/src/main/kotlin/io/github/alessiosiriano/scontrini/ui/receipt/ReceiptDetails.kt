@@ -190,7 +190,7 @@ private fun SumCheckBlock(
                 }
             }
             if (receipt.sumWithoutRepeats != null) {
-                WarningButton(R.string.check_repeats_remove, actions.onRemoveRepeats)
+                RemoveRepeatsButton(actions.onRemoveRepeats)
             }
             WarningButton(R.string.check_checked_action, onClick = { actions.onSetChecked(true) })
         }

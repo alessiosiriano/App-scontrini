@@ -127,8 +127,9 @@ class ScreensTest {
         }
 
         compose.onNodeWithText("Segna come controllato").assertIsDisplayed()
-        assertEquals(0, removed)
         compose.onNodeWithText("Togli le righe ripetute").performClick()
+        assertEquals(0, removed)
+        compose.onNodeWithText("Togli").performClick()
         compose.waitForIdle()
 
         assertEquals(1, removed)

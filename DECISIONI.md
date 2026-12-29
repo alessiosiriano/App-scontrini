@@ -948,7 +948,7 @@ comune tra le due foto contate due volte, nomi spezzati sempre nello stesso punt
 - **Importi slittati.** `SlippedAmounts` tocca solo la forma impossibile: sconto senza importo, prodotto con importo
   negativo, sconto con importo positivo.
 - **Nomi.** `BrokenColumn` interviene solo se almeno il 70% dei nomi (e almeno 5) ha un vuoto nella stessa posizione e
-  almeno 3 diventano parole note dei prodotti veri. Il nome aggiustato è quello del prodotto letto: è ciò che c'è
+  almeno 3 diventano parole note dei prodotti veri; lo stesso prodotto ripetuto conta una volta. Il nome aggiustato è quello del prodotto letto: è ciò che c'è
   stampato, e così le correzioni si ritrovano anche se la lettera rotta viene letta ogni volta in modo diverso. Il testo
   letto resta com'era. Limite: una correzione imparata sul nome rovinato può non valere più per il nome aggiustato.
 - **PET** tolto dalle parole di Animali: sugli scontrini è la bottiglia. Restano "PET FOOD", "PET SNACK", "PET CARE".

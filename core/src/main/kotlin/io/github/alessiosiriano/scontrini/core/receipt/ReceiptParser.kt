@@ -144,7 +144,9 @@ internal object LineKind {
 
     /** "TOTALE" or "TOTALE COMPLESSIVO", but not partial totals such as "TOTALE SCONTI" or "TOTALE IVA". */
     fun isTotal(line: String): Boolean =
-        totalAt(OcrText.words(line), 0) || reads(line, "TOTALE") || reads(line, "TOTALECOMPLESSIVO")
+        totalAt(OcrText.words(line), 0) || reads(line, "TOTALE") ||
+            // "SUBTOTALE COMPLESSIVO" is only a few letters away.
+            (reads(line, "TOTALECOMPLESSIVO") && OcrText.words(line).first().take(SUB.length) != SUB)
 
     /**
      * TOTALE anywhere in a footer line. Needed when another receipt in the photo is glued to the start of the line
@@ -174,7 +176,8 @@ internal object LineKind {
 
     /** "Pagamento elettronico": usually the whole amount due (it only confirms "Importo pagato", never votes alone). */
     fun isCardPayment(line: String): Boolean =
-        containsPair(line, "PAGAMENTO", "ELETTRONICO") || reads(line, "PAGAMENTOELETTRONICO")
+        containsPair(line, "PAGAMENTO", "ELETTRONICO") ||
+            (reads(line, "PAGAMENTOELETTRONICO") && "NON" !in OcrText.words(line))
 
     fun isFooterStart(line: String): Boolean {
         val first = OcrText.words(line).firstOrNull() ?: return false
@@ -208,6 +211,7 @@ internal object LineKind {
 
     /** Matched exactly: words one letter away are products ("PESTO" and "TESTO" for "RESTO"). */
     private val PAYMENT_WORDS = setOf("CONTANTE", "CONTANTI", "RESTO", "BANCOMAT")
+    private const val SUB = "SUB"
     private val SUBTOTALS = listOf("SUBTOTALE", "SUBTOTAL")
     private val PARTIAL_TOTALS = listOf("SCONTI", "SCONTO", "RISPARMIO", "RISPARMI", "IVA", "PUNTI")
     private val NOISE_FIRST_WORDS = setOf("PUNTI", "TESSERA", "ARTICOLI")

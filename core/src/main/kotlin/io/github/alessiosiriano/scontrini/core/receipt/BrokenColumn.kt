@@ -18,13 +18,19 @@ internal object BrokenColumn {
         /** Looked up only for a receipt that shows the fault: the first use loads the words. */
         dictionary: () -> NameExpander? = { NameExpander.shipped },
     ): ParsedReceipt {
-        val names = receipt.items.map { it.description }
-        val gaps = columnOf(names)?.let { column -> names.map { Gap.at(it, column) } }
+        // The same product bought five times is one name, not five names broken at the same place.
+        val names = receipt.items.map { it.description }.distinct()
+        val gaps = columnOf(names)?.let { column -> names.associateWith { Gap.at(it, column) } }
         val words = if (gaps == null) null else dictionary()
-        val repaired = if (words == null) emptyList() else gaps.orEmpty().map { gap -> gap?.let { fix(it, words) } }
-        if (repaired.count { it != null } < MIN_REPAIRED) return receipt
+        val repaired =
+            if (words == null) {
+                emptyMap()
+            } else {
+                gaps.orEmpty().mapNotNull { (name, gap) -> gap?.let { fix(it, words) }?.let { name to it } }.toMap()
+            }
+        if (repaired.size < MIN_REPAIRED) return receipt
         return receipt.copy(
-            items = receipt.items.zip(repaired) { item, name -> item.copy(description = name ?: item.description) },
+            items = receipt.items.map { it.copy(description = repaired[it.description] ?: it.description) },
         )
     }
 
@@ -44,7 +50,10 @@ internal object BrokenColumn {
         words: NameExpander,
     ): String? {
         // "GRAN SUGO": a real space at that position, followed by a word of its own.
-        if (gap.right.length >= MIN_WORD && words.namesWith(gap.right) >= COMMON) return null
+        val rightStands =
+            (gap.right.length >= MIN_WORD || gap.right in SHORT_WORDS) && words.namesWith(gap.right) >= COMMON
+        val soundPair = gap.right in SHORT_WORDS && words.namesWith(gap.left) >= COMMON
+        if (rightStands || soundPair) return null
         val start = gap.left.dropLast(1)
         val end = gap.right.drop(1)
         val word =
@@ -95,6 +104,9 @@ internal object BrokenColumn {
             }
         }
     }
+
+    /** Words that follow a whole one in a product name ("FIOR DI LATTE", "PASTA AL PESTO"). */
+    private val SHORT_WORDS = setOf("DI", "DA", "AI", "AL", "IN", "CON", "E", "PER")
 
     /** Before the third letter too little of the word is left to recognise it. */
     private val COLUMNS = 3..15

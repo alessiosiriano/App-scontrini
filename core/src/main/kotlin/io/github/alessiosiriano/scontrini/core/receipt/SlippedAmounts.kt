@@ -17,17 +17,18 @@ internal object SlippedAmounts {
     /** The end of a line: the VAT rate, if printed, and the amount. */
     private val AMOUNT = Regex("""(?:\s+\d{1,2}[.,]\d{2}\s?%)?\s*-?\s?\d{1,4}\s?[.,]\s?\d{2}$""")
 
-    /** "Sconto", also with the letter in the middle broken by the printer ("Scor to", "SCON TO"). */
-    private val DISCOUNT_START = Regex("""^SCO.{1,3}T[OI]\b""", RegexOption.IGNORE_CASE)
+    /** "Sconto", also with a letter in the middle broken by the printer ("Scor to"); "SCOTTI" is a brand of rice. */
+    private val DISCOUNT_START = Regex("""^(?!SCOTT[IO]\b)SCO.{1,3}T[OI]\b""", RegexOption.IGNORE_CASE)
 
     fun putBack(lines: List<String>): List<String> {
+        // Each row put back uncovers the same shape at the next product.
         val result = lines.toMutableList()
         for (row in 1 until lines.size - 1) {
-            val name = AMOUNT.find(lines[row])
+            val name = AMOUNT.find(result[row])
             val below = AMOUNT.find(lines[row + 1])
-            if (name != null && below != null && slipped(lines[row - 1], lines[row], lines[row + 1])) {
-                result[row - 1] = lines[row - 1] + " " + name.value.trim()
-                result[row] = lines[row].removeRange(name.range) + " " + below.value.trim()
+            if (name != null && below != null && slipped(result[row - 1], result[row], result[row + 1])) {
+                result[row - 1] = result[row - 1] + " " + name.value.trim()
+                result[row] = result[row].removeRange(name.range) + " " + below.value.trim()
                 result[row + 1] = lines[row + 1].removeRange(below.range)
             }
         }
