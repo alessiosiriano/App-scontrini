@@ -2,6 +2,7 @@ package io.github.alessiosiriano.scontrini.core.receipt
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class PieceMergerTest {
     @Test
@@ -145,4 +146,35 @@ class PieceMergerTest {
         upper: List<String>,
         lower: List<String>,
     ) = PieceMerger.merge(listOf(upper, lower))
+
+    @Test
+    fun `many equal prices join two photos also without a total`() {
+        val rows = listOf("A 1,10", "B 2,20", "C 3,30", "D 4,40", "E 5,50", "F 6,60")
+        val lower = listOf("aa 1,10", "bb 2,20", "cc 3,30", "dd 4,40", "ee 5,50", "ff 6,60", "G 7,70")
+        val joined = PieceMerger.join(listOf(listOf("LIDL", "PANE 0,90") + rows, lower))
+        assertEquals(listOf("LIDL", "PANE 0,90") + lower, joined.lines)
+        assertNull(joined.withoutRepeats)
+    }
+
+    @Test
+    fun `a few equal prices without a total leave the choice to the user`() {
+        val upper = listOf("LIDL", "PANE 0,90", "LATTE 1,29", "MELE 2,10")
+        val lower = listOf("LAIIF 1,29", "NEIF 2,10", "UVA 3,00")
+        val joined = PieceMerger.join(listOf(upper, lower))
+        assertEquals(upper + lower, joined.lines)
+        assertEquals(listOf("LIDL", "PANE 0,90", "LAIIF 1,29", "NEIF 2,10", "UVA 3,00"), joined.withoutRepeats)
+    }
+
+    @Test
+    fun `no doubt when the total is there or nothing is in common`() {
+        val upper = listOf("LIDL", "PANE 0,90", "LATTE 1,29", "MELE 2,10")
+        assertNull(PieceMerger.join(listOf(upper, listOf("LAIIF 1,29", "NEIF 2,10", "TOTALE 4,29"))).withoutRepeats)
+        assertNull(PieceMerger.join(listOf(upper, listOf("UVA 3,00", "PERE 1,80"))).withoutRepeats)
+    }
+
+    @Test
+    fun `rows repeated more than twenty times over are found`() {
+        val common = (10..45).map { "PRODOTTO NUMERO $it" }
+        assertEquals(listOf("LIDL") + common + "FINE", merge(listOf("LIDL") + common, common + "FINE"))
+    }
 }

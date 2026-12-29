@@ -13,19 +13,40 @@ import kotlin.math.abs
  * closest, wins. Without a readable total the most likely seam is taken.
  */
 object PieceMerger {
-    fun merge(pieces: List<List<String>>): List<String> {
+    fun merge(pieces: List<List<String>>): List<String> = join(pieces).lines
+
+    fun join(pieces: List<List<String>>): JoinedPieces {
         val kept = pieces.map { lines -> lines.filter { it.isNotBlank() } }.filter { it.isNotEmpty() }
-        return if (kept.size < 2) kept.flatten() else join(kept)
+        return if (kept.size < 2) JoinedPieces(kept.flatten()) else joinAll(kept)
     }
 
-    private fun join(pieces: List<List<String>>): List<String> {
+    private fun joinAll(pieces: List<List<String>>): JoinedPieces {
         val seamChoices = pieces.zipWithNext { upper, lower -> PieceSeams.candidates(upper, lower) }
-        // Without a total nothing can confirm a seam found from prices alone (two items at 0,85 in photos that do
-        // not overlap): the rows read alike, or else no overlap, as before.
-        val safe = assemble(pieces, seamChoices.map { seams -> seams.first { !it.fromPrices } }) ?: pieces.flatten()
-        val total = ReceiptParser.parse(safe.joinToString("\n")).total
+        // Without a total only many equal prices in a row can confirm a seam found from prices (two items at 0,85 in
+        // photos that do not overlap): then that one, or the rows read alike, or else no overlap.
+        val safeSeams =
+            seamChoices.map { seams -> seams.firstOrNull { it.certain } ?: seams.first { !it.fromPrices } }
+        val safe = assemble(pieces, safeSeams) ?: pieces.flatten()
+        val total = ReceiptParser.parseAsRead(safe.joinToString("\n")).total
+        if (total == null) return JoinedPieces(safe, withoutRepeats(pieces, seamChoices, safeSeams))
         val joins = combinations(seamChoices).mapNotNull { seams -> assemble(pieces, seams) }
-        return total?.let { closestTo(it, joins) } ?: safe
+        return JoinedPieces(closestTo(total, joins) ?: safe)
+    }
+
+    /**
+     * With no total to decide, where [safeSeams] found no overlap but some prices are the same on both sides: the
+     * pieces joined there, for the user to choose. Null when there is no doubt.
+     */
+    private fun withoutRepeats(
+        pieces: List<List<String>>,
+        seamChoices: List<List<Seam>>,
+        safeSeams: List<Seam>,
+    ): List<String>? {
+        val likely =
+            safeSeams.zip(seamChoices) { safe, seams ->
+                if (safe == NO_OVERLAP) seams.firstOrNull { it.fromPrices } ?: safe else safe
+            }
+        return if (likely == safeSeams) null else assemble(pieces, likely)
     }
 
     /** The first join whose items match [total], else the closest one. */
@@ -35,7 +56,7 @@ object PieceMerger {
     ): List<String>? {
         var closest: Pair<List<String>, Long>? = null
         for (join in joins) {
-            val gap = abs((ReceiptParser.parse(join.joinToString("\n")).itemsSum - total).cents)
+            val gap = abs((ReceiptParser.parseAsRead(join.joinToString("\n")).itemsSum - total).cents)
             if (gap == 0L) return join
             if (closest == null || gap < closest.second) closest = join to gap
         }
@@ -82,4 +103,15 @@ object PieceMerger {
         }
 
     private const val MAX_JOINS = 64
+    private val NO_OVERLAP = Seam(0, 0)
 }
+
+/** The text of a long receipt's pieces, joined by [PieceMerger]. */
+data class JoinedPieces(
+    val lines: List<String>,
+    /**
+     * Set when some of [lines] may be there twice and nothing on the receipt can tell: the text without them. The
+     * user decides (scelta di Alessio, 2026-12-29).
+     */
+    val withoutRepeats: List<String>? = null,
+)

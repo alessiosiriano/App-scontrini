@@ -2,6 +2,7 @@ package io.github.alessiosiriano.scontrini.data.receipt
 
 import io.github.alessiosiriano.scontrini.data.db.ReceiptEntity
 import io.github.alessiosiriano.scontrini.data.db.ReceiptPieceEntity
+import io.github.alessiosiriano.scontrini.domain.receipt.Receipt
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptReading
 
 /**
@@ -35,11 +36,10 @@ internal data class PieceContent(
  * The text of every piece read so far, joined from the top down without the rows repeated where two pieces meet
  * (scelta M1); null when no piece has been read.
  */
-internal fun ReceiptEntity.joinedText(pieces: List<ReceiptPieceEntity>): String? =
-    toReceipt(pieces) { it }
-        .takeIf { receipt -> receipt.pieces.any { it.reading is ReceiptReading.Read } }
-        ?.textLines
-        ?.joinToString("\n")
+internal fun ReceiptEntity.joinedText(pieces: List<ReceiptPieceEntity>): String? = toReceipt(pieces) { it }.joinedText()
+
+internal fun Receipt.joinedText(): String? =
+    if (pieces.any { it.reading is ReceiptReading.Read }) textLines.joinToString("\n") else null
 
 internal fun ReceiptEntity.firstPiece() =
     PieceContent(photoFileName, photoQuarterTurns, photoCrop, readingStatus, ocrText, failureReason)

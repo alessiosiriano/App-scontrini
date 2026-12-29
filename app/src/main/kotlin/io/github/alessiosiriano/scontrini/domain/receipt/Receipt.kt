@@ -1,5 +1,6 @@
 package io.github.alessiosiriano.scontrini.domain.receipt
 
+import io.github.alessiosiriano.scontrini.core.receipt.JoinedPieces
 import io.github.alessiosiriano.scontrini.core.receipt.PieceMerger
 import io.github.alessiosiriano.scontrini.domain.ocr.OcrFailure
 import io.github.alessiosiriano.scontrini.domain.ocr.OcrResult
@@ -34,12 +35,17 @@ data class Receipt(
     val hasPhoto: Boolean get() = pieces.any { it.photoUri != null }
 
     /** The text of all pieces joined, without the rows repeated where two pieces meet (scelta M1). */
-    val textLines: List<String> by lazy {
+    val textLines: List<String> get() = joined.lines
+
+    /** Set when some rows may be there twice and the user should say so: the text without them. */
+    val textWithoutRepeats: List<String>? get() = joined.withoutRepeats
+
+    private val joined: JoinedPieces by lazy {
         // Joining tries several seams and reads the receipt for each: done once, not at every redraw.
         if (morePieces.isEmpty()) {
-            (reading as? ReceiptReading.Read)?.lines.orEmpty()
+            JoinedPieces((reading as? ReceiptReading.Read)?.lines.orEmpty())
         } else {
-            PieceMerger.merge(pieces.mapNotNull { (it.reading as? ReceiptReading.Read)?.lines })
+            PieceMerger.join(pieces.mapNotNull { (it.reading as? ReceiptReading.Read)?.lines })
         }
     }
 }

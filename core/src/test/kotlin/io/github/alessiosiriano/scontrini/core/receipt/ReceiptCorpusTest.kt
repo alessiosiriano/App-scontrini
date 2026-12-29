@@ -149,4 +149,22 @@ class ReceiptCorpusTest {
         assertEquals(emptyList(), receipt.items.single { it.description.startsWith("R MACINATO") }.discounts)
         assertEquals(SumCheck.Matches, receipt.sumCheck)
     }
+
+    /** Reported by Alessio on v0.13.2 (2026-12-29): a printer with a dead column, two photos with many common rows. */
+    @Test
+    fun `a dead print column spoils neither total, seam nor names`() {
+        val receipt = parsePieces("esempio-discount-stampa-rotta")
+
+        assertEquals(euro("22,13"), receipt.total)
+        assertEquals(SumCheck.Matches, receipt.sumCheck)
+        assertEquals(12, receipt.items.size)
+        // The amounts of the last product were read one row too low.
+        assertEquals(euro("1,09"), receipt.items.last().price)
+        assertEquals(listOf(euro("-0,11")), receipt.items.last().discounts)
+        val names = receipt.items.map { it.description }
+        assertEquals(
+            listOf("BISCOTTI AL LATTE", "TONNO ALL OLIO", "YOGURT BIANCO", "BURRO FRESCO", "MOZZARELLA FRESCA"),
+            names.filter { it.substringBefore(' ') in setOf("BISCOTTI", "TONNO", "YOGURT", "BURRO", "MOZZARELLA") },
+        )
+    }
 }

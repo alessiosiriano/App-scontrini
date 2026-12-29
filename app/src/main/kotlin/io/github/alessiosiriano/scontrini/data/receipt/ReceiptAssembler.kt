@@ -6,6 +6,7 @@ import io.github.alessiosiriano.scontrini.core.receipt.ParsedReceipt
 import io.github.alessiosiriano.scontrini.core.receipt.Quantity
 import io.github.alessiosiriano.scontrini.core.receipt.ReceiptParser
 import io.github.alessiosiriano.scontrini.core.receipt.StoreDirectory
+import io.github.alessiosiriano.scontrini.core.receipt.SumCheck
 import io.github.alessiosiriano.scontrini.data.db.ReceiptEntity
 import io.github.alessiosiriano.scontrini.data.db.ReceiptItemEntity
 import io.github.alessiosiriano.scontrini.data.db.ReceiptPieceEntity
@@ -26,7 +27,7 @@ internal fun ReceiptEntity.toReceipt(
     photoUriOf: (String) -> String,
 ): Receipt {
     val receipt = toReceipt(pieces, photoUriOf)
-    val parsed = joinedText(pieces)?.let(ReceiptParser::parse)
+    val parsed = receipt.joinedText()?.let(ReceiptParser::parse)
     if (parsed == null && !itemsEdited) return receipt
     val base = parsed ?: ParsedReceipt(null, null, null, null, emptyList())
     val sorted = items.sortedBy { it.position }
@@ -51,7 +52,12 @@ internal fun ReceiptEntity.toReceipt(
             val own = if (itemsEdited) sorted[index] else null
             context.line(item, content.store, own?.name, own?.categoryId)
         }
-    return receipt.copy(details = ReceiptDetails(content, lines, itemsEdited, checked))
+    // Asked until the items are corrected or add up. With a total typed by the user it is even more useful.
+    val sumWithoutRepeats =
+        receipt.textWithoutRepeats
+            ?.takeIf { !itemsEdited && content.sumCheck != SumCheck.Matches }
+            ?.let { ReceiptParser.parse(it.joinToString("\n")).itemsSum }
+    return receipt.copy(details = ReceiptDetails(content, lines, itemsEdited, checked, sumWithoutRepeats))
 }
 
 internal fun ReceiptItemEntity.toParsedItem(): ParsedItem {

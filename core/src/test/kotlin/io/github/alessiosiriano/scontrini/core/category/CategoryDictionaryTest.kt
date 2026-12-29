@@ -29,6 +29,13 @@ class CategoryDictionaryTest {
         assertEquals(DefaultCategory.PANTRY, categoryOf("OLIO SEMI VINACCIOLO"))
     }
 
+    /** Reported by Alessio on v0.13.2 (2026-12-29): a wine in a plastic bottle was pet food. */
+    @Test
+    fun `PET is a bottle unless it says pet food`() {
+        assertEquals(DefaultCategory.ALCOHOL, categoryOf("SANGIOVESE 11 PET 3"))
+        assertEquals(DefaultCategory.PETS, categoryOf("PET FOOD MANZO"))
+    }
+
     @Test
     fun `longest entry wins on the same word`() {
         assertEquals(DefaultCategory.BREAKFAST_SWEETS, categoryOf("PANETTONE CLASSICO"))

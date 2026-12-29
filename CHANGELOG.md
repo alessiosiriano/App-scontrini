@@ -2,6 +2,18 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## v0.13.3 — 2026-12-29
+
+Non modifica il database.
+
+- **Scontrini stampati male**: se la stampante rovina sempre la stessa lettera di ogni riga, l'app riconosce lo stesso
+  totale e subtotale e aggiusta i nomi, quando trova la parola giusta ("SCAN SRZA" diventa "SCAMORZA").
+- **Scontrini lunghi senza prodotti doppi**: le foto si uniscono bene anche se hanno molte righe in comune o se il
+  totale non si legge. Se l'app non è sicura, lo dice e c'è il pulsante "Togli le righe ripetute".
+- **Importi al posto giusto** quando prezzo e sconto di un prodotto sono stati letti una riga più sotto.
+- **"PET" è una bottiglia**: un vino in bottiglia di plastica non finisce più in Animali.
+- Vale anche per gli scontrini già salvati, tranne quelli con le righe corrette a mano.
+
 ## v0.13.2 — 2026-12-22
 
 Non modifica il database.

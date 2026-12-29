@@ -2,6 +2,7 @@ package io.github.alessiosiriano.scontrini.data.receipt
 
 import io.github.alessiosiriano.scontrini.core.EuroAmount
 import io.github.alessiosiriano.scontrini.core.category.ProductKey
+import io.github.alessiosiriano.scontrini.core.receipt.ParsedReceipt
 import io.github.alessiosiriano.scontrini.core.receipt.Quantity
 import io.github.alessiosiriano.scontrini.core.receipt.ReceiptParser
 import io.github.alessiosiriano.scontrini.core.receipt.StoreDirectory
@@ -70,33 +71,9 @@ class RoomCorrectionRepository(
                 if (receipt.itemsEdited ||
                     unnamed.isNotEmpty()
                 ) {
-                    overrideOwnChoices(receiptId, onReceipt, learn, unnamed)
+                    dao.overrideOwnChoices(receiptId, onReceipt, learn, unnamed)
                 }
             }
-        }
-    }
-
-    /**
-     * A name or category chosen by hand on one of [lines] would hide the new one: it is replaced. Lines in [always]
-     * take it even without a choice of their own.
-     */
-    private suspend fun overrideOwnChoices(
-        receiptId: Long,
-        lines: List<ProductLine>,
-        learn: LearnedCorrection,
-        always: List<ProductLine>,
-    ) {
-        val rows = dao.items(receiptId)
-        lines.forEach { line ->
-            // The screen counted positions from 0 over the stored rows; a row that no longer matches is left alone.
-            val row = rows.getOrNull(line.position)?.takeIf { it.printedText == line.printedText } ?: return@forEach
-            val own = line in always
-            val updated =
-                row.copy(
-                    name = learn.name?.takeIf { own || row.name != null } ?: row.name,
-                    categoryId = learn.categoryId?.takeIf { own || row.categoryId != null } ?: row.categoryId,
-                )
-            if (updated != row) dao.updateItem(updated)
         }
     }
 
@@ -113,6 +90,15 @@ class RoomCorrectionRepository(
             items.drop(position + 1).forEach { dao.updateItem(it.copy(position = it.position - 1)) }
         }
     }
+
+    override suspend fun removeRepeats(id: Long) =
+        withContext(ioDispatcher) {
+            inTransaction tx@{
+                val receipt = dao.receipt(id)?.takeIf { !it.itemsEdited } ?: return@tx
+                val text = receipt.toReceipt(pieceDao.getPieces(id)) { it }.textWithoutRepeats ?: return@tx
+                dao.freeze(receipt, ReceiptParser.parse(text.joinToString("\n")))
+            }
+        }
 
     override suspend fun saveHeader(
         id: Long,
@@ -169,14 +155,7 @@ class RoomCorrectionRepository(
      */
     private suspend fun frozenItems(receipt: ReceiptEntity): List<ReceiptItemEntity> {
         if (!receipt.itemsEdited) {
-            val parsed = receipt.joinedText(pieceDao.getPieces(receipt.id))?.let(ReceiptParser::parse)
-            val rows =
-                parsed?.items.orEmpty().mapIndexed { index, item ->
-                    ItemEdit(item, name = null, categoryId = null).toEntity(receipt.id, 0, index)
-                }
-            dao.insertItems(rows)
-            val receiptDiscount = parsed?.receiptDiscounts.orEmpty().sumOf { it.cents }
-            dao.markItemsEdited(receipt.id, receiptDiscount)
+            dao.freeze(receipt, receipt.joinedText(pieceDao.getPieces(receipt.id))?.let(ReceiptParser::parse))
         }
         return dao.items(receipt.id).mapIndexed { index, item -> item.copy(position = index) }
     }
@@ -223,4 +202,41 @@ internal fun ItemEdit.toEntity(
         pricePerKgCents = (quantity as? Quantity.Weight)?.pricePerKg?.cents,
         categoryId = categoryId,
     )
+}
+
+/**
+ * A name or category chosen by hand on one of [lines] would hide the new one: it is replaced. Lines in [always]
+ * take it even without a choice of their own.
+ */
+private suspend fun CorrectionDao.overrideOwnChoices(
+    receiptId: Long,
+    lines: List<ProductLine>,
+    learn: LearnedCorrection,
+    always: List<ProductLine>,
+) {
+    val rows = items(receiptId)
+    lines.forEach { line ->
+        // The screen counted positions from 0 over the stored rows; a row that no longer matches is left alone.
+        val row = rows.getOrNull(line.position)?.takeIf { it.printedText == line.printedText } ?: return@forEach
+        val own = line in always
+        val updated =
+            row.copy(
+                name = learn.name?.takeIf { own || row.name != null } ?: row.name,
+                categoryId = learn.categoryId?.takeIf { own || row.categoryId != null } ?: row.categoryId,
+            )
+        if (updated != row) updateItem(updated)
+    }
+}
+
+/** Stores the items [parsed] from the text of [receipt]: from now on they no longer follow it. */
+private suspend fun CorrectionDao.freeze(
+    receipt: ReceiptEntity,
+    parsed: ParsedReceipt?,
+) {
+    val rows =
+        parsed?.items.orEmpty().mapIndexed { index, item ->
+            ItemEdit(item, name = null, categoryId = null).toEntity(receipt.id, 0, index)
+        }
+    insertItems(rows)
+    markItemsEdited(receipt.id, parsed?.receiptDiscounts.orEmpty().sumOf { it.cents })
 }

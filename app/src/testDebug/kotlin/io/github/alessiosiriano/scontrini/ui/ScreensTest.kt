@@ -113,6 +113,29 @@ class ScreensTest {
     }
 
     @Test
+    fun `rows that may be there twice are taken away only when the user says so`() {
+        var removed = 0
+        val doubtful = receipt().let { it.copy(details = it.details?.copy(sumWithoutRepeats = EuroAmount(200))) }
+        show {
+            ReceiptContent(
+                state = ReceiptUiState.Loaded(doubtful),
+                snackbarHostState = SnackbarHostState(),
+                onBack = {},
+                photo = PhotoCallbacks({}, {}, {}, {}),
+                actions = CorrectionActions({}, {}, {}, {}, onRemoveRepeats = { removed++ }),
+            )
+        }
+
+        compose.onNodeWithText("Segna come controllato").assertIsDisplayed()
+        compose.onNodeWithText("Togli le righe ripetute").performClick()
+        assertEquals(0, removed)
+        compose.onNodeWithText("Togli").performClick()
+        compose.waitForIdle()
+
+        assertEquals(1, removed)
+    }
+
+    @Test
     fun `a new category gets the emoji and the colour chosen`() {
         val repository = FakeCategories(listOf(fruit))
         val viewModel = CategoriesViewModel(repository)

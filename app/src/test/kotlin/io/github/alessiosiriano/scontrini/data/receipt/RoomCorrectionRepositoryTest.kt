@@ -5,6 +5,7 @@ import androidx.room.withTransaction
 import androidx.test.core.app.ApplicationProvider
 import io.github.alessiosiriano.scontrini.core.EuroAmount
 import io.github.alessiosiriano.scontrini.core.receipt.ParsedItem
+import io.github.alessiosiriano.scontrini.core.receipt.SumCheck
 import io.github.alessiosiriano.scontrini.data.db.ReceiptEntity
 import io.github.alessiosiriano.scontrini.data.db.ReceiptPieceEntity
 import io.github.alessiosiriano.scontrini.data.db.ScontriniDatabase
@@ -85,6 +86,65 @@ class RoomCorrectionRepositoryTest {
             assertTrue(details.itemsEdited)
             assertEquals(listOf("LATTE", "MOZZ FDL"), details.lines.map { it.item.description })
             assertEquals(listOf(EuroAmount(139), EuroAmount(99)), details.lines.map { it.item.price })
+        }
+
+    private suspend fun saveDoubtful(lower: String): Long {
+        val id = save("LIDL ITALIA\nDESCRIZIONE\nPANE 0,90\nLATTE 1,29\nMELE 2,10")
+        database.receiptPieceDao().insertPiece(
+            ReceiptPieceEntity(
+                receiptId = id,
+                position = 1,
+                photoFileName = null,
+                readingStatus = "READ",
+                ocrText = lower,
+                failureReason = null,
+            ),
+        )
+        return id
+    }
+
+    @Test
+    fun `rows that may be there twice stay until the user takes them away`() =
+        runBlocking {
+            val id = saveDoubtful("LAIIF 1,29\nNEIF 2,10\nUVA 3,00")
+            assertEquals(6, details(id).lines.size)
+            assertEquals(EuroAmount(729), details(id).sumWithoutRepeats)
+
+            corrections.removeRepeats(id)
+
+            val details = details(id)
+            assertEquals(listOf("PANE", "LAIIF", "NEIF", "UVA"), details.lines.map { it.item.description })
+            assertTrue(details.itemsEdited)
+            assertEquals(null, details.sumWithoutRepeats)
+            // A second tap changes nothing.
+            corrections.removeRepeats(id)
+            assertEquals(4, details(id).lines.size)
+        }
+
+    @Test
+    fun `typing the total keeps the question until the items add up`() =
+        runBlocking {
+            val id = saveDoubtful("LAIIF 1,29\nNEIF 2,10\nUVA 3,00")
+
+            corrections.saveHeader(id, null, null, EuroAmount(729))
+            assertEquals(EuroAmount(729), details(id).sumWithoutRepeats)
+            corrections.removeRepeats(id)
+            assertEquals(SumCheck.Matches, details(id).sumCheck)
+
+            val bought = saveDoubtful("LAIIF 1,29\nNEIF 2,10\nUVA 3,00")
+            corrections.saveHeader(bought, null, null, EuroAmount(1068))
+            assertEquals(null, details(bought).sumWithoutRepeats)
+        }
+
+    @Test
+    fun `without a doubt taking away repeats changes nothing`() =
+        runBlocking {
+            val id = saveDoubtful("UVA 3,00\nPERE 1,80")
+
+            corrections.removeRepeats(id)
+
+            assertFalse(details(id).itemsEdited)
+            assertEquals(5, details(id).lines.size)
         }
 
     @Test

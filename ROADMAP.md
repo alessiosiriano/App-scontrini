@@ -102,6 +102,7 @@ Stato aggiornato al 2026-12-22.
   Aggiungi, avviso sullo spazio nel menù da 100 MB
 - [x] v0.13.1 (in prova): negozio imparato dalla partita IVA, Home più netta, "Aggiungi foto" sotto la foto
 - [x] v0.13.2 (in prova): si installa anche su Android 15
+- [x] v0.13.3 (in prova): scontrini stampati male, righe doppie negli scontrini lunghi senza totale
 - [ ] 2-3 settimane d'uso, poi una versione di sola sistemazione = 1.0. Esportazione Excel dopo la 1.0.
 
 ## Prossimi passi (scelte di Alessio del 2026-11-26)

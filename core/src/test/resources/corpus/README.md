@@ -13,6 +13,7 @@ the public CI.
 | `esempio-italmark.txt` | Italmark, old non-fiscal receipt with heavy OCR noise: "1TALMARK", O read as 0 and I as 1, prices on other lines, a voucher on the whole receipt, total missing its first digit. |
 | `esempio-coop.txt` | Coop item lines only (no header, no total), with discounts, repeated items and VAT letters (one `B` read as `8`). |
 | `esempio-pewex-lungo-1.txt`, `-2.txt` | Pewex long receipt in two overlapping photos: department lines ("MACELLERIA 7,50-", "GASTRONOMIA - 1,89") repeating the amount of the items below, a price moved to its own line at the bottom of the first photo, a "BUONO SCONTO 10%" after SUBTOTALE. |
+| `esempio-discount-stampa-rotta-1.txt`, `-2.txt` | Long receipt in two photos from a till with a dead print column: the fifth letter of every line is broken ("SUBT JTALE", "TOTA.E OMPLESSTVO", "BURR ) FRESCO"), more than 20 rows in common, the amounts of the last product read one row too low. |
 
 ## Real receipts
 
