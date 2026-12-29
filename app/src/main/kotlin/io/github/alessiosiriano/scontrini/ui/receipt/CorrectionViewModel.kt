@@ -63,6 +63,8 @@ class CorrectionViewModel(
 
     fun setChecked(checked: Boolean) = write { corrections.setChecked(id, checked) }
 
+    fun removeRepeats() = write { corrections.removeRepeats(id) }
+
     /** Before reading the text again: the corrected items are replaced by the new reading. */
     fun resetItems(then: () -> Unit) =
         write {

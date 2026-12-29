@@ -38,6 +38,17 @@ class NameExpander internal constructor(
     /** How many product names hold [word], however written: "bio" many, "pat" (a cut word) few. */
     fun namesWith(word: String): Int = countsByPlain[plain(word)] ?: 0
 
+    /** The known words that begin with [start] and end with [end], written as [plain]. */
+    internal fun wordsLike(
+        start: String,
+        end: String,
+    ): List<String> =
+        byStart[start.take(INDEX_LETTERS)]
+            .orEmpty()
+            .map { it.plain }
+            .filter { it.startsWith(start) && it.endsWith(end) }
+            .distinct()
+
     private val countsByPlain: Map<String, Int> by lazy {
         HashMap<String, Int>().also { counts ->
             words.forEach { (word, count) -> counts.merge(plain(word), count, Int::plus) }

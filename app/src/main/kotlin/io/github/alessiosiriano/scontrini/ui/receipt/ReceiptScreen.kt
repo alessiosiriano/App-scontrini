@@ -92,6 +92,7 @@ fun ReceiptScreen(
                 onAddItem = { editing = NEW_ITEM },
                 onEditHeader = { editing = HEADER },
                 onSetChecked = correction::setChecked,
+                onRemoveRepeats = correction::removeRepeats,
             ),
     )
     CorrectionForms(

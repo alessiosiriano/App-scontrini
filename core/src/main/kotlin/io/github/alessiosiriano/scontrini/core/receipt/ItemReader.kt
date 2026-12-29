@@ -26,7 +26,7 @@ internal class ItemReader {
     private var pendingPricedQuantity: PricedQuantity? = null
 
     fun read(lines: List<String>): ItemSection {
-        DepartmentLine.drop(lines.filterNot(LineKind::isNoise)).forEach(::readLine)
+        DepartmentLine.drop(SlippedAmounts.putBack(lines.filterNot(LineKind::isNoise))).forEach(::readLine)
         flushPricedQuantity(name = null)
         return ItemSection(items.toList(), receiptDiscounts.toList(), unreadableReceiptDiscounts)
     }

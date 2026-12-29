@@ -1,6 +1,5 @@
 package io.github.alessiosiriano.scontrini.ui.receipt
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -59,7 +57,7 @@ fun ReceiptDetailsSection(
 ) {
     val details = receipt.content
     HeaderBlock(details, actions.onEditHeader)
-    SumCheckBlock(details, receipt.checked, actions.onSetChecked)
+    SumCheckBlock(receipt, actions)
     ItemsBlock(receipt, actions)
     OutlinedButton(onClick = actions.onAddItem, modifier = Modifier.fillMaxWidth()) {
         Icon(painter = painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(20.dp))
@@ -151,10 +149,10 @@ private fun ItemsBlock(
 /** Small and green when the sum matches; otherwise what is wrong, until the user says it is fine. */
 @Composable
 private fun SumCheckBlock(
-    details: ParsedReceipt,
-    checked: Boolean,
-    onSetChecked: (Boolean) -> Unit,
+    receipt: ReceiptDetails,
+    actions: CorrectionActions,
 ) {
+    val details = receipt.content
     val colors = LocalStateColors.current
     // Announced when a reading finishes, instead of the whole receipt.
     val announced = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
@@ -163,11 +161,11 @@ private fun SumCheckBlock(
         StatusPill(text, R.drawable.ic_check, colors.success, colors.onSuccess, announced)
         return
     }
-    if (checked) {
+    if (receipt.checked) {
         val text = stringResource(R.string.check_checked_title)
         StatusPill(text, R.drawable.ic_check, colors.success, colors.onSuccess, announced)
         SumCheckProblem(details)
-        OutlinedButton(onClick = { onSetChecked(false) }, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = { actions.onSetChecked(false) }, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.check_uncheck_action))
         }
         return
@@ -184,13 +182,17 @@ private fun SumCheckBlock(
                     fontWeight = FontWeight.Bold,
                 )
                 SumCheckProblem(details)
+                receipt.sumWithoutRepeats?.let {
+                    Text(
+                        text = stringResource(R.string.check_repeats, euro(it)),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             }
-            OutlinedButton(
-                onClick = { onSetChecked(true) },
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onWarning),
-                border = BorderStroke(1.dp, colors.onWarning),
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(stringResource(R.string.check_checked_action)) }
+            if (receipt.sumWithoutRepeats != null) {
+                WarningButton(R.string.check_repeats_remove, actions.onRemoveRepeats)
+            }
+            WarningButton(R.string.check_checked_action, onClick = { actions.onSetChecked(true) })
         }
     }
 }

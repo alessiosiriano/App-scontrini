@@ -34,6 +34,12 @@ interface CorrectionRepository {
         position: Int,
     )
 
+    /**
+     * Takes away the items there twice where two photos meet, after the user confirmed it: from then on the items are
+     * corrected ones. Does nothing when there is no such doubt or the items were already corrected.
+     */
+    suspend fun removeRepeats(id: Long)
+
     /** Store, date and total as typed by the user; null brings back the one read from the text. */
     suspend fun saveHeader(
         id: Long,

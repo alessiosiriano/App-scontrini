@@ -26,7 +26,7 @@ internal fun ReceiptEntity.toReceipt(
     photoUriOf: (String) -> String,
 ): Receipt {
     val receipt = toReceipt(pieces, photoUriOf)
-    val parsed = joinedText(pieces)?.let(ReceiptParser::parse)
+    val parsed = receipt.joinedText()?.let(ReceiptParser::parse)
     if (parsed == null && !itemsEdited) return receipt
     val base = parsed ?: ParsedReceipt(null, null, null, null, emptyList())
     val sorted = items.sortedBy { it.position }
@@ -51,7 +51,12 @@ internal fun ReceiptEntity.toReceipt(
             val own = if (itemsEdited) sorted[index] else null
             context.line(item, content.store, own?.name, own?.categoryId)
         }
-    return receipt.copy(details = ReceiptDetails(content, lines, itemsEdited, checked))
+    // Once the user corrected the items or typed the total, there is nothing left to ask.
+    val sumWithoutRepeats =
+        receipt.textWithoutRepeats
+            ?.takeIf { !itemsEdited && content.total == null }
+            ?.let { ReceiptParser.parse(it.joinToString("\n")).itemsSum }
+    return receipt.copy(details = ReceiptDetails(content, lines, itemsEdited, checked, sumWithoutRepeats))
 }
 
 internal fun ReceiptItemEntity.toParsedItem(): ParsedItem {

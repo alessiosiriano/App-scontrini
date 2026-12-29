@@ -1,0 +1,38 @@
+ESEMPIO DISCOUNT
+ESEMPIO S.R.L.
+Via degli Esempi 5 - 00000 Citta
+P.IVA 00000000000
+DOCUMENTO COMMERCIALE
+di vendita o prestazione
+DESC RIZ IONE IVA Prezzo(€)
+CHIA NTI 12° PET 1L 22,00% 3,29
+Scor to extra sc. 10.0%
+22,00% -0,33
+RISO ARBORIO 1KG 4,00% 2,49
+Scor to extra sc. 10.0%
+4,00% -0,25
+LENT CCHIE LESSE 10,00% 0,89
+Scor to extra sc. 10.0%
+10,00% -0,09
+BISC )TTI AL LATTE 10,00% 2,19
+Scor to extra sc. 10.0%
+10,00% -0,22
+TONN ) ALL OLIO 10,00% 3,99
+Scor to extra sc. 10.0%
+10,00% -0,40
+YOGU RT BIANCO 10,00% 1,29
+Scor to extra sc. 10.0%
+10,00% -0,13
+PATA FINE FRITTE 10,00% 1,79
+Scor to extra sc. 10.0%
+10,00% -0,18
+PROS JIUTTO COTTO 10,00% 3,45
+Scor to extra sc. 10.0%
+10,00% -0,35
+BURR ) FRESCO 4,00% 2,05
+Scor to extra sc. 10.0%
+4,00% -0,21
+MOZZ 4RELLA FRESCA 4,00% 1,15
+Scor to extra sc. 10.0%
+4,00% -0,12
+4,00 0.95

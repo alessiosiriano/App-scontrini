@@ -11,7 +11,10 @@ import io.github.alessiosiriano.scontrini.core.EuroAmount
  * lines, and the footer from the first total line on (totals, payment, date).
  */
 object ReceiptParser {
-    fun parse(text: String): ParsedReceipt {
+    fun parse(text: String): ParsedReceipt = BrokenColumn.repair(parseAsRead(text))
+
+    /** [parse] without repairing the names: enough, and much quicker, where only the amounts matter. */
+    internal fun parseAsRead(text: String): ParsedReceipt {
         val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
         return WeighedRows.read(lines) ?: parseItemized(lines)
     }
@@ -140,7 +143,8 @@ internal object LineKind {
     }
 
     /** "TOTALE" or "TOTALE COMPLESSIVO", but not partial totals such as "TOTALE SCONTI" or "TOTALE IVA". */
-    fun isTotal(line: String): Boolean = totalAt(OcrText.words(line), 0)
+    fun isTotal(line: String): Boolean =
+        totalAt(OcrText.words(line), 0) || reads(line, "TOTALE") || reads(line, "TOTALECOMPLESSIVO")
 
     /**
      * TOTALE anywhere in a footer line. Needed when another receipt in the photo is glued to the start of the line
@@ -162,19 +166,22 @@ internal object LineKind {
     }
 
     fun isSubtotal(line: String): Boolean =
-        OcrText.words(line).firstOrNull()?.let { first -> SUBTOTALS.any { OcrText.looksLike(first, it) } } == true
+        OcrText.words(line).firstOrNull()?.let { first -> SUBTOTALS.any { OcrText.looksLike(first, it) } } == true ||
+            reads(line, "SUBTOTALE")
 
     /** "Importo pagato". */
-    fun isAmountPaid(line: String): Boolean = containsPair(line, "IMPORTO", "PAGATO")
+    fun isAmountPaid(line: String): Boolean = containsPair(line, "IMPORTO", "PAGATO") || reads(line, "IMPORTOPAGATO")
 
     /** "Pagamento elettronico": usually the whole amount due (it only confirms "Importo pagato", never votes alone). */
-    fun isCardPayment(line: String): Boolean = containsPair(line, "PAGAMENTO", "ELETTRONICO")
+    fun isCardPayment(line: String): Boolean =
+        containsPair(line, "PAGAMENTO", "ELETTRONICO") || reads(line, "PAGAMENTOELETTRONICO")
 
     fun isFooterStart(line: String): Boolean {
         val first = OcrText.words(line).firstOrNull() ?: return false
         return VAT_LEGEND.containsMatchIn(line) ||
             FOOTER_KEYWORDS.any { OcrText.looksLike(first, it) } ||
-            first in PAYMENT_WORDS
+            first in PAYMENT_WORDS ||
+            FOOTER_KINDS.any { kind -> kind(line) }
     }
 
     /**
@@ -196,6 +203,9 @@ internal object LineKind {
     /** Long words that no product starts with: one OCR mistake is tolerated. */
     private val FOOTER_KEYWORDS = listOf("TOTALE", "TOTAL", "SUBTOTALE", "SUBTOTAL", "IMPORTO", "PAGAMENTO")
 
+    private val FOOTER_KINDS: List<(String) -> Boolean> =
+        listOf(::isTotal, ::isSubtotal, ::isAmountPaid, ::isCardPayment)
+
     /** Matched exactly: words one letter away are products ("PESTO" and "TESTO" for "RESTO"). */
     private val PAYMENT_WORDS = setOf("CONTANTE", "CONTANTI", "RESTO", "BANCOMAT")
     private val SUBTOTALS = listOf("SUBTOTALE", "SUBTOTAL")
@@ -215,3 +225,18 @@ private fun containsPair(
 
 /** "BUONO SCONTO" or "BUONO": a voucher on the whole receipt. */
 private fun isVoucher(line: String): Boolean = OcrText.words(line).any { OcrText.looksLike(it, "BUONO") }
+
+/**
+ * The whole line up to its price is [phrase] (written without spaces), with one letter in [LETTERS_PER_MISTAKE]
+ * wrong. A printer with a dead column spoils the same place of every line and splits its words ("SUBT JTALE",
+ * "TOTA.E OMPLESSTVO", "Paga nento elettronico"), so that no single word can be recognised any more.
+ */
+private fun reads(
+    line: String,
+    phrase: String,
+): Boolean {
+    val letters = OcrText.words(PricedLine.of(line).description).joinToString("")
+    return OcrText.editDistance(letters, phrase) <= phrase.length / LETTERS_PER_MISTAKE
+}
+
+private const val LETTERS_PER_MISTAKE = 4

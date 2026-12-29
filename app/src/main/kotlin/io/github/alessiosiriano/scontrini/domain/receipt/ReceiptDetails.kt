@@ -1,5 +1,6 @@
 package io.github.alessiosiriano.scontrini.domain.receipt
 
+import io.github.alessiosiriano.scontrini.core.EuroAmount
 import io.github.alessiosiriano.scontrini.core.receipt.ParsedItem
 import io.github.alessiosiriano.scontrini.core.receipt.ParsedReceipt
 import io.github.alessiosiriano.scontrini.core.receipt.SumCheck
@@ -16,6 +17,8 @@ data class ReceiptDetails(
     val itemsEdited: Boolean,
     /** True when the user marked the receipt as checked. */
     val checked: Boolean,
+    /** Set when some items may be there twice, where two photos meet: what the items add up to without them. */
+    val sumWithoutRepeats: EuroAmount? = null,
 ) {
     val sumCheck: SumCheck get() = content.sumCheck
 

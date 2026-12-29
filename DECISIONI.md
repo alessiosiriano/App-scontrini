@@ -932,3 +932,25 @@ Sostituisce la scelta del 2026-11-23 (Android 16): anche il padre di Alessio use
   la CI).
 - I test con Robolectric (database, migrazioni, correzioni, schermate) girano su Android 15 e 16.
 - Un solo APK per tutti: stesso file, stessa chiave, stessi backup.
+
+## 2026-12-29 Scontrini stampati male e righe doppie (v0.13.3) *(avviso: prodotto, Alessio)*
+
+Segnalazione di Alessio: scontrino lungo di una cassa con una colonna di stampa rotta. Totale non trovato, righe in
+comune tra le due foto contate due volte, nomi spezzati sempre nello stesso punto.
+
+- **Parole del piè di pagina.** Se nessuna parola si riconosce, `LineKind` confronta la riga intera senza spazi con
+  "TOTALE COMPLESSIVO", "SUBTOTALE", "IMPORTO PAGATO" e "PAGAMENTO ELETTRONICO", con una lettera sbagliata su quattro.
+- **Giunzione senza totale.** Una sequenza di prezzi uguali con almeno 6 importi diversi non può essere un caso: vale
+  anche senza totale. Le righe in comune possono essere 60 (prima 20).
+- **Nel dubbio decide l'utente** (scelta di Alessio). Con pochi prezzi uguali e nessun totale le righe restano tutte e
+  la scheda "Da controllare" propone "Togli le righe ripetute". Toglierle equivale a una correzione a mano: niente campo
+  nuovo nel database, e "Rileggi" riporta le righe del testo.
+- **Importi slittati.** `SlippedAmounts` tocca solo la forma impossibile: sconto senza importo, prodotto con importo
+  negativo, sconto con importo positivo.
+- **Nomi.** `BrokenColumn` interviene solo se almeno il 70% dei nomi (e almeno 5) ha un vuoto nella stessa posizione e
+  almeno 3 diventano parole note dei prodotti veri. Il nome aggiustato è quello del prodotto letto: è ciò che c'è
+  stampato, e così le correzioni si ritrovano anche se la lettera rotta viene letta ogni volta in modo diverso. Il testo
+  letto resta com'era. Limite: una correzione imparata sul nome rovinato può non valere più per il nome aggiustato.
+- **PET** tolto dalle parole di Animali: sugli scontrini è la bottiglia. Restano "PET FOOD", "PET SNACK", "PET CARE".
+- **Alternativa scartata:** riconoscere la colonna rotta dalle posizioni nella foto; il testo basta e vale anche per
+  gli scontrini già letti.

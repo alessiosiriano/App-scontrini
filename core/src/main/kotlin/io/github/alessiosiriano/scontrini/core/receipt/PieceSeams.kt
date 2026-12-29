@@ -8,6 +8,8 @@ internal data class Seam(
     val lowerDrop: Int,
     /** Found from prices alone, or past several spoiled edge rows: trusted only when the total confirms it. */
     val fromPrices: Boolean = false,
+    /** Found from prices, but so many and so varied that no chance can explain them: needs no total to confirm it. */
+    val certain: Boolean = false,
 )
 
 /**
@@ -90,7 +92,16 @@ internal object PieceSeams {
                         val start = up.size - cutUpper - rows
                         val misread = (0 until rows).count { up[start + it].second != low[cutLower + it].second }
                         misread == 0 || (misread == 1 && rows >= MIN_PRICES_WITH_MISREAD)
-                    }.map { (cutUpper, cutLower) -> PriceRun(up.size - cutUpper - rows, cutLower, rows) }
+                    }.map { (cutUpper, cutLower) ->
+                        val start = up.size - cutUpper - rows
+                        val values =
+                            up
+                                .subList(start, start + rows)
+                                .map { it.second }
+                                .distinct()
+                                .size
+                        PriceRun(start, cutLower, rows, certain = values >= CERTAIN_PRICES)
+                    }
             }
         return runs
             .take(MAX_PRICE_RUNS)
@@ -107,7 +118,12 @@ internal object PieceSeams {
         run: PriceRun,
     ): Seam {
         val keep = if (run.upperStart > 0) up[run.upperStart - 1].first + 1 else firstRowOf(upper, up.first().first)
-        return Seam(upper.size - keep, firstRowOf(lower, low[run.lowerStart].first), fromPrices = true)
+        return Seam(
+            upper.size - keep,
+            firstRowOf(lower, low[run.lowerStart].first),
+            fromPrices = true,
+            certain = run.certain,
+        )
     }
 
     /** The run's rows from the upper piece: the lower one starts after the run's last price. */
@@ -119,13 +135,14 @@ internal object PieceSeams {
     ): Seam {
         val upperEnd = up[run.upperStart + run.rows - 1].first + 1
         val lowerEnd = low[run.lowerStart + run.rows - 1].first + 1
-        return Seam(upper.size - upperEnd, lowerEnd, fromPrices = true)
+        return Seam(upper.size - upperEnd, lowerEnd, fromPrices = true, certain = run.certain)
     }
 
     private data class PriceRun(
         val upperStart: Int,
         val lowerStart: Int,
         val rows: Int,
+        val certain: Boolean,
     )
 
     /** The row of a price, or the row before when the price stands alone below its name. */
@@ -172,12 +189,15 @@ internal object PieceSeams {
 
     private const val MAX_SPOILED_EDGE_ROWS = 10
     private const val MIN_ROWS_PAST_SPOILED_EDGES = 3
-    private const val MAX_OVERLAP_ROWS = 20
+    private const val MAX_OVERLAP_ROWS = 60
     private const val MIN_ROWS_WITH_CUT = 2
     private const val FUZZY_MIN_LENGTH = 6
     private const val MIN_PRICES = 2
     private const val MIN_PRICES_WITH_MISREAD = 4
     private const val MAX_PRICE_RUNS = 3
+
+    /** Different amounts in a run for it to be [Seam.certain]. */
+    private const val CERTAIN_PRICES = 6
 }
 
 /**

@@ -77,6 +77,8 @@
     <string name="check_extra_amount">Le righe sommano %1$s: rispetto al totale ci sono %2$s in più.</string>
     <string name="check_sum_matches_partially">Le righe lette sommano %1$s come il totale, ma alcuni importi non si leggono.</string>
     <string name="check_total_missing">Non ho trovato il totale, quindi non posso controllare la somma. Le righe sommano %1$s.</string>
+    <string name="check_repeats">Le foto potrebbero avere delle righe in comune, contate due volte. Guarda se qui sotto ci sono prodotti ripetuti: togliendoli, le righe sommano %1$s.</string>
+    <string name="check_repeats_remove">Togli le righe ripetute</string>
     <string name="check_no_items">Non ho riconosciuto nessun prodotto in questo scontrino.</string>
     <plurals name="check_unreadable_prices">
         <item quantity="one">%1$d importo (prezzo o sconto) non si legge.</item>
