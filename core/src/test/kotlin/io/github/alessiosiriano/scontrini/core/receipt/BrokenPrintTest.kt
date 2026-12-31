@@ -129,8 +129,13 @@ class BrokenPrintTest {
         val receipt = parsed("PANE 1,20", "LATTE 1,30", "T T .E 2,50")
         assertEquals(EuroAmount(250), receipt.total)
         assertEquals(SumCheck.Matches, receipt.sumCheck)
-        // With only two others a name may cost their sum by chance; a readable total settles it.
-        assertNull(parsed("PANE 1,20", "LATTE 1,30", "FORMAGGIO 2,50").total)
+        assertEquals(EuroAmount(250), parsed("PANE 1,20", "LATTE 1,30", "TDTAIE 2,50").total)
+        // A product may cost the sum of the others by chance.
+        listOf("FORMAGGIO", "UVA", "THE").forEach {
+            assertNull(parsed("PANE 1,20", "LATTE 1,30", "$it 2,50").total, it)
+        }
+        assertNull(parsed("PANE 1,20", "LATTE 1,30", "T T .E 2,50", "TOTALE COMPLESSIVO").total)
+        assertNull(parsed("PANE 1,20", "LATTE 1,30", "T T .E 2,50", "IMPORTO PAGATO 5,00").total)
         assertEquals(3, parsed("PANE 1,20", "LATTE 1,30", "T T .E 2,50", "TOTALE 5,00").items.size)
     }
 }

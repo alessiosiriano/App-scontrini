@@ -189,6 +189,7 @@ fun HeaderEditDialog(
     var total by rememberSaveable { mutableStateOf(content.total?.toString().orEmpty()) }
     var newCategory by rememberSaveable { mutableStateOf<Long?>(null) }
     var categoryChanged by rememberSaveable { mutableStateOf(false) }
+    val savedCategory = categoryOfStore(store, content.store, storeCategories)
     val dateValue = if (date.isBlank()) null else UserInput.date(date)
     val totalValue = if (total.isBlank()) null else UserInput.amount(total)
     val dateError = date.isNotBlank() && dateValue == null
@@ -206,7 +207,7 @@ fun HeaderEditDialog(
                 if (store.isNotBlank()) {
                     StoreCategoryField(
                         categories = categories,
-                        selectedId = if (categoryChanged) newCategory else storeCategories[storeKey(store)],
+                        selectedId = if (categoryChanged) newCategory else savedCategory,
                         onSelect = {
                             newCategory = it
                             categoryChanged = true
@@ -226,7 +227,8 @@ fun HeaderEditDialog(
             TextButton(
                 enabled = !dateError && !totalError,
                 onClick = {
-                    val category = if (categoryChanged) StoreCategoryEdit(newCategory) else null
+                    val chosen = if (categoryChanged) newCategory else savedCategory
+                    val category = StoreCategoryEdit(chosen).takeIf { chosen != storeCategories[storeKey(store)] }
                     onSave(HeaderEdit(store.ifBlank { null }, dateValue, totalValue, category))
                 },
             ) { Text(stringResource(R.string.action_save)) }

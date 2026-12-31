@@ -50,7 +50,7 @@ object ReceiptParser {
         val total = findTotal(footer, lines.subList(0, footerStart))
         val vouchers = findVouchers(footer)
         // Its word being unreadable, the total was read as a product.
-        val closing = if (total == null && vouchers.isEmpty()) section.closingAmount() else null
+        val closing = if (total == null && vouchers.isEmpty()) ClosingAmount.find(section, footer) else null
         return ParsedReceipt(
             store = StoreFinder.find(headerLines(lines)),
             date = date,
@@ -61,23 +61,6 @@ object ReceiptParser {
             unreadableReceiptDiscounts = section.unreadableReceiptDiscounts,
         )
     }
-
-    /**
-     * The amount of the last item when it is what all the others add up to: that is the total. With only two others
-     * it could be a chance, so its text must not look like a name.
-     */
-    private fun ItemSection.closingAmount(): EuroAmount? {
-        val last = items.lastOrNull()?.takeIf { it.discounts.isEmpty() && it.quantity == null } ?: return null
-        val above = copy(items = items.dropLast(1))
-        val enough = above.items.size >= if (WORD.containsMatchIn(last.description)) MIN_ABOVE_NAME else MIN_ABOVE
-        val readable = unreadableReceiptDiscounts == 0 && items.all { it.price != null && it.unreadableDiscounts == 0 }
-        val sum = (above.items.mapNotNull { it.paid } + receiptDiscounts).sumOf { it.cents }
-        return last.price?.takeIf { enough && readable && it.cents == sum }
-    }
-
-    private val WORD = Regex("""\p{L}{4}""")
-    private const val MIN_ABOVE = 2
-    private const val MIN_ABOVE_NAME = 3
 
     /**
      * The amount next to TOTALE. When OCR misreads it ("19,60" for 19,68), the amount paid outvotes it, but only
@@ -149,10 +132,11 @@ object ReceiptParser {
     }
 
     private val AMOUNT = Regex("""(?<![\d,.])-?\d{1,6}\s?[,.]\s?\d{2}(?![\d%])""")
-
-    private fun List<String>.witness(kind: (String) -> Boolean): EuroAmount? =
-        firstOrNull(kind)?.let { PricedLine.of(it).price }
 }
+
+/** The price on the first line of that [kind]. */
+internal fun List<String>.witness(kind: (String) -> Boolean): EuroAmount? =
+    firstOrNull(kind)?.let { PricedLine.of(it).price }
 
 /** Classifies receipt lines by their keywords, tolerating OCR mistakes. */
 internal object LineKind {

@@ -15,7 +15,9 @@ internal data class ScaleRow(
         private val THREE_LETTERS = Regex("""\p{L}{3}""")
         private val FOUR_LETTERS = Regex("""\p{L}{4}""")
 
-        fun of(line: String): ScaleRow? =
+        fun of(line: String): ScaleRow? = if (DateFinder.find(listOf(line)) != null) null else rowIn(line)
+
+        private fun rowIn(line: String): ScaleRow? =
             whole(line)?.let { ScaleRow(it, named = false, hasUnitPrice = true) } ?: named(line) ?: spoiled(line)
 
         /** The amount at the end of [line], also when OCR split it. */

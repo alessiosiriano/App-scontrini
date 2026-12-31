@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.alessiosiriano.scontrini.core.EuroAmount
 import io.github.alessiosiriano.scontrini.core.receipt.ParsedItem
 import io.github.alessiosiriano.scontrini.core.receipt.Quantity
+import io.github.alessiosiriano.scontrini.core.receipt.storeKey
 import io.github.alessiosiriano.scontrini.domain.category.Category
 import io.github.alessiosiriano.scontrini.domain.category.CategoryRepository
 import io.github.alessiosiriano.scontrini.domain.category.StoreCategoryRepository
@@ -138,6 +139,20 @@ data class HeaderEdit(
 data class StoreCategoryEdit(
     val categoryId: Long?,
 )
+
+/**
+ * The category of the store called [name] in the form. A name only made longer or shorter ("Pachino" to "Frutteria
+ * Pachino") is the same store and keeps the category it had as [previous].
+ */
+internal fun categoryOfStore(
+    name: String,
+    previous: String?,
+    storeCategories: Map<String, Long>,
+): Long? {
+    val key = storeKey(name)
+    val old = previous?.let(::storeKey)?.takeIf { key.isNotEmpty() && (it in key || key in it) }
+    return storeCategories[key] ?: old?.let(storeCategories::get)
+}
 
 /** What the user typed in the item form, already checked by the form. */
 data class ItemDraft(

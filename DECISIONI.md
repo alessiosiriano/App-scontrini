@@ -967,10 +967,13 @@ negozio (scartate: dedotta dalla storia, perché servono più scontrini; solo le
   negozio; questa vince sul classificatore, che propone qualcosa anche per lettere a caso. Le righe a peso senza nome
   prendono la categoria del negozio; senza, restano in Frutta e verdura.
 - **Nome dalla prima riga.** Senza partita IVA, `StoreDirectory` ritrova un negozio dal nome scritto dall'utente o dalla
-  prima riga dello scontrino dove l'ha scritto, con una lettera sbagliata (due se il nome è lungo). Indirizzi e frasi
-  di rito non contano; una riga comune a negozi con nomi diversi non vale per nessuno. Come per la partita IVA, non si
-  salva niente: eliminando l'unico scontrino con il nome scritto a mano, il nome va riscritto.
+  prima riga dello scontrino dove l'ha scritto, con una lettera sbagliata da 7 lettere in su (due da 9). Uno scontrino
+  con partita IVA non insegna e non usa la prima riga. Indirizzi, frasi di rito, righe con molte cifre e parole come
+  "ORTOFRUTTA" da sole non contano. Come per la partita IVA, non si salva niente: eliminando l'unico scontrino con il
+  nome scritto a mano, il nome va riscritto.
+- **Nome cambiato.** Se il nome nuovo contiene il vecchio, o viceversa, il negozio tiene la sua categoria.
 - **Righe a peso.** `WeighedRows` riconosce lo scontrino anche dai titoli "kg €/kg" o da almeno tre righe di soli numeri
-  senza nomi in mezzo. Quello che non si legge diventa "?" e non viene calcolato, anche quando si potrebbe.
-- **Totale senza parola.** È l'ultimo importo, se è la somma degli altri. Negli scontrini a peso basta che sia più
+  prima del totale, se non c'è nessun prodotto con un nome (la tabella IVA in fondo ha righe uguali). Quello che non si legge diventa "?" e non viene calcolato, anche quando si potrebbe.
+- **Totale senza parola.** È l'ultimo importo, se è la somma degli altri e il testo non sembra il nome di un prodotto.
+  Non vale se "TOTALE" si legge più in basso o se risulta pagato un altro importo. Negli scontrini a peso basta che sia più
   grande di ogni riga e senza prezzo al kg: così una riga letta male fa segnalare la differenza e non raddoppia la spesa.

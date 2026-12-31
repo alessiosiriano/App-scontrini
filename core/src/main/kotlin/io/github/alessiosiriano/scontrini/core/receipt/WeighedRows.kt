@@ -47,12 +47,27 @@ internal object WeighedRows {
     private fun firstRow(lines: List<String>): Int? {
         val titles = lines.indexOfFirst(TITLES::matches)
         val whole = lines.indices.filter { ScaleRow.whole(lines[it]) != null }
+        // The VAT table below the total has rows of bare numbers too.
+        val footer =
+            lines.indexOfFirst { isTot(it) || LineKind.isFooterStart(it) }.let {
+                if (it <
+                    0
+                ) {
+                    lines.size
+                } else {
+                    it
+                }
+            }
         val bare = lines.indices.filter { ScaleRow.of(lines[it])?.hasUnitPrice == true }
-        val noNames by lazy { lines.subList(bare.first(), bare.last()).none(ScaleRow::hasName) }
+        val onlyBare by lazy {
+            bare.count { it < footer } >= MIN_BARE_ROWS &&
+                lines.subList(bare.first(), footer).none(ScaleRow::hasName) &&
+                lines.subList(0, bare.first()).none { ScaleRow.of(it)?.named == true }
+        }
         return when {
             titles >= 0 && rowsBelow(lines, titles) -> titles + 1
             whole.size >= MIN_ROWS -> bare.first()
-            bare.size >= MIN_BARE_ROWS && noNames -> bare.first()
+            onlyBare -> bare.first()
             else -> null
         }
     }

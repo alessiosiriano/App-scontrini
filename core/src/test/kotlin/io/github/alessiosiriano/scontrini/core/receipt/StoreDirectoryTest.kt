@@ -107,13 +107,41 @@ class StoreDirectoryTest {
     }
 
     @Test
-    fun `a line printed by shops with different names names none, and the VAT number comes first`() {
+    fun `legal wording, numbers and trades are nobody's name`() {
+        val taught = arrayOf("BAR", "FARMACIA", "TEL 06 1234567", "di vendita o prestazione")
+        val stores = StoreDirectory.of(listOf(typedOn("Bar Sport", *taught)))
+
+        taught.forEach { assertNull(stores.storeOf(header(it)), it) }
+        assertEquals("Bar Sport", stores.storeOf(header("BAR SPORT", "di vendita o prestazione")))
+    }
+
+    @Test
+    fun `short names must be read exactly`() {
+        val stores = StoreDirectory.of(listOf(typedOn("Mario", "MARIO")))
+
+        assertEquals("Mario", stores.storeOf(header("MARIO")))
+        assertNull(stores.storeOf(header("MARIA")))
+    }
+
+    @Test
+    fun `with a VAT number the name at the top does not count`() {
         val stores =
             StoreDirectory.of(
-                listOf(typedOn("Da Mario", "ORTOFRUTTA"), typedOn("Da Luigi", "ORTOFRUTTA", "P.IVA $SHOP")),
+                listOf(typedOn("Da Rossi", "BOTTEGA ANTICA"), typedOn("Da Verdi", "CASA DEL PANE", "P.IVA $SHOP")),
             )
 
-        assertNull(stores.storeOf(header("ORTOFRUTTA")))
-        assertEquals("Da Luigi", stores.storeOf(header("ORTOFRUTTA", "P.IVA $SHOP")))
+        assertEquals("Da Rossi", stores.storeOf(header("BOTTEGA ANTICA")))
+        assertNull(stores.storeOf(header("BOTTEGA ANTICA", "P.IVA $OTHER_SHOP")))
+        assertEquals("Da Verdi", stores.storeOf(header("CASA DEL PANE", "P.IVA $SHOP")))
+        assertNull(stores.storeOf(header("CASA DEL PANE")))
+    }
+
+    @Test
+    fun `of two names typed for the same line the most frequent wins, then the newest`() {
+        val newest = typedOn("Frutteria Pachino", "PACHINO 3")
+        val older = typedOn("Pachino", "PACHINO 3")
+
+        assertEquals("Frutteria Pachino", StoreDirectory.of(listOf(newest, older)).storeOf(header("PACHINO 3")))
+        assertEquals("Pachino", StoreDirectory.of(listOf(newest, older, older)).storeOf(header("PACHINO 3")))
     }
 }

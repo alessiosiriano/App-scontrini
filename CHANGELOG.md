@@ -9,7 +9,7 @@ aggiornare.
 
 - **Categoria del negozio**: in "Correggi negozio, data o totale" puoi dare una categoria a tutto il negozio, per
   esempio Frutta e verdura a una frutteria. L'app la usa per i prodotti che non riconosce, in tutti gli scontrini di
-  quel negozio. Per i supermercati si lascia "Nessuna" e non cambia niente.
+  quel negozio. Per i supermercati si lascia "Nessuna" e le categorie restano come prima.
 - **Negozi senza partita IVA**: scritto una volta il nome, l'app lo ritrova dalla prima riga degli altri scontrini.
 - **Scontrini a peso stampati male**: se il peso non si legge, la riga resta con il suo prezzo e un "?" al posto di
   quello che manca. Prima spariva o diventava un prodotto senza categoria.

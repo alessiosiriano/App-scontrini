@@ -1,5 +1,7 @@
 package io.github.alessiosiriano.scontrini.core.receipt
 
+import kotlin.math.abs
+
 /** What the top of a receipt says about the shop. */
 data class ReceiptHeader(
     /** Canonical store brand, or `null` if no known brand was found. */
@@ -15,30 +17,45 @@ internal object ShopTitle {
     private const val LINES = 4
     private const val MIN_LETTERS = 5
 
-    /** Longer names can have two letters read wrong, the others one. */
+    /** Names this long can have one letter read wrong, longer ones two: "MARIO" and "MARIA" are two shops. */
+    private const val FUZZY = 7
     private const val LONG = 9
+
+    /** Phone, VAT number, postcode: a name has fewer digits ("PACHINO 3"). */
+    private const val MANY_DIGITS = 5
 
     /** First words of lines that name no shop: addresses, legal wording, greetings. */
     private val OTHER_LINES =
         setOf("VIA", "VIALE", "PIAZZA", "PIAZZALE", "CORSO", "LARGO", "DOCUMENTO", "SCONTRINO", "TELEFONO", "TEL") +
-            setOf("PARTITA", "BENVENUTI", "BENVENUTO", "GRAZIE", "EURO", "CASSA", "OPERATORE")
+            setOf("PARTITA", "BENVENUTI", "BENVENUTO", "GRAZIE", "EURO", "CASSA", "OPERATORE") +
+            setOf("COMMERCIALE", "VENDITA", "PRESTAZIONE", "IVA", "FISCALE")
 
-    /** "00146 ROMA" */
-    private val POSTCODE = Regex("""\b\d{5}\b""")
+    /** What many shops call themselves: alone it names none of them. */
+    private val TRADES =
+        setOf("ORTOFRUTTA", "FRUTTERIA", "FRUTTAEVERDURA", "FRUTTIVENDOLO", "PANIFICIO", "PANETTERIA", "FORNO") +
+            setOf("MACELLERIA", "PESCHERIA", "PASTICCERIA", "FARMACIA", "PARAFARMACIA", "TABACCHI", "TABACCHERIA") +
+            setOf("SUPERMERCATO", "ALIMENTARI", "SALUMERIA", "GASTRONOMIA", "PIZZERIA", "RISTORANTE", "MERCATO") +
+            setOf("MINIMARKET", "ENOTECA", "GELATERIA", "ROSTICCERIA", "FERRAMENTA", "EDICOLA", "FRUTTA")
 
     fun find(header: List<String>): List<String> =
         header
             .take(LINES)
-            .filterNot { line -> POSTCODE.containsMatchIn(line) || OcrText.words(line).any { it in OTHER_LINES } }
-            .mapNotNull(::keyOf)
+            .filterNot { line ->
+                line.count(Char::isDigit) >= MANY_DIGITS || OcrText.words(line).any { it in OTHER_LINES }
+            }.mapNotNull(::keyOf)
 
-    /** The letters of [name], or null when too few to tell one shop from another. */
-    fun keyOf(name: String): String? = OcrText.words(name).joinToString("").takeIf { it.length >= MIN_LETTERS }
+    /** The letters of [name], or null when they do not tell one shop from another. */
+    fun keyOf(name: String): String? =
+        name.uppercase().filter(Char::isLetter).takeIf { it.length >= MIN_LETTERS && it !in TRADES }
 
     fun isClose(
         a: String,
         b: String,
-    ): Boolean = OcrText.editDistance(a, b) <= if (minOf(a.length, b.length) >= LONG) 2 else 1
+    ): Boolean {
+        val shorter = minOf(a.length, b.length)
+        val mistakes = if (shorter >= LONG) 2 else 1
+        return shorter >= FUZZY && abs(a.length - b.length) <= mistakes && OcrText.editDistance(a, b) <= mistakes
+    }
 }
 
 /** A saved receipt as an example of which shop has which VAT number. */
@@ -53,7 +70,8 @@ data class StoreExample(
  * the same shop whose name cannot be read. Names typed by the user win over those read.
  *
  * A shop that prints no VAT number is found by the name at the top of its receipts, once the user has typed it: the
- * name typed and the line printed there both lead to it.
+ * name typed and the line printed there both lead to it. A receipt with a VAT number is never looked up this way: two
+ * shops can have the same name.
  */
 data class StoreDirectory(
     private val names: Map<String, String>,
@@ -61,7 +79,11 @@ data class StoreDirectory(
 ) {
     /** The shop of [header] by its VAT number, or else by the name printed at the top. */
     fun storeOf(header: ReceiptHeader?): String? =
-        storeFor(header?.vatNumber) ?: header?.titles.orEmpty().firstNotNullOfOrNull(::storeTitled)
+        if (header?.vatNumber != null) {
+            storeFor(header.vatNumber)
+        } else {
+            header?.titles.orEmpty().firstNotNullOfOrNull(::storeTitled)
+        }
 
     private fun storeTitled(title: String): String? =
         titles[title] ?: titles
@@ -104,15 +126,17 @@ data class StoreDirectory(
                 titlesOf(examples),
             )
 
-        /** A line printed above shops with different names ("ORTOFRUTTA") names none of them. */
         private fun titlesOf(examples: List<StoreExample>): Map<String, String> =
             examples
                 .flatMap { example ->
-                    val typed = example.typed ?: return@flatMap emptyList()
-                    listOfNotNull(example.header.titles.firstOrNull(), ShopTitle.keyOf(typed)).map { it to typed }
+                    val typed = example.typed?.takeIf { example.header.vatNumber == null } ?: return@flatMap emptyList()
+                    listOfNotNull(example.header.titles.firstOrNull(), ShopTitle.keyOf(typed)).distinct().map {
+                        it to
+                            typed
+                    }
                 }.groupBy({ it.first }, { it.second })
-                .filterValues { typed -> typed.distinctBy(::storeKey).size == 1 }
-                .mapValues { it.value.first() }
+                .mapNotNull { (title, typed) -> mostFrequent(typed)?.let { title to it } }
+                .toMap()
 
         private fun mostFrequent(names: List<String>): String? =
             names

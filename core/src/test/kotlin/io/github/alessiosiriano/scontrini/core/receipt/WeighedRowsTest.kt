@@ -156,4 +156,28 @@ class WeighedRowsTest {
 
         assertEquals(listOf("PANE 1,00", "LATTE 2,50", "MELE 0,75", "PERE 1,00"), names)
     }
+
+    @Test
+    fun `the VAT table below an ordinary receipt without column titles is not a scale receipt`() {
+        val items = "CONAD\nVIA DEGLI ESEMPI 1\nPANE 1,20\nLATTE 1,30\nMELE 2,00\nACQUA 0,50"
+        val tables = listOf("4,00% 1,92 0,08\n10,00% 2,73 0,27\n22,00% 0,41 0,09", "1,92 0,08\n2,73 0,27\n0,41 0,09")
+        tables.forEach { table ->
+            val receipt = ReceiptParser.parse("$items\nTOTALE COMPLESSIVO 5,00\nPAGAMENTO CONTANTE 5,00\n$table")
+
+            assertEquals(4, receipt.items.size, table)
+            assertEquals(SumCheck.Matches, receipt.sumCheck, table)
+            val names = ReceiptParser.parse("$items\n$table").items.map { it.description }
+            assertEquals(listOf("PANE", "LATTE", "MELE", "ACQUA"), names.take(4), table)
+        }
+        val mixed = ReceiptParser.parse("VINO ROSSO 3,00\n3,00 3,00\n1,00 1,00\n2,00 2,00\nPANE 1,00\nTOTALE 7,00")
+        assertEquals("VINO ROSSO", mixed.items.first().description)
+    }
+
+    @Test
+    fun `a date that looks like an amount is not a row`() {
+        val receipt = faded("kg €/kg", "3,83\n02.11.26 13.18", "1,13", "1,20", "1,50")
+
+        assertEquals(3, receipt.items.size)
+        assertEquals(euro("3,83"), receipt.total)
+    }
 }
