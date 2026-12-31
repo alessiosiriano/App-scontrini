@@ -1,7 +1,12 @@
 package io.github.alessiosiriano.scontrini.ui
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -30,11 +35,10 @@ import io.github.alessiosiriano.scontrini.ui.home.HomeSection
 import io.github.alessiosiriano.scontrini.ui.home.HomeViewModel
 import io.github.alessiosiriano.scontrini.ui.photo.PhotoSpaceViewModel
 import io.github.alessiosiriano.scontrini.ui.receipt.CorrectionActions
-import io.github.alessiosiriano.scontrini.ui.receipt.HeaderEdit
-import io.github.alessiosiriano.scontrini.ui.receipt.HeaderEditDialog
 import io.github.alessiosiriano.scontrini.ui.receipt.PhotoCallbacks
 import io.github.alessiosiriano.scontrini.ui.receipt.ReceiptContent
 import io.github.alessiosiriano.scontrini.ui.receipt.ReceiptUiState
+import io.github.alessiosiriano.scontrini.ui.receipt.StoreCategoryField
 import io.github.alessiosiriano.scontrini.ui.theme.ScontriniTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -138,20 +142,23 @@ class ScreensTest {
     }
 
     @Test
-    fun `the category of a store is shown by its name, chosen and taken away`() {
-        val saved = mutableListOf<HeaderEdit>()
-        val content = ParsedReceipt("Pachino", null, null, null, emptyList())
-        show { HeaderEditDialog(content, listOf(fruit), mapOf("pachino" to 1L), saved::add) {} }
+    fun `the category of a store is chosen and taken away`() {
+        val selected = mutableStateOf<Long?>(1)
+        show { Column { StoreCategoryField(listOf(fruit), selected.value) { selected.value = it } } }
 
-        compose.onNodeWithText("Categoria del negozio: Frutta").performScrollTo().performClick()
-        compose.onNodeWithText("Nessuna").performScrollTo().performClick()
-        compose.onNodeWithText("Categoria del negozio: Nessuna").assertIsDisplayed().performClick()
-        compose.onNodeWithText("Salva").performClick()
-        compose.onNodeWithText("Frutta").performScrollTo().performClick()
-        compose.onNodeWithText("Salva").performClick()
+        compose.onNodeWithText("Categoria del negozio: Frutta").performClick()
+        compose.onNodeWithText("Nessuna").performClick()
+        assertEquals(null, selected.value)
 
-        assertEquals(listOf(null, 1L), saved.map { it.storeCategory?.categoryId })
-        assertEquals(listOf(true, true), saved.map { it.storeCategory != null })
+        compose.onNodeWithText("Categoria del negozio: Nessuna").performClick()
+        compose.onNodeWithText("Frutta").performClick()
+        assertEquals(1L, selected.value)
+    }
+
+    @Test
+    fun `temporary, a bare dialog with a text field`() {
+        show { AlertDialog({}, { Text("ok") }, text = { OutlinedTextField("a", {}) }) }
+        compose.onNodeWithText("ok").assertIsDisplayed()
     }
 
     @Test

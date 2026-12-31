@@ -239,7 +239,7 @@ fun HeaderEditDialog(
 
 /** The category of a whole store, "Nessuna" for most of them. */
 @Composable
-private fun StoreCategoryField(
+internal fun StoreCategoryField(
     categories: List<Category>,
     selectedId: Long?,
     onSelect: (Long?) -> Unit,

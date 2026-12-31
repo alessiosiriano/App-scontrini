@@ -27,8 +27,10 @@ internal object ShopTitle {
     /** First words of lines that name no shop: addresses, legal wording, greetings. */
     private val OTHER_LINES =
         setOf("VIA", "VIALE", "PIAZZA", "PIAZZALE", "CORSO", "LARGO", "DOCUMENTO", "SCONTRINO", "TELEFONO", "TEL") +
-            setOf("PARTITA", "BENVENUTI", "BENVENUTO", "GRAZIE", "EURO", "CASSA", "OPERATORE") +
-            setOf("COMMERCIALE", "VENDITA", "PRESTAZIONE", "IVA", "FISCALE")
+            setOf("PARTITA", "BENVENUTI", "BENVENUTO", "GRAZIE", "EURO", "CASSA", "OPERATORE") + setOf("IVA", "FISCALE")
+
+    /** "DOCUMENTO COMMERCIALE di vendita o prestazione", printed by every shop: one mistake is tolerated. */
+    private val LEGAL = listOf("DOCUMENTO", "COMMERCIALE", "VENDITA", "PRESTAZIONE")
 
     /** What many shops call themselves: alone it names none of them. */
     private val TRADES =
@@ -41,12 +43,20 @@ internal object ShopTitle {
         header
             .take(LINES)
             .filterNot { line ->
-                line.count(Char::isDigit) >= MANY_DIGITS || OcrText.words(line).any { it in OTHER_LINES }
+                line.count(Char::isDigit) >= MANY_DIGITS || OcrText.words(line).any(::isOtherLine)
             }.mapNotNull(::keyOf)
+
+    private fun isOtherLine(word: String): Boolean = word in OTHER_LINES || LEGAL.any { OcrText.looksLike(word, it) }
 
     /** The letters of [name], or null when they do not tell one shop from another. */
     fun keyOf(name: String): String? =
-        name.uppercase().filter(Char::isLetter).takeIf { it.length >= MIN_LETTERS && it !in TRADES }
+        name
+            .split(NOT_ALPHANUMERIC)
+            .filter { word -> word.any(Char::isLetter) }
+            .joinToString("") { OcrText.words(it).joinToString("") }
+            .takeIf { it.length >= MIN_LETTERS && it !in TRADES }
+
+    private val NOT_ALPHANUMERIC = Regex("""[^\p{L}\d]+""")
 
     fun isClose(
         a: String,
@@ -130,10 +140,7 @@ data class StoreDirectory(
             examples
                 .flatMap { example ->
                     val typed = example.typed?.takeIf { example.header.vatNumber == null } ?: return@flatMap emptyList()
-                    listOfNotNull(example.header.titles.firstOrNull(), ShopTitle.keyOf(typed)).distinct().map {
-                        it to
-                            typed
-                    }
+                    setOfNotNull(example.header.titles.firstOrNull(), ShopTitle.keyOf(typed)).map { it to typed }
                 }.groupBy({ it.first }, { it.second })
                 .mapNotNull { (title, typed) -> mostFrequent(typed)?.let { title to it } }
                 .toMap()

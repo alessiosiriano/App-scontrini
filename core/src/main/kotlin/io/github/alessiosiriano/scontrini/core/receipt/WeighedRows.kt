@@ -48,16 +48,8 @@ internal object WeighedRows {
         val titles = lines.indexOfFirst(TITLES::matches)
         val whole = lines.indices.filter { ScaleRow.whole(lines[it]) != null }
         // The VAT table below the total has rows of bare numbers too.
-        val footer =
-            lines.indexOfFirst { isTot(it) || LineKind.isFooterStart(it) }.let {
-                if (it <
-                    0
-                ) {
-                    lines.size
-                } else {
-                    it
-                }
-            }
+        val totals = lines.indices.filter { isTot(lines[it]) || LineKind.isFooterStart(lines[it]) }
+        val footer = totals.firstOrNull() ?: lines.size
         val bare = lines.indices.filter { ScaleRow.of(lines[it])?.hasUnitPrice == true }
         val onlyBare by lazy {
             bare.count { it < footer } >= MIN_BARE_ROWS &&

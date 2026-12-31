@@ -93,6 +93,8 @@ class StoreDirectoryTest {
 
         assertEquals("Pachino", stores.storeOf(header("PACHINO 3", "VIA DEGLI ESEMPI 1")))
         assertEquals("Pachino", stores.storeOf(header("PACHLNO 3", "VIA DEGLI ESEMPI 1")))
+        assertEquals("Pachino", stores.storeOf(header("PACHIN0 3")))
+        assertEquals("Pachino", stores.storeOf(header("PACH1NO 3")))
         assertEquals("Pachino", stores.storeOf(header("* *", "PACHINO")))
         assertNull(stores.storeOf(header("ALTRO NEGOZIO", "VIA DEGLI ESEMPI 1", "00100 ROMA")))
         assertNull(StoreDirectory.of(listOf(StoreExample(header("PACHINO"), null))).storeOf(header("PACHINO")))
@@ -112,6 +114,12 @@ class StoreDirectoryTest {
         val stores = StoreDirectory.of(listOf(typedOn("Bar Sport", *taught)))
 
         taught.forEach { assertNull(stores.storeOf(header(it)), it) }
+        assertNull(
+            StoreDirectory
+                .of(
+                    listOf(typedOn("Bar Sport", "di vendit o prestazone")),
+                ).storeOf(header("di vendits o prestazlone")),
+        )
         assertEquals("Bar Sport", stores.storeOf(header("BAR SPORT", "di vendita o prestazione")))
     }
 
