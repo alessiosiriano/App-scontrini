@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import io.github.alessiosiriano.scontrini.core.category.DefaultCategory
 import io.github.alessiosiriano.scontrini.data.db.ProductRuleEntity
 import io.github.alessiosiriano.scontrini.data.db.ScontriniDatabase
+import io.github.alessiosiriano.scontrini.data.db.StoreCategoryEntity
 import io.github.alessiosiriano.scontrini.domain.category.CategoryStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -81,6 +82,7 @@ class RoomCategoryRepositoryTest {
             val meat = id("meat")
             database.categoryDao().insertRule(ProductRuleEntity(0, "ORATA", null, null, fish, 1))
 
+            database.categoryEditDao().setStoreCategory(StoreCategoryEntity("pescheria", fish))
             repository.delete(fish, moveTo = meat)
 
             assertEquals(DefaultCategory.entries.size - 1, names().size)
@@ -93,6 +95,8 @@ class RoomCategoryRepositoryTest {
                     .single()
                     .categoryId,
             )
+            val stores = database.categoryDao().observeStoreCategories().first()
+            assertEquals(listOf(StoreCategoryEntity("pescheria", meat)), stores)
             val defaults =
                 database
                     .categoryDao()

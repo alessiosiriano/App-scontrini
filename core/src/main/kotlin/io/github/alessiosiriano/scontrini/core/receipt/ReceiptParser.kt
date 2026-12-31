@@ -22,7 +22,7 @@ object ReceiptParser {
     /** Only what names the shop: much quicker than [parse], for looking at every saved receipt. */
     fun header(text: String): ReceiptHeader {
         val header = headerLines(text.lines().map { it.trim() }.filter { it.isNotEmpty() })
-        return ReceiptHeader(StoreFinder.find(header), VatNumber.find(header))
+        return ReceiptHeader(StoreFinder.find(header), VatNumber.find(header), ShopTitle.find(header))
     }
 
     /** The lines above the column titles or, when those could not be read, above the first price. */
@@ -47,16 +47,37 @@ object ReceiptParser {
         // The purchase date is printed in the footer or header; dates among the items are expiry dates.
         val (date, time) = DateFinder.find(footer + header + lines.subList(itemsStart, footerStart)) ?: (null to null)
         val section = ItemReader().read(lines.subList(itemsStart, footerStart))
+        val total = findTotal(footer, lines.subList(0, footerStart))
+        val vouchers = findVouchers(footer)
+        // Its word being unreadable, the total was read as a product.
+        val closing = if (total == null && vouchers.isEmpty()) section.closingAmount() else null
         return ParsedReceipt(
             store = StoreFinder.find(headerLines(lines)),
             date = date,
             time = time,
-            total = findTotal(footer, lines.subList(0, footerStart)),
-            items = section.items,
-            receiptDiscounts = section.receiptDiscounts + findVouchers(footer),
+            total = total ?: closing,
+            items = if (closing == null) section.items else section.items.dropLast(1),
+            receiptDiscounts = section.receiptDiscounts + vouchers,
             unreadableReceiptDiscounts = section.unreadableReceiptDiscounts,
         )
     }
+
+    /**
+     * The amount of the last item when it is what all the others add up to: that is the total. With only two others
+     * it could be a chance, so its text must not look like a name.
+     */
+    private fun ItemSection.closingAmount(): EuroAmount? {
+        val last = items.lastOrNull()?.takeIf { it.discounts.isEmpty() && it.quantity == null } ?: return null
+        val above = copy(items = items.dropLast(1))
+        val enough = above.items.size >= if (WORD.containsMatchIn(last.description)) MIN_ABOVE_NAME else MIN_ABOVE
+        val readable = unreadableReceiptDiscounts == 0 && items.all { it.price != null && it.unreadableDiscounts == 0 }
+        val sum = (above.items.mapNotNull { it.paid } + receiptDiscounts).sumOf { it.cents }
+        return last.price?.takeIf { enough && readable && it.cents == sum }
+    }
+
+    private val WORD = Regex("""\p{L}{4}""")
+    private const val MIN_ABOVE = 2
+    private const val MIN_ABOVE_NAME = 3
 
     /**
      * The amount next to TOTALE. When OCR misreads it ("19,60" for 19,68), the amount paid outvotes it, but only

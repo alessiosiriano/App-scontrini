@@ -954,3 +954,23 @@ comune tra le due foto contate due volte, nomi spezzati sempre nello stesso punt
 - **PET** tolto dalle parole di Animali: sugli scontrini è la bottiglia. Restano "PET FOOD", "PET SNACK", "PET CARE".
 - **Alternativa scartata:** riconoscere la colonna rotta dalle posizioni nella foto; il testo basta e vale anche per
   gli scontrini già letti.
+
+## 2026-12-31 Categoria del negozio e scontrini a peso illeggibili *(prodotto, Alessio; lettura: tecnica)*
+
+Segnalazione di Alessio: scontrino di una frutteria stampato con poco inchiostro. Pesi illeggibili, prezzi leggibili,
+totale contato come prodotto, nessuna riga in Frutta e verdura. Alessio ha scelto una categoria impostata da lui per
+negozio (scartate: dedotta dalla storia, perché servono più scontrini; solo lettura, perché non vale per altri negozi).
+
+- **Database versione 6.** Tabella `store_category` (nome del negozio in minuscolo, categoria). Eliminando una
+  categoria, i negozi passano a quella scelta per i suoi prodotti.
+- **Precedenza.** Correzioni, dizionario, abitudini, tabella dei prodotti e catalogo vincono sulla categoria del
+  negozio; questa vince sul classificatore, che propone qualcosa anche per lettere a caso. Le righe a peso senza nome
+  prendono la categoria del negozio; senza, restano in Frutta e verdura.
+- **Nome dalla prima riga.** Senza partita IVA, `StoreDirectory` ritrova un negozio dal nome scritto dall'utente o dalla
+  prima riga dello scontrino dove l'ha scritto, con una lettera sbagliata (due se il nome è lungo). Indirizzi e frasi
+  di rito non contano; una riga comune a negozi con nomi diversi non vale per nessuno. Come per la partita IVA, non si
+  salva niente: eliminando l'unico scontrino con il nome scritto a mano, il nome va riscritto.
+- **Righe a peso.** `WeighedRows` riconosce lo scontrino anche dai titoli "kg €/kg" o da almeno tre righe di soli numeri
+  senza nomi in mezzo. Quello che non si legge diventa "?" e non viene calcolato, anche quando si potrebbe.
+- **Totale senza parola.** È l'ultimo importo, se è la somma degli altri. Negli scontrini a peso basta che sia più
+  grande di ogni riga e senza prezzo al kg: così una riga letta male fa segnalare la differenza e non raddoppia la spesa.

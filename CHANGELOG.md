@@ -2,6 +2,20 @@
 
 Tutte le versioni installabili, dalla più recente. Ogni voce dice se la versione modifica il database.
 
+## Prossima versione (non ancora pubblicata)
+
+⚠ Modifica il database: aggiunge una tabella vuota e non tocca i dati salvati. Fai comunque un backup prima di
+aggiornare.
+
+- **Categoria del negozio**: in "Correggi negozio, data o totale" puoi dare una categoria a tutto il negozio, per
+  esempio Frutta e verdura a una frutteria. L'app la usa per i prodotti che non riconosce, in tutti gli scontrini di
+  quel negozio. Per i supermercati si lascia "Nessuna" e non cambia niente.
+- **Negozi senza partita IVA**: scritto una volta il nome, l'app lo ritrova dalla prima riga degli altri scontrini.
+- **Scontrini a peso stampati male**: se il peso non si legge, la riga resta con il suo prezzo e un "?" al posto di
+  quello che manca. Prima spariva o diventava un prodotto senza categoria.
+- **Il totale non è più un prodotto** quando la parola "Totale" è illeggibile ma l'importo è la somma delle righe.
+- Vale anche per gli scontrini già salvati, tranne quelli con le righe corrette a mano.
+
 ## v0.13.3 — 2026-12-29
 
 Non modifica il database.

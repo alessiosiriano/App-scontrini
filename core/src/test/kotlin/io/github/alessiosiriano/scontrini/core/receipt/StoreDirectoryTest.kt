@@ -79,4 +79,41 @@ class StoreDirectoryTest {
         assertNull(StoreDirectory.of(listOf(example(MISREAD, read = "Pewex"))).storeFor(SHOP))
         assertNull(StoreDirectory.of(listOf(example(OTHER_SHOP, read = "Lidl"))).storeFor(MISREAD))
     }
+
+    private fun header(vararg lines: String) = ReceiptParser.header(lines.joinToString("\n"))
+
+    private fun typedOn(
+        name: String,
+        vararg lines: String,
+    ) = StoreExample(header(*lines), name)
+
+    @Test
+    fun `a shop with no VAT number is found by the name at the top once typed`() {
+        val stores = StoreDirectory.of(listOf(typedOn("Pachino", "PACHINO 3", "VIA DEGLI ESEMPI 1", "kg €/kg")))
+
+        assertEquals("Pachino", stores.storeOf(header("PACHINO 3", "VIA DEGLI ESEMPI 1")))
+        assertEquals("Pachino", stores.storeOf(header("PACHLNO 3", "VIA DEGLI ESEMPI 1")))
+        assertEquals("Pachino", stores.storeOf(header("* *", "PACHINO")))
+        assertNull(stores.storeOf(header("ALTRO NEGOZIO", "VIA DEGLI ESEMPI 1", "00100 ROMA")))
+        assertNull(StoreDirectory.of(listOf(StoreExample(header("PACHINO"), null))).storeOf(header("PACHINO")))
+    }
+
+    @Test
+    fun `the name typed on a receipt whose top cannot be read finds the others, its address does not`() {
+        val stores = StoreDirectory.of(listOf(typedOn("Pachino", "VIA DEGLI ESEMPI 1", "00100 ROMA")))
+
+        assertEquals("Pachino", stores.storeOf(header("PACHINO 3")))
+        assertNull(stores.storeOf(header("VIA DEGLI ESEMPI 1", "00100 ROMA")))
+    }
+
+    @Test
+    fun `a line printed by shops with different names names none, and the VAT number comes first`() {
+        val stores =
+            StoreDirectory.of(
+                listOf(typedOn("Da Mario", "ORTOFRUTTA"), typedOn("Da Luigi", "ORTOFRUTTA", "P.IVA $SHOP")),
+            )
+
+        assertNull(stores.storeOf(header("ORTOFRUTTA")))
+        assertEquals("Da Luigi", stores.storeOf(header("ORTOFRUTTA", "P.IVA $SHOP")))
+    }
 }

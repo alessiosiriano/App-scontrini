@@ -33,7 +33,7 @@ internal fun ReceiptEntity.toReceipt(
     val sorted = items.sortedBy { it.position }
     val content =
         base.copy(
-            store = storeOverride ?: base.store ?: stores.storeFor(shopHeader(pieces)?.vatNumber),
+            store = storeOverride ?: base.store ?: stores.storeOf(shopHeader(pieces)),
             date = dateOverride?.toDateOrNull() ?: base.date,
             total = totalOverrideCents?.let(::EuroAmount) ?: base.total,
             items = if (itemsEdited) sorted.map { it.toParsedItem() } else base.items,

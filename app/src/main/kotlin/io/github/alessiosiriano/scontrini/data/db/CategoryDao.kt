@@ -18,6 +18,9 @@ interface CategoryDao {
     @Query("SELECT * FROM product_rule")
     fun observeRules(): Flow<List<ProductRuleEntity>>
 
+    @Query("SELECT * FROM store_category")
+    fun observeStoreCategories(): Flow<List<StoreCategoryEntity>>
+
     /** The correction for a product at a store (or at an unknown store when [store] is null). */
     @Query(
         "SELECT * FROM product_rule WHERE product_key = :key AND " +

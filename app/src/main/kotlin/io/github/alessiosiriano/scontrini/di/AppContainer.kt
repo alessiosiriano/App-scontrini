@@ -6,6 +6,7 @@ import io.github.alessiosiriano.scontrini.data.backup.AndroidBackupRepository
 import io.github.alessiosiriano.scontrini.data.backup.PendingRestoreFiles
 import io.github.alessiosiriano.scontrini.data.category.RoomCategoryRepository
 import io.github.alessiosiriano.scontrini.data.category.RoomCorrectionRuleRepository
+import io.github.alessiosiriano.scontrini.data.category.RoomStoreCategoryRepository
 import io.github.alessiosiriano.scontrini.data.db.ScontriniDatabase
 import io.github.alessiosiriano.scontrini.data.db.nameRes
 import io.github.alessiosiriano.scontrini.data.guide.PreferencesGuideState
@@ -19,6 +20,7 @@ import io.github.alessiosiriano.scontrini.data.receipt.RoomReceiptRepository
 import io.github.alessiosiriano.scontrini.domain.backup.BackupRepository
 import io.github.alessiosiriano.scontrini.domain.category.CategoryRepository
 import io.github.alessiosiriano.scontrini.domain.category.CorrectionRuleRepository
+import io.github.alessiosiriano.scontrini.domain.category.StoreCategoryRepository
 import io.github.alessiosiriano.scontrini.domain.guide.GuideState
 import io.github.alessiosiriano.scontrini.domain.ocr.ReceiptTextRecognizer
 import io.github.alessiosiriano.scontrini.domain.photo.PhotoGallery
@@ -108,6 +110,10 @@ class AppContainer(
             inTransaction = { block -> database.withTransaction { block() } },
             defaultName = { category -> appContext.getString(category.nameRes()) },
         )
+    }
+
+    val storeCategoryRepository: StoreCategoryRepository by lazy {
+        RoomStoreCategoryRepository(database.categoryDao(), database.categoryEditDao())
     }
 
     val correctionRepository: CorrectionRepository by lazy {

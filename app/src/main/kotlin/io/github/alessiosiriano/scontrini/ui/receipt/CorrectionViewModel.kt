@@ -7,6 +7,7 @@ import io.github.alessiosiriano.scontrini.core.receipt.ParsedItem
 import io.github.alessiosiriano.scontrini.core.receipt.Quantity
 import io.github.alessiosiriano.scontrini.domain.category.Category
 import io.github.alessiosiriano.scontrini.domain.category.CategoryRepository
+import io.github.alessiosiriano.scontrini.domain.category.StoreCategoryRepository
 import io.github.alessiosiriano.scontrini.domain.receipt.CategorySource
 import io.github.alessiosiriano.scontrini.domain.receipt.CorrectionRepository
 import io.github.alessiosiriano.scontrini.domain.receipt.ItemEdit
@@ -31,9 +32,14 @@ class CorrectionViewModel(
     private val id: Long,
     private val corrections: CorrectionRepository,
     categories: CategoryRepository,
+    private val storeCategoryRepository: StoreCategoryRepository,
 ) : ViewModel() {
     val categories: StateFlow<List<Category>> =
         categories.observeCategories().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    /** The category of each whole store, by the core `storeKey`. */
+    val storeCategories: StateFlow<Map<String, Long>> =
+        storeCategoryRepository.observe().stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
 
     private val _saveFailed = MutableStateFlow(false)
 
@@ -55,11 +61,13 @@ class CorrectionViewModel(
 
     fun deleteItem(position: Int) = write { corrections.deleteItem(id, position) }
 
-    fun saveHeader(
-        store: String?,
-        date: LocalDate?,
-        total: EuroAmount?,
-    ) = write { corrections.saveHeader(id, store, date, total) }
+    fun saveHeader(edit: HeaderEdit) =
+        write {
+            corrections.saveHeader(id, edit.store, edit.date, edit.total)
+            if (edit.store != null && edit.storeCategory != null) {
+                storeCategoryRepository.set(edit.store, edit.storeCategory.categoryId)
+            }
+        }
 
     fun setChecked(checked: Boolean) = write { corrections.setChecked(id, checked) }
 
@@ -116,6 +124,20 @@ internal fun ItemDraft.correctionOf(line: ReceiptLine?): Pair<ItemEdit, LearnedC
     val learn = LearnedCorrection(name = newName?.takeIf { line != null }, categoryId = newCategory)
     return edit to learn.takeIf { it.name != null || it.categoryId != null }
 }
+
+/** What the user typed in the form with store, date and total; null fields go back to what was read. */
+data class HeaderEdit(
+    val store: String?,
+    val date: LocalDate?,
+    val total: EuroAmount?,
+    /** Set when the user chose a category for the whole store, or took it away. */
+    val storeCategory: StoreCategoryEdit? = null,
+)
+
+/** The new category of a store; null for none. */
+data class StoreCategoryEdit(
+    val categoryId: Long?,
+)
 
 /** What the user typed in the item form, already checked by the form. */
 data class ItemDraft(

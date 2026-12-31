@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import io.github.alessiosiriano.scontrini.core.EuroAmount
 import io.github.alessiosiriano.scontrini.core.receipt.ParsedItem
 import io.github.alessiosiriano.scontrini.core.receipt.SumCheck
+import io.github.alessiosiriano.scontrini.data.category.RoomStoreCategoryRepository
 import io.github.alessiosiriano.scontrini.data.db.ReceiptEntity
 import io.github.alessiosiriano.scontrini.data.db.ReceiptPieceEntity
 import io.github.alessiosiriano.scontrini.data.db.ScontriniDatabase
@@ -323,6 +324,35 @@ class RoomCorrectionRepositoryTest {
 
             assertEquals("Pewex", details(other).content.store)
             assertEquals(LocalDate.of(2026, 12, 20), details(other).content.date)
+        }
+
+    private val greengrocer = "PACHINO 3\nVIA DEGLI ESEMPI 1\nkg €/kg\n1,200 1,00 1,20\n0,450 2,50 1,13\nTot 2,33"
+    private val fadedGreengrocer = "PACHINO 3\nVIA DEGLI ESEMPI 1\nxq\nl:J 1,20\n. J 1,13\nl,: 1,50\nA. T.r 3,83"
+
+    @Test
+    fun `a category given to a store is for what is not recognised on all its receipts`() =
+        runBlocking {
+            val stores = RoomStoreCategoryRepository(database.categoryDao(), database.categoryEditDao())
+            val good = save(greengrocer)
+            val faded = save(fadedGreengrocer)
+            val elsewhere = save(fadedGreengrocer.replace("PACHINO", "MERCATO"))
+            val meat = categoryId("meat")
+            assertEquals(listOf(null, null, null), details(faded).lines.map { it.category })
+
+            corrections.saveHeader(good, "Pachino", null, null)
+            stores.set(" PACHINO ", meat)
+
+            assertEquals("Pachino", details(faded).content.store)
+            assertEquals(SumCheck.Matches, details(faded).sumCheck)
+            assertEquals(listOf(meat, meat, meat), details(faded).lines.map { it.category?.id })
+            // Also instead of the fruit and vegetables that scale rows get without one.
+            assertEquals(listOf(meat, meat), details(good).lines.map { it.category?.id })
+            assertEquals(listOf(null, null, null), details(elsewhere).lines.map { it.category })
+
+            stores.set("Pachino", null)
+
+            assertEquals(emptyMap(), stores.observe().first())
+            assertEquals(listOf(null, null, null), details(faded).lines.map { it.category })
         }
 
     @Test

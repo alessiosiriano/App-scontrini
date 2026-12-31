@@ -35,6 +35,19 @@ private const val VERSION_2 = 2
 private const val VERSION_3 = 3
 private const val VERSION_4 = 4
 private const val VERSION_5 = 5
+private const val VERSION_6 = 6
+
+/** Version 5 to 6 (v0.14.0): the category chosen for a whole store. Only a new, empty table. */
+object Migration5To6 : Migration(VERSION_5, VERSION_6) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `store_category` (`store_key` TEXT NOT NULL, " +
+                "`category_id` INTEGER NOT NULL, PRIMARY KEY(`store_key`), " +
+                "FOREIGN KEY(`category_id`) REFERENCES `category`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        )
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_store_category_category_id` ON `store_category` (`category_id`)")
+    }
+}
 
 /**
  * Version 4 to 5 (v0.13.0): the emoji and the colour of each category. Only adds columns; the starting categories get

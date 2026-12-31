@@ -201,6 +201,9 @@
     <string name="edit_header_action">Correggi negozio, data o totale</string>
     <string name="edit_header_title">Negozio, data e totale</string>
     <string name="edit_header_store">Negozio</string>
+    <string name="edit_header_store_category">Categoria del negozio: %1$s</string>
+    <string name="edit_header_store_category_hint">Solo per i negozi che vendono un tipo di prodotto, come una frutteria. L\'app la usa per i prodotti che non riconosce, in tutti gli scontrini di questo negozio.</string>
+    <string name="edit_category_none">Nessuna</string>
     <string name="edit_header_date">Data (gg/mm/aaaa)</string>
     <string name="edit_header_total">Totale (€)</string>
     <string name="edit_header_hint">Lascia un campo vuoto per usare quello trovato dall\'app.</string>

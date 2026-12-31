@@ -30,6 +30,8 @@ import io.github.alessiosiriano.scontrini.ui.home.HomeSection
 import io.github.alessiosiriano.scontrini.ui.home.HomeViewModel
 import io.github.alessiosiriano.scontrini.ui.photo.PhotoSpaceViewModel
 import io.github.alessiosiriano.scontrini.ui.receipt.CorrectionActions
+import io.github.alessiosiriano.scontrini.ui.receipt.HeaderEdit
+import io.github.alessiosiriano.scontrini.ui.receipt.HeaderEditDialog
 import io.github.alessiosiriano.scontrini.ui.receipt.PhotoCallbacks
 import io.github.alessiosiriano.scontrini.ui.receipt.ReceiptContent
 import io.github.alessiosiriano.scontrini.ui.receipt.ReceiptUiState
@@ -133,6 +135,23 @@ class ScreensTest {
         compose.waitForIdle()
 
         assertEquals(1, removed)
+    }
+
+    @Test
+    fun `the category of a store is shown by its name, chosen and taken away`() {
+        val saved = mutableListOf<HeaderEdit>()
+        val content = ParsedReceipt("Pachino", null, null, null, emptyList())
+        show { HeaderEditDialog(content, listOf(fruit), mapOf("pachino" to 1L), saved::add) {} }
+
+        compose.onNodeWithText("Categoria del negozio: Frutta").performScrollTo().performClick()
+        compose.onNodeWithText("Nessuna").performScrollTo().performClick()
+        compose.onNodeWithText("Categoria del negozio: Nessuna").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Salva").performClick()
+        compose.onNodeWithText("Frutta").performScrollTo().performClick()
+        compose.onNodeWithText("Salva").performClick()
+
+        assertEquals(listOf(null, 1L), saved.map { it.storeCategory?.categoryId })
+        assertEquals(listOf(true, true), saved.map { it.storeCategory != null })
     }
 
     @Test
