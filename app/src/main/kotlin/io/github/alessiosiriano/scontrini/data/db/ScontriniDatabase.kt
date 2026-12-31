@@ -21,6 +21,7 @@ import java.io.File
         CategoryDefaultEntity::class,
         ProductRuleEntity::class,
         ReceiptPieceEntity::class,
+        StoreCategoryEntity::class,
     ],
     version = ScontriniDatabase.VERSION,
     exportSchema = true,
@@ -37,7 +38,7 @@ abstract class ScontriniDatabase : RoomDatabase() {
     abstract fun categoryEditDao(): CategoryEditDao
 
     companion object {
-        const val VERSION = 5
+        const val VERSION = 6
         private const val FILE_NAME = "scontrini.db"
 
         /**
@@ -81,7 +82,7 @@ abstract class ScontriniDatabase : RoomDatabase() {
         ): Builder<ScontriniDatabase> =
             Room
                 .databaseBuilder(context, ScontriniDatabase::class.java, fileName)
-                .addMigrations(Migration1To2(categoryName), Migration2To3, Migration3To4, Migration4To5)
+                .addMigrations(Migration1To2(categoryName), Migration2To3, Migration3To4, Migration4To5, Migration5To6)
                 .addCallback(
                     object : Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {

@@ -3,8 +3,10 @@ package io.github.alessiosiriano.scontrini.data.db
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Upsert
 
 /** Changes to the list of categories. Callers run related writes in one transaction. */
+@Suppress("TooManyFunctions") // One small query for each step of a change.
 @Dao
 interface CategoryEditDao {
     @Query("SELECT * FROM category ORDER BY position, id")
@@ -45,6 +47,18 @@ interface CategoryEditDao {
         from: Long,
         to: Long,
     )
+
+    @Query("UPDATE store_category SET category_id = :to WHERE category_id = :from")
+    suspend fun moveStores(
+        from: Long,
+        to: Long,
+    )
+
+    @Upsert
+    suspend fun setStoreCategory(choice: StoreCategoryEntity)
+
+    @Query("DELETE FROM store_category WHERE store_key = :storeKey")
+    suspend fun clearStoreCategory(storeKey: String)
 
     @Query("SELECT * FROM category_default")
     suspend fun defaults(): List<CategoryDefaultEntity>

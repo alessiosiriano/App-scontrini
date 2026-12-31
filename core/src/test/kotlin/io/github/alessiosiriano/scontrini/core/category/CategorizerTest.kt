@@ -314,4 +314,32 @@ class CategorizerTest {
         assertEquals("MOZZ.FDL", categorizer.classify("MOZZ.FDL", null).suggestedName)
         assertEquals("MOZZ FDL", categorizer.classify("MOZZ FDL", null).suggestedName)
     }
+
+    @Test
+    fun `the category of the store is for what is not recognised`() {
+        val rules = listOf(ProductRule(ProductKey.of("ZXCVB"), "Pachino", null, 5, 1))
+        val categorizer = Categorizer(rules)
+        val store = CategoryChoice.OfStore(9)
+
+        fun at(text: String) = categorizer.classify(text, "Pachino", storeCategoryId = 9).category
+        listOf("QWRTP", "l:J", "2,50", "1,130 kg × 1,00 €/kg", "? kg × 2,50 €/kg").forEach {
+            assertEquals(store, at(it), it)
+        }
+        // Corrections and known products come first; without a store category nothing changes.
+        assertEquals(CategoryChoice.Learned(5), at("ZXCVB"))
+        assertEquals(CategoryChoice.Suggested(DefaultCategory.BREAD_PASTA_RICE), at("PANE"))
+        assertEquals(CategoryChoice.Unassigned, categorizer.classify("QWRTP", "Pachino").category)
+    }
+
+    @Test
+    fun `the category of the store wins over the classifier, not over the catalog`() {
+        fun at(source: CategorySource) =
+            Categorizer(
+                emptyList(),
+                recognize = { Recognition(null, null, DefaultCategory.PETS, source, null, null) },
+            ).classify("QWRTP", "Pachino", storeCategoryId = 9).category
+
+        assertEquals(CategoryChoice.OfStore(9), at(CategorySource.CLASSIFIER))
+        assertEquals(CategoryChoice.Suggested(DefaultCategory.PETS), at(CategorySource.CATALOG_SURE))
+    }
 }

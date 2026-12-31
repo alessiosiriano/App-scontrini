@@ -79,4 +79,77 @@ class StoreDirectoryTest {
         assertNull(StoreDirectory.of(listOf(example(MISREAD, read = "Pewex"))).storeFor(SHOP))
         assertNull(StoreDirectory.of(listOf(example(OTHER_SHOP, read = "Lidl"))).storeFor(MISREAD))
     }
+
+    private fun header(vararg lines: String) = ReceiptParser.header(lines.joinToString("\n"))
+
+    private fun typedOn(
+        name: String,
+        vararg lines: String,
+    ) = StoreExample(header(*lines), name)
+
+    @Test
+    fun `a shop with no VAT number is found by the name at the top once typed`() {
+        val stores = StoreDirectory.of(listOf(typedOn("Pachino", "PACHINO 3", "VIA DEGLI ESEMPI 1", "kg €/kg")))
+
+        assertEquals("Pachino", stores.storeOf(header("PACHINO 3", "VIA DEGLI ESEMPI 1")))
+        assertEquals("Pachino", stores.storeOf(header("PACHLNO 3", "VIA DEGLI ESEMPI 1")))
+        assertEquals("Pachino", stores.storeOf(header("PACHIN0 3")))
+        assertEquals("Pachino", stores.storeOf(header("PACH1NO 3")))
+        assertEquals("Pachino", stores.storeOf(header("* *", "PACHINO")))
+        assertNull(stores.storeOf(header("ALTRO NEGOZIO", "VIA DEGLI ESEMPI 1", "00100 ROMA")))
+        assertNull(StoreDirectory.of(listOf(StoreExample(header("PACHINO"), null))).storeOf(header("PACHINO")))
+    }
+
+    @Test
+    fun `the name typed on a receipt whose top cannot be read finds the others, its address does not`() {
+        val stores = StoreDirectory.of(listOf(typedOn("Pachino", "VIA DEGLI ESEMPI 1", "00100 ROMA")))
+
+        assertEquals("Pachino", stores.storeOf(header("PACHINO 3")))
+        assertNull(stores.storeOf(header("VIA DEGLI ESEMPI 1", "00100 ROMA")))
+    }
+
+    @Test
+    fun `legal wording, numbers and trades are nobody's name`() {
+        val taught = arrayOf("BAR", "FARMACIA", "TEL 06 1234567", "di vendita o prestazione")
+        val stores = StoreDirectory.of(listOf(typedOn("Bar Sport", *taught)))
+
+        taught.forEach { assertNull(stores.storeOf(header(it)), it) }
+        assertNull(
+            StoreDirectory
+                .of(
+                    listOf(typedOn("Bar Sport", "di vendit o prestazone")),
+                ).storeOf(header("di vendits o prestazlone")),
+        )
+        assertEquals("Bar Sport", stores.storeOf(header("BAR SPORT", "di vendita o prestazione")))
+    }
+
+    @Test
+    fun `short names must be read exactly`() {
+        val stores = StoreDirectory.of(listOf(typedOn("Mario", "MARIO")))
+
+        assertEquals("Mario", stores.storeOf(header("MARIO")))
+        assertNull(stores.storeOf(header("MARIA")))
+    }
+
+    @Test
+    fun `with a VAT number the name at the top does not count`() {
+        val stores =
+            StoreDirectory.of(
+                listOf(typedOn("Da Rossi", "BOTTEGA ANTICA"), typedOn("Da Verdi", "CASA DEL PANE", "P.IVA $SHOP")),
+            )
+
+        assertEquals("Da Rossi", stores.storeOf(header("BOTTEGA ANTICA")))
+        assertNull(stores.storeOf(header("BOTTEGA ANTICA", "P.IVA $OTHER_SHOP")))
+        assertEquals("Da Verdi", stores.storeOf(header("CASA DEL PANE", "P.IVA $SHOP")))
+        assertNull(stores.storeOf(header("CASA DEL PANE")))
+    }
+
+    @Test
+    fun `of two names typed for the same line the most frequent wins, then the newest`() {
+        val newest = typedOn("Frutteria Pachino", "PACHINO 3")
+        val older = typedOn("Pachino", "PACHINO 3")
+
+        assertEquals("Frutteria Pachino", StoreDirectory.of(listOf(newest, older)).storeOf(header("PACHINO 3")))
+        assertEquals("Pachino", StoreDirectory.of(listOf(newest, older, older)).storeOf(header("PACHINO 3")))
+    }
 }

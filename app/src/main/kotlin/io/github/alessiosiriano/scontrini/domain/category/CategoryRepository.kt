@@ -27,8 +27,8 @@ interface CategoryRepository {
     )
 
     /**
-     * Deletes a category and moves to [moveTo] everything in it: products corrected by hand, learned corrections and
-     * the dictionary's guesses, so that no product is left without a category.
+     * Deletes a category and moves to [moveTo] everything in it: products corrected by hand, learned corrections, the
+     * dictionary's guesses and the categories of whole stores, so that no product is left without a category.
      */
     suspend fun delete(
         id: Long,

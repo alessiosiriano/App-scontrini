@@ -54,6 +54,7 @@ fun ReceiptScreen(
     LaunchedEffect(deleted) { if (deleted) onBack() }
     val notice by viewModel.notice.collectAsStateWithLifecycle()
     val categories by correction.categories.collectAsStateWithLifecycle()
+    val storeCategories by correction.storeCategories.collectAsStateWithLifecycle()
     val saveFailed by correction.saveFailed.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val noticeText = notice?.let { stringResource(it.messageRes()) }
@@ -99,6 +100,7 @@ fun ReceiptScreen(
         editing = editing,
         details = details,
         categories = categories,
+        storeCategories = storeCategories,
         correction = correction,
         onReread = viewModel::reread,
         onClose = { editing = NONE },
@@ -111,6 +113,7 @@ private fun CorrectionForms(
     editing: Int,
     details: ReceiptDetails?,
     categories: List<Category>,
+    storeCategories: Map<String, Long>,
     correction: CorrectionViewModel,
     onReread: () -> Unit,
     onClose: () -> Unit,
@@ -133,9 +136,11 @@ private fun CorrectionForms(
             details?.let {
                 HeaderEditDialog(
                     content = it.content,
-                    onSave = { store, date, total ->
+                    categories = categories,
+                    storeCategories = storeCategories,
+                    onSave = { edit ->
                         close()
-                        correction.saveHeader(store, date, total)
+                        correction.saveHeader(edit)
                     },
                     onDismiss = close,
                 )

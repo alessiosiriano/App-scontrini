@@ -310,6 +310,25 @@ class MigrationTest {
             assertEquals(DefaultCategory.entries.map { CategoryStyle.of(it) }, styles)
         }
 
+    @Test
+    fun `version 5 categories survive version 6, which adds an empty table of store categories`() =
+        runBlocking {
+            createVersion5 { db ->
+                db.execSQL("UPDATE category SET name = 'Macelleria', emoji = 'X', color = 7 WHERE id = 2")
+                db.insertVersion1(version1Receipts.first())
+            }
+
+            val database = openCurrent()
+
+            assertEquals(listOf(version1Receipts.first()), database.receiptDao().observeAll().first())
+            val rows = database.categoryDao().observeCategories().first()
+            assertEquals(DefaultCategory.entries.size, rows.size)
+            assertEquals(CategoryEntity(2, "Macelleria", 1, "X", 7), rows.first { it.id == 2L })
+            assertEquals(0, countRows(database, "store_category"))
+            database.categoryEditDao().setStoreCategory(StoreCategoryEntity("pachino", 2))
+            assertEquals(1, countRows(database, "store_category WHERE category_id = 2"))
+        }
+
     private fun countRows(
         database: ScontriniDatabase,
         from: String,
@@ -318,6 +337,16 @@ class MigrationTest {
             cursor.moveToFirst()
             cursor.getInt(0)
         }
+
+    /** Version 5 exactly as v0.13.0 to v0.13.3 left it: version 4 converted by the tested 4 to 5 migration. */
+    private fun createVersion5(fill: (SupportSQLiteDatabase) -> Unit) {
+        createVersion4 { db ->
+            Migration4To5.migrate(db)
+            db.execSQL("UPDATE room_master_table SET identity_hash = 'e126a2d56bd988480fef0ffc26eec9ce' WHERE id = 42")
+            db.version = 5
+            fill(db)
+        }
+    }
 
     /** Version 4 exactly as v0.6.0 to v0.12.0 left it: version 3 converted by the tested 3 to 4 migration. */
     private fun createVersion4(fill: (SupportSQLiteDatabase) -> Unit) {

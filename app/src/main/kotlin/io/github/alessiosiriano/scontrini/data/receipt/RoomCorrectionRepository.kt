@@ -122,7 +122,7 @@ class RoomCorrectionRepository(
     ): String? {
         val pieces = pieceDao.getPieces(receipt.id)
         return receipt.joinedText(pieces)?.let { ReceiptParser.parse(it).store }
-            ?: receipt.shopHeader(pieces)?.vatNumber?.let { stores.get().storeFor(it) }
+            ?: receipt.shopHeader(pieces)?.let { stores.get().storeOf(it) }
     }
 
     /** The stores learned from every receipt, read at most once for each correction and only if needed. */

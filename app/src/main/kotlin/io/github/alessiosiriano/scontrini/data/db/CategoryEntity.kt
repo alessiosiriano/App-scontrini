@@ -77,3 +77,25 @@ data class ProductRuleEntity(
     @ColumnInfo(name = "updated_at_epoch_ms")
     val updatedAtEpochMs: Long,
 )
+
+/** The category the user chose for a store that sells one kind of thing (schema version 6). */
+@Entity(
+    tableName = "store_category",
+    foreignKeys = [
+        ForeignKey(
+            entity = CategoryEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["category_id"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index("category_id")],
+)
+data class StoreCategoryEntity(
+    /** The store's name as the core `storeKey` writes it. */
+    @PrimaryKey
+    @ColumnInfo(name = "store_key")
+    val storeKey: String,
+    @ColumnInfo(name = "category_id")
+    val categoryId: Long,
+)

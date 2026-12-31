@@ -33,11 +33,11 @@ import io.github.alessiosiriano.scontrini.R
 import io.github.alessiosiriano.scontrini.core.EuroAmount
 import io.github.alessiosiriano.scontrini.core.receipt.ParsedReceipt
 import io.github.alessiosiriano.scontrini.core.receipt.Quantity
+import io.github.alessiosiriano.scontrini.core.receipt.storeKey
 import io.github.alessiosiriano.scontrini.domain.category.Category
 import io.github.alessiosiriano.scontrini.domain.receipt.ReceiptLine
 import io.github.alessiosiriano.scontrini.ui.category.CategoryTile
 import io.github.alessiosiriano.scontrini.ui.common.UserInput
-import java.time.LocalDate
 
 /**
  * Correction of one product (scelta E1), or a new product when [line] is null. Name and category are remembered for
@@ -172,16 +172,24 @@ private fun ItemFormFields(
     )
 }
 
-/** Store, date and total of the receipt. Leaving a field empty brings back what was read from the text. */
+/**
+ * Store, date and total of the receipt. Leaving a field empty brings back what was read from the text. The category
+ * belongs to the store named in the form, on all its receipts: [storeCategories] holds those already chosen.
+ */
 @Composable
 fun HeaderEditDialog(
     content: ParsedReceipt,
-    onSave: (store: String?, date: LocalDate?, total: EuroAmount?) -> Unit,
+    categories: List<Category>,
+    storeCategories: Map<String, Long>,
+    onSave: (HeaderEdit) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var store by rememberSaveable { mutableStateOf(content.store.orEmpty()) }
     var date by rememberSaveable { mutableStateOf(content.date?.let(UserInput::formatDate).orEmpty()) }
     var total by rememberSaveable { mutableStateOf(content.total?.toString().orEmpty()) }
+    var newCategory by rememberSaveable { mutableStateOf<Long?>(null) }
+    var categoryChanged by rememberSaveable { mutableStateOf(false) }
+    val savedCategory = categoryOfStore(store, content.store, storeCategories)
     val dateValue = if (date.isBlank()) null else UserInput.date(date)
     val totalValue = if (total.isBlank()) null else UserInput.amount(total)
     val dateError = date.isNotBlank() && dateValue == null
@@ -191,22 +199,22 @@ fun HeaderEditDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.edit_header_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = store,
-                    onValueChange = { store = it },
-                    label = { Text(stringResource(R.string.edit_header_store)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = date,
-                    onValueChange = { date = it },
-                    label = { Text(stringResource(R.string.edit_header_date)) },
-                    isError = dateError,
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                PlainField(store, { store = it }, R.string.edit_header_store)
+                if (store.isNotBlank()) {
+                    StoreCategoryField(
+                        categories = categories,
+                        selectedId = if (categoryChanged) newCategory else savedCategory,
+                        onSelect = {
+                            newCategory = it
+                            categoryChanged = true
+                        },
+                    )
+                }
+                PlainField(date, { date = it }, R.string.edit_header_date, dateError)
                 AmountField(total, { total = it }, R.string.edit_header_total, totalError)
                 Text(
                     text = stringResource(R.string.edit_header_hint),
@@ -218,10 +226,42 @@ fun HeaderEditDialog(
         confirmButton = {
             TextButton(
                 enabled = !dateError && !totalError,
-                onClick = { onSave(store.ifBlank { null }, dateValue, totalValue) },
+                onClick = {
+                    val chosen = if (categoryChanged) newCategory else savedCategory
+                    val category = StoreCategoryEdit(chosen).takeIf { chosen != storeCategories[storeKey(store)] }
+                    onSave(HeaderEdit(store.ifBlank { null }, dateValue, totalValue, category))
+                },
             ) { Text(stringResource(R.string.action_save)) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+    )
+}
+
+/** The category of a whole store, "Nessuna" for most of them. */
+@Composable
+internal fun StoreCategoryField(
+    categories: List<Category>,
+    selectedId: Long?,
+    onSelect: (Long?) -> Unit,
+) {
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    val select = { id: Long? ->
+        choosing = false
+        onSelect(id)
+    }
+    CategoryField(
+        categories = categories,
+        selectedId = selectedId,
+        choosing = choosing,
+        onToggle = { choosing = !choosing },
+        onSelect = select,
+        label = R.string.edit_header_store_category,
+        onSelectNone = { select(null) },
+    )
+    Text(
+        text = stringResource(R.string.edit_header_store_category_hint),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
@@ -247,39 +287,67 @@ internal fun CategoryField(
     choosing: Boolean,
     onToggle: () -> Unit,
     onSelect: (Long) -> Unit,
+    @StringRes label: Int = R.string.edit_item_category,
+    /** Offers "Nessuna" as the first choice. */
+    onSelectNone: (() -> Unit)? = null,
 ) {
     val selected = categories.firstOrNull { it.id == selectedId }
+    val none = if (onSelectNone == null) R.string.item_category_unassigned else R.string.edit_category_none
     OutlinedButton(onClick = onToggle, modifier = Modifier.fillMaxWidth()) {
         CategoryTile(selected?.style, size = 28.dp)
         Text(
-            stringResource(
-                R.string.edit_item_category,
-                selected?.name ?: stringResource(R.string.item_category_unassigned),
-            ),
+            stringResource(label, selected?.name ?: stringResource(none)),
             modifier = Modifier.padding(start = 8.dp),
         )
     }
     if (choosing) {
         Column {
+            onSelectNone?.let { ChoiceRow(selected == null, it) { Text(stringResource(none)) } }
             categories.forEach { category ->
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .selectable(
-                                selected = category.id == selectedId,
-                                role = Role.RadioButton,
-                                onClick = { onSelect(category.id) },
-                            ).padding(vertical = 4.dp),
-                ) {
-                    RadioButton(selected = category.id == selectedId, onClick = null)
-                    CategoryTile(category.style, modifier = Modifier.padding(start = 8.dp), size = 32.dp)
-                    Text(text = category.name, modifier = Modifier.padding(start = 8.dp))
+                ChoiceRow(category.id == selectedId, { onSelect(category.id) }) {
+                    CategoryTile(category.style, modifier = Modifier.padding(end = 8.dp), size = 32.dp)
+                    Text(category.name)
                 }
             }
         }
     }
+}
+
+/** One choice of a list, all of it tappable; [content] says what it is. */
+@Composable
+private fun ChoiceRow(
+    selected: Boolean,
+    onClick: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+                .padding(vertical = 4.dp),
+    ) {
+        RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(end = 8.dp))
+        content()
+    }
+}
+
+@Composable
+private fun PlainField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    @StringRes label: Int,
+    isError: Boolean = false,
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(stringResource(label)) },
+        isError = isError,
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 @Composable

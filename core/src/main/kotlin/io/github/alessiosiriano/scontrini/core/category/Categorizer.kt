@@ -16,6 +16,9 @@ import io.github.alessiosiriano.scontrini.core.receipt.WeighedRows
  * open product databases ([ProductWordTable]), and last what the catalog of those products and the classifier say
  * about the whole line ([recognize], see [LineRecognizer]; measured on the private yardstick, 2026-12-17). The
  * name found by the catalog or the word expander is offered as [Classification.suggestedName].
+ *
+ * A store that sells one kind of thing can have a category chosen by the user (scelta di Alessio, 2026-12-31): it is
+ * given to what stays unrecognised there, before the classifier's guess, and to scale rows with no name.
  */
 class Categorizer(
     rules: List<ProductRule>,
@@ -30,33 +33,44 @@ class Categorizer(
      * Receipts repeat the same products: each one is compared with every correction only once. With [recognize] the
      * printed text is part of the key, since the catalog reads dots and digits that [ProductKey] drops.
      */
-    private val cache = HashMap<Triple<ProductKey, String?, String?>, Classification>()
+    private val cache = HashMap<CacheKey, Classification>()
+
+    private data class CacheKey(
+        val key: ProductKey,
+        val store: String?,
+        val printed: String?,
+        val storeCategoryId: Long?,
+    )
 
     fun classify(
         description: String,
         store: String?,
+        /** The category the user chose for the whole store, if any. */
+        storeCategoryId: Long? = null,
     ): Classification {
         val key = ProductKey.of(description)
+        val ofStore = storeCategoryId?.let(CategoryChoice::OfStore)
         // Scale rows of a greengrocer (scelta di Alessio): fruit and vegetables, never a learned correction.
         if (WeighedRows.isRowName(description)) {
-            return Classification(key, null, CategoryChoice.Suggested(DefaultCategory.FRUIT_VEGETABLES))
+            return Classification(key, null, ofStore ?: CategoryChoice.Suggested(DefaultCategory.FRUIT_VEGETABLES))
         }
-        val cacheKey = Triple(key, store?.lowercase(), description.takeIf { recognize != null })
-        return synchronized(cache) { cache.getOrPut(cacheKey) { classifyKey(key, store, description) } }
+        val cacheKey = CacheKey(key, store?.lowercase(), description.takeIf { recognize != null }, storeCategoryId)
+        return synchronized(cache) { cache.getOrPut(cacheKey) { classifyKey(key, store, description, ofStore) } }
     }
 
     private fun classifyKey(
         key: ProductKey,
         store: String?,
         description: String,
+        ofStore: CategoryChoice.OfStore?,
     ): Classification {
         // A line with no letters ("-2,47") says nothing about the product: no correction can match it.
-        if (key.value.isEmpty()) return Classification(key, null, CategoryChoice.Unassigned)
+        if (key.value.isEmpty()) return Classification(key, null, ofStore ?: CategoryChoice.Unassigned)
         val candidates = candidatesFor(key, store)
         val name = candidates.firstNotNullOfOrNull { it.name }
         val learned = candidates.firstNotNullOfOrNull { it.categoryId }
         val recognition by lazy { recognize?.invoke(description) }
-        val category = learned?.let(CategoryChoice::Learned) ?: guessed(key, name) { recognition?.category }
+        val category = learned?.let(CategoryChoice::Learned) ?: guessed(key, name, ofStore) { recognition }
         // Every name found is offered, also when not sure (scelta di Alessio, 2026-12-17): the user corrects it.
         val suggested = if (name == null) recognition?.name else null
         return Classification(key, name, category, suggested)
@@ -65,13 +79,14 @@ class Categorizer(
     /**
      * A product never corrected: a product word of the dictionary ("BISCOTTI") wins; then the user's habits, when a
      * word always went to the same category at least twice; then a brand of the dictionary ("LAVAZZA"); then a habit
-     * seen once; then the words of real products from the open product databases; then the catalog and the
-     * classifier, when sure enough ([LineRecognizer]).
+     * seen once; then the words of real products from the open product databases; then the catalog; then the
+     * store's own category; then the classifier, when sure enough ([LineRecognizer]).
      */
     private fun guessed(
         key: ProductKey,
         name: String?,
-        recognized: () -> DefaultCategory?,
+        ofStore: CategoryChoice.OfStore?,
+        recognized: () -> Recognition?,
     ): CategoryChoice {
         // A corrected name is usually clearer than the receipt's abbreviation ("MOZZ.FDL").
         val words = name?.let(ProductKey::of)?.takeIf { it.value.isNotEmpty() } ?: key
@@ -96,11 +111,19 @@ class Categorizer(
             }
 
             else -> {
-                (openDatabaseGuess(words, key) ?: recognized())?.let(CategoryChoice::Suggested)
+                (openDatabaseGuess(words, key) ?: recognizedAt(ofStore, recognized))?.let(CategoryChoice::Suggested)
+                    ?: ofStore
                     ?: CategoryChoice.Unassigned
             }
         }
     }
+
+    /** The classifier says something also about letters read at random: a store with a category knows better. */
+    private fun recognizedAt(
+        ofStore: CategoryChoice.OfStore?,
+        recognized: () -> Recognition?,
+    ): DefaultCategory? =
+        recognized()?.takeIf { ofStore == null || it.categorySource != CategorySource.CLASSIFIER }?.category
 
     private fun openDatabaseGuess(
         words: ProductKey,
@@ -168,6 +191,11 @@ sealed interface CategoryChoice {
 
     /** Guessed from the words of products the user put in a category: shown like a dictionary suggestion. */
     data class FromHistory(
+        val categoryId: Long,
+    ) : CategoryChoice
+
+    /** What the user chose for everything unrecognised at this store. */
+    data class OfStore(
         val categoryId: Long,
     ) : CategoryChoice
 

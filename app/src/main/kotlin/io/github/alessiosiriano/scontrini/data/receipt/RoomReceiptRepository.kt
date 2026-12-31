@@ -44,9 +44,10 @@ class RoomReceiptRepository(
             categoryDao.observeCategories(),
             categoryDao.observeDefaults(),
             categoryDao.observeRules(),
+            categoryDao.observeStoreCategories(),
             ProductRecognition.ready,
-        ) { categories, defaults, rules, ready ->
-            CategoryContext(categories, defaults, rules, ShippedRecognizer::recognize.takeIf { ready })
+        ) { categories, defaults, rules, stores, ready ->
+            CategoryContext(categories, defaults, rules, ShippedRecognizer::recognize.takeIf { ready }, stores)
         }
 
     private val learnedStores: Flow<StoreDirectory> =

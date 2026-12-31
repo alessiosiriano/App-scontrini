@@ -104,6 +104,7 @@ class RoomCategoryRepository(
                 dao.moveItems(id, moveTo)
                 dao.moveRules(id, moveTo)
                 dao.moveDefaults(id, moveTo)
+                dao.moveStores(id, moveTo)
                 dao.delete(id)
             }
         }

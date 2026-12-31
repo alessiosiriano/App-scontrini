@@ -22,7 +22,7 @@ object ReceiptParser {
     /** Only what names the shop: much quicker than [parse], for looking at every saved receipt. */
     fun header(text: String): ReceiptHeader {
         val header = headerLines(text.lines().map { it.trim() }.filter { it.isNotEmpty() })
-        return ReceiptHeader(StoreFinder.find(header), VatNumber.find(header))
+        return ReceiptHeader(StoreFinder.find(header), VatNumber.find(header), ShopTitle.find(header))
     }
 
     /** The lines above the column titles or, when those could not be read, above the first price. */
@@ -47,13 +47,17 @@ object ReceiptParser {
         // The purchase date is printed in the footer or header; dates among the items are expiry dates.
         val (date, time) = DateFinder.find(footer + header + lines.subList(itemsStart, footerStart)) ?: (null to null)
         val section = ItemReader().read(lines.subList(itemsStart, footerStart))
+        val total = findTotal(footer, lines.subList(0, footerStart))
+        val vouchers = findVouchers(footer)
+        // Its word being unreadable, the total was read as a product.
+        val closing = if (total == null && vouchers.isEmpty()) ClosingAmount.find(section, footer) else null
         return ParsedReceipt(
             store = StoreFinder.find(headerLines(lines)),
             date = date,
             time = time,
-            total = findTotal(footer, lines.subList(0, footerStart)),
-            items = section.items,
-            receiptDiscounts = section.receiptDiscounts + findVouchers(footer),
+            total = total ?: closing,
+            items = if (closing == null) section.items else section.items.dropLast(1),
+            receiptDiscounts = section.receiptDiscounts + vouchers,
             unreadableReceiptDiscounts = section.unreadableReceiptDiscounts,
         )
     }
@@ -128,10 +132,11 @@ object ReceiptParser {
     }
 
     private val AMOUNT = Regex("""(?<![\d,.])-?\d{1,6}\s?[,.]\s?\d{2}(?![\d%])""")
-
-    private fun List<String>.witness(kind: (String) -> Boolean): EuroAmount? =
-        firstOrNull(kind)?.let { PricedLine.of(it).price }
 }
+
+/** The price on the first line of that [kind]. */
+internal fun List<String>.witness(kind: (String) -> Boolean): EuroAmount? =
+    firstOrNull(kind)?.let { PricedLine.of(it).price }
 
 /** Classifies receipt lines by their keywords, tolerating OCR mistakes. */
 internal object LineKind {

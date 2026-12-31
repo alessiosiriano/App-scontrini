@@ -38,6 +38,7 @@ data class UserData(
         when (choice) {
             is CategoryChoice.Learned -> byId[choice.categoryId]
             is CategoryChoice.FromHistory -> byId[choice.categoryId]
+            is CategoryChoice.OfStore -> byId[choice.categoryId]
             is CategoryChoice.Suggested -> defaults[choice.category]?.let(byId::get)
             CategoryChoice.Unassigned -> null
         }

@@ -227,6 +227,7 @@ private fun NavGraphBuilder.receiptDestination(
                     id,
                     container.correctionRepository,
                     container.categoryRepository,
+                    container.storeCategoryRepository,
                 )
             }
         ReceiptScreen(
