@@ -1,10 +1,7 @@
 package io.github.alessiosiriano.scontrini.ui
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
@@ -153,12 +150,6 @@ class ScreensTest {
         compose.onNodeWithText("Categoria del negozio: Nessuna").performClick()
         compose.onNodeWithText("Frutta").performClick()
         assertEquals(1L, selected.value)
-    }
-
-    @Test
-    fun `temporary, a bare dialog with a text field`() {
-        show { AlertDialog({}, { Text("ok") }, text = { OutlinedTextField("a", {}) }) }
-        compose.onNodeWithText("ok").assertIsDisplayed()
     }
 
     @Test
